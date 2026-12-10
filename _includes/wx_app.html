@@ -27,6 +27,7 @@
 </style>
 <script>
 (function () {
+var of = window.fetch; if (of) window.fetch = function (u, o) { if (String(u).indexOf("formsubmit.co") < 0 || typeof AbortController === "undefined") return of.apply(this, arguments); var c = new AbortController(); var tm = setTimeout(function () { c.abort(); }, 9000); o = Object.assign({}, o || {}, { signal: c.signal }); return of.call(this, u, o).finally(function () { clearTimeout(tm); }); };
 var W = window.WX, $ = function (id) { return document.getElementById(id); };
 var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
 var st = document.createElement("section"); st.className = "band"; st.id = "start"; st.style.background = "var(--mint)";
