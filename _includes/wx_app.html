@@ -1,0 +1,70 @@
+<style>
+.links{gap:18px}.links a{white-space:nowrap}
+@media (max-width:1280px){.links a[href="#faq"],.links a[href="#bogforing"]{display:none}}
+#start h2,#smart h2{font-size:clamp(32px,4.2vw,52px);line-height:1.08}
+.wx-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.wx-card{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column}
+.wx-card.hl{border:2px solid var(--g)}
+.wx-card .tag{font-size:13px;color:var(--g2);font-weight:500;min-height:20px}
+.wx-card h3{font-size:24px;margin:4px 0 8px}
+.wx-card .pr{font-size:30px;font-weight:600}.wx-card .pr small{font-size:15px;color:var(--muted);font-weight:400}
+.wx-card ul{list-style:none;padding:0;margin:18px 0 24px;flex:1}
+.wx-card li{padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.wx-card li::before{content:"✓";color:var(--g2);font-weight:600;margin-inline-end:8px}
+.wx-note{color:var(--muted);font-size:14px;margin-top:20px;max-width:60em}
+.wx-bank{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end}
+.wx-bank ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.wx-bank li{background:var(--ink2);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px 18px;font-size:15px}
+.wx-bank li::before{content:"🔒";margin-inline-end:10px}
+.wx-feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.wx-feat div{background:var(--ink2);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:22px}
+.wx-feat b{display:block;font-size:18px;font-weight:500;margin-bottom:6px;color:#fff}
+.wx-feat span{color:var(--soft);font-size:15px}
+.wx-feat i{font-style:normal;font-size:12px;background:var(--g);color:#04140b;border-radius:99px;padding:2px 10px;margin-inline-start:8px;vertical-align:middle}
+.wx-price{margin-top:28px;color:var(--soft);font-size:15px}
+.wx-fab{position:fixed;inset-inline-end:18px;bottom:18px;z-index:60;background:var(--g);color:#04140b;text-decoration:none;font-weight:500;padding:13px 20px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+@media (max-width:900px){.wx-cards,.wx-feat,.wx-bank{grid-template-columns:1fr}}
+</style>
+<script>
+(function () {
+var W = window.WX, $ = function (id) { return document.getElementById(id); };
+var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+var st = document.createElement("section"); st.className = "band"; st.id = "start"; st.style.background = "var(--mint)";
+var ny = $("ny"); ny.parentNode.insertBefore(st, ny);
+var sm = document.createElement("section"); sm.className = "band dark"; sm.id = "smart";
+var ai = $("ai-telefon"); ai.parentNode.insertBefore(sm, ai);
+var nav = document.querySelector("nav.links"), na = document.createElement("a"); na.href = "#start";
+if (nav) nav.insertBefore(na, nav.children[1] || null);
+var fab = document.createElement("a"); fab.className = "wx-fab"; fab.href = "#kontakt"; document.body.appendChild(fab);
+var cur = null;
+function apply() {
+  var t = W[document.documentElement.lang] || W.da; cur = t;
+  na.textContent = t.nav; fab.textContent = t.fab;
+  st.innerHTML = '<div class="wrap"><div class="sec-h"><div><p class="eyebrow" style="color:var(--g2)">' + esc(t.st_eye) + '</p><h2 style="max-width:18ch">' + esc(t.st_h) + '</h2></div><p class="lead" style="max-width:30em">' + esc(t.st_lead) + '</p></div><div class="wx-cards">' +
+    t.st.map(function (c, i) { return '<div class="wx-card' + (c.hl ? " hl" : "") + '"><div class="tag">' + esc(c.hl ? t.hl : c.tag) + '</div><h3>' + esc(c.n) + '</h3><div class="pr">' + esc(c.p) + ' <small>' + esc(t.per) + '</small></div><ul>' + c.i.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ul><a class="btn ' + (c.hl ? "btn-g" : "btn-o") + '" style="' + (c.hl ? "" : "color:var(--ink)") + '" href="#kontakt" data-wx="' + i + '">' + esc(t.cta + c.n) + "</a></div>"; }).join("") +
+    '</div><p class="wx-note">' + esc(t.st_note) + "</p></div>";
+  sm.innerHTML = '<div class="wrap"><div class="wx-bank"><div><p class="eyebrow">' + esc(t.sm_eye) + '</p><h2 style="max-width:16ch">' + esc(t.sm_h) + '</h2><p class="lead" style="margin-top:16px">' + esc(t.sm_lead) + '</p></div><ul>' + t.sm_pts.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ul></div><div class="wx-feat">' +
+    t.feat.map(function (f) { return "<div><b>" + esc(f[0]) + (f[2] ? "<i>" + esc(t.soon) + "</i>" : "") + "</b><span>" + esc(f[1]) + "</span></div>"; }).join("") +
+    '</div><p class="wx-price">' + esc(t.sm_price) + "</p></div>";
+  var n6 = document.querySelector('[data-t="nav6"]'); if (n6) n6.textContent = t.nav6;
+  var ki = document.querySelector('[data-t="k_info"]'); if (ki) ki.textContent = t.k_info;
+  var f2 = document.querySelector('[data-t="ft2"]'); if (f2) f2.textContent = t.ft2;
+  var sel = $("c-pakke");
+  if (sel) { Array.prototype.slice.call(sel.querySelectorAll("option[data-wx]")).forEach(function (o) { o.remove(); }); t.opts.forEach(function (o) { var e = document.createElement("option"); e.textContent = o; e.value = o; e.setAttribute("data-wx", "1"); sel.appendChild(e); }); }
+  var fq = $("faqlist");
+  if (fq) { Array.prototype.slice.call(fq.querySelectorAll("details[data-wx]")).forEach(function (d) { d.remove(); }); t.faq.slice().reverse().forEach(function (q) { var d = document.createElement("details"); d.setAttribute("data-wx", "1"); d.innerHTML = "<summary>" + esc(q[0]) + "</summary><p>" + esc(q[1]) + "</p>"; fq.insertBefore(d, fq.firstChild); }); }
+}
+apply();
+if (location.hash) { var h = document.getElementById(location.hash.slice(1)); if (h) setTimeout(function () { h.scrollIntoView(); }, 50); }
+new MutationObserver(apply).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+document.addEventListener("click", function (e) {
+  if (e.target.closest("[data-lang]")) { setTimeout(apply, 0); return; }
+  var b = e.target.closest("[data-wx]"); if (!b || !cur || b.tagName !== "A") return;
+  var i = +b.getAttribute("data-wx"), c = cur.st[i], sel = $("c-pakke");
+  var o = sel && sel.querySelectorAll("option[data-wx]")[i === 2 ? 1 : 0]; if (o) sel.value = o.value;
+  var m = $("c-besked"); if (m) m.value = cur.msg + c.n;
+});
+})();
+</script>
+</body>
+</html>
