@@ -27,7 +27,7 @@
 </style>
 <script>
 (function () {
-var of = window.fetch; if (of) window.fetch = function (u, o) { if (String(u).indexOf("formsubmit.co") < 0 || typeof AbortController === "undefined") return of.apply(this, arguments); var c = new AbortController(); var tm = setTimeout(function () { c.abort(); }, 9000); o = Object.assign({}, o || {}, { signal: c.signal }); return of.call(this, u, o).finally(function () { clearTimeout(tm); }); };
+var GF = "https://docs.google.com/forms/d/e/1FAIpQLScw_bkQncbWB_L1-tOPuCHmiWe8b0I_RMz8Nk7XDziTE82Jlw/formResponse", GE = "entry.1793443643"; var of = window.fetch; if (of) window.fetch = function (u, o) { if (String(u).indexOf("formsubmit.co") < 0) return of.apply(this, arguments); var d = {}; try { d = JSON.parse((o && o.body) || "{}"); } catch (x) {} var txt = Object.keys(d).map(function (k) { return k + ": " + d[k]; }).join("\n") + "\nside: " + location.href; var fd = new URLSearchParams(); fd.append(GE, txt); return of.call(window, GF, { method: "POST", mode: "no-cors", body: fd }).then(function () { return { ok: true, json: function () { return Promise.resolve({ success: true }); } }; }); };
 var W = window.WX, $ = function (id) { return document.getElementById(id); };
 var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
 var st = document.createElement("section"); st.className = "band"; st.id = "start"; st.style.background = "var(--mint)";
@@ -50,6 +50,10 @@ function apply() {
   var n6 = document.querySelector('[data-t="nav6"]'); if (n6) n6.textContent = t.nav6;
   var ki = document.querySelector('[data-t="k_info"]'); if (ki) ki.textContent = t.k_info;
   var f2 = document.querySelector('[data-t="ft2"]'); if (f2) f2.textContent = t.ft2;
+  var fl = document.querySelector('footer a[href="frisor.html"]'); if (fl && fl.parentElement) fl.parentElement.style.display = "none";
+  var lg = document.documentElement.lang || "da", CR = { da: "Alle rettigheder forbeholdes. Tekster, design og billeder må ikke kopieres uden tilladelse.", en: "All rights reserved. Texts, design and images may not be copied without permission.", ar: "جميع الحقوق محفوظة. لا يجوز نسخ النصوص والتصميم والصور دون إذن.", ku: "Hemû maf parastî ne. Nivîs, sêwiran û wêne bê destûr nayên kopîkirin." };
+  var cp = document.getElementById("wx-copy"); if (!cp) { var ft = document.querySelector("footer"); if (ft) { cp = document.createElement("div"); cp.id = "wx-copy"; cp.style.cssText = "border-top:1px solid rgba(255,255,255,.08);padding:16px 20px 24px;text-align:center;font-size:13px;color:var(--soft)"; ft.appendChild(cp); } }
+  if (cp) cp.textContent = "© " + new Date().getFullYear() + " Wasla (وصلة) · wasla.dk · " + (CR[lg] || CR.da);
   var sel = $("c-pakke");
   if (sel) { Array.prototype.slice.call(sel.querySelectorAll("option[data-wx]")).forEach(function (o) { o.remove(); }); t.opts.forEach(function (o) { var e = document.createElement("option"); e.textContent = o; e.value = o; e.setAttribute("data-wx", "1"); sel.appendChild(e); }); }
   var fq = $("faqlist");
