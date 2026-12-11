@@ -22,7 +22,7 @@ ssl:{en:["Does the browser show a padlock next to your address?","If it says \"N
 fresh:{en:["When were the text and photos last updated?","",["Within the last year","1–3 years ago","Over 3 years ago"],"Text and photos are out of date","Update text, prices and photos. It shows the business is active."],ku:["Nivîs û wêne cara dawî kengî hatin nûkirin?","",["Di sala dawî de","1–3 sal berê","Zêdetirî 3 sal berê"],"Nivîs û wêne kevn in","Nivîs, biha û wêneyan nû bikin. Ev nîşan dide ku karsazî çalak e."]},
 mail:{en:["Which email address do you use with customers?","",["Email on our own domain","Gmail, Hotmail or similar"],"A Gmail address weakens trust","Create an email on your own domain, e.g. info@company.dk."],ku:["Hûn bi xerîdaran re kîjan navnîşana e-nameyê bi kar tînin?","",["E-name li ser domaina me","Gmail, Hotmail an wekhev"],"Navnîşana Gmail baweriyê kêm dike","Li ser domaina xwe e-nameyek çêkin, wek info@company.dk."]}
 };
-for (const q of Q) { q.en = QX[q.id].en; q.ku = QX[q.id].ku; }
+for (const q of Q) { q.en = QX[q.id].en; q.ku = QX[q.id].ku; } window.WSITE={T,PILL,STEPS,PLANS,PL,CMP,TERMS,EXTRAS,FAQ,NEWDK,TRUST,REF,SHOP,VID,CAT,QX,Q,setLang:(l)=>setLang(l)};
 let L = "da";
 const A = {};
 try { const s = JSON.parse(localStorage.getItem("wasla") || "null"); if (s) { Object.assign(A, s.A || {}); if (["da", "en", "ku", "ar"].includes(s.L)) L = s.L; } } catch (e) {}
