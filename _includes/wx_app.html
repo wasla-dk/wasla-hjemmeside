@@ -53,7 +53,7 @@ function apply() {
   var fl = document.querySelector('footer a[href="frisor.html"]'); if (fl && fl.parentElement) fl.parentElement.style.display = "none";
   var lg = document.documentElement.lang || "da", CR = { da: "Alle rettigheder forbeholdes. Tekster, design og billeder må ikke kopieres uden tilladelse.", en: "All rights reserved. Texts, design and images may not be copied without permission.", ar: "جميع الحقوق محفوظة. لا يجوز نسخ النصوص والتصميم والصور دون إذن.", ku: "Hemû maf parastî ne. Nivîs, sêwiran û wêne bê destûr nayên kopîkirin." };
   var cp = document.getElementById("wx-copy"); if (!cp) { var ft = document.querySelector("footer"); if (ft) { cp = document.createElement("div"); cp.id = "wx-copy"; cp.style.cssText = "border-top:1px solid rgba(255,255,255,.08);padding:16px 20px 24px;text-align:center;font-size:13px;color:var(--soft)"; ft.appendChild(cp); } }
-  if (cp) cp.textContent = "© " + new Date().getFullYear() + " Wasla (وصلة) · wasla.dk · " + (CR[lg] || CR.da);
+  if (cp) cp.textContent = "© " + new Date().getFullYear() + " Wasla (وصلة) · wasla.dk · " + (CR[lg] || (lg === "tr" && window.WTR_CR) || CR.da);
   var sel = $("c-pakke");
   if (sel) { Array.prototype.slice.call(sel.querySelectorAll("option[data-wx]")).forEach(function (o) { o.remove(); }); t.opts.forEach(function (o) { var e = document.createElement("option"); e.textContent = o; e.value = o; e.setAttribute("data-wx", "1"); sel.appendChild(e); }); }
   var fq = $("faqlist");
