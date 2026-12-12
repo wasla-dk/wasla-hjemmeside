@@ -39,20 +39,34 @@ a{color:inherit}html{scroll-padding-top:96px}
 .card svg{width:26px;height:26px;stroke:var(--g2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @keyframes bob{50%{translate:0 -12px}}
 @media(max-width:860px){.hero .in{grid-template-columns:1fr}.stage{height:420px}.card{width:128px}}
-.steps{position:relative;height:420vh}
-.steps .pin{position:sticky;top:0;height:100svh;display:grid;align-items:center;overflow:hidden;padding:90px max(5vw,16px) 40px;background:radial-gradient(60% 60% at 70% 55%,rgba(15,175,106,.22),transparent 70%),var(--bg)}
-.steps .in{max-width:1240px;margin:0 auto;width:100%;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:center}
-.steps h2{font-size:clamp(36px,4.6vw,56px);line-height:1.05;margin:0 0 26px;font-weight:600}
-.steps .k{color:var(--g2);font-weight:500;font-size:15px}
-.steps h3{font-size:clamp(30px,3.4vw,44px);margin:6px 0 10px;font-weight:600}
-.steps .txt p{color:var(--soft);font-size:17px;max-width:30em;margin:0}
-.steps .txt{transition:opacity .35s}
-.nums{display:flex;justify-content:center;gap:clamp(4px,1.5vw,18px);font-size:clamp(90px,15vw,230px);font-weight:200;line-height:1;perspective:900px}
-.nums span{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.28);transition:all .45s;transform:rotateX(18deg)}
-.nums span.on{color:#fff;-webkit-text-stroke:0;text-shadow:0 0 24px rgba(62,227,154,.9),0 0 80px rgba(15,175,106,.7);transform:rotateX(0) translateZ(60px)}
-.nums span.done{color:rgba(62,227,154,.55);-webkit-text-stroke:0}
-.bar{height:3px;background:var(--line);border-radius:3px;margin-top:30px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--g2);box-shadow:0 0 12px var(--g2)}
-@media(max-width:860px){.steps .in{grid-template-columns:1fr}.nums{order:-1}}
+.steps{padding:90px max(5vw,16px);background:radial-gradient(60% 70% at 80% 30%,rgba(15,175,106,.16),transparent 70%),var(--bg)}
+.steps .in{max-width:1240px;margin:0 auto}
+.steps h2{font-size:clamp(32px,4.2vw,52px);line-height:1.05;margin:0 0 34px;font-weight:600}
+.sg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;list-style:none;margin:0;padding:0}
+.sg li{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:24px 22px}
+.sg .d{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--g);color:#04140b;font-weight:700;font-size:18px;box-shadow:0 0 22px rgba(15,175,106,.45)}
+.sg h3{font-size:20px;margin:16px 0 6px;font-weight:600}
+.sg p{margin:0;color:var(--soft);font-size:15px}
+@media(max-width:960px){.sg{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.sg{grid-template-columns:1fr}.sg li{display:grid;grid-template-columns:44px 1fr;gap:0 14px;padding:18px}.sg .d{grid-row:span 2}.sg h3{margin:2px 0 4px}}
+.cases{padding:90px max(5vw,16px);background:var(--bg2)}
+.cases .in{max-width:1240px;margin:0 auto}
+.cases h2{font-size:clamp(32px,4.2vw,52px);line-height:1.05;margin:0 0 10px;font-weight:600}
+.cases .lead{color:var(--soft);max-width:40em;margin:0 0 34px}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cc{display:block;color:inherit;text-decoration:none;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--glass);transition:transform .25s,border-color .25s}
+.cc:hover{transform:translateY(-4px);border-color:var(--g2)}
+.cc .v{height:220px;position:relative;display:grid;place-items:center;overflow:hidden}
+.cc .v svg{width:78%;height:auto}
+.cc .b{padding:22px}
+.cc .t{display:inline-block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--g2);border:1px solid rgba(62,227,154,.35);border-radius:99px;padding:3px 10px}
+.cc h3{font-size:22px;margin:12px 0 6px;font-weight:600}
+.cc p{margin:0 0 14px;color:var(--soft);font-size:15px}
+.cc ul{margin:0 0 16px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.cc li{font-size:13px;background:rgba(255,255,255,.06);border-radius:99px;padding:4px 10px}
+.cc .go{color:var(--g2);font-weight:600}
+.cc-w{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.cc-w .v{height:100%;min-height:220px}
+@media(max-width:800px){.cg{grid-template-columns:1fr}.cc-w{display:block}.cc .v{height:180px}}
 .band{padding:clamp(56px,8vw,110px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .sec-h{font-size:clamp(34px,4.4vw,52px);line-height:1.05;margin:0 0 12px;font-weight:600;text-wrap:balance}
@@ -107,7 +121,7 @@ footer{padding:28px max(5vw,16px);color:var(--soft);font-size:13px;text-align:ce
 <body>
 <nav class="nav" aria-label="Hovedmenu">
 <a class="lg" href="#top"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M5 16 C 11 2, 23 2, 29 16" fill="none" stroke="#0faf6a" stroke-width="3" stroke-linecap="round"/><circle cx="5" cy="16" r="4.5" fill="#fff"/><circle cx="29" cy="16" r="4.5" fill="#0faf6a"/></svg>WASLA <small lang="ar">وصلة</small></a>
-<div class="ln"><a href="#trin">Sådan virker det</a><a href="#ydelser">Ydelser</a><a href="#start">Start virksomhed</a><a href="skabeloner.html">Skabeloner</a><a href="alt.html#priser">Priser</a><a href="alt.html#tjek">Gratis tjek</a><a href="#kontakt">Kontakt</a></div>
+<div class="ln"><a href="#trin">Sådan virker det</a><a href="#ydelser">Ydelser</a><a href="#cases">Cases</a><a href="#start">Start virksomhed</a><a href="skabeloner.html">Skabeloner</a><a href="alt.html#priser">Priser</a><a href="alt.html#tjek">Gratis tjek</a><a href="#kontakt">Kontakt</a></div>
 <a class="btn g" href="#kontakt">Book en snak</a>
 </nav>
 <header class="hero" id="top">
@@ -131,16 +145,19 @@ footer{padding:28px max(5vw,16px);color:var(--soft);font-size:13px;text-align:ce
 </div>
 </div>
 </header>
-<section class="steps" id="trin" aria-label="Sådan kommer I i gang">
-<div class="pin"><div class="in">
-<div>
-<h2>Fire trin. Tæl dem.</h2>
-<div class="txt" id="stxt" aria-live="polite"><div class="k">Trin 1</div><h3>Gratis tjek</h3><p>Vi ser på jeres Google, anmeldelser og hjemmeside og viser de tre ting, der koster jer flest kunder.</p></div>
-<div class="bar"><i id="sbar"></i></div>
-</div>
-<div class="nums" id="nums" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></div>
-</div></div>
-</section>
+<section class="steps" id="trin" aria-label="Sådan kommer I i gang"><div class="in">
+<h2>Sådan kommer I i gang.</h2>
+<ol class="sg"><li><div class="d">1</div><h3>Gratis tjek</h3><p>Vi ser på jeres Google, anmeldelser og hjemmeside og viser de tre ting, der koster jer flest kunder.</p></li><li><div class="d">2</div><h3>Plan og fast pris</h3><p>I får konkrete forbedringer og én pris. Intet er bindende, før I siger ja.</p></li><li><div class="d">3</div><h3>Vi bygger</h3><p>Typisk 14 dage. I bruger omkring 30 minutter i alt – resten klarer vi.</p></li><li><div class="d">4</div><h3>Hver måned</h3><p>Vi holder det hele ved lige, og I kan følge tallene i jeres egen kundeportal.</p></li></ol>
+</div></section>
+<section class="cases" id="cases" aria-label="Cases"><div class="in">
+<h2>Cases: det kan vi bygge.</h2>
+<p class="lead">En rigtig kunde med rigtige resultater og to 3D-løsninger, I kan prøve selv.</p>
+<div class="cg">
+<a class="cc cc-w" href="https://sikkertrafikant.dk" target="_blank" rel="noopener"><div class="v" style="background:radial-gradient(70% 80% at 50% 30%,rgba(255,211,77,.22),transparent 70%),#0b0f0a"><svg viewBox="0 0 320 150" aria-hidden="true"><g transform="translate(40 60)" fill="#ffd34d"><path d="M0 -26l7.6 15.4 17 2.5-12.3 12 2.9 16.9L0 12.8l-15.2 8 2.9-16.9-12.3-12 17-2.5z"/></g><g transform="translate(100 60)" fill="#ffd34d"><path d="M0 -26l7.6 15.4 17 2.5-12.3 12 2.9 16.9L0 12.8l-15.2 8 2.9-16.9-12.3-12 17-2.5z"/></g><g transform="translate(160 60)" fill="#ffd34d"><path d="M0 -26l7.6 15.4 17 2.5-12.3 12 2.9 16.9L0 12.8l-15.2 8 2.9-16.9-12.3-12 17-2.5z"/></g><g transform="translate(220 60)" fill="#ffd34d"><path d="M0 -26l7.6 15.4 17 2.5-12.3 12 2.9 16.9L0 12.8l-15.2 8 2.9-16.9-12.3-12 17-2.5z"/></g><g transform="translate(280 60)" fill="#ffd34d"><path d="M0 -26l7.6 15.4 17 2.5-12.3 12 2.9 16.9L0 12.8l-15.2 8 2.9-16.9-12.3-12 17-2.5z"/></g><text x="160" y="128" text-anchor="middle" fill="#eef7f2" font-size="25" font-weight="600" font-family="Readex Pro,system-ui,sans-serif">5,0 · 103 anmeldelser</text></svg></div><div class="b"><span class="t">Køreskole · rigtig kunde</span><h3>SikkerTrafikant: 5,0 stjerner på Google</h3><p>En lokal køreskole i Lyngby, som vi har bygget op til 5,0 på Google med 103 anmeldelser. Systemet: NFC-kort ved hånden, spørg på det rigtige tidspunkt og svar på alle anmeldelser.</p><ul><li>5,0 ★ på Google</li><li>103 anmeldelser</li><li>NFC-anmeldelseskort</li></ul><span class="go">Se SikkerTrafikant →</span></div></a>
+<a class="cc" href="cases/bio.html" target="_blank" rel="noopener"><div class="v" style="background:radial-gradient(70% 80% at 50% 10%,rgba(255,138,61,.35),transparent 70%),#0a0807"><svg viewBox="0 0 320 170" aria-hidden="true"><defs><linearGradient id="cbs" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffe7c2"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><path d="M30 14h260l-14 52H44z" fill="url(#cbs)" opacity=".9"/><rect x="30" y="84" width="16" height="14" rx="4" fill="#c9973f"/><rect x="52" y="84" width="16" height="14" rx="4" fill="#c9973f"/><rect x="74" y="84" width="16" height="14" rx="4" fill="#c9973f"/><rect x="96" y="84" width="16" height="14" rx="4" fill="#c9973f"/><rect x="118" y="84" width="16" height="14" rx="4" fill="#c9973f"/><rect x="140" y="84" width="16" height="14" rx="4" fill="#c9973f"/><rect x="162" y="84" width="16" height="14" rx="4" fill="#c9973f"/><rect x="184" y="84" width="16" height="14" rx="4" fill="#c9973f"/><rect x="206" y="84" width="16" height="14" rx="4" fill="#c9973f"/><rect x="228" y="84" width="16" height="14" rx="4" fill="#c9973f"/><rect x="250" y="84" width="16" height="14" rx="4" fill="#c9973f"/><rect x="272" y="84" width="16" height="14" rx="4" fill="#c9973f"/><rect x="24" y="108" width="16" height="14" rx="4" fill="#2a3a35"/><rect x="46" y="108" width="16" height="14" rx="4" fill="#2a3a35"/><rect x="68" y="108" width="16" height="14" rx="4" fill="#2a3a35"/><rect x="90" y="108" width="16" height="14" rx="4" fill="#2a3a35"/><rect x="112" y="108" width="16" height="14" rx="4" fill="#2a3a35"/><rect x="134" y="108" width="16" height="14" rx="4" fill="#3ee39a"/><rect x="156" y="108" width="16" height="14" rx="4" fill="#2a3a35"/><rect x="178" y="108" width="16" height="14" rx="4" fill="#2a3a35"/><rect x="200" y="108" width="16" height="14" rx="4" fill="#2a3a35"/><rect x="222" y="108" width="16" height="14" rx="4" fill="#2a3a35"/><rect x="244" y="108" width="16" height="14" rx="4" fill="#2a3a35"/><rect x="266" y="108" width="16" height="14" rx="4" fill="#2a3a35"/><rect x="18" y="132" width="16" height="14" rx="4" fill="#2a3a35"/><rect x="40" y="132" width="16" height="14" rx="4" fill="#2a3a35"/><rect x="62" y="132" width="16" height="14" rx="4" fill="#2a3a35"/><rect x="84" y="132" width="16" height="14" rx="4" fill="#2a3a35"/><rect x="106" y="132" width="16" height="14" rx="4" fill="#2a3a35"/><rect x="128" y="132" width="16" height="14" rx="4" fill="#2a3a35"/><rect x="150" y="132" width="16" height="14" rx="4" fill="#2a3a35"/><rect x="172" y="132" width="16" height="14" rx="4" fill="#2a3a35"/><rect x="194" y="132" width="16" height="14" rx="4" fill="#2a3a35"/><rect x="216" y="132" width="16" height="14" rx="4" fill="#2a3a35"/><rect x="238" y="132" width="16" height="14" rx="4" fill="#2a3a35"/><rect x="260" y="132" width="16" height="14" rx="4" fill="#2a3a35"/></svg></div><div class="b"><span class="t">Biograf · demo</span><h3>3D-billetkøb til biografen</h3><p>Vælg film og tid, se salen i 3D og tryk på et sæde for at se lærredet fra netop den plads.</p><ul><li>Udsigt fra sædet</li><li>Premium-opgradering</li><li>Snacks og MobilePay</li></ul><span class="go">Prøv demoen →</span></div></a>
+<a class="cc" href="cases/stadion.html" target="_blank" rel="noopener"><div class="v" style="background:radial-gradient(70% 80% at 50% 50%,rgba(15,175,106,.35),transparent 70%),#04100b"><svg viewBox="0 0 320 176" aria-hidden="true"><ellipse cx="160" cy="88" rx="150" ry="74" fill="none" stroke="#1f6b4c" stroke-width="10" stroke-dasharray="14 4"/><ellipse cx="160" cy="88" rx="128" ry="63" fill="none" stroke="#26845d" stroke-width="10" stroke-dasharray="14 4"/><ellipse cx="160" cy="88" rx="106" ry="52" fill="none" stroke="#2fa070" stroke-width="10" stroke-dasharray="14 4"/><ellipse cx="160" cy="88" rx="84" ry="41" fill="none" stroke="#3ee39a" stroke-width="10" stroke-dasharray="14 4"/><rect x="100" y="64" width="120" height="48" rx="6" fill="#0f7a4b" stroke="#bff5da" stroke-opacity=".6"/><path d="M160 64v48" stroke="#bff5da" stroke-opacity=".6"/><circle cx="160" cy="88" r="10" fill="none" stroke="#bff5da" stroke-opacity=".6"/><circle cx="262" cy="70" r="7" fill="#ffd34d"/></svg></div><div class="b"><span class="t">Stadion · demo</span><h3>3D-pladsvælger til stadion og arena</h3><p>Drej arenaen, vælg sektion og se banen fra jeres plads, før billetten lægges i kurven.</p><ul><li>48 sektioner</li><li>Priskategorier</li><li>Ledige pladser live</li></ul><span class="go">Prøv demoen →</span></div></a>
+</div></div></section>
+
 <section class="band" id="ydelser"><div class="wrap">
 <h2 class="sec-h">Vælg det, I har brug for.</h2>
 <p class="sec-p">Tryk på et ikon for at se, hvad vi gør, hvor lang tid det tager og hvad det koster. Vælg én eller flere ydelser og send jeres valg – så vender vi tilbage med en samlet pris.</p>
@@ -204,13 +221,6 @@ const loop=(ts)=>{t=ts;draw();if(!rm)requestAnimationFrame(loop)};requestAnimati
 const rig=document.getElementById('rig');let mx=0,my=0;
 addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5)},{passive:true});
 const tilt=()=>{const s=Math.min(scrollY/innerHeight,1);rig.style.transform='rotateY('+(mx*22+s*30)+'deg) rotateX('+(-my*16+s*10)+'deg) translateZ('+(-s*200)+'px)';if(!rm)requestAnimationFrame(tilt)};tilt();
-const S=[['Gratis tjek','Vi ser på jeres Google, anmeldelser og hjemmeside og viser de tre ting, der koster jer flest kunder.'],['Plan og fast pris','I får konkrete forbedringer og én pris. Intet er bindende, før I siger ja.'],['Vi bygger','Typisk 14 dage. I bruger omkring 30 minutter i alt – resten klarer vi.'],['Hver måned','Vi holder det hele ved lige, og I kan følge tallene i jeres egen kundeportal.']];
-const sec=document.getElementById('trin'),nums=[...document.querySelectorAll('#nums span')],txt=document.getElementById('stxt'),bar=document.getElementById('sbar');let cur=-1;
-const onScroll=()=>{const r=sec.getBoundingClientRect(),p=Math.min(Math.max(-r.top/(r.height-innerHeight),0),.999),i=Math.floor(p*4);
-bar.style.width=(p*100)+'%';
-if(i!==cur){cur=i;nums.forEach((n,k)=>{n.className=k===i?'on':k<i?'done':''});
-txt.style.opacity=0;setTimeout(()=>{txt.innerHTML='<div class="k">Trin '+(i+1)+'</div><h3>'+S[i][0]+'</h3><p>'+S[i][1]+'</p>';txt.style.opacity=1},180)}};
-addEventListener('scroll',onScroll,{passive:true});onScroll();
 const I={search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',web:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/>',star:'<path d="M12 3l2.6 5.6 6 .6-4.5 4 1.3 6L12 16l-5.4 3.2 1.3-6-4.5-4 6-.6z"/>',cam:'<path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/>',post:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/>',book:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',ai:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/>',cvr:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>'};
 const SV=[
 ['Google-profil','search','Bliv valgt på Google-kortet, når kunder søger lokalt.',['Profil sat op og udfyldt','Fotos, ydelser og åbningstider','Vi svarer på anmeldelser','Månedlig rapport'],'Ca. 1 uge','1.495 kr./md.'],
