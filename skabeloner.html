@@ -3,361 +3,468 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wasla – skabeloner til 3D-hjemmesider</title>
-<meta name="description" content="Se 10 færdige 3D-hjemmesider fra Wasla – til frisør, restaurant, køreskole, håndværker, klinik, værksted, café, rengøring, butik og fitness.">
-<meta name="claude:search" content="Galleri med ti demo-hjemmesider i en filmisk 3D-stil til små virksomheder: frisør, restaurant, køreskole, VVS, klinik, bilværksted, café, rengøring, minimarked og fitness. Hver demo har lysstråler, et lysende 3D-ikon, svævende glaskort, prisliste og åbningstider i virksomhedens egne farver.">
+<title>Wasla skabeloner – hjemmesider med liv til 10 brancher</title>
+<meta name="description" content="Ti levende 3D-hjemmesider fra Wasla: Wasla Frisør, Wasla Mad, Wasla Køreskole, Wasla VVS, Wasla Klinik, Wasla Auto, Wasla Café, Wasla Rengøring, Wasla Butik og Wasla Fitness.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@600;700&family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;600;800&family=Readex+Pro:wght@400;500;600&family=Sora:wght@400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: filmisk, selvsikker – hver demo føles som virksomhedens egen side
-   IDEA: én 3D-motor, ti brancher, hver med egen farve og eget ikon
-   COLOUR and TYPE: sættes pr. skabelon; Readex Pro (har arabisk)
-   LAYOUT: galleri → fuld demo med Wasla-bjælke i bunden */
-:root{color-scheme:dark;--bg:#050b09;--bg2:#0b1311;--ink:#eef7f2;--soft:#9fb3aa;--a:#0faf6a;--a2:#3ee39a;--gl:rgba(255,255,255,.06);--ln:rgba(255,255,255,.12);--cg1:rgba(255,255,255,.16);--cg2:rgba(255,255,255,.04);--cb:rgba(255,255,255,.22);--on:#03130b}
+:root{color-scheme:dark;--bg:#050b09;--bg2:#0b1311;--ink:#eef7f2;--mut:#9fb3aa;--a:#0faf6a;--a2:#3ee39a;--card:rgba(255,255,255,.05);--ln:rgba(255,255,255,.12);--on:#03130b;--hf:'Readex Pro';--bf:'Readex Pro';--r:20px;--rb:999px}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Readex Pro',system-ui,sans-serif;overflow-x:clip;transition:background .4s}
-a{color:inherit}html{scroll-padding-top:96px}
-h1,h2,h3{text-wrap:balance}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;text-decoration:none;font:inherit;font-weight:500;border:1px solid var(--ln);background:var(--gl);color:var(--ink);backdrop-filter:blur(10px);cursor:pointer}
-.btn.g{background:var(--a);color:var(--on);border-color:transparent;box-shadow:0 0 40px color-mix(in srgb,var(--a) 45%,transparent)}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--bf),system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:var(--hf),system-ui,sans-serif;margin:0;line-height:1.02;text-wrap:balance;font-weight:700}
+.up h1,.up h2,.up h3{text-transform:uppercase;letter-spacing:.01em;font-weight:400}
+button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--a2);outline-offset:3px}
-svg.i{width:26px;height:26px;stroke:var(--a2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.light svg.i{stroke:var(--a)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-
-/* nav */
-.nav{position:fixed;inset:14px 14px auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px 10px 16px;border-radius:999px;background:color-mix(in srgb,var(--bg) 60%,transparent);border:1px solid var(--ln);backdrop-filter:blur(16px)}
-.nav .lg{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.04em;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nav .lg i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--a);color:var(--on);font-style:normal;font-weight:700;flex:none}
-.nav .lg small{color:var(--a2);font-weight:500;letter-spacing:0}
-.light .nav .lg small{color:var(--a)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;border-radius:var(--rb);border:1px solid var(--ln);background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.a{background:var(--a);color:var(--on);border-color:transparent;box-shadow:0 10px 40px color-mix(in srgb,var(--a) 45%,transparent)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+section{padding:clamp(60px,9vw,110px) 0}
+.eye{display:inline-block;font:600 13px/1 var(--bf);letter-spacing:.14em;text-transform:uppercase;color:var(--a2);margin-bottom:14px}
+.light .eye{color:var(--a)}
+.h2{font-size:clamp(34px,5vw,64px);margin-bottom:14px}
+.lead{color:var(--mut);font-size:18px;max-width:36em;margin:0 0 34px}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.g-top{position:fixed;inset:14px 14px auto;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px 10px 18px;border-radius:999px;background:rgba(5,11,9,.6);border:1px solid var(--ln);backdrop-filter:blur(16px)}
+.g-top a.lg{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.08em;text-decoration:none}
+.g-top small{color:var(--a2);letter-spacing:0}
+.g-hero{min-height:70svh;display:grid;place-items:center;text-align:center;padding:130px 16px 40px;background:radial-gradient(60% 60% at 50% 40%,rgba(15,175,106,.25),transparent 70%)}
+.g-hero h1{font-size:clamp(44px,8vw,110px);letter-spacing:-.03em}
+.g-hero h1 span{background:linear-gradient(90deg,#fff,#bff5da,#3ee39a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.g-hero p{color:var(--mut);font-size:19px;max-width:34em;margin:20px auto 0}
+.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:22px;padding-bottom:120px;perspective:1400px}
+.gc{position:relative;display:block;height:430px;border-radius:26px;overflow:hidden;text-decoration:none;border:1px solid rgba(255,255,255,.14);transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.gc:hover{box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 2px var(--ca)}
+.gc .mini{position:absolute;inset:0 0 140px;display:grid;place-items:center;overflow:hidden}
+.gc .mini>div{position:absolute!important;left:50%;top:50%;transform:translate(-50%,-50%) scale(.46)}
+.gc .cap{position:absolute;inset:auto 0 0;padding:22px 24px;height:150px}
+.gc .cap b{display:block;font-size:34px;line-height:1;margin-bottom:8px}
+.gc .cap span{display:block;font-size:15px;opacity:.8;max-width:75%}
+.gc .cap i{position:absolute;right:22px;bottom:24px;font-style:normal;font-weight:600;font-size:14px;padding:9px 14px;border-radius:99px;background:var(--ca);color:var(--co)}
+.g-foot{padding:30px 16px 110px;text-align:center;color:var(--mut);font-size:14px;border-top:1px solid var(--ln)}
+.nav{position:fixed;inset:14px 14px auto;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;border-radius:var(--rb);background:color-mix(in srgb,var(--bg) 72%,transparent);border:1px solid var(--ln);backdrop-filter:blur(18px)}
+.nav .lg{font:400 22px/1 var(--hf);text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.up .nav .lg{text-transform:uppercase}
+.nav .lg b{display:grid;place-items:center;width:36px;height:36px;border-radius:calc(var(--r)/2);background:var(--a);color:var(--on);font:700 16px var(--bf)}
 .nav .ln{display:flex;gap:4px}
-.nav .ln a{text-decoration:none;color:var(--soft);padding:10px 12px;border-radius:999px;font-size:15px}
-.nav .ln a:hover{color:var(--ink);background:var(--gl)}
+.nav .ln a{text-decoration:none;color:var(--mut);padding:10px 14px;border-radius:var(--rb);font-size:15px}
+.nav .ln a:hover{color:var(--ink);background:var(--card)}
+.nav .btn{min-height:44px;padding:0 20px}
 @media(max-width:900px){.nav .ln{display:none}}
-.nav .btn{white-space:nowrap}
-@media(max-width:600px){.nav .lg small{display:none}.nav .btn{padding:0 16px;min-height:44px}}
-
-/* hero */
-.hero{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden;padding:120px max(5vw,16px) 70px}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%}
-.hero .in{position:relative;z-index:2;max-width:1240px;margin:0 auto;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:center}
-.kick{display:inline-block;font-size:14px;color:var(--a2);border:1px solid var(--ln);background:var(--gl);padding:6px 14px;border-radius:999px;margin-bottom:18px}
-.light .kick{color:var(--a)}
-.hero h1{font-size:clamp(42px,6.2vw,86px);line-height:1;margin:0;font-weight:600;letter-spacing:-.02em}
-.hero h1 span{display:block;background:linear-gradient(90deg,var(--ink),var(--a2) 45%,var(--a));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
-.light .hero h1 span{background-image:linear-gradient(90deg,var(--ink),var(--a) 60%)}
-.lead{font-size:18px;color:var(--soft);max-width:34em;margin:22px 0 30px}
-.row{display:flex;flex-wrap:wrap;gap:12px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
-.chips span{font-size:13px;color:var(--soft);border:1px solid var(--ln);padding:5px 12px;border-radius:999px}
-.stage{position:relative;height:min(62vh,600px);perspective:1100px}
-.rig{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .25s ease-out}
-.emb{position:absolute;left:50%;top:50%;width:min(62%,330px);aspect-ratio:1;transform:translate(-50%,-50%) translateZ(40px);transform-style:preserve-3d}
-.emb .ring{position:absolute;inset:0;border-radius:50%;border:3px solid var(--a2);box-shadow:0 0 40px var(--a),inset 0 0 40px color-mix(in srgb,var(--a) 60%,transparent);animation:spin 14s linear infinite}
-.emb .ring.r2{inset:12%;border-width:1px;border-style:dashed;opacity:.7;animation-duration:22s;animation-direction:reverse;box-shadow:none}
-.emb .core{position:absolute;inset:22%;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--a2) 55%,transparent),color-mix(in srgb,var(--a) 25%,transparent) 55%,transparent 72%);display:grid;place-items:center;transform:translateZ(30px)}
-.emb .core svg{width:58%;height:58%;stroke:var(--ink);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 14px var(--a2)) drop-shadow(0 0 40px var(--a))}
-.light .emb .core svg{stroke:var(--a);filter:drop-shadow(0 0 10px color-mix(in srgb,var(--a) 60%,transparent))}
-@keyframes spin{to{transform:rotate(360deg)}}
-.card{position:absolute;width:150px;padding:14px;border-radius:18px;background:linear-gradient(160deg,var(--cg1),var(--cg2));border:1px solid var(--cb);backdrop-filter:blur(14px);box-shadow:0 20px 50px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25);font-size:13px;color:var(--soft);animation:bob 6s ease-in-out infinite}
-.card b{display:block;font-weight:500;color:var(--ink);margin-top:8px;font-size:14px}
-@keyframes bob{50%{translate:0 -12px}}
-@media(max-width:900px){.hero .in{grid-template-columns:1fr}.stage{height:400px}.card{width:124px;padding:11px}}
-
-/* sektioner */
-.band{padding:110px max(5vw,16px);position:relative}
-.wrap{max-width:1240px;margin:0 auto}
-.band h2{font-size:clamp(32px,4.4vw,56px);line-height:1.05;margin:0 0 14px;font-weight:600;letter-spacing:-.01em}
-.band .sub{color:var(--soft);max-width:40em;margin:0 0 44px;font-size:18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;perspective:1000px}
-.tile{padding:24px;border-radius:22px;background:linear-gradient(160deg,var(--cg1),var(--cg2));border:1px solid var(--ln);transition:transform .2s ease-out,border-color .2s;transform-style:preserve-3d}
-.tile:hover{border-color:var(--a)}
-.tile h3{margin:14px 0 6px;font-size:20px;font-weight:500}
-.tile p{margin:0;color:var(--soft);font-size:15px}
-.tile .pr{margin-top:16px;font-weight:600;color:var(--a2);font-size:18px}
-.light .tile .pr{color:var(--a)}
-.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:s}
-.steps3 div{padding:28px;border-radius:22px;border:1px solid var(--ln);background:var(--gl)}
-.steps3 div::before{counter-increment:s;content:counter(s);display:block;font-size:72px;line-height:1;font-weight:700;background:linear-gradient(180deg,var(--a2),var(--a));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:12px}
-.steps3 h3{margin:0 0 6px;font-weight:500}.steps3 p{margin:0;color:var(--soft)}
-@media(max-width:760px){.steps3{grid-template-columns:1fr}}
-.info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px}
-.info>div{border-radius:22px;border:1px solid var(--ln);background:var(--gl);padding:28px}
-.hrs{list-style:none;margin:0;padding:0}
-.hrs li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--ln)}
-.hrs li:last-child{border:0}.hrs b{font-weight:500}
-.map{position:relative;min-height:260px;border-radius:16px;overflow:hidden;background:
- linear-gradient(var(--ln) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,var(--ln) 1px,transparent 1px) 0 0/40px 40px,radial-gradient(circle at 60% 45%,color-mix(in srgb,var(--a) 35%,transparent),transparent 60%)}
-.map svg{position:absolute;left:60%;top:45%;width:46px;height:46px;transform:translate(-50%,-90%);stroke:var(--a2);fill:color-mix(in srgb,var(--a) 40%,transparent);stroke-width:1.6;filter:drop-shadow(0 0 12px var(--a))}
-.revs{display:flex;align-items:center;gap:14px;margin-top:20px;padding:16px;border-radius:16px;border:1px dashed var(--ln);color:var(--soft);font-size:15px}
-.revs .st{color:#ffc94a;font-size:20px;letter-spacing:2px;white-space:nowrap}
-@media(max-width:860px){.info{grid-template-columns:1fr}}
-.cta{text-align:center}.cta .row{justify-content:center}
-footer{padding:40px max(5vw,16px) 120px;color:var(--soft);font-size:14px;text-align:center;border-top:1px solid var(--ln)}
-
-/* Wasla-bjælke */
-.wbar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:999px;background:rgba(5,11,9,.88);border:1px solid rgba(62,227,154,.35);backdrop-filter:blur(14px);color:#eef7f2;font-size:14px;width:max-content;max-width:calc(100vw - 20px);box-shadow:0 10px 40px rgba(0,0,0,.5)}
-.wbar .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wbar .t b{color:#3ee39a;font-weight:500}
-.wbar a,.wbar button{min-height:40px;padding:0 16px;border-radius:999px;font:inherit;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap;cursor:pointer;border:1px solid rgba(255,255,255,.15);background:transparent;color:#eef7f2}
-.wbar button{background:#0faf6a;color:#03130b;border:0;font-weight:500}
+@media(max-width:520px){.nav .btn{display:none}}
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden;padding:120px 0 70px}
+.hero canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .in{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center}
+.hero.c .in{grid-template-columns:1fr;text-align:center;justify-items:center}
+.hero h1{font-size:clamp(50px,7.6vw,112px);letter-spacing:-.02em}
+.up .hero h1{letter-spacing:.01em;font-size:clamp(64px,10vw,160px);line-height:.88}
+.hero h1 em{color:var(--a2);font-style:normal}
+.light .hero h1 em{color:var(--a)}
+.it .hero h1 em{font-style:italic}
+.hero p.l{color:var(--mut);font-size:clamp(17px,1.6vw,20px);max-width:32em;margin:22px 0 32px}
+.hero.c p.l{margin-inline:auto}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px}
+.hero.c .row{justify-content:center}
+.hero .badges{display:flex;flex-wrap:wrap;gap:22px;margin-top:34px;color:var(--mut);font-size:14px}
+.hero.c .badges{justify-content:center}
+.hero .badges b{display:block;color:var(--ink);font:400 30px/1.1 var(--hf)}
+.stage{position:relative;height:min(70vh,620px);display:grid;place-items:center;perspective:1000px}
+.hero.c .stage{height:340px;order:-1;margin-bottom:-10px}
+.tilt{transform-style:preserve-3d;transition:transform .2s ease-out}
+.strip{overflow:hidden;border-block:1px solid var(--ln);background:var(--bg2);padding:18px 0}
+.strip div{display:flex;gap:46px;white-space:nowrap;width:max-content;animation:mq 32s linear infinite;font:400 22px/1 var(--hf);color:var(--mut)}
+.up .strip div{text-transform:uppercase}
+.strip span::after{content:"✦";margin-left:46px;color:var(--a)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:var(--r);padding:26px}
+.light .card{box-shadow:0 20px 50px rgba(0,0,0,.06)}
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.svc .card{transition:transform .3s,border-color .3s}
+.svc .card:hover{border-color:var(--a);transform:translateY(-6px)}
+.svc h3{font-size:26px;margin-bottom:8px}
+.svc p{color:var(--mut);margin:0 0 18px;font-size:15px}
+.svc .pr{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--ln);padding-top:14px}
+.svc .pr b{font:400 26px/1 var(--hf);color:var(--a2)}
+.light .svc .pr b,.light .pk3 .pz{color:var(--a)}
+.svc .pr button{border:0;background:none;color:var(--a2);font-weight:600;padding:8px 0}
+.light .svc .pr button{color:var(--a)}
+.info{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+@media(max-width:860px){.hero .in,.info{grid-template-columns:1fr}.stage{height:400px;order:-1}.hero{padding-top:96px}}
+.hours{list-style:none;padding:0;margin:0}
+.hours li{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--ln)}
+.hours li.td{color:var(--a2);font-weight:600}
+.light .hours li.td{color:var(--a)}
+.map{position:relative;min-height:300px;border-radius:var(--r);overflow:hidden;background:var(--bg2);border:1px solid var(--ln)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .pin{position:absolute;left:50%;top:46%;transform:translate(-50%,-100%);display:grid;justify-items:center;gap:8px}
+.map .pin i{width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--a);box-shadow:0 0 0 8px color-mix(in srgb,var(--a) 25%,transparent);animation:pin 2s ease-in-out infinite}
+.map .pin span{background:var(--ink);color:var(--bg);padding:6px 12px;border-radius:99px;font-weight:600;font-size:14px;white-space:nowrap}
+@keyframes pin{50%{transform:rotate(-45deg) translate(4px,-4px)}}
+.rev{display:flex;align-items:center;gap:16px;margin-top:16px}
+.rev .st{color:#ffc83d;font-size:22px;letter-spacing:2px}
+.cta{text-align:center;background:radial-gradient(60% 90% at 50% 100%,color-mix(in srgb,var(--a) 35%,transparent),transparent 70%),var(--bg2)}
+.cta .row{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+footer.f{padding:30px 16px 120px;text-align:center;color:var(--mut);font-size:13px;border-top:1px solid var(--ln)}
+.wbar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:999px;background:rgba(6,12,10,.92);border:1px solid rgba(62,227,154,.4);backdrop-filter:blur(14px);color:#eef7f2;font:500 14px 'Readex Pro',sans-serif;box-shadow:0 20px 50px rgba(0,0,0,.5);width:max-content;max-width:calc(100% - 20px)}
+.wbar b{color:#3ee39a;letter-spacing:.06em}
+.wbar a,.wbar button{min-height:40px;padding:0 16px;border-radius:99px;border:1px solid rgba(255,255,255,.2);background:none;color:#eef7f2;text-decoration:none;display:inline-flex;align-items:center;font:500 14px 'Readex Pro',sans-serif;white-space:nowrap}
+.wbar button{background:#0faf6a;color:#03130b;border:0;font-weight:600}
 @media(max-width:600px){.wbar .t{display:none}}
-
-/* galleri */
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
-.gc{display:block;text-decoration:none;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#0b1311;transition:transform .25s,border-color .25s}
-.gc:hover{transform:translateY(-6px);border-color:#3ee39a}
-.gc .pv{position:relative;height:200px;overflow:hidden;padding:18px;color:var(--pi)}
-.gc .pv::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg at 68% 55%,transparent,var(--pa) 4deg,transparent 12deg,transparent 30deg,var(--pa) 34deg,transparent 42deg,transparent 70deg,var(--pa) 75deg,transparent 84deg,transparent 120deg,var(--pa) 124deg,transparent 133deg,transparent 200deg,var(--pa) 205deg,transparent 214deg,transparent 280deg,var(--pa) 284deg,transparent 293deg);opacity:.35;animation:spin 30s linear infinite}
-.gc .pv::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 68% 55%,color-mix(in srgb,var(--pa) 45%,transparent),transparent 60%)}
-.gc .pv>*{position:relative;z-index:1}
-.gc .pv .mh{font-weight:600;font-size:22px;line-height:1.05;max-width:60%}
-.gc .pv .mh span{display:block;color:var(--pa)}
-.gc .pv .mo{position:absolute;right:20px;top:50%;width:96px;height:96px;transform:translateY(-50%);border-radius:50%;border:2px solid var(--pa);box-shadow:0 0 30px var(--pa);display:grid;place-items:center}
-.gc .pv .mo svg{width:46px;height:46px;stroke:var(--pi);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.gc .pv .mn{position:absolute;left:18px;bottom:14px;font-size:13px;opacity:.75}
-.gc .ft{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px;color:#eef7f2}
-.gc .ft small{display:block;color:#9fb3aa}
-.gc .ft span{color:#3ee39a;font-size:14px;white-space:nowrap}
-.offer{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;margin-bottom:60px}
-.offer>div{border-radius:24px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);padding:30px}
-.offer .big{font-size:clamp(34px,4vw,50px);font-weight:600;color:#3ee39a;line-height:1;margin:6px 0 10px}
-.offer ul{margin:0;padding:0;list-style:none}
-.offer li{padding:9px 0 9px 30px;position:relative;border-bottom:1px solid rgba(255,255,255,.08)}
-.offer li::before{content:"✓";position:absolute;left:4px;color:#3ee39a}
-@media(max-width:860px){.offer{grid-template-columns:1fr}}
-
-/* formular */
-dialog{border:1px solid rgba(62,227,154,.35);border-radius:24px;background:#0b1311;color:#eef7f2;padding:28px;width:min(460px,calc(100vw - 24px))}
-dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
-dialog h3{margin:0 0 6px;font-weight:600;font-size:24px}
-dialog p{margin:0 0 18px;color:#9fb3aa}
-dialog label{display:block;font-size:14px;color:#9fb3aa;margin-top:12px}
-dialog input,dialog textarea{width:100%;margin-top:6px;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:#eef7f2;font:inherit}
-dialog textarea{min-height:90px;resize:vertical}
-dialog .row{margin-top:18px}
-dialog .btn{color:#eef7f2}dialog .btn.g{background:#0faf6a;color:#03130b}
-#ok{display:none;margin-top:14px;color:#3ee39a}
+.toast{position:fixed;left:50%;top:84px;transform:translate(-50%,-30px);opacity:0;z-index:50;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;font-weight:600;transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+dialog{border:0;padding:0;border-radius:24px;background:#0b1311;color:#eef7f2;width:min(460px,94vw);font-family:'Readex Pro',sans-serif}
+dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(4px)}
+dialog form{display:grid;gap:12px;padding:26px}
+dialog h3{font:600 24px 'Readex Pro';margin:0}
+dialog p{margin:0;color:#9fb3aa;font-size:15px}
+dialog input,dialog textarea{width:100%;font:inherit;color:inherit;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:12px 14px}
+dialog .r{display:flex;gap:10px;justify-content:flex-end}
+dialog .btn{min-height:46px;--ln:rgba(255,255,255,.15);--card:rgba(255,255,255,.06);--ink:#eef7f2;--a:#0faf6a;--on:#03130b}
+.sp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:860px){.sp{grid-template-columns:1fr!important}}
+.lab{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:0 0 12px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.ch{min-height:44px;padding:0 16px;border-radius:var(--rb);border:1px solid var(--ln);background:var(--card);font-size:15px;transition:.2s}
+.ch:hover{border-color:var(--a)}
+.ch.on{background:var(--a);color:var(--on);border-color:var(--a)}
+.ch:disabled{opacity:.35;text-decoration:line-through;cursor:default}
+.res{margin:18px 0;padding:20px;border-radius:var(--r);background:color-mix(in srgb,var(--a) 14%,transparent);border:1px solid color-mix(in srgb,var(--a) 40%,transparent)}
+.res b{font:400 30px/1.1 var(--hf);display:block;margin-bottom:4px}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.who{border:1px solid var(--ln);background:var(--card);border-radius:var(--r);padding:16px 10px;text-align:center;transition:.25s}
+.who .av{width:74px;height:74px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;font:400 30px var(--hf);background:linear-gradient(135deg,var(--a),var(--a2));color:var(--on)}
+.who small{display:block;color:var(--mut);font-size:13px}
+.who.on{border-color:var(--a);box-shadow:0 0 0 2px var(--a),0 20px 40px color-mix(in srgb,var(--a) 25%,transparent);transform:translateY(-4px)}
+.tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.mi{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:16px 0;border-bottom:1px dashed var(--ln)}
+.mi>div{flex:1}
+.mi b{font:400 22px/1.2 var(--hf)}
+.mi small{display:block;color:var(--mut);font-size:14px}
+.mi .p{white-space:nowrap;font-weight:600}
+.add{width:40px;height:40px;border-radius:50%;border:1px solid var(--a);background:none;color:var(--a2);font-size:22px;flex:none;transition:.2s}
+.light .add{color:var(--a)}
+.add:hover{background:var(--a);color:var(--on)}
+.cartb{position:sticky;top:90px;align-self:start}
+.cartb ul{list-style:none;margin:0 0 14px;padding:0;min-height:40px}
+.cartb li{display:flex;justify-content:space-between;padding:6px 0;font-size:15px}
+.tot{display:flex;justify-content:space-between;font:400 28px/1 var(--hf);border-top:1px solid var(--ln);padding-top:14px;margin-bottom:16px}
+.road{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;position:relative}
+.road::before{content:"";position:absolute;left:6%;right:6%;top:31px;height:4px;background:repeating-linear-gradient(90deg,var(--a) 0 18px,transparent 18px 30px)}
+.rs{position:relative;text-align:center;border:0;background:none;padding:0}
+.rs i{display:grid;place-items:center;width:66px;height:66px;margin:0 auto 10px;border-radius:50%;background:var(--bg2);border:2px solid var(--ln);font:600 24px var(--hf);font-style:normal;transition:.25s}
+.rs.on i{background:var(--a);color:var(--on);border-color:var(--a);transform:scale(1.12);box-shadow:0 0 30px var(--a)}
+.rs span{font-size:13px;color:var(--mut)}
+@media(max-width:700px){.road{grid-template-columns:repeat(3,1fr);row-gap:20px}.road::before{display:none}}
+.pk3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+@media(max-width:860px){.pk3{grid-template-columns:1fr}}
+.pk3 .card.hl{border-color:var(--a);box-shadow:0 0 60px color-mix(in srgb,var(--a) 25%,transparent)}
+.pk3 h3{font-size:28px}
+.pk3 .pz{font:600 40px/1 var(--hf);color:var(--a2);margin:10px 0}
+.pk3 ul{padding-left:18px;color:var(--mut);margin:0 0 18px}
+.plate{display:flex;align-items:stretch;max-width:380px;border:3px solid #111;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.plate span{display:grid;place-items:center;background:#003399;color:#fff;font:700 13px/1.1 Inter;padding:0 10px;text-align:center}
+.plate input{flex:1;border:0;font:400 32px/1 'Archivo Black',Inter;letter-spacing:.08em;text-transform:uppercase;padding:12px;color:#111;background:#fff;width:100%}
+.chalk{background:#1f2a24;color:#f2efe6;border-radius:var(--r);padding:30px;border:12px solid #6b4a2b;box-shadow:inset 0 0 60px rgba(0,0,0,.6),0 20px 50px rgba(0,0,0,.3);font-family:'DM Serif Display',serif}
+.chalk h3{font-size:34px;text-align:center;margin-bottom:12px;color:#fff;font-weight:400}
+.chalk .cl{display:flex;justify-content:space-between;font-size:21px;padding:8px 0;border-bottom:1px dashed rgba(255,255,255,.25)}
+.stp{display:flex;align-items:center;gap:14px}
+.stp button{width:46px;height:46px;border-radius:50%;border:1px solid var(--ln);background:var(--card);font-size:22px}
+.stp b{font:400 34px var(--hf);min-width:40px;text-align:center}
+input[type=range]{width:100%;accent-color:var(--a);height:30px}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:12px}
+.pc{border:1px solid var(--ln);border-radius:var(--r);overflow:hidden;background:var(--card);transition:.25s}
+.pc:hover{transform:translateY(-4px);border-color:var(--a)}
+.pc .pi{height:110px;display:grid;place-items:center;font-size:52px;background:color-mix(in srgb,var(--a) 8%,transparent)}
+.pc .pb{padding:12px 14px}
+.pc .pb b{display:block;font-size:15px}
+.pc .pb div{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.cls{display:grid;grid-template-columns:90px 1fr auto;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--ln)}
+.cls time{font:400 30px var(--hf);color:var(--a2)}
+.cls small{display:block;color:var(--mut);font-size:14px}
+.cls .bar{height:6px;border-radius:9px;background:var(--ln);margin-top:8px;overflow:hidden}
+.cls .bar i{display:block;height:100%;background:var(--a)}
+.bod{display:grid;grid-template-columns:170px 1fr;gap:24px;align-items:center}
+.bod svg{width:100%;height:auto}
+.bod svg .z{fill:color-mix(in srgb,var(--a) 25%,transparent);stroke:var(--a);stroke-width:2;cursor:pointer;transition:.25s}
+.bod svg .z.on{fill:var(--a)}
+@media(max-width:600px){.bod{grid-template-columns:110px 1fr}}
+/* hero arts */
+.pole{display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6));animation:sw 6s ease-in-out infinite}
+@keyframes sw{50%{transform:rotateY(18deg) rotateZ(-3deg)}}
+.pole .cap{width:120px;height:40px;border-radius:60px/20px;background:linear-gradient(90deg,#5d4314,#f5d98a 35%,#b8892f 65%,#4d370f)}
+.pole .cap.t::after{content:"";display:block;width:56px;height:56px;margin:-46px auto 0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#d4a64a 50%,#6b4c12)}
+.pole .tube{position:relative;width:96px;height:360px;border-radius:10px;overflow:hidden;background:#fff}
+.pole .str{position:absolute;left:0;right:0;top:-130px;bottom:-130px;background:repeating-linear-gradient(-35deg,#b3121f 0 24px,#f7f3ec 24px 46px,#173a8a 46px 70px,#f7f3ec 70px 92px);animation:pole 1.8s linear infinite}
+@keyframes pole{to{transform:translateY(112.3px)}}
+.pole .tube::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(255,255,255,.55) 28%,rgba(255,255,255,0) 45%,rgba(0,0,0,.15) 70%,rgba(0,0,0,.6))}
+.scis{position:absolute;width:150px;right:4%;top:14%;animation:fl 5s ease-in-out infinite;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6))}
+.comb{position:absolute;width:170px;left:2%;bottom:14%;animation:fl 6s ease-in-out -2s infinite;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6))}
+@keyframes fl{50%{transform:translateY(-22px) rotate(8deg)}}
+.plate3{width:400px;height:400px;position:relative;transform:rotateX(58deg);transform-style:preserve-3d}
+.plate3 .pl{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#fbf7f0 0 54%,#e5dccd 56% 61%,#fbf7f0 63% 70%,#d8ccb8 72%,#b9ab95 74%,transparent 75%);box-shadow:0 50px 60px rgba(0,0,0,.6)}
+.plate3 .fd{position:absolute;inset:23%;animation:spin 40s linear infinite}
+.plate3 .fd svg{width:100%;height:100%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.herb{position:absolute;width:44px;animation:fl 7s ease-in-out infinite}
+.drive{position:relative;width:min(540px,92vw);height:100%;max-height:540px;border-radius:30px;overflow:hidden;background:linear-gradient(#0b1a3a 0,#28427a 34%,#ff9d4d 50%,#ffcf6b 55%);box-shadow:0 40px 90px rgba(0,0,0,.6);perspective:420px}
+.drive .sun{position:absolute;left:50%;top:36%;width:120px;height:120px;margin-left:-60px;border-radius:50%;background:radial-gradient(#fff6c8,#ffb347 60%,transparent 70%)}
+.drive .hills{position:absolute;left:0;right:0;top:42%;height:14%;background:radial-gradient(60% 100% at 20% 100%,#1b3b2a 60%,transparent 61%),radial-gradient(60% 100% at 80% 100%,#173325 60%,transparent 61%)}
+.drive .gnd{position:absolute;left:-60%;right:-60%;top:55%;height:200%;transform-origin:top;transform:rotateX(80deg);background:linear-gradient(90deg,#2f6b35 0 30%,#ddd 30% 31%,#3a3d44 31% 69%,#ddd 69% 70%,#2f6b35 70%)}
+.drive .dash{position:absolute;left:calc(50% - 6px);width:12px;top:0;bottom:0;background:repeating-linear-gradient(#ffd23f 0 80px,transparent 80px 170px);animation:dash .55s linear infinite}
+@keyframes dash{to{background-position:0 170px}}
+.drive .car{position:absolute;left:50%;bottom:6%;width:240px;transform:translateX(-50%);animation:bump .4s ease-in-out infinite alternate}
+@keyframes bump{to{transform:translate(-50%,-2px)}}
+.drive .lp{position:absolute;left:50%;top:6%;transform:translateX(-50%);background:#fff;color:#0b1a3a;font:700 13px Sora;padding:6px 12px;border-radius:99px;white-space:nowrap}
+.pipe{position:relative;width:440px;height:440px}
+.pipe svg{width:100%;height:100%;overflow:visible}
+.drop{position:absolute;left:72%;top:47%;width:18px;height:24px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 35% 30%,#fff,#6fb7ff 45%,#1e6fff);animation:drop 1.6s cubic-bezier(.5,0,1,1) infinite}
+.drop+.drop{animation-delay:-.8s}
+@keyframes drop{0%{transform:scale(.2);opacity:0}20%{transform:scale(1);opacity:1}100%{transform:translateY(200px) scale(1);opacity:0}}
+.orb{position:relative;width:380px;height:380px;display:grid;place-items:center}
+.orb i{position:absolute;inset:0;border-radius:50%;border:2px solid color-mix(in srgb,var(--a) 50%,transparent);animation:rip 6s ease-out infinite}
+.orb i:nth-child(2){animation-delay:-2s}.orb i:nth-child(3){animation-delay:-4s}
+@keyframes rip{from{transform:scale(.5);opacity:1}to{transform:scale(1.4);opacity:0}}
+.orb .core{width:260px;height:260px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0,#d9f3ea 22%,#7fd0b8 55%,#2e8f78 85%);box-shadow:0 30px 80px rgba(46,143,120,.45),inset -20px -30px 60px rgba(0,60,45,.35);animation:br 6s ease-in-out infinite;display:grid;place-items:center;color:#0d3b30;font:500 22px Fraunces,serif;text-align:center}
+@keyframes br{50%{transform:scale(1.12)}}
+.wheel{width:400px;height:400px;transform:rotateY(-28deg) rotateX(6deg);filter:drop-shadow(30px 40px 50px rgba(0,0,0,.7))}
+.wheel svg{width:100%;height:100%;animation:spin 2.4s linear infinite}
+.cup3{position:relative;width:320px;height:320px;transform:rotateX(14deg)}
+.cup3 .sau{position:absolute;left:0;right:0;bottom:22px;height:90px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#fff,#e8dfd2 60%,#c9bba6);box-shadow:0 30px 40px rgba(80,50,20,.3)}
+.cup3 .cb{position:absolute;left:55px;right:55px;bottom:62px;height:170px;border-radius:0 0 110px 110px/0 0 150px 150px;background:linear-gradient(90deg,#d7cbbb,#fff 35%,#f3ece2 60%,#c5b7a3)}
+.cup3 .top{position:absolute;left:55px;right:55px;bottom:206px;height:56px;border-radius:50%;background:#f4ede3;padding:7px}
+.cup3 .top div{width:100%;height:100%;border-radius:50%;background:radial-gradient(ellipse 30% 40% at 50% 55%,#f6e7cf 0 60%,transparent 62%),radial-gradient(ellipse at 50% 50%,#b07a45,#6e4223)}
+.cup3 .hd{position:absolute;right:20px;bottom:120px;width:70px;height:80px;border:16px solid #e6dccf;border-left:0;border-radius:0 50px 50px 0}
+.beans{position:absolute;width:30px;height:40px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#8a5a35,#3d2312);animation:fl 6s ease-in-out infinite}
+.win{position:relative;width:380px;height:420px;border-radius:24px;padding:16px;background:linear-gradient(#ffffff,#e8f4f6);box-shadow:0 40px 80px rgba(13,74,90,.25);display:grid;grid-template-columns:1fr 1fr;gap:12px;transform:rotateY(-14deg) rotateX(4deg)}
+.win div{position:relative;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,#bfe9f2,#7cc8d9 60%,#4ba3b9)}
+.win div::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 40%,rgba(120,100,70,.55) 0 8%,transparent 9%),radial-gradient(circle at 70% 70%,rgba(120,100,70,.5) 0 12%,transparent 13%),rgba(160,150,120,.45);animation:wipe 5s ease-in-out infinite}
+.win div:nth-child(2)::before{animation-delay:-1.2s}.win div:nth-child(3)::before{animation-delay:-2.4s}.win div:nth-child(4)::before{animation-delay:-3.6s}
+@keyframes wipe{0%,20%{clip-path:inset(0 0 0 0)}55%,85%{clip-path:inset(0 0 0 100%)}100%{clip-path:inset(0 0 0 0)}}
+.win div::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.75) 50%,transparent 60%);animation:shine 5s ease-in-out infinite}
+@keyframes shine{0%,50%{transform:translateX(-60%)}80%,100%{transform:translateX(60%)}}
+.sq{position:absolute;right:-30px;top:10%;width:90px;animation:sq 5s ease-in-out infinite}
+@keyframes sq{0%,20%{transform:translate(-310px,0)}55%{transform:translate(0,40px)}100%{transform:translate(-310px,0)}}
+.car3{position:relative;width:190px;height:250px;transform-style:preserve-3d;animation:car3 22s linear infinite}
+@keyframes car3{from{transform:rotateX(-8deg) rotateY(0)}to{transform:rotateX(-8deg) rotateY(-360deg)}}
+.car3>div{position:absolute;inset:0;border-radius:22px;display:grid;place-items:center;align-content:center;gap:10px;font-size:80px;background:linear-gradient(160deg,#1d1f1a,#0d0e0b);border:1px solid rgba(200,255,0,.35);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.car3>div b{font:600 16px 'Space Grotesk';color:#eaffb0}
+.car3>div small{font:700 22px 'Space Grotesk';color:#c8ff00}
+.db{position:relative;width:420px;height:200px;transform-style:preserve-3d;animation:db 9s linear infinite}
+@keyframes db{to{transform:rotateY(360deg) rotateX(360deg)}}
+.db .bar{position:absolute;left:40px;right:40px;top:90px;height:20px;border-radius:10px;background:linear-gradient(#e8e8e8,#777 60%,#bbb)}
+.db .w{position:absolute;top:10px;width:46px;height:180px;border-radius:14px;background:linear-gradient(90deg,#111,#2b2b2b 40%,#0a0a0a);border:2px solid #39ff88;box-shadow:0 0 30px rgba(57,255,136,.6),inset 0 0 20px rgba(57,255,136,.25)}
+.db .w.a{left:50px}.db .w.b{left:100px;height:140px;top:30px}.db .w.c{right:50px}.db .w.d{right:100px;height:140px;top:30px}
+.neon{position:absolute;left:0;right:0;bottom:4%;text-align:center;font:400 34px 'Bebas Neue';letter-spacing:.2em;color:#ff2d75;text-shadow:0 0 10px #ff2d75,0 0 40px #ff2d75;animation:flk 4s infinite}
+@keyframes flk{0%,19%,23%,60%,100%{opacity:1}20%,22%,61%{opacity:.3}}
 </style>
 </head>
 <body>
 <div id="app"></div>
-
-<dialog id="dlg" aria-labelledby="dt">
-<form id="cf">
-<h3 id="dt">Den vil jeg have</h3>
-<p id="dp">Skriv navn og telefon – så ringer vi inden for én hverdag med en fast pris.</p>
-<label>Navn<input id="n" required autocomplete="name"></label>
-<label>Telefon<input id="t" required type="tel" autocomplete="tel"></label>
-<label>Virksomhed og besked<textarea id="b"></textarea></label>
-<div class="row"><button class="btn g" type="submit">Send</button><button class="btn" type="button" id="dx">Luk</button></div>
-<div id="ok" role="status"></div>
-</form>
-</dialog>
-
+<div class="toast" id="toast" role="status"></div>
+<dialog id="dlg"><form method="dialog" id="df">
+<h3 id="dt">Få denne hjemmeside</h3>
+<p>Skriv navn og nummer, så ringer Wasla inden for én hverdag og viser, hvordan siden ser ud med jeres navn, farver og priser.</p>
+<input id="dn" placeholder="Navn" required autocomplete="name">
+<input id="dtl" type="tel" placeholder="Telefon" required autocomplete="tel">
+<input id="dv" placeholder="Virksomhedens navn" autocomplete="organization">
+<textarea id="dm" rows="3" placeholder="Besked (valgfri)"></textarea>
+<div class="r"><button class="btn" value="x" formnovalidate>Luk</button><button class="btn a" value="ok">Send</button></div>
+</form></dialog>
 <script>
-{
+(()=>{
+const $=s=>document.querySelector(s),kr=n=>n.toLocaleString('da-DK')+' kr.';
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const IC={
-scissors:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/>',
-sparkle:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
-flame:'<path d="M12 22c4 0 7-3 7-7 0-5-5-7-5-12-3 2-5 5-5 8-1-1-2-2-2-4-2 2-2 5-2 8 0 4 3 7 7 7z"/>',
-fork:'<path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-2 0-3 2-3 6s1 5 3 5v7"/>',
-car:'<path d="M3 16v-4l2-5h14l2 5v4z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M3 12h18"/>',
-wheel:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 14v7M10 12H3M14 12h7"/>',
-wrench:'<path d="M15 4a5 5 0 0 0-4.6 6.9L3 18.3 5.7 21l7.4-7.4A5 5 0 0 0 20 9l-3 3-3-1-1-3 3-3a5 5 0 0 0-1-1z"/>',
-drop:'<path d="M12 3s7 7.5 7 12a7 7 0 0 1-14 0c0-4.5 7-12 7-12z"/>',
-heart:'<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/>',
-cup:'<path d="M4 8h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6zM17 10h2a2 2 0 0 1 0 4h-2M8 2v3M12 2v3"/>',
-leaf:'<path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15zM5 19l8-8"/>',
-bag:'<path d="M5 8h14l-1 13H6zM9 8a3 3 0 0 1 6 0"/>',
-dumbbell:'<path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/>',
-clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
-cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
-star:'<path d="M12 3l2.6 5.6 6 .6-4.5 4 1.3 6L12 16l-5.4 3.2 1.3-6-4.5-4 6-.6z"/>',
-pin:'<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
-check:'<path d="m5 12 5 5 9-10"/>',
-truck:'<path d="M2 7h11v9H2zM13 10h5l3 3v3h-8"/><circle cx="6" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
-home:'<path d="M3 11 12 4l9 7M5 10v10h14V10"/>',
-bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
-cone:'<path d="M10 3h4l5 18H5zM8 12h8M7 17h10"/>',
-id:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c1-2 5-2 6 0M14 10h4M14 14h3"/>',
-moon:'<path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/>',
-user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 7 6"/>'};
-const svg=(k,c)=>'<svg class="'+(c||'i')+'" viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>';
-
-/* ---------- skabeloner ---------- */
+const ART={
+frisor:`<div class="tilt"><div class="pole"><div class="cap t"></div><div class="tube"><div class="str"></div></div><div class="cap"></div></div></div>
+<svg class="scis" viewBox="0 0 120 120" aria-hidden="true"><circle cx="30" cy="92" r="16" fill="none" stroke="#d4a64a" stroke-width="7"/><circle cx="92" cy="92" r="16" fill="none" stroke="#d4a64a" stroke-width="7"/><path d="M40 80 L95 10 M82 80 L27 10" stroke="#e8e8e8" stroke-width="8" stroke-linecap="round"/><circle cx="61" cy="45" r="4" fill="#d4a64a"/></svg>
+<svg class="comb" viewBox="0 0 170 50" aria-hidden="true"><rect x="0" y="0" width="170" height="16" rx="6" fill="#1b1b1b" stroke="#d4a64a"/>${Array.from({length:22},(_,i)=>`<rect x="${6+i*7.4}" y="14" width="3.5" height="${i%2?28:34}" rx="1.5" fill="#1b1b1b" stroke="#d4a64a" stroke-width=".6"/>`).join('')}</svg>`,
+mad:`<div class="tilt"><div class="plate3"><div class="pl"></div><div class="fd"><svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="104" rx="70" ry="58" fill="#7a2e12"/><ellipse cx="96" cy="96" rx="62" ry="50" fill="#b3471a"/><path d="M50 90 q50-40 100 0" stroke="#3a1205" stroke-width="7" fill="none"/><path d="M50 112 q50-40 100 0" stroke="#3a1205" stroke-width="7" fill="none"/><circle cx="150" cy="60" r="20" fill="#4c8a2b"/><circle cx="162" cy="74" r="14" fill="#6fae3d"/><circle cx="45" cy="150" r="16" fill="#e7c24a"/><circle cx="62" cy="160" r="12" fill="#f0d36a"/><circle cx="128" cy="150" r="9" fill="#c92a2a"/><circle cx="142" cy="142" r="7" fill="#e03b3b"/></svg></div></div></div>
+<svg class="herb" style="left:10%;top:20%" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 38 C2 24 6 6 20 2 C34 6 38 24 20 38Z" fill="#5b9a35"/><path d="M20 36V6" stroke="#2f5a17" stroke-width="2"/></svg>
+<svg class="herb" style="right:10%;top:30%;animation-delay:-3s" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 38 C2 24 6 6 20 2 C34 6 38 24 20 38Z" fill="#7cb342"/><path d="M20 36V6" stroke="#2f5a17" stroke-width="2"/></svg>`,
+koreskole:`<div class="drive tilt"><div class="sun"></div><div class="hills"></div><div class="gnd"><div class="dash"></div></div><span class="lp">Lektion 7 · Landevej</span>
+<svg class="car" viewBox="0 0 240 130" aria-hidden="true"><ellipse cx="120" cy="122" rx="110" ry="8" fill="rgba(0,0,0,.45)"/><path d="M30 70 Q40 30 80 24 H160 Q200 30 210 70 Z" fill="#e8eef9"/><path d="M58 64 Q66 38 88 34 H152 Q174 38 182 64 Z" fill="#1d2b48"/><rect x="18" y="64" width="204" height="44" rx="14" fill="#f3f6fc"/><rect x="26" y="76" width="44" height="16" rx="6" fill="#ff3b3b"/><rect x="170" y="76" width="44" height="16" rx="6" fill="#ff3b3b"/><rect x="92" y="80" width="56" height="16" rx="3" fill="#fff" stroke="#1d2b48"/><text x="120" y="93" text-anchor="middle" font-size="11" font-family="Sora" font-weight="700" fill="#1d2b48">L</text><rect x="24" y="104" width="34" height="18" rx="6" fill="#111"/><rect x="182" y="104" width="34" height="18" rx="6" fill="#111"/><rect x="100" y="18" width="40" height="13" rx="3" fill="#ffd23f"/><text x="120" y="28" text-anchor="middle" font-size="9" font-family="Sora" font-weight="700" fill="#1d2b48">SKOLE</text></svg></div>`,
+vvs:`<div class="pipe tilt"><svg viewBox="0 0 440 440" aria-hidden="true"><defs><linearGradient id="cu" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffd6a8"/><stop offset=".4" stop-color="#d9894a"/><stop offset="1" stop-color="#7a3b14"/></linearGradient><linearGradient id="cuv" x1="0" x2="1"><stop offset="0" stop-color="#7a3b14"/><stop offset=".55" stop-color="#ffd6a8"/><stop offset="1" stop-color="#8a4516"/></linearGradient><linearGradient id="ch" x1="0" x2="1"><stop offset="0" stop-color="#8d99a6"/><stop offset=".5" stop-color="#f4f7fa"/><stop offset="1" stop-color="#6c7784"/></linearGradient></defs>
+<rect x="20" y="60" width="240" height="44" rx="10" fill="url(#cu)"/><path d="M260 60 h20 a60 60 0 0 1 60 60 v20 h-44 v-20 a16 16 0 0 0 -16 -16 h-20z" fill="url(#cu)"/><rect x="296" y="140" width="44" height="40" fill="url(#cuv)"/><rect x="286" y="150" width="64" height="18" rx="4" fill="url(#ch)"/><rect x="250" y="52" width="16" height="60" rx="4" fill="url(#ch)"/>
+<rect x="300" y="180" width="36" height="22" rx="4" fill="url(#ch)"/><circle cx="140" cy="82" r="34" fill="url(#ch)"/><circle cx="140" cy="82" r="22" fill="#1e6fff"/><path d="M140 66 v32 M124 82 h32" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+<ellipse cx="318" cy="400" rx="80" ry="16" fill="rgba(90,162,255,.25)"/></svg><i class="drop"></i><i class="drop"></i></div>`,
+klinik:`<div class="orb tilt"><i></i><i></i><i></i><div class="core">Træk vejret<br>ind … og ud</div></div>`,
+auto:`<div class="wheel tilt"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="rim"><stop offset="0" stop-color="#fafafa"/><stop offset=".7" stop-color="#9aa0a6"/><stop offset="1" stop-color="#4a4f55"/></radialGradient></defs><circle cx="100" cy="100" r="98" fill="#111"/>${Array.from({length:36},(_,i)=>`<rect x="97" y="2" width="6" height="14" rx="2" fill="#262626" transform="rotate(${i*10} 100 100)"/>`).join('')}<circle cx="100" cy="100" r="70" fill="#1c1c1c"/><circle cx="100" cy="100" r="66" fill="url(#rim)"/>${Array.from({length:5},(_,i)=>`<path d="M93 40 L107 40 L114 84 L86 84Z" fill="#2a2d31" transform="rotate(${i*72} 100 100)"/>`).join('')}<circle cx="100" cy="100" r="30" fill="#e10600"/><circle cx="100" cy="100" r="18" fill="url(#rim)"/><text x="100" y="105" text-anchor="middle" font-family="Archivo Black" font-size="13" fill="#e10600">W</text></svg></div>`,
+cafe:`<div class="cup3 tilt"><div class="sau"></div><div class="hd"></div><div class="cb"></div><div class="top"><div></div></div></div><i class="beans" style="left:10%;top:24%"></i><i class="beans" style="right:12%;top:58%;animation-delay:-2s"></i><i class="beans" style="left:18%;bottom:12%;animation-delay:-4s"></i>`,
+rengoring:`<div class="tilt" style="position:relative"><div class="win"><div></div><div></div><div></div><div></div></div><svg class="sq" viewBox="0 0 90 120" aria-hidden="true"><rect x="5" y="0" width="80" height="16" rx="6" fill="#0d4a5a"/><rect x="2" y="12" width="86" height="8" rx="3" fill="#00b3a4"/><rect x="40" y="18" width="10" height="100" rx="5" fill="#ffb703"/></svg></div>`,
+butik:`<div style="perspective:1000px"><div class="car3">${[['🥑','Avocado','12 kr.'],['🍞','Surdejsbrød','35 kr.'],['🥛','Øko mælk','14 kr.'],['🍫','Chokolade','22 kr.'],['🫒','Oliven','29 kr.'],['🍋','Citroner','6 kr.'],['☕','Kaffe 400 g','49 kr.'],['🧀','Feta','27 kr.']].map((p,i)=>`<div style="transform:rotateY(${i*45}deg) translateZ(270px)">${p[0]}<b>${p[1]}</b><small>${p[2]}</small></div>`).join('')}</div></div>`,
+fitness:`<div style="perspective:900px"><div class="db"><div class="bar"></div><div class="w a"></div><div class="w b"></div><div class="w d"></div><div class="w c"></div></div></div><div class="neon">No excuses</div>`
+};
 const T=[
-{id:'frisor',cat:'Frisør og barber',name:'Salon Nour',cta:'Book tid',ic:'scissors',c:['#0b0906','#15110b','#f7f1e6','#b6a88f','#d4a24c','#ffd889'],
-h:['Skarpt snit.','Hver gang.'],lead:'Klipning, skæg og fade hos barberer med 10 års erfaring. Book online på 20 sekunder – eller kig forbi uden tid.',
-chips:['Book online','Walk-in velkommen','Dansk · عربي'],
-cards:[['scissors','Herreklip','30 min'],['sparkle','Skæg og fade','Skarpe linjer'],['cal','Book online','Døgnet rundt'],['star','Google','Anmeldelser'],['clock','Åbent','Til kl. 20']],
-sv:[['scissors','Herreklip','Vask, klip og styling','250 kr.'],['sparkle','Fade','Skarp overgang med maskine','280 kr.'],['user','Skæg','Trim, linjer og varmt håndklæde','150 kr.'],['check','Klip og skæg','Det hele på én gang','380 kr.'],['heart','Børneklip','Under 12 år','180 kr.'],['drop','Hårfarve','Inkl. konsultation','Fra 450 kr.']],
-st:[['Vælg tid','Se ledige tider og vælg din barber.'],['Få en sms','Påmindelse dagen før – ingen glemte tider.'],['Kom og bliv flot','Betal med MobilePay eller kort.']],
-hr:[['Mandag–fredag','10–20'],['Lørdag','10–17'],['Søndag','Lukket']]},
-
-{id:'restaurant',cat:'Restaurant og takeaway',name:'Beirut Grill',cta:'Bestil nu',ic:'flame',c:['#0d0705','#170d09','#fff3ec','#c2a597','#ff6a2b','#ffb37a'],
-h:['Mad fra grillen.','Bestil på et klik.'],lead:'Shawarma, grillspyd og mezze lavet frisk hver dag. Bestil til afhentning eller få det leveret til døren.',
-chips:['Takeaway','Levering','Halal'],
-cards:[['flame','Frisk grill','Hver dag'],['fork','Mezze','12 slags'],['truck','Levering','30–40 min'],['bag','Takeaway','Klar på 15 min'],['star','Google','Anmeldelser']],
-sv:[['flame','Shawarma-rulle','Kylling eller kød, hjemmelavet sauce','75 kr.'],['fork','Grilltallerken','Spyd, ris, salat og brød','129 kr.'],['leaf','Falafel-menu','Med hummus og pickles','85 kr.'],['sparkle','Mezze for 2','Seks små retter','189 kr.'],['user','Familiemenu','Til fire personer','449 kr.'],['heart','Baklava','Hjemmebagt','35 kr.']],
-st:[['Vælg retter','Hele menuen med billeder.'],['Betal online','MobilePay, kort eller kontant ved afhentning.'],['Hent eller få leveret','Vi sender en sms, når maden er klar.']],
-hr:[['Mandag–torsdag','11–22'],['Fredag–lørdag','11–23'],['Søndag','12–22']]},
-
-{id:'koreskole',cat:'Køreskole',name:'Køreskole Vejen',cta:'Tilmeld dig',ic:'wheel',c:['#050a14','#0a1222','#eef4ff','#9aabc8','#3d8bff','#9cc4ff'],
-h:['Fra nul.','Til kørekort.'],lead:'Teori, køretimer og glatbane samlet ét sted. Faste kørelærere, der taler dit sprog – og en plan, du kan følge hele vejen.',
-chips:['Kørekort B','Teori online','Flere sprog'],
-cards:[['wheel','Køretimer','Fleksible tider'],['id','Teori','Online og hold'],['cone','Glatbane','Med i pakken'],['cal','Næste hold','Starter mandag'],['check','Prøver','Vi booker for dig']],
-sv:[['id','Kørekortpakke B','Teori, køretimer, glatbane og prøver','Fra 14.995 kr.'],['wheel','Køretime','45 minutter','550 kr.'],['cal','Teorihold','Dag- og aftenhold','Med i pakken'],['cone','Glatbane','Manøvrebane og glat vej','Med i pakken'],['check','Prøveforberedelse','Ekstra timer op til prøven','550 kr./time'],['phone','Generhvervelse','Når kortet skal tilbage','Ring for pris']],
-st:[['Tilmeld dig','Online på to minutter.'],['Teori og køretimer','I dit tempo, med fast kørelærer.'],['Bestå prøven','Vi booker teori- og køreprøve for dig.']],
-hr:[['Kontor man–fre','9–17'],['Køretimer','7–21'],['Lørdag','Efter aftale']]},
-
-{id:'vvs',cat:'Håndværker',name:'VVS Express',cta:'Få et tilbud',ic:'wrench',c:['#0c0c0a','#161612','#fbf8ec','#b5b09a','#ffc21a','#ffe48a'],
-h:['Ring i dag.','Fikset i morgen.'],lead:'Utætte rør, nyt badeværelse eller fyrservice. Autoriseret VVS med fast pris, før vi går i gang.',
-chips:['Autoriseret','Fast pris','Døgnvagt'],
-cards:[['drop','Utæt rør','Akut hjælp'],['wrench','Fyrservice','Årligt eftersyn'],['home','Badeværelse','Fra plan til fliser'],['check','Fast pris','Før vi starter'],['phone','Døgnvagt','Ring nu']],
-sv:[['phone','Akut udkald','Hurtigt ud – også i weekenden','Fra 795 kr.'],['wrench','Fyrservice','Gasfyr eller fjernvarme','1.295 kr.'],['home','Nyt toilet','Inkl. montering og bortskaffelse','Fra 3.995 kr.'],['sparkle','Badeværelse','Totalrenovering','Gratis tilbud'],['drop','Vandhane','Udskiftning','Fra 895 kr.'],['check','Afløb','Rensning og kamera','Fra 1.195 kr.']],
-st:[['Beskriv opgaven','Send gerne et billede.'],['Få fast pris','Ingen overraskelser på fakturaen.'],['Vi klarer resten','Og rydder op efter os.']],
-hr:[['Mandag–fredag','7–16'],['Døgnvagt','Altid'],['Weekend','Akutte opgaver']]},
-
-{id:'klinik',cat:'Klinik og behandling',name:'Klinik Sund',cta:'Book behandling',ic:'heart',light:1,c:['#f3f8f7','#e4efed','#0d2320','#4f6b66','#0e9e8f','#62cfc2'],
-h:['Tid til dig.','Uden ventetid.'],lead:'Fysioterapi, massage og genoptræning med erfarne behandlere. Book din tid online og få svar samme dag.',
-chips:['Book online','Tilskud fra sygeforsikring','Ingen ventetid'],
-cards:[['heart','Fysioterapi','Med henvisning'],['user','Massage','30 eller 60 min'],['leaf','Genoptræning','Hold og individuel'],['cal','Ledig tid','I morgen'],['check','Tilskud','Sygeforsikring']],
-sv:[['user','Første konsultation','Undersøgelse og plan','595 kr.'],['heart','Opfølgning','30 minutter','425 kr.'],['sparkle','Sportsmassage','60 minutter','650 kr.'],['leaf','Genoptræning på hold','Otte gange','1.200 kr.'],['bolt','Akut behandling','Samme dag','495 kr.'],['phone','Video-konsultation','Rådgivning hjemmefra','350 kr.']],
-st:[['Book online','Vælg behandling og tid.'],['Mød din behandler','Vi finder årsagen sammen.'],['Følg din plan','Øvelser og opfølgning i appen.']],
-hr:[['Mandag–torsdag','7–19'],['Fredag','7–15'],['Lørdag','9–13']]},
-
-{id:'auto',cat:'Bilværksted',name:'Auto Center Øst',cta:'Book værksted',ic:'car',c:['#0b0707','#160d0d','#fff0ee','#bfa19d','#ff3b3b','#ff9a8a'],
-h:['Bilen klar.','Samme dag.'],lead:'Service, bremser, dæk og syn – alle bilmærker. Du får prisen på sms, før vi skruer.',
-chips:['Alle mærker','Pris på sms','Lånebil'],
-cards:[['car','Service','Alle mærker'],['wrench','Bremser','Samme dag'],['wheel','Dæk','Skift og hotel'],['check','Klar til syn','Vi tjekker alt'],['phone','Pris på sms','Før vi starter']],
-sv:[['car','Lille service','Olie, filter og tjek','Fra 995 kr.'],['wrench','Stor service','Efter fabrikkens plan','Fra 2.495 kr.'],['wheel','Dækskift','Inkl. afbalancering','399 kr.'],['home','Dækhotel','Opbevaring en sæson','495 kr.'],['bolt','Bremser','Klodser og skiver','Fra 1.495 kr.'],['check','Klargøring til syn','Gennemgang og rettelser','695 kr.']],
-st:[['Book tid','Vælg ydelse og dag online.'],['Få pris på sms','Du siger ja, før vi går i gang.'],['Hent bilen','Betal med MobilePay eller kort.']],
-hr:[['Mandag–fredag','7.30–17'],['Lørdag','9–13'],['Søndag','Lukket']]},
-
-{id:'cafe',cat:'Café og bageri',name:'Café Hayat',cta:'Reservér bord',ic:'cup',c:['#120a0c','#1c1013','#fff1f3','#c4a3aa','#ff8fa3','#ffd1da'],
-h:['Kaffe og kage.','Og lidt ro.'],lead:'Specialkaffe, friskbagt hver morgen og brunch i weekenden. Bord til mange – og plads til laptoppen.',
-chips:['Brunch i weekenden','Vegansk','Wi-fi'],
-cards:[['cup','Specialkaffe','Lokalt ristet'],['leaf','Vegansk','Altid noget'],['sparkle','Brunch','Lør–søn'],['bag','Takeaway','Bestil forud'],['clock','Åbent','Fra kl. 8']],
-sv:[['cup','Cappuccino','Havremælk uden ekstra pris','42 kr.'],['heart','Kardemommebolle','Bagt i morges','35 kr.'],['sparkle','Brunchtallerken','Lørdag og søndag','165 kr.'],['flame','Shakshuka','Med friskbagt brød','115 kr.'],['star','Dagens kage','Skifter hver dag','48 kr.'],['user','Selskaber','Op til 30 personer','Spørg os']],
-st:[['Reservér bord','Eller kom bare forbi.'],['Bestil ved bordet','Scan QR-koden.'],['Nyd det','Vi har ingen travlt.']],
-hr:[['Mandag–fredag','8–18'],['Lørdag','9–17'],['Søndag','9–16']]},
-
-{id:'rengoring',cat:'Rengøring',name:'Rent & Ren',cta:'Få en pris',ic:'sparkle',light:1,c:['#f4f8ff','#e5edfb','#0c1a33','#51607a','#2f7df6','#86b6ff'],
-h:['Rent hjem.','Uden besvær.'],lead:'Fast rengøring, flytterengøring og vinduer. Samme person hver gang – og forsikret, så du kan være tryg.',
-chips:['Fast person','Forsikret','Privat og erhverv'],
-cards:[['home','Privat','Hver 14. dag'],['sparkle','Flytning','Med garanti'],['drop','Vinduer','Ude og inde'],['check','Forsikret','Fuld dækning'],['cal','Fast dag','Du vælger']],
-sv:[['home','Fast rengøring','Hver uge eller hver 14. dag','Fra 349 kr./gang'],['truck','Flytterengøring','Med afleveringsgaranti','Fra 2.495 kr.'],['drop','Vinduespudsning','Ude og inde','Fra 395 kr.'],['sparkle','Hovedrengøring','Hele hjemmet i bund','Fra 1.795 kr.'],['bag','Erhverv','Kontor og butik','Gratis tilbud'],['check','Trappevask','For foreninger','Fast pris']],
-st:[['Få en pris','Svar på tre spørgsmål.'],['Vælg dag','Samme person hver gang.'],['Kom hjem til rent','Betal efter hver gang.']],
-hr:[['Mandag–fredag','7–18'],['Lørdag','8–14'],['Kundeservice','Svar inden for 1 time']]},
-
-{id:'butik',cat:'Minimarked og butik',name:'Mini Market 24',cta:'Bestil online',ic:'bag',c:['#0a0712','#130e1f','#f4efff','#ab9fc4','#a46bff','#d7c0ff'],
-h:['Åbent til sent.','Alt du mangler.'],lead:'Dagligvarer, frisk frugt, mad fra hele verden og pakkeshop. Bestil online og hent på 10 minutter.',
-chips:['Klik og hent','Pakkeshop','Åbent til midnat'],
-cards:[['bag','Dagligvarer','Over 3.000 varer'],['leaf','Frisk frugt','Hver morgen'],['truck','Pakkeshop','Send og modtag'],['moon','Åbent','Til midnat'],['bolt','Klik og hent','10 minutter']],
-sv:[['bolt','Klik og hent','Bestil online, hent i butikken','Gratis'],['truck','Levering','I nærområdet','39 kr.'],['fork','Verdens køkken','Krydderier, ris og bagværk','Stort udvalg'],['leaf','Frugt og grønt','Frisk hver morgen','Dagens pris'],['home','Pakkeshop','Send og hent pakker','Alle dage'],['cup','Kaffe to go','Friskmalet','15 kr.']],
-st:[['Vælg varer','Søg eller scroll.'],['Betal online','Eller ved afhentning.'],['Hent på 10 min','Vi sender en sms.']],
-hr:[['Alle dage','7–24'],['Klik og hent','8–23'],['Helligdage','7–22']]},
-
-{id:'fitness',cat:'Fitness',name:'Iron Lyngby',cta:'Bliv medlem',ic:'dumbbell',c:['#07090a','#101413','#f4fbe9','#a9b59a','#a8e62b','#dcff8a'],
-h:['Bliv stærk.','Start i dag.'],lead:'Moderne center med hold, personlig træning og åbent 05–23. Ingen binding – meld dig ind på to minutter.',
-chips:['Ingen binding','Åbent 05–23','Hold hver dag'],
-cards:[['dumbbell','Fri vægt','Masser af plads'],['user','Personlig træner','Første gang gratis'],['bolt','Hold','40 om ugen'],['clock','Åbent','05–23'],['check','Ingen binding','Stop når du vil']],
-sv:[['dumbbell','Basis','Fri træning 05–23','249 kr./md.'],['bolt','Plus','Inkl. alle hold','329 kr./md.'],['user','Personlig træning','60 minutter','495 kr.'],['star','Prøvetime','Første gang er gratis','0 kr.'],['id','Studerende','Med gyldigt studiekort','199 kr./md.'],['check','Kom i gang','Program og introduktion','Med i Plus']],
-st:[['Meld dig ind','Online på to minutter.'],['Få dit program','Gratis intro med en træner.'],['Træn når du vil','Åbent 05–23 alle dage.']],
-hr:[['Alle dage','05–23'],['Bemandet','Man–fre 9–21'],['Hold','Se holdplan']]}
+{id:'frisor',n:'Wasla Frisør',ic:'F',hf:"'Bebas Neue'",bf:'Inter',up:1,r:'6px',rb:'6px',c:['#0c0b09','#16140f','#f4efe4','#a69d8a','#d4a64a','#f0c86a','rgba(255,255,255,.04)','rgba(212,166,74,.22)','#140f05'],fx:'dust',
+ h:'Skarpe snit.<br><em>Ingen ventetid.</em>',l:'Klassisk barbering, skin fades og skægtrim. Vælg din barber, se ledige tider og book på 20 sekunder.',cta:'Book tid nu',
+ b:[['4,9★','på Google'],['12 min','gns. ventetid'],['Drop-in','hver dag']],u:['Skin fade','Skægtrim med varmt håndklæde','Børneklip','Drop-in','Kort og MobilePay'],
+ sp:'barber',spT:'Vælg din barber',spL:'Se hvem der er på arbejde i dag og tag den tid, der passer dig.',
+ s:[['Herreklip','Vask, klip og styling.',249],['Skin fade','Fade helt ned til huden.',299],['Skægtrim','Skarpe linjer med varmt håndklæde.',179],['Klip + skæg','Det hele i én tid.',399],['Børneklip','Under 12 år.',199],['Barbering','Klassisk med kniv og skum.',229]],
+ hr:['10–19','10–19','10–19','10–20','10–20','9–17','Lukket'],adr:'Hovedgaden 12, 2800 Lyngby',tel:'+45 12 34 56 78'},
+{id:'mad',n:'Wasla Mad',ic:'M',hf:"'Playfair Display'",bf:'Inter',it:1,r:'18px',rb:'999px',c:['#160b08','#22120d','#fbf1e6','#c2a894','#e2672a','#ffa45c','rgba(255,240,225,.05)','rgba(255,200,160,.16)','#1a0a03'],fx:'steam',
+ h:'Mad fra <em>grillen</em>, lavet med kærlighed.',l:'Libanesisk grill og mezze i hjertet af byen. Bestil til afhentning, eller book bord til hele familien.',cta:'Bestil mad',
+ b:[['4,8★','420 anmeldelser'],['25 min','afhentning'],['Halal','alt kød']],u:['Shawarma','Mezze','Falafel','Grillspyd','Baklava','Familiemenu til 4'],
+ sp:'menu',spT:'Menukortet',spL:'Tryk + og byg din ordre. Den er klar til afhentning på 25 minutter.',
+ s:[['Familiemenu','4 personer, grill og mezze.',549],['Selskaber','Fra 15 personer, pr. kuvert.',189],['Frokostmenu','Hverdage 11–15.',89],['Mezze for 2','6 små retter.',229],['Børnemenu','Med sodavand.',69],['Catering','Leveret til jeres fest, pr. person.',149]],
+ hr:['11–21','11–21','11–21','11–22','11–23','12–23','12–21'],adr:'Torvet 4, 2800 Lyngby',tel:'+45 22 33 44 55'},
+{id:'koreskole',n:'Wasla Køreskole',ic:'K',hf:'Sora',bf:'Inter',r:'22px',rb:'14px',c:['#071229','#0d1c3d','#eef3ff','#9aabd1','#ffd23f','#ffe27a','rgba(255,255,255,.05)','rgba(150,180,255,.18)','#121000'],fx:'dust',
+ h:'Fra nul til <em>kørekort</em>. Trygt.',l:'Teori online og i lokalet, køretimer når det passer dig, og en kørelærer der følger dig hele vejen til prøven.',cta:'Start dit kørekort',
+ b:[['5,0★','på Google'],['Fast','kørelærer'],['3 sprog','dansk, arabisk, engelsk']],u:['Teori online','Manøvrebane','Glatbane','Førstehjælp','Prøvekørsel','Afbetaling'],
+ sp:'road',spT:'Din vej til kørekortet',spL:'Seks trin. Tryk på et trin og se, hvad der sker.',
+ s:[['B-kørekort','Alt inklusive til prøven.',15995],['Ekstra køretime','45 minutter.',595],['Generhvervelse','Hvis du har mistet kortet.',4995],['Leje af bil til prøven','Skolens bil.',1100],['Førstehjælp','Kursus med bevis.',795],['Teori online','Adgang i 6 måneder.',495]],
+ hr:['9–20','9–20','9–20','9–20','9–17','10–14','Lukket'],adr:'Stationsvej 8, 2800 Lyngby',tel:'+45 31 41 51 61'},
+{id:'vvs',n:'Wasla VVS',ic:'V',hf:"'Barlow Condensed'",bf:'Inter',up:1,r:'8px',rb:'8px',c:['#04101f','#0a1b33','#eaf3ff','#8fa9c9','#1e6fff','#5aa2ff','rgba(255,255,255,.05)','rgba(90,162,255,.2)','#ffffff'],fx:'water',
+ h:'Stoppet? Utæt?<br><em>Vi kommer i dag.</em>',l:'Autoriseret VVS med døgnvagt. Fast pris før vi starter, og ryddet op når vi går.',cta:'Få en pris',
+ b:[['60 min','responstid akut'],['24/7','døgnvagt'],['Fast pris','før start']],u:['Døgnvagt','Stoppet afløb','Badeværelser','Varmepumper','Fjernvarme','Autoriseret'],
+ sp:'quote',spT:'Få en pris på 30 sekunder',spL:'Vælg hvad der er galt, og hvornår det skal løses.',
+ s:[['Stoppet afløb','Inkl. kørsel.',995],['Nyt toilet','Montering og bortskaffelse.',2495],['Nyt badeværelse','Fra rå rum til færdigt bad.',89000],['Service på fjernvarme','Gennemgang og indregulering.',1295],['Varmtvandsbeholder','Udskiftning.',7995],['Døgnvagt','Tillæg aften og weekend.',695]],
+ hr:['7–16','7–16','7–16','7–16','7–15','Døgnvagt','Døgnvagt'],adr:'Industrivej 21, 2800 Lyngby',tel:'+45 70 70 70 70'},
+{id:'klinik',n:'Wasla Klinik',ic:'K',hf:'Fraunces',bf:'Inter',it:1,light:1,r:'28px',rb:'999px',c:['#f4fbf8','#e6f4ee','#0f2e27','#4f6f66','#2e8f78','#1f6f5c','rgba(255,255,255,.75)','rgba(15,46,39,.12)','#ffffff'],fx:'soft',
+ h:'Bevæg dig <em>uden smerte</em> igen.',l:'Fysioterapi og massage med tid til dig. Ingen henvisning nødvendig, og tilskud fra sygeforsikringen danmark.',cta:'Book første tid',
+ b:[['4,9★','310 anmeldelser'],['48 t','til første tid'],['Tilskud','fra danmark']],u:['Fysioterapi','Sportsskader','Massage','Genoptræning','Hovedpine','Ryg og nakke'],
+ sp:'body',spT:'Hvor gør det ondt?',spL:'Tryk på kroppen, så foreslår vi den rigtige behandling.',
+ s:[['Første konsultation','Undersøgelse og plan, 60 min.',695],['Opfølgning','30 min.',495],['Massage','60 min.',650],['Sportsskade','Hurtig vurdering.',695],['Holdtræning','8 gange.',1600],['Akupunktur','45 min.',495]],
+ hr:['7–19','7–19','7–19','7–19','7–16','9–13','Lukket'],adr:'Lyngbyvej 50, 2800 Lyngby',tel:'+45 45 45 45 45'},
+{id:'auto',n:'Wasla Auto',ic:'A',hf:"'Archivo Black'",bf:'Inter',up:1,r:'4px',rb:'4px',c:['#0a0a0a','#141414','#f5f5f5','#a3a3a3','#e10600','#ff4d3d','rgba(255,255,255,.04)','rgba(255,255,255,.12)','#ffffff'],fx:'sparks',
+ h:'Service.<br><em>Fast pris.</em><br>Klar i dag.',l:'Alle bilmærker. Vi stempler servicebogen, så du beholder fabriksgarantien. Indtast nummerpladen og se prisen nu.',cta:'Find pris',
+ b:[['Alle','bilmærker'],['Stempel','i servicebogen'],['Lånebil','gratis']],u:['Service','Bremser','Dækhotel','Klar til syn','Aircondition','Fejlfinding'],
+ sp:'plate',spT:'Indtast nummerplade',spL:'Vi finder bilen og giver en fast pris med det samme.',
+ s:[['Lille service','Olie, filter og tjek.',995],['Stor service','Efter fabrikkens program.',2495],['Bremser for','Klodser og skiver.',1795],['Dækskift','Inkl. afbalancering.',399],['Klar til syn','Tjek og udbedring.',895],['Aircondition','Service og påfyldning.',795]],
+ hr:['7–17','7–17','7–17','7–17','7–15','Lukket','Lukket'],adr:'Firskovvej 3, 2800 Lyngby',tel:'+45 40 40 40 40'},
+{id:'cafe',n:'Wasla Café',ic:'C',hf:"'DM Serif Display'",bf:'Inter',it:1,light:1,r:'16px',rb:'999px',c:['#f7f1e8','#efe5d6','#2b1d14','#7a6656','#9c5b2e','#7a4220','rgba(255,255,255,.65)','rgba(43,29,20,.12)','#ffffff'],fx:'steam',
+ h:'Kaffe, kage og <em>gode stunder</em>.',l:'Specialkaffe fra egne bønner, brunch hele weekenden og hjemmebag hver morgen. Book bord eller kig forbi.',cta:'Book bord',
+ b:[['8:00','åbner hver dag'],['Brunch','lør og søn'],['Wi-Fi','og stikkontakter']],u:['Specialkaffe','Brunch','Hjemmebag','Vegansk','Take away','Bønner til salg'],
+ sp:'chalk',spT:'Dagens tavle',spL:'Skrevet med kridt i morges. Book et bord, så holder vi det til dig.',
+ s:[['Brunchtallerken','Lør og søn 9–14.',159],['Cappuccino','Dobbelt shot.',42],['Kanelsnegl','Bagt i morges.',35],['Avocado toast','Surdej og æg.',95],['Kaffebønner','250 g, egen ristning.',89],['Kaffeabonnement','Fri filterkaffe pr. måned.',299]],
+ hr:['8–18','8–18','8–18','8–18','8–19','9–19','9–17'],adr:'Kanalen 7, 2800 Lyngby',tel:'+45 26 26 26 26'},
+{id:'rengoring',n:'Wasla Rengøring',ic:'R',hf:"'Plus Jakarta Sans'",bf:"'Plus Jakarta Sans'",light:1,r:'24px',rb:'999px',c:['#f2fbfc','#e2f4f6','#0d2f38','#4d6d75','#00a393','#007c70','rgba(255,255,255,.8)','rgba(13,47,56,.12)','#ffffff'],fx:'bubbles',
+ h:'Kom hjem til et <em>skinnende</em> hjem.',l:'Fast rengøring, flytterengøring og hovedrengøring. Se prisen med det samme, uden tilbud og ventetid.',cta:'Beregn pris',
+ b:[['Fast pris','ingen overraskelser'],['Forsikret','fuld dækning'],['Gratis','genbesøg']],u:['Fast rengøring','Flytterengøring','Hovedrengøring','Vinduespudsning','Erhverv','Svanemærkede midler'],
+ sp:'calc',spT:'Beregn din pris',spL:'Træk i slideren. Prisen er inkl. moms og midler.',
+ s:[['Fast rengøring','Hver uge eller hver 2. uge.',349],['Flytterengøring','Med godkendt-garanti.',1495],['Hovedrengøring','Hele hjemmet i dybden.',1195],['Vinduespudsning','Ind- og udvendigt.',395],['Erhverv','Kontor og butik.',0],['Ovn og køleskab','Tilvalg.',295]],
+ hr:['7–18','7–18','7–18','7–18','7–16','Efter aftale','Lukket'],adr:'Hele Storkøbenhavn',tel:'+45 50 50 50 50'},
+{id:'butik',n:'Wasla Butik',ic:'B',hf:"'Space Grotesk'",bf:"'Space Grotesk'",r:'22px',rb:'999px',c:['#0b0c09','#15170f','#f3f7e8','#a4ab93','#c8ff00','#e1ff66','rgba(255,255,255,.04)','rgba(200,255,0,.18)','#0b0c09'],fx:'dust',
+ h:'Bestil online.<br><em>Hent om 10 min.</em>',l:'Dit lokale minimarked med friske varer, bagværk hver morgen og specialiteter fra hele verden. Åbent til kl. 23.',cta:'Handl nu',
+ b:[['10 min','klar til afhentning'],['Til 23','hver dag'],['2.000+','varer']],u:['Frugt og grønt','Bagværk','Halal','Mellemøsten','Øko','Klik og hent'],
+ sp:'shop',spT:'Populære varer',spL:'Læg i kurven, betal med MobilePay og hent i butikken.',
+ s:[['Klik og hent','Klar på 10 minutter.',0],['Levering','Inden for 3 km.',39],['Frugtkasse','Til kontoret, hver uge.',249],['Gavekurve','Til fester og firma.',299],['Catering-fade','Mezze og snacks.',395],['Bagværk','Hver morgen fra 7.',0]],
+ hr:['7–23','7–23','7–23','7–23','7–23','8–23','8–23'],adr:'Lyngby Hovedgade 30',tel:'+45 60 60 60 60'},
+{id:'fitness',n:'Wasla Fitness',ic:'F',hf:"'Bebas Neue'",bf:'Inter',up:1,r:'16px',rb:'8px',c:['#050505','#0e0e10','#f5f5f5','#9a9aa3','#39ff88','#ff2d75','rgba(255,255,255,.04)','rgba(57,255,136,.18)','#04140a'],fx:'ecg',hero:'c',
+ h:'Stærkere<br><em>hver uge</em>',l:'Åbent 24/7, hold hele dagen og personlige trænere. Prøv en uge gratis, ingen binding.',cta:'Prøv 7 dage gratis',
+ b:[['24/7','adgang'],['40+','hold om ugen'],['0 kr.','indmeldelse']],u:['Crossfit','Spinning','Yoga','Boksning','Personlig træner','Sauna'],
+ sp:'cls',spT:'Holdplan',spL:'Vælg en dag og book din plads. Er holdet fuldt, kommer du på venteliste.',
+ s:[['Basis','Fri træning 24/7, pr. md.',249],['Plus','Alle hold og sauna, pr. md.',349],['PT-forløb','4 sessioner.',1995],['Student','Med studiekort, pr. md.',199],['Dagskort','Prøv os af.',79],['Firma','Fra 10 ansatte, pr. person.',199]],
+ hr:['24/7','24/7','24/7','24/7','24/7','24/7','24/7'],adr:'Sportsvej 2, 2800 Lyngby',tel:'+45 70 20 30 40'}
 ];
-const W0=['#050b09','#0b1311','#eef7f2','#9fb3aa','#0faf6a','#3ee39a'];
-
-/* ---------- farver ---------- */
-const root=document.documentElement,app=document.getElementById('app');
-const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
-let RGB=hex(W0[4]),RGB2=hex(W0[5]),LIGHT=false;
-const theme=(c,light)=>{const s=root.style;[['--bg',0],['--bg2',1],['--ink',2],['--soft',3],['--a',4],['--a2',5]].forEach(([k,i])=>s.setProperty(k,c[i]));
-LIGHT=!!light;RGB=hex(c[4]);RGB2=hex(c[5]);document.body.classList.toggle('light',LIGHT);root.style.colorScheme=LIGHT?'light':'dark';
-s.setProperty('--gl',LIGHT?'rgba(255,255,255,.65)':'rgba(255,255,255,.06)');s.setProperty('--ln',LIGHT?'rgba(10,30,40,.12)':'rgba(255,255,255,.12)');
-s.setProperty('--cg1',LIGHT?'rgba(255,255,255,.9)':'rgba(255,255,255,.16)');s.setProperty('--cg2',LIGHT?'rgba(255,255,255,.55)':'rgba(255,255,255,.04)');
-s.setProperty('--cb',LIGHT?'rgba(255,255,255,.9)':'rgba(255,255,255,.22)');s.setProperty('--on',LIGHT?'#fff':c[0]);
-document.querySelector('meta[name=theme-color]')?.setAttribute('content',c[0])};
-
-/* ---------- lysstråler ---------- */
-let cv,cx,W=0,H=0,P=[],raf=0,ro;
-const startRays=()=>{cv=document.getElementById('rays');if(!cv)return;cx=cv.getContext('2d');
-P=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.6+.3,s:Math.random()*.0006+.0002}));
-const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);if(rm)draw(0)};
-ro&&ro.disconnect();ro=new ResizeObserver(size);ro.observe(cv);size()};
-const draw=t=>{if(!cx)return;const [r,g,b]=RGB,[r2,g2,b2]=RGB2,k=LIGHT?.55:1;
-cx.clearRect(0,0,W,H);const ox=W*(W<900?.5:.7),oy=H*(W<900?.74:.5);
-const bg=cx.createRadialGradient(ox,oy,0,ox,oy,Math.max(W,H)*.7);bg.addColorStop(0,'rgba('+r+','+g+','+b+','+(.35*k)+')');bg.addColorStop(.45,'rgba('+r+','+g+','+b+','+(.1*k)+')');bg.addColorStop(1,'rgba('+r+','+g+','+b+',0)');cx.fillStyle=bg;cx.fillRect(0,0,W,H);
-cx.globalCompositeOperation=LIGHT?'source-over':'lighter';
-for(let i=0;i<14;i++){const a=i/14*Math.PI*2+t*.00012*(i%2?1:-1),len=Math.max(W,H)*(.6+.3*Math.sin(t*.0007+i)),w=.05+.03*Math.sin(t*.001+i*2);
-const gr=cx.createLinearGradient(ox,oy,ox+Math.cos(a)*len,oy+Math.sin(a)*len);gr.addColorStop(0,'rgba('+r2+','+g2+','+b2+','+(.22*k)+')');gr.addColorStop(1,'rgba('+r+','+g+','+b+',0)');
-cx.fillStyle=gr;cx.beginPath();cx.moveTo(ox,oy);cx.lineTo(ox+Math.cos(a-w)*len,oy+Math.sin(a-w)*len);cx.lineTo(ox+Math.cos(a+w)*len,oy+Math.sin(a+w)*len);cx.closePath();cx.fill()}
-for(const p of P){p.y-=p.s*16;if(p.y<0){p.y=1;p.x=Math.random()}cx.fillStyle=LIGHT?'rgba('+r+','+g+','+b+','+(.25+.3*Math.sin(t*.002+p.x*9))+')':'rgba('+r2+','+g2+','+b2+','+(.35+.4*Math.sin(t*.002+p.x*9))+')';cx.beginPath();cx.arc(p.x*W,p.y*H,p.r,0,7);cx.fill()}
-cx.globalCompositeOperation='source-over'};
-const loop=ts=>{draw(ts);raf=requestAnimationFrame(loop)};
-
-/* 3D følger musen */
-let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
-const tilt=()=>{const rig=document.getElementById('rig');if(rig){const s=Math.min(scrollY/innerHeight,1);rig.style.transform='rotateY('+(mx*22+s*30)+'deg) rotateX('+(-my*16+s*10)+'deg) translateZ('+(-s*200)+'px)'}if(!rm)requestAnimationFrame(tilt)};
-const tiles=()=>{for(const el of document.querySelectorAll('.tile')){
-el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform='rotateY('+x*12+'deg) rotateX('+(-y*12)+'deg) translateZ(10px)'});
-el.addEventListener('pointerleave',()=>{el.style.transform=''})}};
-
-const POS=[['8%','12%','0s'],['62%','4%','-1.5s'],['72%','62%','-3s'],['4%','66%','-4.5s'],['40%','84%','-2.2s']];
-const stageHTML=(ic,cards)=>'<div class="stage" aria-hidden="true"><div class="rig" id="rig"><div class="emb"><div class="ring"></div><div class="ring r2"></div><div class="core">'+svg(ic,'x')+'</div></div>'+
-cards.map((c,i)=>'<div class="card" style="left:min('+POS[i][0]+',calc(100% - 140px));top:'+POS[i][1]+';animation-delay:'+POS[i][2]+';transform:translateZ('+(60+i*25)+'px)">'+svg(c[0])+'<b>'+c[1]+'</b>'+c[2]+'</div>').join('')+'</div></div>';
-
-/* ---------- demo ---------- */
-let CUR=null;
-const demo=(d,n)=>{theme(d.c,d.light);CUR=d;document.title=d.name+' – demo fra Wasla';
-const ini=d.name.replace(/[^A-Za-zÆØÅæøå]/g,'').charAt(0);
-app.innerHTML=
-'<nav class="nav" aria-label="Menu"><a class="lg" href="#top"><i>'+ini+'</i>'+d.name+' <small>'+d.cat+'</small></a><div class="ln"><a href="#ydelser">Ydelser</a><a href="#saadan">Sådan foregår det</a><a href="#info">Åbningstider</a></div><a class="btn g" href="#info" data-scroll>'+d.cta+'</a></nav>'+
-'<header class="hero" id="top"><canvas id="rays" aria-hidden="true"></canvas><div class="in"><div><span class="kick">'+d.cat+' · Lyngby</span><h1>'+d.h[0]+'<span>'+d.h[1]+'</span></h1><p class="lead">'+d.lead+'</p><div class="row"><a class="btn g" href="#info" data-scroll>'+d.cta+'</a><a class="btn" href="#ydelser" data-scroll>Se priser</a></div><div class="chips">'+d.chips.map(x=>'<span>'+x+'</span>').join('')+'</div></div>'+stageHTML(d.ic,d.cards)+'</div></header>'+
-'<section class="band" id="ydelser"><div class="wrap"><h2>Ydelser og priser</h2><p class="sub">Faste priser – ingen overraskelser.</p><div class="grid">'+d.sv.map(s=>'<div class="tile">'+svg(s[0])+'<h3>'+s[1]+'</h3><p>'+s[2]+'</p><div class="pr">'+s[3]+'</div></div>').join('')+'</div></div></section>'+
-'<section class="band" id="saadan" style="background:var(--bg2)"><div class="wrap"><h2>Sådan foregår det</h2><p class="sub">Tre trin. Det er det hele.</p><div class="steps3">'+d.st.map(s=>'<div><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div>').join('')+'</div></div></section>'+
-'<section class="band" id="info"><div class="wrap"><h2>Find os</h2><p class="sub">Eksempelvej 1, 2800 Lyngby · Telefon 12 34 56 78</p><div class="info"><div><h3 style="margin:0 0 8px;font-weight:500">Åbningstider</h3><ul class="hrs">'+d.hr.map(h=>'<li><span>'+h[0]+'</span><b>'+h[1]+'</b></li>').join('')+'</ul><div class="revs"><span class="st">★★★★★</span><span>Jeres Google-anmeldelser vises her automatisk.</span></div><div class="row" style="margin-top:20px"><button class="btn g" type="button" data-want>'+d.cta+'</button></div></div><div class="map" role="img" aria-label="Kort med placering">'+'<svg viewBox="0 0 24 24">'+IC.pin+'</svg></div></div></div></section>'+
-'<footer>© '+new Date().getFullYear()+' '+d.name+' · Demo-skabelon lavet af Wasla (وصلة) · wasla.dk · Må ikke kopieres.</footer>'+
-'<div class="wbar"><span class="t">Skabelon '+String(n+1).padStart(2,'0')+' · <b>Demo fra Wasla</b> – med jeres navn, farver og billeder</span><a href="#alle">← Alle</a><button type="button" data-want>Den vil jeg have</button></div>';
-after()};
-
-/* ---------- galleri ---------- */
-const gallery=()=>{theme(W0,false);CUR=null;document.title='Wasla – skabeloner til 3D-hjemmesider';
-app.innerHTML=
-'<nav class="nav" aria-label="Hovedmenu"><a class="lg" href="index.html"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M5 16 C 11 2, 23 2, 29 16" fill="none" stroke="#0faf6a" stroke-width="3" stroke-linecap="round"/><circle cx="5" cy="16" r="4.5" fill="#fff"/><circle cx="29" cy="16" r="4.5" fill="#0faf6a"/></svg>WASLA <small lang="ar">وصلة</small></a><div class="ln"><a href="#galleri" data-scroll>Skabeloner</a><a href="#tilbud" data-scroll>Tilbud</a><a href="index.html#kontakt">Kontakt</a></div><button class="btn g" type="button" data-want>Book en snak</button></nav>'+
-'<header class="hero" id="top"><canvas id="rays" aria-hidden="true"></canvas><div class="in"><div><span class="kick">10 skabeloner · klar på typisk 14 dage</span><h1>Se jeres nye side.<span>Før I betaler.</span></h1><p class="lead">Hjemmesider med 3D, lys og bevægelse – den stil, kunderne stopper op ved. Vælg en skabelon, så bygger vi den med jeres navn, farver, billeder og priser.</p><div class="row"><a class="btn g" href="#galleri" data-scroll>Se skabelonerne</a><a class="btn" href="#tilbud" data-scroll>Hvad koster det?</a></div></div>'+
-stageHTML('sparkle',[['web','3D-forside','Lys og bevægelse'],['cal','Booking','Døgnet rundt'],['star','Google','Anmeldelser'],['phone','Mobilvenlig','Hurtig overalt'],['check','I ejer den','100 %']])+'</div></header>'+
-'<section class="band" id="galleri"><div class="wrap"><h2>Vælg jeres branche.</h2><p class="sub">Tryk på en skabelon og se den i fuld størrelse – prøv også på mobilen. Alle navne og priser i demoerne er eksempler.</p><div class="gal">'+
-T.map((d,i)=>'<a class="gc" href="#'+d.id+'" style="--pa:'+d.c[4]+';--pi:'+d.c[2]+'"><div class="pv" style="background:'+d.c[0]+'"><div class="mh">'+d.h[0]+'<span>'+d.h[1]+'</span></div><div class="mo">'+svg(d.ic,'x')+'</div><div class="mn">'+d.name+'</div></div><div class="ft"><div>'+String(i+1).padStart(2,'0')+' · '+d.cat+'<small>'+d.sv.length+' ydelser · booking · kort</small></div><span>Se demo →</span></div></a>').join('')+'</div></div></section>'+
-'<section class="band" id="tilbud" style="background:var(--bg2)"><div class="wrap"><h2>Tilbud: 3D-hjemmeside.</h2><p class="sub">Samme stil som demoerne – bygget til jer.</p><div class="offer"><div><div style="color:var(--soft)">Pris</div><div class="big">Fra 7.995 kr.</div><div style="color:var(--soft);margin-bottom:22px">Engangspris ekskl. moms. Ingen binding.</div><button class="btn g" type="button" data-want>Den vil jeg have</button></div><div><ul><li>3D-forside med lys og bevægelse</li><li>Op til 5 sider</li><li>Booking og kontaktformular</li><li>Op til 2 sprog</li><li>Mobilvenlig og hurtig</li><li>Klar på typisk 14 dage</li><li>I ejer den 100 %</li></ul></div></div></div></section>'+
-'<footer>© '+new Date().getFullYear()+' Wasla (وصلة) · wasla.dk · Alle rettigheder forbeholdes. Skabeloner, tekster og design må ikke kopieres uden tilladelse.</footer>';
-after()};
-IC.web='<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/>';
-
-/* ---------- fælles ---------- */
-const after=()=>{startRays();tiles();scrollTo(0,0);if(rm)draw(0)};
-const route=()=>{const h=location.hash.slice(1),i=T.findIndex(d=>d.id===h);i>=0?demo(T[i],i):(gallery(),h==='alle'&&history.replaceState(null,'',location.pathname+location.search))};
-addEventListener('hashchange',route);
-app.addEventListener('click',e=>{const s=e.target.closest('[data-scroll]');if(s){e.preventDefault();document.querySelector(s.getAttribute('href')).scrollIntoView({behavior:rm?'auto':'smooth'})}
-if(e.target.closest('[data-want]'))openDlg()});
-const dlg=document.getElementById('dlg');
-const openDlg=()=>{document.getElementById('ok').style.display='none';
-document.getElementById('dt').textContent=CUR?'Den vil jeg have':'Lad os tage en snak';
-document.getElementById('b').value=CUR?'Vi vil gerne have skabelonen "'+CUR.cat+'" ('+CUR.name+') med vores eget navn og billeder.':'Vi er interesserede i en 3D-hjemmeside.';
-dlg.showModal()};
-document.getElementById('dx').addEventListener('click',()=>dlg.close());
-document.getElementById('cf').addEventListener('submit',async e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();
-const txt='navn: '+v('n')+'\ntelefon: '+v('t')+'\nbesked: '+v('b')+'\nskabelon: '+(CUR?CUR.id:'galleri')+'\nside: '+location.href;
-const fd=new URLSearchParams();fd.append('entry.1793443643',txt);const ok=document.getElementById('ok');
-try{await fetch('https://docs.google.com/forms/d/e/1FAIpQLScw_bkQncbWB_L1-tOPuCHmiWe8b0I_RMz8Nk7XDziTE82Jlw/formResponse',{method:'POST',mode:'no-cors',body:fd});ok.textContent='Tak! Vi ringer inden for én hverdag.';e.target.reset()}
-catch(x){ok.textContent='Beskeden kunne ikke sendes. Skriv til waslakundeservice@gmail.com.'}
-ok.style.display='block'});
-route();if(!rm){raf=requestAnimationFrame(loop);tilt()}else tilt();
-}
+const M={};T.forEach(t=>M[t.id]=t);
+const ST={};
+const SP={
+barber:()=>{const B=[['K','Karim','Fades og skæg'],['J','Jonas','Klassiske klip'],['S','Sara','Lange klip']],sl=['10:00','10:40','11:20','13:00','13:40','14:20','15:00','16:20','17:00'],tk=[[1,4],[0,6],[2,3]];
+ return `<div class="sp"><div class="card"><p class="lab">1 · Barber</p><div class="team">${B.map((b,i)=>`<button class="who${ST.b==i?' on':''}" data-a="barber" data-v="${i}"><div class="av">${b[0]}</div><b>${b[1]}</b><small>${b[2]}</small></button>`).join('')}</div>
+ <p class="lab" style="margin-top:22px">2 · Tid i dag</p><div class="chips">${sl.map((s,i)=>`<button class="ch${ST.s==s?' on':''}" data-a="slot" data-v="${s}" ${ST.b!=null&&tk[ST.b].includes(i)?'disabled':''}>${s}</button>`).join('')}</div></div>
+ <div class="card"><p class="lab">Din booking</p><div class="res"><b>${ST.b!=null?B[ST.b][1]:'Vælg barber'}${ST.s?' · kl. '+ST.s:''}</b>Herreklip · 30 min · 249 kr.</div><p style="color:var(--mut)">Du får en SMS-påmindelse 2 timer før. Afbestil gratis op til 2 timer før.</p><button class="btn a" data-a="ok" data-v="Tid booket hos ${ST.b!=null?B[ST.b][1]:'barberen'}">Bekræft booking</button></div></div>`},
+menu:()=>{const C={Grill:[['Shawarma kylling','Pita, hvidløgscreme, pickles',89],['Lammespyd','Med ris og grillet tomat',129],['Mixed grill','Til 2 personer',249]],Mezze:[['Hummus','Med olivenolie og paprika',49],['Falafel 6 stk.','Med tahin',55],['Tabouleh','Persille, bulgur, citron',45]],Dessert:[['Baklava','4 stk. med pistacie',39],['Knafeh','Varm ost og sirup',59]]};ST.t=ST.t||'Grill';ST.c=ST.c||{};
+ const all=Object.values(C).flat(),tot=Object.entries(ST.c).reduce((a,[k,n])=>a+all.find(x=>x[0]==k)[2]*n,0);
+ return `<div class="sp"><div class="card"><div class="tabs">${Object.keys(C).map(k=>`<button class="ch${ST.t==k?' on':''}" data-a="tab" data-v="${k}">${k}</button>`).join('')}</div>${C[ST.t].map(m=>`<div class="mi"><div><b>${m[0]}</b><small>${m[1]}</small></div><span class="p">${kr(m[2])}</span><button class="add" data-a="add" data-v="${m[0]}" aria-label="Tilføj ${m[0]}">+</button></div>`).join('')}</div>
+ <div class="card cartb"><p class="lab">Din ordre</p><ul>${Object.entries(ST.c).map(([k,n])=>`<li><span>${n} × ${k}</span><span>${kr(all.find(x=>x[0]==k)[2]*n)}</span></li>`).join('')||'<li style="color:var(--mut)">Tryk + for at tilføje</li>'}</ul><div class="tot"><span>I alt</span><span>${kr(tot)}</span></div><button class="btn a" style="width:100%" data-a="ok" data-v="Ordre modtaget, klar om 25 min">Bestil til afhentning</button></div></div>`},
+road:()=>{const R=[['1','Teori','Lektioner online og i lokalet. Lær færdselsreglerne i dit eget tempo.'],['2','Førstehjælp','Et kursus med bevis, som skal være klar før køreprøven.'],['3','Manøvrebane','Parkering, vending og bremsning på lukket bane.'],['4','Køretimer','Bykørsel, landevej og motorvej med din faste kørelærer.'],['5','Glatbane','Lær at styre bilen på glat føre.'],['6','Prøven','Teoriprøve og køreprøve. Vi kører dig derud.']];ST.r=ST.r??0;
+ return `<div class="card"><div class="road">${R.map((r,i)=>`<button class="rs${ST.r==i?' on':''}" data-a="road" data-v="${i}"><i>${r[0]}</i><span>${r[1]}</span></button>`).join('')}</div><div class="res"><b>${R[ST.r][1]}</b>${R[ST.r][2]}</div></div>
+ <div class="pk3">${[['Basis',13995,['Teori og førstehjælp','Manøvre- og glatbane','16 køretimer']],['Plus',15995,['Alt i Basis','20 køretimer','Leje af bil til prøven'],1],['Intensiv',18995,['Kørekort på 4 uger','24 køretimer','Fast tid hver dag']]].map(p=>`<div class="card${p[3]?' hl':''}"><h3>${p[0]}</h3><div class="pz">${kr(p[1])}</div><ul>${p[2].map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn${p[3]?' a':''}" data-a="ok" data-v="${p[0]}-pakken valgt, vi ringer i dag">Vælg ${p[0]}</button></div>`).join('')}</div>`},
+quote:()=>{const P=[['Stoppet afløb',995],['Utæt rør',1195],['Toilet løber',795],['Intet varmt vand',1495],['Nyt badeværelse',89000]],W=[['Akut i dag',695],['Denne uge',0],['Når det passer',-100]];ST.q=ST.q??0;ST.w=ST.w??1;
+ const pr=P[ST.q][1]+W[ST.w][1];
+ return `<div class="sp"><div class="card"><p class="lab">Hvad er galt?</p><div class="chips">${P.map((p,i)=>`<button class="ch${ST.q==i?' on':''}" data-a="q" data-v="${i}">${p[0]}</button>`).join('')}</div><p class="lab" style="margin-top:22px">Hvornår?</p><div class="chips">${W.map((w,i)=>`<button class="ch${ST.w==i?' on':''}" data-a="w" data-v="${i}">${w[0]}</button>`).join('')}</div>
+ <div class="res"><b>Fra ${kr(pr)}</b>${P[ST.q][0]} · ${W[ST.w][0].toLowerCase()}. Fast pris inkl. kørsel og moms.</div><button class="btn a" data-a="ok" data-v="Tak, vi ringer inden for 15 min">Book montøren</button></div>
+ <div class="card" style="display:grid;align-content:center;text-align:center;gap:12px"><p class="lab">Døgnvagt</p><a class="btn a" href="tel:+4570707070" style="font-size:34px;min-height:84px;font-family:var(--hf)">70 70 70 70</a><p style="color:var(--mut);margin:0">Vi tager telefonen døgnet rundt og er typisk hos dig inden for 60 minutter.</p><button class="btn" data-a="ok" data-v="Tak, vi ringer dig op nu">Ring mig op</button></div></div>`},
+body:()=>{const Z={Nakke:['Nakkebehandling','Manuel behandling og øvelser mod spændinger og hovedpine.','45 min · 595 kr.'],Skulder:['Skulderforløb','Undersøgelse, behandling og træning til hjemmet.','60 min · 695 kr.'],Ryg:['Rygbehandling','Lindring af smerter i lænden og hjælp til at bevæge dig igen.','60 min · 695 kr.'],Knæ:['Knæ og sportsskade','Test, tape og genoptræning efter skade.','45 min · 595 kr.'],Fod:['Fod og ankel','Ganganalyse, indlæg og øvelser.','45 min · 595 kr.']};ST.z=ST.z||'Ryg';const z=Z[ST.z];
+ const sh=(k,el)=>el.replace('class="z"',`class="z${ST.z==k?' on':''}" data-a="z" data-v="${k}" role="button" tabindex="0" aria-label="${k}"`);
+ return `<div class="sp"><div class="card bod"><svg viewBox="0 0 120 300"><circle cx="60" cy="26" r="20" fill="none" stroke="var(--mut)" stroke-width="2"/><path d="M30 60 Q60 50 90 60 L100 150 L86 152 L80 100 L80 170 L84 290 L66 290 L60 180 L54 290 L36 290 L40 170 L40 100 L34 152 L20 150Z" fill="none" stroke="var(--mut)" stroke-width="2"/>
+ ${sh('Nakke','<rect class="z" x="48" y="46" width="24" height="12" rx="6"/>')}${sh('Skulder','<circle class="z" cx="30" cy="66" r="10"/>')}${sh('Ryg','<rect class="z" x="44" y="90" width="32" height="40" rx="10"/>')}${sh('Knæ','<circle class="z" cx="46" cy="222" r="10"/>')}${sh('Fod','<ellipse class="z" cx="75" cy="286" rx="12" ry="7"/>')}</svg>
+ <div><p class="lab">Område</p><div class="chips">${Object.keys(Z).map(k=>`<button class="ch${ST.z==k?' on':''}" data-a="z" data-v="${k}">${k}</button>`).join('')}</div></div></div>
+ <div class="card"><p class="lab">Vi anbefaler</p><div class="res"><b>${z[0]}</b>${z[1]}<br><strong>${z[2]}</strong></div><p style="color:var(--mut)">Første tid inden for 48 timer. Du får tilskud fra sygeforsikringen danmark.</p><button class="btn a" data-a="ok" data-v="${z[0]} booket, se din mail">Book tid</button></div></div>`},
+plate:()=>{const f=ST.car;return `<div class="sp"><div class="card"><p class="lab">Nummerplade</p><div class="plate"><span>DK</span><input id="pl" maxlength="9" placeholder="AB 12 345" value="${ST.pl||''}" aria-label="Nummerplade"></div><button class="btn a" style="margin-top:16px" data-a="plate">Find min bil</button><p style="color:var(--mut);font-size:14px">I den rigtige løsning hentes bilen fra Motorregistret.</p></div>
+ <div class="card">${f?`<p class="lab">Din bil · ${ST.pl}</p><div class="res"><b>VW Golf 1.5 TSI</b>2019 · 74.000 km · næste: stor service</div>${[['Stor service',2495],['Bremser for',1795],['Aircondition',795]].map(x=>`<div class="mi"><div><b>${x[0]}</b><small>Fast pris inkl. moms</small></div><span class="p">${kr(x[1])}</span><button class="add" data-a="ok" data-v="${x[0]} booket, lånebil klar">+</button></div>`).join('')}`:`<p class="lab">Sådan virker det</p><div class="res"><b>3 sekunder</b>Indtast pladen, så ser du bilen, hvad den mangler, og en fast pris med det samme.</div>`}</div></div>`},
+chalk:()=>{ST.p=ST.p||2;ST.tt=ST.tt||'10:00';return `<div class="sp"><div class="chalk"><h3>~ Dagens tavle ~</h3>${[['Flat white','45'],['Chai latte','48'],['Kardemommesnurre','38'],['Shakshuka','119'],['Granola med skyr','69'],['Dagens kage','45']].map(x=>`<div class="cl"><span>${x[0]}</span><span>${x[1]},-</span></div>`).join('')}</div>
+ <div class="card"><p class="lab">Book bord</p><div class="stp"><button data-a="pm" data-v="-1" aria-label="Færre">−</button><b>${ST.p}</b><button data-a="pm" data-v="1" aria-label="Flere">+</button><span style="color:var(--mut)">personer</span></div><p class="lab" style="margin-top:20px">Tid i dag</p><div class="chips">${['9:00','10:00','11:30','13:00','14:30','16:00'].map(t=>`<button class="ch${ST.tt==t?' on':''}" data-a="tt" data-v="${t}">${t}</button>`).join('')}</div><div class="res"><b>Bord til ${ST.p} kl. ${ST.tt}</b>Vi holder bordet i 15 minutter.</div><button class="btn a" data-a="ok" data-v="Bord til ${ST.p} kl. ${ST.tt} er booket">Book bordet</button></div></div>`},
+calc:()=>{ST.k=ST.k||'Fast';ST.m=ST.m||80;ST.f=ST.f||'Hver 2. uge';ST.v=ST.v||0;const m=ST.m,r5=x=>Math.round(x/5)*5;let p=ST.k=='Fast'?Math.max(349,r5(349+(m-60)*2.6)):ST.k=='Flytte'?Math.max(1495,r5(m*24)):Math.max(1195,r5(m*17));if(ST.k=='Fast'&&ST.f=='Hver uge')p=r5(p*.9);if(ST.v)p+=395;
+ return `<div class="sp"><div class="card"><p class="lab">Type</p><div class="chips">${['Fast','Flytte','Hoved'].map(k=>`<button class="ch${ST.k==k?' on':''}" data-a="k" data-v="${k}">${k}rengøring</button>`).join('')}</div>
+ <p class="lab" style="margin-top:22px">Boligens størrelse: <b style="color:var(--ink)" id="mv">${m} m²</b></p><input type="range" min="30" max="250" step="5" value="${m}" data-a="m" aria-label="Kvadratmeter">
+ ${ST.k=='Fast'?`<p class="lab" style="margin-top:16px">Hvor tit</p><div class="chips">${['Hver uge','Hver 2. uge'].map(k=>`<button class="ch${ST.f==k?' on':''}" data-a="f" data-v="${k}">${k}</button>`).join('')}</div>`:''}
+ <p style="margin-top:16px"><button class="ch${ST.v?' on':''}" data-a="v">+ Vinduespudsning 395 kr.</button></p></div>
+ <div class="card" style="display:grid;align-content:center"><p class="lab">Din pris</p><div class="res" style="text-align:center"><b style="font-size:60px" id="pv">${kr(p)}</b>${ST.k}rengøring · ${m} m²${ST.k=='Fast'?' · '+ST.f.toLowerCase():''}</div><button class="btn a" data-a="ok" data-v="Tak, vi bekræfter tiden på SMS">Book rengøring</button></div></div>`},
+shop:()=>{const P=[['🥑','Avocado',12],['🍞','Surdejsbrød',35],['🥛','Øko mælk 1 l',14],['🫒','Oliven',29],['🧀','Feta 200 g',27],['🍋','Citroner 3 stk.',18],['☕','Kaffe 400 g',49],['🌶️','Harissa',24]];ST.c=ST.c||{};const n=Object.values(ST.c).reduce((a,b)=>a+b,0),tot=Object.entries(ST.c).reduce((a,[k,v])=>a+P.find(x=>x[1]==k)[2]*v,0);
+ return `<div class="sp" style="grid-template-columns:2fr 1fr"><div class="pg">${P.map(p=>`<div class="pc"><div class="pi">${p[0]}</div><div class="pb"><b>${p[1]}</b><div><span>${kr(p[2])}</span><button class="add" data-a="add" data-v="${p[1]}" aria-label="Læg ${p[1]} i kurven">+</button></div></div></div>`).join('')}</div>
+ <div class="card cartb"><p class="lab">Kurv · ${n} varer</p><ul>${Object.entries(ST.c).map(([k,v])=>`<li><span>${v} × ${k}</span><span>${kr(P.find(x=>x[1]==k)[2]*v)}</span></li>`).join('')||'<li style="color:var(--mut)">Kurven er tom</li>'}</ul><div class="tot"><span>I alt</span><span>${kr(tot)}</span></div><button class="btn a" style="width:100%" data-a="ok" data-v="Betalt, klar om 10 min">Betal med MobilePay</button></div></div>`},
+cls:()=>{const D=['Man','Tir','Ons','Tor','Fre','Lør'];ST.d=ST.d??0;ST.bk=ST.bk||{};const C=[['06:30','Crossfit','Mads',14,16],['09:00','Yoga','Lea',8,20],['12:00','Spinning','Ahmed',19,20],['17:00','Boksning','Yusuf',11,14],['18:15','HIIT','Sofie',15,18],['19:30','Mobility','Lea',6,20]];
+ return `<div class="card"><div class="tabs">${D.map((d,i)=>`<button class="ch${ST.d==i?' on':''}" data-a="d" data-v="${i}">${d}</button>`).join('')}</div>${C.map((c,i)=>{const k=ST.d+'-'+i,base=c[3]+((i+ST.d)%3==0?1:0),n=base+(ST.bk[k]?1:0),full=base>=c[4]&&!ST.bk[k];return `<div class="cls"><time>${c[0]}</time><div><b style="font-size:18px">${c[1]}</b><small>med ${c[2]} · ${Math.min(n,c[4])}/${c[4]} pladser</small><div class="bar"><i style="width:${Math.min(100,n/c[4]*100)}%"></i></div></div><button class="ch${ST.bk[k]?' on':''}" data-a="bk" data-v="${k}">${ST.bk[k]?'Booket ✓':full?'Venteliste':'Book'}</button></div>`}).join('')}</div>`}
+};
+const app=$('#app');let raf=0,obs;
+function setTheme(t){const r=document.documentElement.style,c=t?t.c:null;
+ ['--bg','--bg2','--ink','--mut','--a','--a2','--card','--ln','--on'].forEach((v,i)=>c?r.setProperty(v,c[i]):r.removeProperty(v));
+ ['--hf','--bf','--r','--rb'].forEach(v=>t?r.setProperty(v,t[v.slice(2)]):r.removeProperty(v));
+ document.body.className=t?[t.up?'up':'',t.it?'it':'',t.light?'light':''].join(' ').trim():'';r.colorScheme=t&&t.light?'light':'dark'}
+function gallery(){setTheme(null);cancelAnimationFrame(raf);document.title='Wasla skabeloner – hjemmesider med liv til 10 brancher';
+ app.innerHTML=`<header class="g-top"><a class="lg" href="index.html"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M5 16 C 11 2, 23 2, 29 16" fill="none" stroke="#0faf6a" stroke-width="3" stroke-linecap="round"/><circle cx="5" cy="16" r="4.5" fill="#fff"/><circle cx="29" cy="16" r="4.5" fill="#0faf6a"/></svg>WASLA <small lang="ar">وصلة</small></a><a class="btn a" href="index.html#kontakt" style="min-height:44px">Book en snak</a></header>
+ <div class="g-hero"><div><span class="eye">Wasla skabeloner</span><h1>Din side.<br><span>Med liv i.</span></h1><p>Ti brancher, ti helt forskellige hjemmesider. Hver med sin egen stemning, 3D-bevægelse og en funktion, der skaffer kunder. Tryk og prøv dem som en rigtig kunde.</p></div></div>
+ <div class="wrap"><div class="gg">${T.map(t=>`<a class="gc rv" href="#${t.id}" style="background:${t.c[0]};color:${t.c[2]};--ca:${t.c[4]};--co:${t.c[8]}"><div class="mini" style="background:radial-gradient(60% 70% at 50% 50%,${t.c[4]}33,transparent 70%)"><div style="position:relative;display:grid;place-items:center;width:620px;height:560px;--a:${t.c[4]};--a2:${t.c[5]};--ln:${t.c[7]};--bg2:${t.c[1]}">${ART[t.id]}</div></div><div class="cap" style="background:linear-gradient(transparent,${t.c[1]} 30%)"><b style="font-family:${t.hf};${t.up?'text-transform:uppercase;font-weight:400':''}">${t.n}</b><span>${t.h.replace(/<br>/g,' ').replace(/<[^>]+>/g,'')}</span><i>Åbn →</i></div></a>`).join('')}</div></div>
+ <footer class="g-foot">© ${new Date().getFullYear()} Wasla (<span lang="ar">وصلة</span>) · wasla.dk · Alle skabeloner, tekster og design må ikke kopieres uden tilladelse.</footer>
+ <div class="wbar"><b>WASLA</b><span class="t">Vil du have en med dit navn?</span><button data-a="get" data-v="">Få din side</button></div>`;
+ tilts('.gc',8);reveal();scrollTo(0,0)}
+function demo(t){setTheme(t);document.title=t.n+' – skabelon fra Wasla';const today=(new Date().getDay()+6)%7,tel=t.tel.replace(/ /g,'');
+ const sv=t.s.map(s=>`<div class="card rv"><h3>${s[0]}</h3><p>${s[1]}</p><div class="pr"><b>${s[2]?(s[2]>50000?'Fra ':'')+kr(s[2]):'Ring for pris'}</b><button data-a="ok" data-v="${s[0]}: vi vender tilbage hurtigst muligt">Book →</button></div></div>`).join('');
+ app.innerHTML=`<nav class="nav"><a class="lg" href="#${t.id}"><b>${t.ic}</b>${t.n}</a><div class="ln"><a href="#x-sp">${t.spT}</a><a href="#x-svc">Priser</a><a href="#x-info">Find os</a></div><a class="btn a" href="#x-sp">${t.cta}</a></nav>
+ <header class="hero ${t.hero=='c'?'c':''}"><canvas class="fx" id="fx" aria-hidden="true"></canvas><div class="wrap in"><div><span class="eye">${t.n}</span><h1>${t.h}</h1><p class="l">${t.l}</p><div class="row"><a class="btn a" href="#x-sp">${t.cta}</a><a class="btn" href="#x-svc">Se priser</a></div><div class="badges">${t.b.map(b=>`<div><b>${b[0]}</b>${b[1]}</div>`).join('')}</div></div><div class="stage" id="stage" aria-hidden="true">${ART[t.id]}</div></div></header>
+ <div class="strip" aria-hidden="true"><div>${[...t.u,...t.u,...t.u,...t.u].map(u=>`<span>${u}</span>`).join('')}</div></div>
+ <section id="x-sp"><div class="wrap"><div class="rv"><span class="eye">Prøv selv</span><h2 class="h2">${t.spT}</h2><p class="lead">${t.spL}</p></div><div id="spx" class="rv">${SP[t.sp]()}</div></div></section>
+ <section id="x-svc" style="background:var(--bg2)"><div class="wrap"><div class="rv"><span class="eye">Priser</span><h2 class="h2">Det koster det.</h2><p class="lead">Faste priser inkl. moms. Ingen overraskelser.</p></div><div class="svc">${sv}</div></div></section>
+ <section id="x-info"><div class="wrap info"><div class="card rv"><span class="eye">Åbningstider</span><ul class="hours">${['Mandag','Tirsdag','Onsdag','Torsdag','Fredag','Lørdag','Søndag'].map((d,i)=>`<li class="${i==today?'td':''}"><span>${d}${i==today?' · i dag':''}</span><span>${t.hr[i]}</span></li>`).join('')}</ul>
+ <div class="rev"><span class="st">★★★★★</span><span style="color:var(--mut);font-size:14px">Jeres Google-anmeldelser vises her automatisk.</span></div></div>
+ <div class="map rv"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="var(--bg2)"/><g stroke="var(--ln)" stroke-width="14" fill="none"><path d="M-10 120 H410"/><path d="M170 -10 V310"/><path d="M-10 250 Q200 180 410 230"/><path d="M300 -10 L260 310"/></g><g stroke="var(--ln)" stroke-width="5" fill="none"><path d="M-10 40 H410"/><path d="M60 -10 V310"/><path d="M-10 190 H410"/><path d="M360 -10 V310"/></g><circle cx="80" cy="70" r="30" fill="var(--card)"/></svg><div class="pin"><i></i><span>${t.n}</span></div><div style="position:absolute;left:16px;bottom:16px;right:16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span class="ch" style="display:inline-flex;align-items:center;background:var(--bg)">${t.adr}</span><a class="ch" style="display:inline-flex;align-items:center;background:var(--bg);text-decoration:none" href="tel:${tel}">${t.tel}</a></div></div></div></section>
+ <section class="cta"><div class="wrap rv"><h2 class="h2">${t.cta}.</h2><p class="lead" style="margin-inline:auto">Det tager under et minut. Vi bekræfter med det samme.</p><div class="row"><a class="btn a" href="#x-sp">${t.cta}</a><a class="btn" href="tel:${tel}">Ring ${t.tel}</a></div></div></section>
+ <footer class="f">© ${new Date().getFullYear()} ${t.n} · Demo-skabelon lavet af Wasla (<span lang="ar">وصلة</span>) · wasla.dk · Må ikke kopieres.</footer>
+ <div class="wbar"><b>WASLA</b><span class="t">Skabelon: ${t.n}</span><a href="#">← Alle</a><button data-a="get" data-v="${t.n}">Få denne side</button></div>`;
+ scrollTo(0,0);tilts('#stage .tilt',18,'#stage');reveal();fx(t)}
+function reveal(){obs&&obs.disconnect();obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('.rv').forEach(e=>rm?e.classList.add('in'):obs.observe(e))}
+function tilts(sel,amt,area){if(rm)return;document.querySelectorAll(sel).forEach(el=>{const host=area?document.querySelector(area):el,base=getComputedStyle(el).transform;const b0=base=='none'?'':base;host.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`${b0} rotateY(${x*amt}deg) rotateX(${-y*amt}deg)`});host.addEventListener('pointerleave',()=>el.style.transform='')})}
+let rsz;
+function fx(t){cancelAnimationFrame(raf);const cv=$('#fx');if(!cv)return;const g=cv.getContext('2d');let W,H;const d=Math.min(devicePixelRatio||1,2);
+ const sz=()=>{W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)};sz();removeEventListener('resize',rsz);rsz=sz;addEventListener('resize',sz);
+ const A=t.c[4],A2=t.c[5],mode=t.fx,P=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:Math.random()*2+.5,s:Math.random()*.5+.2,o:Math.random()*6}));let sp=[];
+ const loop=ts=>{const tm=ts/1000,cx=W<860?.5:.74;g.clearRect(0,0,W,H);g.globalAlpha=1;const gr=g.createRadialGradient(W*cx,H*.5,0,W*cx,H*.5,Math.max(W,H)*.6);gr.addColorStop(0,A+(t.light?'26':'38'));gr.addColorStop(1,A+'00');g.fillStyle=gr;g.fillRect(0,0,W,H);
+  if(mode=='dust'||mode=='soft'||mode=='steam'){for(const p of P){p.y-=p.s*.0008;if(p.y<0)p.y=1;g.globalAlpha=.2+.3*Math.sin(tm+p.o);g.fillStyle=A2;g.beginPath();g.arc(p.x*W,p.y*H,p.r,0,7);g.fill()}}
+  if(mode=='steam'){g.globalAlpha=1;g.lineCap='round';for(let i=0;i<3;i++){g.beginPath();const bx=W*cx+(i-1)*36,top=H*(W<860?.22:.3);for(let y=0;y<H*.3;y+=6){const x=bx+Math.sin(y*.03-tm*2+i*2)*14*(y/(H*.3));y?g.lineTo(x,top-y):g.moveTo(x,top-y)}g.strokeStyle=t.light?'rgba(120,90,60,.22)':'rgba(255,255,255,.16)';g.lineWidth=12;g.stroke()}}
+  if(mode=='water'){for(let k=0;k<3;k++){g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=10)g.lineTo(x,H*(.88-k*.035)+Math.sin(x*.012+tm*(1.2+k*.4)+k)*12);g.lineTo(W,H);g.globalAlpha=[.35,.22,.14][k];g.fillStyle=A;g.fill()}for(const p of P){p.y-=p.s*.0015;if(p.y<.55)p.y=1;g.globalAlpha=.45;g.strokeStyle=A2;g.beginPath();g.arc(p.x*W,p.y*H,p.r*2,0,7);g.stroke()}}
+  if(mode=='bubbles'){for(const p of P){p.y-=p.s*.0012;p.x+=Math.sin(tm+p.o)*.0004;if(p.y<-.05)p.y=1.05;const r=p.r*7,x=p.x*W,y=p.y*H;g.globalAlpha=.6;const bg=g.createRadialGradient(x-r*.3,y-r*.3,1,x,y,r);bg.addColorStop(0,'rgba(255,255,255,.95)');bg.addColorStop(.6,'rgba(160,230,235,.25)');bg.addColorStop(1,'rgba(0,163,147,.4)');g.fillStyle=bg;g.beginPath();g.arc(x,y,r,0,7);g.fill()}}
+  if(mode=='sparks'){if(!rm)for(let i=0;i<3;i++)sp.push({x:W*cx+40,y:H*(W<860?.3:.62),vx:(Math.random()-.15)*9,vy:-Math.random()*7-1,l:1});sp=sp.filter(s=>(s.l-=.02)>0);g.lineWidth=2;for(const s of sp){s.x+=s.vx;s.y+=s.vy;s.vy+=.28;g.globalAlpha=s.l;g.strokeStyle='#ff8a2a';g.beginPath();g.moveTo(s.x,s.y);g.lineTo(s.x-s.vx*2,s.y-s.vy*2);g.stroke()}}
+  if(mode=='ecg'){g.globalAlpha=1;g.lineWidth=3;g.shadowBlur=18;g.shadowColor=A;g.strokeStyle=A;g.beginPath();const y0=H*.86,off=(tm*260)%420;for(let x=0;x<=W;x+=3){const u=(x+off)%420;let y=y0;if(u>200&&u<215)y-=(u-200)*4;else if(u>=215&&u<232)y-=60-(u-215)*7;else if(u>=232&&u<245)y+=(u-232)*3;else if(u>260&&u<290)y-=Math.sin((u-260)/30*Math.PI)*14;x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();g.shadowBlur=0}
+  g.globalAlpha=1;if(!rm)raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop)}
+let toastT;const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2600)};
+const cur=()=>M[location.hash.slice(1)];
+const re=()=>{const t=cur();if(t)$('#spx').innerHTML=SP[t.sp]()};
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
+ if(a=='get'){$('#dt').textContent=v?'Få '+v+' med jeres navn':'Få jeres egen side';$('#dm').value=v?'Vi vil gerne have skabelonen '+v+'.':'';$('#dlg').showModal();return}
+ if(a=='ok'){toast('Demo: '+v);return}
+ if(!cur()||a=='m')return;
+ if(a=='barber'){ST.b=+v;ST.s=null}if(a=='slot')ST.s=v;if(a=='tab')ST.t=v;
+ if(a=='add'){ST.c[v]=(ST.c[v]||0)+1;toast(v+' lagt i kurven')}
+ if(a=='road')ST.r=+v;if(a=='q')ST.q=+v;if(a=='w')ST.w=+v;if(a=='z')ST.z=v;
+ if(a=='plate'){const p=$('#pl').value.trim();if(!p){toast('Skriv en nummerplade');return}ST.pl=p.toUpperCase();ST.car=1}
+ if(a=='pm')ST.p=Math.max(1,Math.min(12,ST.p+ +v));if(a=='tt')ST.tt=v;
+ if(a=='k')ST.k=v;if(a=='f')ST.f=v;if(a=='v')ST.v=!ST.v;if(a=='d')ST.d=+v;
+ if(a=='bk'){ST.bk[v]=!ST.bk[v];toast(ST.bk[v]?'Du er booket ✓':'Booking annulleret')}
+ re()});
+app.addEventListener('input',e=>{if(e.target.dataset.a=='m'){ST.m=+e.target.value;re();const r=document.querySelector('[data-a=m]');r&&r.focus()}});
+app.addEventListener('keydown',e=>{const z=e.target.closest&&e.target.closest('svg [data-a=z]');if(z&&(e.key=='Enter'||e.key==' ')){e.preventDefault();ST.z=z.dataset.v;re()}if(e.target.id=='pl'&&e.key=='Enter'){e.preventDefault();$('[data-a=plate]').click()}});
+$('#df').addEventListener('submit',async e=>{if(!e.submitter||e.submitter.value!='ok')return;e.preventDefault();const v=id=>$(id).value.trim();
+ const msg='SKABELON-LEAD\n'+$('#dt').textContent+'\nnavn: '+v('#dn')+'\ntelefon: '+v('#dtl')+'\nvirksomhed: '+v('#dv')+'\nbesked: '+v('#dm')+'\nside: '+location.href;
+ const fd=new URLSearchParams();fd.append('entry.1793443643',msg);
+ try{await fetch('https://docs.google.com/forms/d/e/1FAIpQLScw_bkQncbWB_L1-tOPuCHmiWe8b0I_RMz8Nk7XDziTE82Jlw/formResponse',{method:'POST',mode:'no-cors',body:fd});$('#dlg').close();$('#df').reset();toast('Tak! Wasla ringer inden for én hverdag.')}catch(x){toast('Kunne ikke sende. Skriv til waslakundeservice@gmail.com')}});
+const route=()=>{for(const k in ST)delete ST[k];const t=cur();t?demo(t):gallery()};
+addEventListener('hashchange',route);route();
+})();
 </script>
 </body>
 </html>
