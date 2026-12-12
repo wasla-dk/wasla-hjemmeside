@@ -186,7 +186,7 @@ footer{border-top:1px solid var(--line);padding:28px max(4vw,16px);color:var(--s
 <path d="M80 22 L120 22 L128 40 L128 140 Q128 146 122 146 L78 146 Q72 146 72 140 L72 40 Z" fill="#0faf6a" stroke="#0a8a52" stroke-width="2"></path>
 <g transform="translate(83 66) scale(1.0)"><path d="M5 16 C 11 2, 23 2, 29 16" fill="none" stroke="#050b09" stroke-linecap="round" stroke-width="2.6"></path><circle cx="5" cy="16" fill="#fff" r="3.6"></circle><circle cx="29" cy="16" fill="#050b09" r="3.6"></circle></g>
 <text fill="#03130b" font-family="Readex Pro,system-ui,sans-serif" font-size="10" font-weight="600" letter-spacing="2" text-anchor="middle" x="100" y="104">WASLA</text>
-</svg></div><figcaption><b>Vandflaske</b><span>Stål, pulverlak, gravering</span></figcaption></figure><figure class="gc"><div class="gv"><div style="display: flex; align-items: flex-end; justify-content: center;min-height:200px">
+</svg></div><figcaption><b>Vandflaske</b><span>Stål, pulverlak, gravering</span></figcaption></figure><figure class="gc"><div class="gv"><svg viewBox="0 0 240 160" style="width:100%;height:auto;max-height:220px" role="img" aria-label="Sort logomåtte med grøn kant"><rect x="10" y="20" width="220" height="130" rx="10" fill="#141a18" stroke="#0faf6a" stroke-width="6"/><rect x="24" y="34" width="192" height="102" rx="6" fill="none" stroke="#2a3330" stroke-width="2" stroke-dasharray="4 4"/><g transform="translate(86 46) scale(2.0)"><path d="M5 16 C 11 2, 23 2, 29 16" fill="none" stroke="#3ee39a" stroke-width="2.6" stroke-linecap="round"/><circle cx="5" cy="16" r="3.6" fill="#fff"/><circle cx="29" cy="16" r="3.6" fill="#0faf6a"/></g><text x="120" y="120" text-anchor="middle" fill="#eef7f2" font-family="Readex Pro,system-ui,sans-serif" font-weight="600" font-size="16" letter-spacing="4">WASLA</text></svg></div><figcaption><b>Logomåtte</b><span>Til indgangen · tåler vejr og vask</span></figcaption></figure><figure class="gc"><div class="gv"><div style="display: flex; align-items: flex-end; justify-content: center;min-height:200px">
 <div style="width: 92px; height: 200px; border-radius: 4px; background: linear-gradient(180deg, #0b1311, #050b09 60%, #0a3a26); border: 1px solid #2a3330; display: flex; flex-direction: column; align-items: center; padding: 14px 6px; box-sizing: border-box; gap: 8px">
 <svg aria-hidden="true" height="28" viewbox="0 0 34 22" width="44"><path d="M5 16 C 11 2, 23 2, 29 16" fill="none" stroke="#3ee39a" stroke-linecap="round" stroke-width="2.6"></path><circle cx="5" cy="16" fill="#fff" r="3.6"></circle><circle cx="29" cy="16" fill="#0faf6a" r="3.6"></circle></svg>
 <span style="font-size: 11px; font-weight: 600; letter-spacing: .14em">WASLA</span>
@@ -261,7 +261,7 @@ footer{border-top:1px solid var(--line);padding:28px max(4vw,16px);color:var(--s
 <script>
 {
 const NS='http://www.w3.org/2000/svg';
-const P=[['tee','T-shirt'],['hoodie','Hoodie'],['kasket','Kasket'],['krus','Krus'],['pose','Mulepose'],['kort','Visitkort'],['nfc','NFC-kort'],['flaske','Vandflaske']];
+const P=[['tee','T-shirt'],['hoodie','Hoodie'],['kasket','Kasket'],['krus','Krus'],['pose','Mulepose'],['kort','Visitkort'],['nfc','NFC-kort'],['flaske','Vandflaske'],['maatte','Måtte']];
 const C={sort:['Sort','#141a18','#2a3330','dark'],hvid:['Hvid','#f3f6f4','#cfd8d3','light'],gron:['Wasla-grøn','#0faf6a','#0a8a52','green'],mint:['Mint','#bff5da','#8fd9b6','light']};
 const L=[['bue','Bue + WASLA'],['ar','Bue + وصلة'],['ikon','Kun bue']];
 const PL=[['bryst','Bryst'],['center','Center'],['ryg','Ryg']];
@@ -277,9 +277,10 @@ krus:(b,e)=>`<path d="M206 100 Q256 100 256 150 Q256 200 206 200" fill="none" st
 pose:(b,e)=>`<path d="M118 102 Q118 40 150 40 Q182 40 182 102" fill="none" stroke="${e}" stroke-width="7"/><rect x="80" y="100" width="140" height="180" rx="5" fill="${b}" stroke="${e}" stroke-width="2"/>`,
 kort:(b,e)=>`<rect x="30" y="80" width="240" height="140" rx="10" fill="${b}" stroke="${e}" stroke-width="2"/>`,
 nfc:(b,e,ink)=>`<rect x="40" y="80" width="220" height="138" rx="16" fill="${b}" stroke="${e}" stroke-width="2"/><path d="M232 96 a8 8 0 0 1 0 14 M238 90 a14 14 0 0 1 0 26" fill="none" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/><text x="150" y="206" text-anchor="middle" fill="${ink}" font-family="Readex Pro,system-ui,sans-serif" font-size="11">Tap og giv os 5 stjerner</text>`,
+maatte:(b,e)=>`<rect x="20" y="70" width="260" height="170" rx="12" fill="${b}" stroke="${e}" stroke-width="3"/><rect x="34" y="84" width="232" height="142" rx="8" fill="none" stroke="${e}" stroke-width="2" stroke-dasharray="5 5"/>`,
 flaske:(b,e)=>`<rect x="130" y="28" width="40" height="30" rx="6" fill="#050b09" stroke="${e}" stroke-width="2"/><path d="M122 58 L178 58 L188 84 L188 282 Q188 290 180 290 L120 290 Q112 290 112 282 L112 84 Z" fill="${b}" stroke="${e}" stroke-width="2"/>`
 };
-const POS={tee:{bryst:[172,82,1.2],center:[108,96,2.5],ryg:[94,86,3.3]},hoodie:{bryst:[168,104,1.1],center:[110,120,2.3],ryg:[97,112,3.1]},kasket:[115,92,2.1],krus:[105,110,2.1],pose:[111,140,2.3],kort:[109,104,2.4],nfc:[112,100,2.2],flaske:[126,130,1.4]};
+const POS={tee:{bryst:[172,82,1.2],center:[108,96,2.5],ryg:[94,86,3.3]},hoodie:{bryst:[168,104,1.1],center:[110,120,2.3],ryg:[97,112,3.1]},kasket:[115,92,2.1],krus:[105,110,2.1],pose:[111,140,2.3],kort:[109,104,2.4],nfc:[112,100,2.2],flaske:[126,130,1.4],maatte:[106,108,2.6]};
 const $=id=>document.getElementById(id);
 const garment=()=>S.product==='tee'||S.product==='hoodie';
 const name=(arr,k)=>arr.find(a=>a[0]===k)[1];
