@@ -177,9 +177,9 @@ footer{padding:28px max(5vw,16px);color:var(--soft);font-size:13px;text-align:ce
 <h2 class="sec-h">Start jeres virksomhed – vi opretter CVR og sætter det hele op.</h2>
 <p class="sec-p">Fra idé til åben virksomhed på få dage. I godkender selv med MitID, så alt står i jeres navn.</p>
 <div class="pk">
-<div><span class="t">Kom lovligt i gang</span><h3>Start Basis</h3><div class="p">1.995 kr. <small>engang</small></div><ul><li>CVR-registrering sammen med jer</li><li>Moms og MitID Erhverv</li><li>Bogføringssystem sat op</li></ul><a class="btn" href="#kontakt">Vælg Start Basis</a></div>
-<div class="hl"><span class="t">Mest valgt</span><h3>Start Komplet</h3><div class="p">6.995 kr. <small>engang</small></div><ul><li>Alt fra Start Basis</li><li>Logo, domæne og firmamail</li><li>Google-profil og hjemmeside</li><li>Bank forbundet til bogføringen</li></ul><a class="btn g" href="#kontakt">Vælg Start Komplet</a></div>
-<div><span class="t">Uden binding</span><h3>Kun hjemmeside</h3><div class="p">Fra 7.995 kr. <small>engang</small></div><ul><li>Op til 5 sider</li><li>Kontaktformular og mobilvenlig</li><li>I ejer den 100 %</li></ul><a class="btn" href="#kontakt">Vælg hjemmeside</a></div>
+<div><span class="t">Kom lovligt i gang</span><h3>Start Basis</h3><div class="p">2.395 kr. <small>engang</small></div><ul><li>CVR-registrering sammen med jer</li><li>Moms og MitID Erhverv</li><li>Bogføringssystem sat op</li></ul><a class="btn" href="#kontakt">Vælg Start Basis</a></div>
+<div class="hl"><span class="t">Mest valgt</span><h3>Start Komplet</h3><div class="p">7.995 kr. <small>engang</small></div><ul><li>Alt fra Start Basis</li><li>Logo, domæne og firmamail</li><li>Google-profil og hjemmeside</li><li>Bank forbundet til bogføringen</li></ul><a class="btn g" href="#kontakt">Vælg Start Komplet</a></div>
+<div><span class="t">Uden binding</span><h3>Kun hjemmeside</h3><div class="p">Fra 9.495 kr. <small>engang</small></div><ul><li>Op til 5 sider</li><li>Kontaktformular og mobilvenlig</li><li>I ejer den 100 %</li></ul><a class="btn" href="#kontakt">Vælg hjemmeside</a></div>
 </div>
 <p style="color:var(--soft);font-size:14px;margin:18px 0 0">Priser ekskl. moms. Offentlige gebyrer betaler I direkte.</p>
 </div></section>
@@ -219,14 +219,14 @@ addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5);my=(e.clientY/in
 const tilt=()=>{const s=Math.min(scrollY/innerHeight,1);rig.style.transform='rotateY('+(mx*22+s*30)+'deg) rotateX('+(-my*16+s*10)+'deg) translateZ('+(-s*200)+'px)';if(!rm)requestAnimationFrame(tilt)};tilt();
 const I={search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',web:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/>',star:'<path d="M12 3l2.6 5.6 6 .6-4.5 4 1.3 6L12 16l-5.4 3.2 1.3-6-4.5-4 6-.6z"/>',cam:'<path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/>',post:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/>',book:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',ai:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/>',cvr:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>'};
 const SV=[
-['Google-profil','search','Bliv valgt på Google-kortet, når kunder søger lokalt.',['Profil sat op og udfyldt','Fotos, ydelser og åbningstider','Vi svarer på anmeldelser','Månedlig rapport'],'Ca. 1 uge','1.495 kr./md.'],
-['Hjemmeside','web','En hurtig side, der får besøgende til at ringe og booke.',['Op til 5 sider','Booking og kontaktformular','Op til 2 sprog','I ejer den 100 %'],'Typisk 14 dage','Fra 7.995 kr.'],
+['Google-profil','search','Bliv valgt på Google-kortet, når kunder søger lokalt.',['Profil sat op og udfyldt','Fotos, ydelser og åbningstider','Vi svarer på anmeldelser','Månedlig rapport'],'Ca. 1 uge','1.795 kr./md.'],
+['Hjemmeside','web','En hurtig side, der får besøgende til at ringe og booke.',['Op til 5 sider','Booking og kontaktformular','Op til 2 sprog','I ejer den 100 %'],'Typisk 14 dage','Fra 9.495 kr.'],
 ['Anmeldelser','star','Flere stjerner – uden at spørge to gange.',['Skilt ved kassen','NFC- og QR-kort','Direkte til jeres Google-anmeldelse','Med i alle pakker'],'Ca. 1 uge','Med i Synlig'],
-['Foto og video','cam','Billeder og film, der viser jer, som I er.',['Fotodag hos jer','Drone og smartbriller','Reels og TikTok','AI-video når det skal gå hurtigt'],'Inden for 2 uger','Fra 1.995 kr./md.'],
-['Sociale medier','post','Faste opslag, der holder jer synlige hver uge.',['Facebook, Instagram og TikTok','I godkender før noget går ud','Fra 1 opslag om ugen','Annoncer som tilvalg'],'Start inden for 1 uge','Fra 1.295 kr./md.'],
-['Bogføring og bank','book','Send bilag på WhatsApp – vi klarer resten.',['Banken forbundet med MitID','Vi rykker for manglende bilag','Moms klar til godkendelse','Pengeoverblik 30 dage frem'],'Opsætning ca. 1 uge','Fra 1.995 kr./md.'],
-['AI-assistent','ai','Svarer jeres kunder døgnet rundt.',['Chat på hjemmesiden','Messenger, Instagram og WhatsApp','Telefon og tilbageringning','Dansk, arabisk, engelsk og kurdisk'],'1–2 uger','Fra 995 kr./md.'],
-['Start virksomhed','cvr','Fra idé til CVR-nummer uden papirkaos.',['CVR og moms sammen med jer','MitID Erhverv og Digital Post','Bank og bogføring sat op','Logo, mail og hjemmeside i Komplet'],'Få dage','Fra 1.995 kr.']];
+['Foto og video','cam','Billeder og film, der viser jer, som I er.',['Fotodag hos jer','Drone og smartbriller','Reels og TikTok','AI-video når det skal gå hurtigt'],'Inden for 2 uger','Fra 2.395 kr./md.'],
+['Sociale medier','post','Faste opslag, der holder jer synlige hver uge.',['Facebook, Instagram og TikTok','I godkender før noget går ud','Fra 1 opslag om ugen','Annoncer som tilvalg'],'Start inden for 1 uge','Fra 1.495 kr./md.'],
+['Bogføring og bank','book','Send bilag på WhatsApp – vi klarer resten.',['Banken forbundet med MitID','Vi rykker for manglende bilag','Moms klar til godkendelse','Pengeoverblik 30 dage frem'],'Opsætning ca. 1 uge','Fra 2.395 kr./md.'],
+['AI-assistent','ai','Svarer jeres kunder døgnet rundt.',['Chat på hjemmesiden','Messenger, Instagram og WhatsApp','Telefon og tilbageringning','Dansk, arabisk, engelsk og kurdisk'],'1–2 uger','Fra 1.195 kr./md.'],
+['Start virksomhed','cvr','Fra idé til CVR-nummer uden papirkaos.',['CVR og moms sammen med jer','MitID Erhverv og Digital Post','Bank og bogføring sat op','Logo, mail og hjemmeside i Komplet'],'Få dage','Fra 2.395 kr.']];
 const orbit=document.getElementById('orbit'),idx=document.getElementById('idx'),pane=document.getElementById('pane');let si=0,ang=0,targ=0;const chosen=new Set();
 const pad=n=>String(n).padStart(2,'0');
 orbit.insertAdjacentHTML('beforeend',SV.map((v,k)=>'<button class="ic" type="button" data-k="'+k+'" aria-label="'+v[0]+'"><span class="ck" aria-hidden="true">✓</span><svg viewBox="0 0 24 24">'+I[v[1]]+'</svg>'+['Google','Hjemmeside','Anmeldelser','Foto','SoMe','Bogføring','AI','CVR'][k]+'</button>').join(''));

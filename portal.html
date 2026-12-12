@@ -122,7 +122,7 @@ const seed=()=>{const f1='f-frisor',f2='f-mad',now=Date.now();return{
 let D;try{D=JSON.parse(localStorage.getItem(DK))}catch(e){}if(!D)D=seed();
 const save=()=>{try{localStorage.setItem(DK,JSON.stringify(D))}catch(e){}};
 const subs=new Set();
-const demoAI=(f,t)=>{t=t.toLowerCase();if(/pris|koste|pakke/.test(t))return 'Jeg er Waslas AI-assistent. Vores pakker starter ved 1.495 kr./md. (Synlig) og Alt-i-én koster 2.995 kr./md. Ali eller Aland ringer gerne og finder den rigtige pakke til jer.';
+const demoAI=(f,t)=>{t=t.toLowerCase();if(/pris|koste|pakke/.test(t))return 'Jeg er Waslas AI-assistent. Vores pakker starter ved 1.795 kr./md. (Synlig) og Alt-i-én koster 3.495 kr./md. Ali eller Aland ringer gerne og finder den rigtige pakke til jer.';
  if(/bilag|moms|bogf/.test(t))return 'Jeg er Waslas AI-assistent. Upload bilag under fanen "Bilag", så bogfører vi dem. Ali eller Aland bekræfter, når de er gennemgået.';
  if(/tryk|visitkort|merch|t-shirt|krus/.test(t))return 'Jeg er Waslas AI-assistent. Vi laver visitkort, NFC-kort, tøj, krus og meget mere med jeres logo. Skriv antal og hvad I skal bruge, så får I en fast pris fra Ali eller Aland.';
  return `Tak for beskeden, ${f.navn}. Jeg er Waslas AI-assistent og har sendt den videre. Ali eller Aland vender tilbage personligt hurtigst muligt.`};
