@@ -34,9 +34,9 @@ button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 .mark{position:absolute;right:14px;bottom:14px;z-index:5;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(0,0,0,.7);border:1px solid rgba(255,179,71,.5);font-size:13px;color:#fff;pointer-events:none}
 .mark i{font-style:normal;font:800 14px/1 "Inter Tight";letter-spacing:.12em;color:var(--amber)}
 </style>
-<div class="concept">Demo fra WASLA · fiktiv biograf</div>
+<div class="concept">Demo fra WASLA · Wasla Biograf</div>
 <header class="top"><div class="wrap">
-  <div class="logo"><b>N</b><div>Nordlys Bio<small>Demo · København</small></div></div>
+  <div class="logo"><b>W</b><div>Wasla Biograf<small>Demo · København</small></div></div>
   <nav><a href="#billetter">Billetter</a><a href="#film">Film</a><a href="#om">Om biografen</a></nav>
 </div></header>
 
@@ -191,7 +191,7 @@ footer b{color:var(--amber);letter-spacing:.12em}
 .tix b{display:block;font:700 20px/1.2 "Inter Tight",sans-serif}
 </style>
 <footer><div class="wrap">
-  <span>Nordlys Bio er fiktiv · Demo bygget af Wasla · wasla.dk</span>
+  <span>Wasla Biograf · Demo bygget af Wasla · wasla.dk</span>
   <span>Design og udvikling: <b>WASLA</b> · wasla.dk</span>
 </div></footer>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="sheet">
@@ -307,7 +307,7 @@ function paintScreen(){
  bx.fillStyle='#fff';bx.textAlign='center';let fs=118;const T=f.t.toUpperCase();
  do{bx.font=`700 ${fs}px "Inter Tight",Inter,sans-serif`;fs-=4}while(bx.measureText(T).width>w*.82);
  bx.shadowColor='rgba(0,0,0,.5)';bx.shadowBlur=30;bx.fillText(T,w/2,h*.5);bx.shadowBlur=0;
- bx.font='500 32px Inter,sans-serif';bx.fillStyle='rgba(255,255,255,.78)';bx.fillText('Nordlys Bio  ·  '+TIMES[time],w/2,h*.5+62);
+ bx.font='500 32px Inter,sans-serif';bx.fillStyle='rgba(255,255,255,.78)';bx.fillText('Wasla Biograf  ·  '+TIMES[time],w/2,h*.5+62);
  bx.font='700 24px "Inter Tight",sans-serif';bx.fillStyle='rgba(255,255,255,.4)';bx.textAlign='right';bx.fillText('WASLA',w-28,h-24);
  const col=lin(f.c[1]);spill.color.copy(col);sGlow.material.color.copy(col);drawScreen(0);
 }
@@ -523,7 +523,7 @@ function sheet(){
  const T=totals(),sp=$('#steps').children;[...sp].forEach((e,i)=>e.classList.toggle('on',i<=step));
  const body=$('#mbody'),nx=$('#mnext'),bk=$('#mback');nx.style.display='';bk.style.visibility=step&&!paid?'visible':'hidden';
  if(paid){$('#mt').textContent='Tak for dit køb';$('#steps').style.display='none';
-  body.innerHTML=`<div class="tix"><small>DEMO – ikke en gyldig billet</small><b>${FILMS[film].t}</b>${$('#cseats').textContent.split(' · ').slice(1).join(' · ')}<br>Nordlys Bio · ${FILMS[film].sal.split(' · ')[0]}</div><p class="demo">I den rigtige løsning sendes billetten på mail og ligger i appen, klar til at blive scannet ved indgangen.</p>`;
+  body.innerHTML=`<div class="tix"><small>DEMO – ikke en gyldig billet</small><b>${FILMS[film].t}</b>${$('#cseats').textContent.split(' · ').slice(1).join(' · ')}<br>Wasla Biograf · ${FILMS[film].sal.split(' · ')[0]}</div><p class="demo">I den rigtige løsning sendes billetten på mail og ligger i appen, klar til at blive scannet ved indgangen.</p>`;
   nx.textContent='Luk';nx.disabled=false;$('#mtotal').textContent=kr(T.all);return;}
  $('#steps').style.display='';
  if(step==0){$('#mt').textContent='Hvem skal med?';
