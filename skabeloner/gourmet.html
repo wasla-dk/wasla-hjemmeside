@@ -24,18 +24,18 @@ a{color:inherit}
 /* stage */
 .stage{height:420vh;position:relative}
 .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
-.disc{position:absolute;width:min(78vw,620px);aspect-ratio:1;border-radius:50%;background:var(--disc);top:52%;left:50%;transform:translate(-50%,-50%) rotateX(62deg);transition:background .8s;box-shadow:0 60px 120px rgba(0,0,0,.18)}
-.ring{position:absolute;width:min(92vw,760px);aspect-ratio:1;top:52%;left:50%;transform:translate(-50%,-50%) rotateX(62deg);pointer-events:none}
+.disc{position:absolute;width:min(78vw,620px);aspect-ratio:1;border-radius:50%;background:var(--disc);top:61%;left:50%;transform:translate(-50%,-50%) rotateX(62deg);transition:background .8s;box-shadow:0 60px 120px rgba(0,0,0,.18)}
+.ring{position:absolute;width:min(92vw,760px);aspect-ratio:1;top:61%;left:50%;transform:translate(-50%,-50%) rotateX(62deg);pointer-events:none}
 .ring svg{width:100%;height:100%;animation:spin 40s linear infinite}
 .ring text{font:700 22px Fraunces,serif;letter-spacing:.22em;fill:var(--acc);transition:fill .8s}
 @keyframes spin{to{transform:rotate(360deg)}}
-.jar{position:absolute;left:50%;top:50%;width:150px;margin:-120px 0 0 -75px;cursor:pointer;will-change:transform;filter:drop-shadow(0 30px 30px rgba(0,0,0,.25));transition:filter .3s}
+.jar{position:absolute;left:50%;top:57%;width:150px;margin:-120px 0 0 -75px;cursor:pointer;will-change:transform;filter:drop-shadow(0 30px 30px rgba(0,0,0,.25));transition:filter .3s}
 .jar svg{width:100%;height:auto;display:block}
 .jar:focus-visible{outline:3px solid var(--acc);outline-offset:6px;border-radius:20px}
-.hero-t{position:absolute;top:13vh;left:0;right:0;text-align:center;padding:0 16px;pointer-events:none}
+.hero-t{position:absolute;top:10vh;left:0;right:0;text-align:center;padding:0 16px;pointer-events:none}
 .hero-t small{letter-spacing:.3em;font-size:12px;font-weight:600;color:var(--soft)}
-.hero-t h1{font-family:Fraunces,serif;font-size:clamp(40px,7vw,88px);line-height:1;margin-top:10px}
-.now{position:absolute;bottom:7vh;left:0;right:0;text-align:center;padding:0 16px}
+.hero-t h1{font-family:Fraunces,serif;font-size:clamp(32px,5vw,64px);line-height:1;margin-top:10px}
+.now{position:absolute;bottom:10vh;left:0;right:0;text-align:center;padding:0 16px}
 .now h2{font-family:Fraunces,serif;font-size:clamp(28px,4vw,44px)}
 .now p{color:var(--soft);max-width:34em;margin:6px auto 14px}
 .btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:14px 24px;background:var(--acc);color:#fff;font:600 16px Inter;cursor:pointer;text-decoration:none;transition:background .8s,transform .2s}
@@ -77,6 +77,7 @@ footer{padding:40px 18px 110px;text-align:center;color:var(--soft);font-size:14p
 .toast.on{transform:translateX(-50%)}
 .wbar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:30;display:flex;gap:10px;align-items:center;background:#06100c;color:#eef7f2;border-radius:999px;padding:8px 8px 8px 16px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.3);white-space:nowrap}
 .wbar a{background:#0faf6a;color:#03130b;text-decoration:none;border-radius:999px;padding:8px 14px;font-weight:700}
+@media(max-height:760px){.hero-t h1{font-size:clamp(28px,4.2vw,48px)}.now p{display:none}}
 @media(prefers-reduced-motion:reduce){.ring svg{animation:none}*{transition:none!important}}
 </style>
 </head>
@@ -126,7 +127,7 @@ const jarSVG=(o,num)=>`<svg viewBox="0 0 120 170" aria-hidden="true"><defs><line
 <rect x="22" y="10" width="76" height="26" rx="6" fill="${o.lid}"/><rect x="22" y="14" width="76" height="3" fill="#fff" opacity=".18"/>
 <rect x="14" y="34" width="92" height="126" rx="22" fill="${o.fill}"/><rect x="14" y="34" width="92" height="126" rx="22" fill="url(#g${o.id}${num})"/>
 <rect x="20" y="70" width="80" height="58" rx="6" fill="${o.lab}"/>
-<text x="60" y="94" text-anchor="middle" font-family="Fraunces,serif" font-size="13" font-weight="700" fill="${o.lab=='#2a1a12'?'#fff':o.disc}">${o.n.split(' ')[0]}</text>
+<text x="60" y="94" text-anchor="middle" font-family="Fraunces,serif" font-size="13" font-weight="700" fill="${o.lab=='#2a1a12'?'#fff':o.disc}" ${o.n.split(' ')[0].length>8?'textLength="70" lengthAdjust="spacingAndGlyphs"':''}>${o.n.split(' ')[0]}</text>
 <text x="60" y="112" text-anchor="middle" font-family="Inter" font-size="7" letter-spacing="2" fill="${o.lab=='#2a1a12'?'#e9dccd':'#6e5a4c'}">WASLA GOURMET</text>
 <rect x="24" y="44" width="10" height="100" rx="5" fill="#fff" opacity=".25"/></svg>`;
 const $=id=>document.getElementById(id);
