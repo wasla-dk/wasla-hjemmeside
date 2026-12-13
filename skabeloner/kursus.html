@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wasla Kursuscenter – skabelon til transportkurser</title>
+<meta name="description" content="Skabelon fra Wasla til kursuscentre inden for transport: kursusfinder med datoer og ledige pladser, tilmelding i 3 trin, EU-bevis-tjekker, finansieringsguide og firmahold.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--asf:#121519;--asf2:#1b2027;--card:#20262e;--ink:#f3f4f2;--mut:#a8afb8;--y:#ffcc00;--y2:#ffe066;--line:#ffffff1a;--ok:#2ecc71;--red:#ff5a4e}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--asf);color:var(--ink);font-family:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 5vw}
+h1,h2,h3{line-height:1.05;letter-spacing:-.5px}
+/* nav */
+nav{position:sticky;top:0;z-index:30;background:#121519f2;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.lg{font-weight:900;font-size:26px;text-decoration:none;letter-spacing:-1px;display:flex;align-items:center;gap:8px}
+.lg i{width:28px;height:28px;border-radius:6px;background:var(--y);display:grid;place-items:center}
+.lg i:after{content:"";width:4px;height:16px;background:var(--asf);box-shadow:0 0 0 0 var(--asf)}
+.lg b{color:var(--y)}
+.nl{display:flex;gap:22px;font-size:15px;font-weight:600}
+.nl a{text-decoration:none;opacity:.8}.nl a:hover{opacity:1;color:var(--y)}
+.nr{display:flex;gap:10px;align-items:center}
+.phone{font-weight:800;font-size:14px;text-decoration:none;opacity:.9}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--y);color:#111;border:0;border-radius:10px;padding:12px 18px;font-weight:800;font-size:15px;text-decoration:none;min-height:46px}
+.btn:hover{background:var(--y2)}
+.btn.g{background:transparent;color:var(--ink);border:1.5px solid #ffffff40}.btn.g:hover{border-color:var(--y);color:var(--y)}
+.route{height:6px;background:#0b0d10;position:relative;overflow:hidden}
+.route:before{content:"";position:absolute;left:0;right:0;top:2px;height:2px;background:repeating-linear-gradient(90deg,#ffffff40 0 14px,transparent 14px 28px)}
+.route b{position:absolute;left:0;top:0;height:100%;background:var(--y);width:0}
+/* hero */
+.hero{position:relative;padding:70px 0 0;overflow:hidden;background:radial-gradient(70% 60% at 80% 10%,#ffcc0014,transparent 60%),var(--asf)}
+.hero .wrap{position:relative;z-index:2}
+.kick{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--y);border:1px solid #ffcc0055;border-radius:999px;padding:6px 12px}
+.kick:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.hero h1{font-size:clamp(44px,7.4vw,100px);font-weight:900;margin:18px 0 16px;max-width:900px}
+.hero h1 em{font-style:normal;color:var(--y)}
+.hero p.l{font-size:clamp(16px,1.6vw,20px);color:var(--mut);max-width:620px}
+.search{margin-top:28px;display:flex;gap:8px;background:#fff;border-radius:14px;padding:8px;max-width:760px;box-shadow:0 20px 60px #0008}
+.search input,.search select{border:0;outline:0;font:inherit;font-size:16px;color:#111;background:transparent;padding:0 12px;min-height:48px}
+.search input{flex:1;min-width:0}
+.search select{border-left:1px solid #ddd;max-width:200px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{background:#ffffff10;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px}
+.chip:hover,.chip.on{background:var(--y);color:#111;border-color:var(--y)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:44px 0 30px;max-width:900px}
+.stats div b{display:block;font-size:clamp(30px,3.4vw,44px);font-weight:900;color:var(--y);line-height:1}
+.stats div span{font-size:14px;color:var(--mut)}
+.road{position:relative;height:150px;background:linear-gradient(#2a3038,#1c2128);border-top:6px solid #3a414b;overflow:hidden}
+.road .lane{position:absolute;left:-200px;right:-200px;top:70px;height:6px;background:repeating-linear-gradient(90deg,var(--y) 0 60px,transparent 60px 120px)}
+.road .edge{position:absolute;left:0;right:0;bottom:12px;height:3px;background:#ffffff55}
+.truck{position:absolute;bottom:22px;left:0;width:300px;will-change:transform}
+.truck svg{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 10px #0007)}
+@keyframes wheel{to{transform:rotate(360deg)}}
+.wh{transform-box:fill-box;transform-origin:center}
+/* sections */
+section,header{scroll-margin-top:72px}
+.sec{padding:90px 0}
+.eye{font-size:13px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--y)}
+h2.h{font-size:clamp(32px,4.4vw,56px);font-weight:900;margin:10px 0 12px}
+.lead{color:var(--mut);max-width:640px;font-size:17px}
+.cats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:30px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 14px;text-align:left;display:flex;flex-direction:column;gap:10px;transition:transform .2s,border-color .2s}
+.cat:hover{transform:translateY(-4px);border-color:var(--y)}
+.cat svg{width:42px;height:42px}
+.cat b{font-size:16px}.cat span{font-size:13px;color:var(--mut)}
+/* finder */
+.finder{display:grid;grid-template-columns:270px minmax(0,1fr);gap:24px;margin-top:30px;align-items:start}
+.filters{position:sticky;top:84px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.filters h4{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.filters select,.f{width:100%;background:#151a20;border:1.5px solid #ffffff22;border-radius:10px;color:var(--ink);padding:11px;font:inherit;font-size:15px}
+.filters select:focus,.f:focus{outline:none;border-color:var(--y)}
+.tg{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;cursor:pointer}
+.tg input{width:20px;height:20px;accent-color:var(--y)}
+.res{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:var(--mut);font-size:14px;gap:10px;flex-wrap:wrap}
+.res b{color:var(--ink)}
+.clr{background:none;border:0;color:var(--y);font-weight:700;text-decoration:underline}
+.list{display:flex;flex-direction:column;gap:12px}
+.co{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+.co:hover{border-color:#ffcc0066}
+.co .t{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.tag{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;border-radius:6px;padding:3px 8px;background:#ffffff12;color:var(--mut)}
+.tag.y{background:#ffcc0022;color:var(--y)}.tag.en{background:#3d7bff22;color:#8fb3ff}
+.co h3{font-size:20px;font-weight:800;margin-bottom:4px}
+.co p{color:var(--mut);font-size:14px}
+.holds{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.hold{background:#151a20;border:1.5px solid #ffffff1f;border-radius:10px;padding:8px 10px;font-size:13px;text-align:left;line-height:1.3;min-width:120px}
+.hold b{display:block;font-size:14px}
+.hold small{color:var(--mut)}
+.hold .s{display:block;font-size:11px;font-weight:800;margin-top:3px;color:var(--ok)}
+.hold .s.few{color:#ffb020}.hold .s.full{color:var(--red)}
+.hold:hover:not(:disabled){border-color:var(--y)}
+.hold:disabled{opacity:.45;cursor:not-allowed}
+.co .side{text-align:right;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.co .dur{font-size:13px;color:var(--mut)}
+.co .dur b{display:block;font-size:20px;color:var(--ink)}
+.empty{background:var(--card);border:1px dashed #ffffff33;border-radius:18px;padding:30px;text-align:center;color:var(--mut)}
+.more{margin-top:14px;width:100%}
+/* path */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.tab{background:transparent;border:1.5px solid #ffffff30;border-radius:999px;padding:9px 18px;font-weight:800}
+.tab.on{background:var(--ink);color:#111;border-color:var(--ink)}
+.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:30px;position:relative}
+.path:before{content:"";position:absolute;left:4%;right:4%;top:27px;height:6px;background:repeating-linear-gradient(90deg,var(--y) 0 30px,transparent 30px 50px);border-radius:3px}
+.st{position:relative;padding:0 12px}
+.st i{width:60px;height:60px;border-radius:50%;background:var(--asf);border:4px solid var(--y);display:grid;place-items:center;font-style:normal;font-weight:900;font-size:22px;color:var(--y);position:relative;z-index:1}
+.st h4{font-size:18px;margin:14px 0 6px}
+.st p{color:var(--mut);font-size:14px}
+.st small{display:inline-block;margin-top:8px;font-size:12px;font-weight:800;color:var(--y)}
+/* eu check + finance */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:30px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
+.panel h3{font-size:24px;font-weight:900;margin-bottom:8px}
+.panel>p{color:var(--mut);font-size:15px;margin-bottom:16px}
+.out{margin-top:16px;border-radius:14px;padding:16px;font-weight:700;display:none}
+.out.on{display:block}
+.out.ok{background:#2ecc7122;border:1px solid #2ecc7166}
+.out.warn{background:#ffb02022;border:1px solid #ffb02066}
+.out.bad{background:#ff5a4e22;border:1px solid #ff5a4e66}
+.out .big{font-size:30px;font-weight:900;display:block}
+.opts{display:grid;gap:8px}
+.opt{background:#151a20;border:1.5px solid #ffffff22;border-radius:12px;padding:14px;text-align:left;font-weight:700}
+.opt small{display:block;color:var(--mut);font-weight:500}
+.opt.on{border-color:var(--y);background:#ffcc0014}
+/* firm */
+.firm{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;align-items:center;background:linear-gradient(135deg,#ffcc00,#ffb300);color:#111;border-radius:28px;padding:40px}
+.firm h2{font-size:clamp(30px,3.6vw,46px);font-weight:900}
+.firm p{margin-top:10px;font-size:17px;max-width:520px}
+.firm ul{margin-top:14px;list-style:none;display:grid;gap:6px;font-weight:700}
+.firm ul li:before{content:"✓  "}
+.firm form{background:#111;color:var(--ink);border-radius:20px;padding:22px;display:grid;gap:10px}
+label.l{font-size:13px;color:var(--mut)}
+/* locations */
+.locs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.loc{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.loc .mp{height:140px;background:linear-gradient(90deg,#ffffff08 1px,transparent 1px) 0 0/34px 34px,linear-gradient(#ffffff08 1px,transparent 1px) 0 0/34px 34px,#161b21;position:relative}
+.loc .mp:before{content:"";position:absolute;left:-10%;right:-10%;top:55%;height:12px;background:#2c333c;transform:rotate(-8deg)}
+.loc .mp:after{content:"";position:absolute;left:50%;top:40%;width:18px;height:18px;border-radius:50% 50% 50% 0;background:var(--y);transform:rotate(-45deg);box-shadow:0 0 0 6px #ffcc0033}
+.loc div.b{padding:18px}
+.loc h3{font-size:22px;font-weight:900}
+.loc p{color:var(--mut);font-size:14px;margin:6px 0 12px}
+/* faq */
+.faq{margin-top:26px;display:grid;gap:10px;max-width:860px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+summary{font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary:after{content:"+";color:var(--y);font-size:22px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{color:var(--mut);margin-top:10px}
+footer{border-top:1px solid var(--line);padding:40px 0 120px;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+/* drawer */
+.shade{position:fixed;inset:0;background:#000a;z-index:50;opacity:0;pointer-events:none;transition:opacity .3s}
+.shade.on{opacity:1;pointer-events:auto}
+.drw{position:fixed;top:0;right:0;bottom:0;width:min(460px,100vw);background:#171b21;z-index:51;transform:translateX(105%);visibility:hidden;transition:transform .35s,visibility .35s;display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.drw.on{transform:none;visibility:visible}
+.dh{padding:20px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+.dh h3{font-size:20px;font-weight:900}
+.dh p{color:var(--mut);font-size:14px}
+.dh button{background:none;border:0;font-size:28px;line-height:1;width:44px;height:44px}
+.steps{display:flex;gap:6px;padding:14px 22px 0}
+.steps i{flex:1;height:4px;border-radius:2px;background:#ffffff22}.steps i.on{background:var(--y)}
+.db{flex:1;overflow:auto;padding:18px 22px;display:flex;flex-direction:column;gap:10px}
+.df{padding:16px 22px;border-top:1px solid var(--line);display:flex;gap:10px}
+.df .btn{flex:1}
+.err{color:#ff8a80;font-size:13px;min-height:18px}
+.done{text-align:center;padding:30px 10px}
+.done .ck{width:76px;height:76px;border-radius:50%;background:var(--ok);display:grid;place-items:center;margin:0 auto 16px;font-size:40px;color:#062}
+.mob{display:none}
+.toast{position:fixed;left:50%;top:80px;transform:translate(-50%,-20px);background:var(--y);color:#111;font-weight:800;border-radius:999px;padding:10px 18px;z-index:60;opacity:0;transition:.3s;pointer-events:none;font-size:14px;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+.wbar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:30;display:flex;gap:10px;align-items:center;background:#06100c;color:#eef7f2;border-radius:999px;padding:8px 8px 8px 16px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.3);white-space:nowrap}
+.wbar a{background:#0faf6a;color:#03130b;text-decoration:none;border-radius:999px;padding:8px 14px;font-weight:700}
+@media (max-width:980px){.nl{display:none}.cats{grid-template-columns:repeat(3,minmax(0,1fr))}.finder{grid-template-columns:minmax(0,1fr)}.filters{position:relative;top:0}.path{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:30px}.path:before{display:none}}
+@media (max-width:700px){
+ .phone{display:none}
+ .search{flex-wrap:wrap}.search input{flex:1 1 100%;border-bottom:1px solid #eee}.search select{border-left:0;border-top:1px solid #ddd;max-width:none;flex:1}.search .btn{flex:1}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .truck{width:200px}.road{height:120px}.road .lane{top:56px}
+ .two,.firm,.locs{grid-template-columns:minmax(0,1fr)}
+ .firm{padding:26px}
+ .co{grid-template-columns:minmax(0,1fr)}.co .side{flex-direction:row;justify-content:space-between;align-items:center;text-align:left}
+ .cats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .path{grid-template-columns:minmax(0,1fr)}
+ .sec{padding:70px 0}
+ body:has(.drw.on) .mob{display:none}
+ .mob{display:flex;position:fixed;left:12px;right:12px;bottom:62px;z-index:29;justify-content:center}
+ .mob .btn{flex:1;box-shadow:0 10px 30px #0009}
+ .wbar{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+ <a class="lg" href="#top"><i></i><span>Rute<b>.</b></span></a>
+ <div class="nl"><a href="#kurser">Kurser</a><a href="#vej">Din vej</a><a href="#eu">EU-bevis</a><a href="#betaling">Hvem betaler?</a><a href="#firma">Virksomheder</a><a href="#afdelinger">Afdelinger</a></div>
+ <div class="nr"><a class="phone" href="tel:+4512345678">Ring 12 34 56 78</a><a class="btn" href="#kurser">Find kursus</a></div>
+</div><div class="route"><b id="prog"></b></div></nav>
+
+<header class="hero" id="top">
+ <div class="wrap">
+  <span class="kick" id="kick">Nye hold hver uge</span>
+  <h1>Dit næste job starter <em>på vejen.</em></h1>
+  <p class="l">Kørekort, EU-efteruddannelse og certifikater til lastbil, bus, taxi og varebil. Se datoer og ledige pladser, og tilmeld dig på 2 minutter.</p>
+  <form class="search" id="sf"><input id="sq" placeholder="Hvad vil du lære? fx lastbil, ADR, truck" aria-label="Søg kursus"><select id="sl" aria-label="Afdeling"><option value="">Alle afdelinger</option></select><button class="btn" type="submit">Søg</button></form>
+  <div class="chips" id="hchips"></div>
+  <div class="stats">
+   <div><b data-n="48">0</b><span>forskellige kurser</span></div>
+   <div><b data-n="3">0</b><span>afdelinger på Sjælland</span></div>
+   <div><b id="holdsN">0</b><span>hold de næste 3 måneder</span></div>
+   <div><b data-n="5">0</b><span>dage: EU-efteruddannelse</span></div>
+  </div>
+ </div>
+ <div class="road" aria-hidden="true"><div class="lane" id="lane"></div><div class="edge"></div>
+  <div class="truck" id="truck"><svg viewBox="0 0 300 110"><rect x="4" y="10" width="190" height="72" rx="6" fill="#f3f4f2"/><rect x="4" y="10" width="190" height="10" fill="#ffcc00"/><text x="22" y="60" font-family="Archivo,Arial" font-weight="900" font-size="26" fill="#121519">RUTE.</text><path d="M198 34 h52 l30 26 v22 h-82z" fill="#ffcc00"/><path d="M212 40 h34 l20 18 h-54z" fill="#1b2027"/><rect x="196" y="80" width="90" height="8" fill="#2a3038"/><rect x="4" y="80" width="190" height="8" fill="#2a3038"/><g class="wh"><circle cx="50" cy="90" r="16" fill="#111"/><circle cx="50" cy="90" r="7" fill="#777"/></g><g class="wh"><circle cx="150" cy="90" r="16" fill="#111"/><circle cx="150" cy="90" r="7" fill="#777"/></g><g class="wh"><circle cx="252" cy="90" r="16" fill="#111"/><circle cx="252" cy="90" r="7" fill="#777"/></g><rect x="280" y="64" width="8" height="8" rx="2" fill="#ffe9a8"/></svg></div>
+ </div>
+</header>
+
+<section class="sec" id="kategorier"><div class="wrap">
+ <div class="rv"><div class="eye">Vælg dit område</div><h2 class="h">Hvad vil du køre?</h2><p class="lead">Tryk på et område for at se alle hold med datoer og ledige pladser.</p></div>
+ <div class="cats" id="cats"></div>
+</div></section>
+
+<section class="sec" id="kurser" style="padding-top:20px"><div class="wrap">
+ <div class="rv"><div class="eye">Kursusfinder</div><h2 class="h">Find dit hold.</h2><p class="lead">Alle datoer, afdelinger og ledige pladser på én side. Ingen PDF'er, ingen ringen rundt.</p></div>
+ <div class="finder">
+  <aside class="filters">
+   <div><h4>Område</h4><select id="fc"><option value="">Alle områder</option></select></div>
+   <div><h4>Afdeling</h4><select id="fl"><option value="">Alle afdelinger</option></select></div>
+   <div><h4>Hvornår</h4><select id="fm"><option value="">Alle måneder</option></select></div>
+   <label class="tg"><input type="checkbox" id="fe"> Undervisning på engelsk</label>
+   <label class="tg"><input type="checkbox" id="ff"> Kun hold med ledige pladser</label>
+   <label class="tg"><input type="checkbox" id="fo"> Kan tages online</label>
+  </aside>
+  <div>
+   <div class="res"><span id="rc"></span><button class="clr" id="rclr" type="button">Nulstil filtre</button></div>
+   <div class="list" id="list"></div>
+   <button class="btn g more" id="more" type="button">Vis flere kurser</button>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec" id="vej" style="background:var(--asf2)"><div class="wrap">
+ <div class="rv"><div class="eye">Din vej</div><h2 class="h">Fra nul til fast job.</h2><p class="lead">Sådan bliver du chauffør, trin for trin. Vælg din retning.</p></div>
+ <div class="tabs" id="ptabs"></div>
+ <div class="path" id="path"></div>
+</div></section>
+
+<section class="sec" id="eu"><div class="wrap">
+ <div class="rv"><div class="eye">Værktøjer</div><h2 class="h">Styr på papirerne.</h2></div>
+ <div class="two">
+  <div class="panel" id="betaling-tool">
+   <h3>Udløber dit EU-bevis?</h3>
+   <p>Dit EU-bevis (kode 95) skal fornyes hvert 5. år med 5 dages efteruddannelse. Skriv datoen fra dit kørekort, så regner vi ud, hvornår du skal på kursus.</p>
+   <label class="l" for="eud">Udløbsdato for kode 95</label>
+   <input class="f" type="date" id="eud">
+   <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="euc" type="button" style="flex:1">Tjek min dato</button></div>
+   <div class="out" id="euo"></div>
+  </div>
+  <div class="panel" id="betaling">
+   <h3>Hvem betaler kurset?</h3>
+   <p>Vælg det, der passer på dig, så ser du, hvordan kurset typisk bliver betalt.</p>
+   <div class="opts" id="pay"></div>
+   <div class="out ok" id="payo"></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec" id="firma" style="padding-top:20px"><div class="wrap">
+ <div class="firm rv">
+  <div>
+   <h2>Har I 5 eller flere chauffører?</h2>
+   <p>Vi samler et hold kun for jeres folk, på jeres datoer og gerne hos jer. Én kontaktperson og én faktura.</p>
+   <ul><li>EU-efteruddannelse for hele vognparken</li><li>Overblik over hvornår hver chaufførs bevis udløber</li><li>Hold på dansk, engelsk eller blandet</li></ul>
+  </div>
+  <form id="ff2" novalidate>
+   <b style="font-size:18px">Få et tilbud på et firmahold</b>
+   <label class="l" for="fcn">Firma</label><input class="f" id="fcn" autocomplete="organization">
+   <label class="l" for="fcp">Telefon</label><input class="f" id="fcp" inputmode="tel" autocomplete="tel">
+   <label class="l" for="fcc">Antal chauffører</label><select class="f" id="fcc"><option>5–10</option><option>11–25</option><option>26–50</option><option>Over 50</option></select>
+   <div class="err" id="fce"></div>
+   <button class="btn" type="submit">Ring mig op</button>
+   <div class="out ok" id="fco"></div>
+  </form>
+ </div>
+</div></section>
+
+<section class="sec" id="afdelinger" style="padding-top:20px"><div class="wrap">
+ <div class="rv"><div class="eye">Afdelinger</div><h2 class="h">Tæt på dig.</h2><p class="lead">Undervisning, køreplads og lastbiler på alle tre afdelinger.</p></div>
+ <div class="locs" id="locs"></div>
+</div></section>
+
+<section class="sec" style="padding-top:20px"><div class="wrap">
+ <div class="rv"><div class="eye">Spørgsmål</div><h2 class="h">Det spørger folk om.</h2></div>
+ <div class="faq">
+  <details><summary>Skal jeg have kørekort B, før jeg kan tage kørekort til lastbil?</summary><p>Ja. Du skal have et almindeligt kørekort (B), før du kan tage kørekort til lastbil (C). Vi hjælper dig med resten af forløbet.</p></details>
+  <details><summary>Hvad er et EU-bevis (kode 95)?</summary><p>Det er beviset for, at du må køre erhvervsmæssigt med lastbil eller bus. Det skal fornyes hvert 5. år med 5 dages efteruddannelse.</p></details>
+  <details><summary>Kan jeg tage kurset på engelsk?</summary><p>Ja, flere hold undervises på engelsk. Sæt flueben ved "Undervisning på engelsk" i kursusfinderen.</p></details>
+  <details><summary>Hvad hvis holdet er fuldt?</summary><p>Skriv dig på ventelisten på holdet. Bliver der en plads ledig, ringer vi til dig med det samme.</p></details>
+  <details><summary>Får jeg løn under kurset?</summary><p>Det afhænger af din situation. Er du i job, kan din arbejdsgiver ofte få godtgørelse. Er du ledig, så tal med dit jobcenter eller din a-kasse. Brug "Hvem betaler kurset?" ovenfor.</p></details>
+ </div>
+</div></section>
+
+<footer><div class="wrap"><div><b style="color:var(--ink);font-size:18px">Rute.</b><br>Kursuscenter for transport · eksempel</div><div>Rute er et eksempel. Skabelonen er lavet af Wasla, og navn, kurser, datoer og afdelinger skiftes ud med jeres egne, gerne hentet direkte fra jeres kursussystem.</div></div></footer>
+
+<div class="shade" id="sh"></div>
+<aside class="drw" id="drw" aria-label="Tilmelding">
+ <div class="dh"><div><h3 id="dt">Tilmelding</h3><p id="ds"></p></div><button id="dx" aria-label="Luk">×</button></div>
+ <div class="steps"><i></i><i></i><i></i></div>
+ <div class="db" id="db"></div>
+ <div class="df" id="dfoot"><button class="btn g" id="dback" type="button">Tilbage</button><button class="btn" id="dnext" type="button">Videre</button></div>
+</aside>
+<div class="mob"><a class="btn" href="#kurser">Find dit kursus</a></div>
+<div class="toast" id="toast"></div>
+<div class="wbar">Skabelon fra Wasla <a href="https://wasla.dk/#kontakt">Få den til din forretning</a></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const LOCS=['Roskilde','Køge','Holbæk'];
+const ICON={
+ last:'<svg viewBox="0 0 48 48"><rect x="3" y="12" width="26" height="20" rx="2" fill="#ffcc00"/><path d="M30 18h8l6 7v7H30z" fill="#f3f4f2"/><circle cx="12" cy="35" r="4" fill="#f3f4f2"/><circle cx="36" cy="35" r="4" fill="#f3f4f2"/></svg>',
+ bus:'<svg viewBox="0 0 48 48"><rect x="4" y="10" width="40" height="24" rx="4" fill="#ffcc00"/><rect x="8" y="14" width="8" height="8" fill="#121519"/><rect x="19" y="14" width="8" height="8" fill="#121519"/><rect x="30" y="14" width="10" height="8" fill="#121519"/><circle cx="13" cy="36" r="4" fill="#f3f4f2"/><circle cx="35" cy="36" r="4" fill="#f3f4f2"/></svg>',
+ taxi:'<svg viewBox="0 0 48 48"><rect x="18" y="8" width="12" height="5" rx="1" fill="#f3f4f2"/><path d="M8 26l5-10h22l5 10v8H8z" fill="#ffcc00"/><circle cx="15" cy="35" r="4" fill="#f3f4f2"/><circle cx="33" cy="35" r="4" fill="#f3f4f2"/></svg>',
+ van:'<svg viewBox="0 0 48 48"><path d="M4 14h28l10 9v11H4z" fill="#ffcc00"/><path d="M33 17l6 6h-6z" fill="#121519"/><circle cx="13" cy="35" r="4" fill="#f3f4f2"/><circle cx="34" cy="35" r="4" fill="#f3f4f2"/></svg>',
+ eu:'<svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="26" rx="3" fill="#ffcc00"/><text x="24" y="29" text-anchor="middle" font-family="Archivo,Arial" font-weight="900" font-size="13" fill="#121519">95</text></svg>',
+ adr:'<svg viewBox="0 0 48 48"><rect x="10" y="10" width="28" height="28" fill="#ff9900" transform="rotate(45 24 24)"/><text x="24" y="29" text-anchor="middle" font-family="Archivo,Arial" font-weight="900" font-size="12" fill="#121519">ADR</text></svg>',
+ truck:'<svg viewBox="0 0 48 48"><rect x="8" y="18" width="18" height="16" fill="#ffcc00"/><path d="M26 10v24h4V10z" fill="#f3f4f2"/><path d="M30 28h12v3H30z" fill="#f3f4f2"/><circle cx="12" cy="37" r="3" fill="#f3f4f2"/><circle cx="24" cy="37" r="3" fill="#f3f4f2"/></svg>',
+ kran:'<svg viewBox="0 0 48 48"><path d="M10 40V12h4v28z" fill="#ffcc00"/><path d="M10 12h30v4H10z" fill="#ffcc00"/><path d="M36 16v14" stroke="#f3f4f2" stroke-width="2"/><rect x="32" y="30" width="8" height="6" fill="#f3f4f2"/></svg>',
+ drone:'<svg viewBox="0 0 48 48"><rect x="18" y="20" width="12" height="8" rx="2" fill="#ffcc00"/><path d="M8 16h12M28 16h12M8 32h12M28 32h12" stroke="#f3f4f2" stroke-width="3"/><path d="M14 16l6 6M34 16l-6 6M14 32l6-6M34 32l-6-6" stroke="#ffcc00" stroke-width="2"/></svg>',
+ flex:'<svg viewBox="0 0 48 48"><circle cx="24" cy="14" r="6" fill="#ffcc00"/><path d="M14 40c0-8 4-14 10-14s10 6 10 14z" fill="#ffcc00"/><path d="M30 34h12" stroke="#f3f4f2" stroke-width="3"/></svg>',
+ vogn:'<svg viewBox="0 0 48 48"><rect x="6" y="14" width="36" height="20" rx="3" fill="#f3f4f2"/><path d="M12 22h24M12 28h16" stroke="#121519" stroke-width="3"/><circle cx="38" cy="14" r="7" fill="#ffcc00"/></svg>',
+ fag:'<svg viewBox="0 0 48 48"><path d="M6 14l18-6 18 6-18 6z" fill="#ffcc00"/><path d="M14 18v10c6 4 14 4 20 0V18" fill="none" stroke="#f3f4f2" stroke-width="3"/></svg>'
+};
+const CATS=[
+ {k:'last',n:'Lastbil',d:'Kørekort C og CE'},{k:'bus',n:'Bus',d:'Kørekort D og D1'},{k:'eu',n:'EU-efteruddannelse',d:'Forny kode 95'},
+ {k:'taxi',n:'Taxi',d:'Taxikørekort'},{k:'van',n:'Varebil',d:'Gods og kurer'},{k:'adr',n:'ADR / farligt gods',d:'Grund, tank, klasse 1'},
+ {k:'truck',n:'Gaffeltruck',d:'Certifikat B'},{k:'kran',n:'Kran',d:'Mobilkran'},{k:'flex',n:'Flextrafik',d:'BAB og sygetransport'},
+ {k:'vogn',n:'Vognmand',d:'Transportleder'},{k:'drone',n:'Drone',d:'A1/A3 og A2'},{k:'fag',n:'Fag for alle',d:'Dansk, IT, matematik'}
+];
+const C=[
+ ['last','Kørekort til lastbil (C)','Fra almindeligt kørekort til lastbil. Teori, køreplads og køreprøve.','4 uger',0,0],
+ ['last','Kørekort til lastbil med påhængsvogn (CE)','Bygger ovenpå kørekort C. Kobling, manøvrering og køreprøve.','2 uger',0,0],
+ ['last','Grundlæggende kvalifikation – gods','Giver dit første EU-bevis (kode 95), så du må køre erhverv.','7 uger',1,0],
+ ['last','Driving licence for truck (C) – English','Truck licence course taught in English.','4 uger',1,0],
+ ['last','Godssikring','Sikker surring og fastgørelse af last.','2 dage',0,0],
+ ['bus','Kørekort til bus (D)','Kørekort til stor bus. Teori, køreplads og køreprøve.','5 uger',0,0],
+ ['bus','Kørekort til minibus (D1)','Til minibus med op til 16 passagerer.','2 uger',0,0],
+ ['bus','Elbus – kørsel og opladning','Energivenlig kørsel og opladning af elbus.','1 dag',0,0],
+ ['eu','EU-efteruddannelse – lastbil','5 dages periodisk efteruddannelse. Du får fornyet EU-bevis og AMU-bevis.','5 dage',1,0],
+ ['eu','EU-efteruddannelse – bus','5 dages periodisk efteruddannelse for buschauffører.','5 dage',1,0],
+ ['eu','EU-efteruddannelse – flextrafik','Fornyelse for chauffører i flextrafik.','5 dage',0,0],
+ ['taxi','Taxikørekort','Alt til taxikørekortet: færdselslære, kundeservice og kørsel.','3 uger',0,0],
+ ['van','Varebil – grundlæggende','Sikker kørsel og godshåndtering i varebil.','3 dage',0,1],
+ ['van','International tilladelse – varebil','Til dig, der kører varebil over grænsen.','2 dage',0,1],
+ ['adr','ADR grundkursus','Transport af farligt gods.','4 dage',1,0],
+ ['adr','ADR tank','Tillæg til transport i tank.','2 dage',0,0],
+ ['adr','Sikkerhedsuddannelse kap. 1.3','For alle der håndterer farligt gods.','1 dag',0,1],
+ ['truck','Gaffeltruckcertifikat B','Kørsel med gaffeltruck og sikker håndtering af gods.','5 dage',1,0],
+ ['kran','Mobilkranfører','Kranfører på mobilkran.','2 uger',0,0],
+ ['flex','BAB 1-2-3A','Befordring af borgere med særlige behov.','3 dage',0,0],
+ ['flex','Liggende sygetransport','Sikker transport af liggende patienter.','5 dage',0,0],
+ ['vogn','Vognmand – lastbil','Uddannelsen til transportleder for lastbil.','3 uger',0,1],
+ ['vogn','Vognmand – taxi','Til dig, der vil drive egen taxivirksomhed.','1 uge',0,1],
+ ['drone','Dronecertifikat A2','Teori og prøve til flyvning tæt på mennesker.','1 dag',0,1],
+ ['fag','Dansk for chauffører','Dansk i trafikken og på jobbet.','2 uger',0,0],
+ ['fag','Køre- og hviletid og fartskriver','Reglerne og den digitale fartskriver.','1 dag',1,1]
+];
+const MONTHS=['januar','februar','marts','april','maj','juni','juli','august','september','oktober','november','december'];
+const today=new Date();today.setHours(0,0,0,0);
+const COURSES=C.map(([k,n,d,dur,en,on],i)=>{const hs=[];const cnt=2+Math.floor(rnd()*3);let base=3+Math.floor(rnd()*10);
+ for(let h=0;h<cnt;h++){const dt=new Date(today);dt.setDate(dt.getDate()+base);while(dt.getDay()!==1)dt.setDate(dt.getDate()+1);const cap=16,left=Math.max(0,Math.floor(rnd()*cap)-(rnd()<.25?16:0));hs.push({id:i+'-'+h,d:dt,loc:LOCS[Math.floor(rnd()*3)],left,lang:(n.includes('English')||(en&&rnd()<.4))?'en':'da'});base+=14+Math.floor(rnd()*28)}
+ return {i,k,n,d,dur,on:!!on,holds:hs}});
+const fmt=d=>`${d.getDate()}. ${MONTHS[d.getMonth()].slice(0,3)}.`;
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)};
+
+/* selects */
+const opt=(v,t)=>`<option value="${v}">${t}</option>`;
+$('#fc').innerHTML+=CATS.map(c=>opt(c.k,c.n)).join('');
+$('#fl').innerHTML+=LOCS.map(l=>opt(l,l)).join('');$('#sl').innerHTML+=LOCS.map(l=>opt(l,l)).join('');
+{const ms=new Set();COURSES.forEach(c=>c.holds.forEach(h=>ms.add(h.d.getFullYear()*12+h.d.getMonth())));[...ms].sort((a,b)=>a-b).forEach(m=>$('#fm').innerHTML+=opt(m,MONTHS[m%12][0].toUpperCase()+MONTHS[m%12].slice(1)+' '+Math.floor(m/12)))}
+const total3=COURSES.reduce((a,c)=>a+c.holds.filter(h=>(h.d-today)/864e5<92).length,0);$('#holdsN').dataset.n=total3;
+$('#kick').textContent=`${COURSES.reduce((a,c)=>a+c.holds.filter(h=>h.left>0).length,0)} hold med ledige pladser lige nu`;
+
+/* categories */
+$('#cats').innerHTML=CATS.map(c=>`<button class="cat rv" data-k="${c.k}" type="button">${ICON[c.k]}<b>${c.n}</b><span>${c.d} · ${COURSES.filter(x=>x.k===c.k).length} kurser</span></button>`).join('');
+$('#hchips').innerHTML=['last','eu','bus','taxi','adr','truck'].map(k=>`<button class="chip" type="button" data-k="${k}">${CATS.find(c=>c.k===k).n}</button>`).join('');
+function goCat(k){$('#fc').value=k;$('#sq').value='';q='';shown=6;render();$('#kurser').scrollIntoView({behavior:'smooth'})}
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)goCat(b.dataset.k)});
+$('#hchips').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)goCat(b.dataset.k)});
+
+/* finder */
+let q='',shown=6;
+$('#sf').addEventListener('submit',e=>{e.preventDefault();q=$('#sq').value.trim().toLowerCase();$('#fl').value=$('#sl').value;$('#fc').value='';shown=6;render();$('#kurser').scrollIntoView({behavior:'smooth'})});
+['#fc','#fl','#fm','#fe','#ff','#fo'].forEach(s=>$(s).addEventListener('change',()=>{shown=6;render()}));
+$('#rclr').onclick=()=>{['#fc','#fl','#fm'].forEach(s=>$(s).value='');['#fe','#ff','#fo'].forEach(s=>$(s).checked=false);q='';$('#sq').value='';shown=6;render()};
+$('#more').onclick=()=>{shown+=6;render()};
+function render(){
+ const fc=$('#fc').value,fl=$('#fl').value,fm=$('#fm').value,fe=$('#fe').checked,ff=$('#ff').checked,fo=$('#fo').checked;
+ const syn={lastbil:'last',bus:'bus',taxi:'taxi',varebil:'van',adr:'adr','farligt':'adr',truck:'truck',gaffel:'truck',kran:'kran',drone:'drone',eu:'eu','kode 95':'eu',vognmand:'vogn',flex:'flex',syge:'flex'};
+ const hit=c=>{if(!q)return true;const t=(c.n+' '+c.d+' '+CATS.find(x=>x.k===c.k).n).toLowerCase();if(t.includes(q))return true;return Object.entries(syn).some(([w,k])=>q.includes(w)&&c.k===k)};
+ const res=COURSES.filter(c=>(!fc||c.k===fc)&&(!fo||c.on)&&hit(c)).map(c=>({c,hs:c.holds.filter(h=>(!fl||h.loc===fl)&&(!fm||h.d.getFullYear()*12+h.d.getMonth()==fm)&&(!fe||h.lang==='en')&&(!ff||h.left>0))})).filter(x=>x.hs.length);
+ $('#rc').innerHTML=`<b>${res.length}</b> kurser · <b>${res.reduce((a,x)=>a+x.hs.length,0)}</b> hold`;
+ $('#list').innerHTML=res.length?res.slice(0,shown).map(({c,hs})=>`<article class="co"><div><div class="t"><span class="tag y">${CATS.find(x=>x.k===c.k).n}</span>${c.on?'<span class="tag">Kan tages online</span>':''}${hs.some(h=>h.lang==='en')?'<span class="tag en">English</span>':''}</div><h3>${c.n}</h3><p>${c.d}</p><div class="holds">${hs.slice(0,4).map(h=>`<button class="hold" type="button" data-c="${c.i}" data-h="${h.id}" ${h.left?'':'data-full="1"'}><b>${fmt(h.d)}</b><small>${h.loc}${h.lang==='en'?' · EN':''}</small><span class="s ${h.left===0?'full':h.left<4?'few':''}">${h.left===0?'Fuldt · venteliste':h.left<4?'Kun '+h.left+' pladser':h.left+' ledige'}</span></button>`).join('')}</div></div><div class="side"><div class="dur">Varighed<b>${c.dur}</b></div><button class="btn" type="button" data-c="${c.i}" data-h="${hs.find(h=>h.left>0)?.id||hs[0].id}">Tilmeld</button></div></article>`).join(''):`<div class="empty">Ingen hold passer til dine filtre.<br><br><button class="btn" type="button" id="wl">Skriv mig op, når der kommer et hold</button></div>`;
+ $('#more').style.display=res.length>shown?'':'none';
+ const w=$('#wl');if(w)w.onclick=()=>openD(null,null);
+}
+render();
+$('#list').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;const c=COURSES[+b.dataset.c];openD(c,c.holds.find(h=>h.id===b.dataset.h))});
+
+/* drawer */
+let D={c:null,h:null,step:0,who:0};
+function openD(c,h){D={c,h,step:0,who:0};drawD();$('#drw').classList.add('on');$('#sh').classList.add('on')}
+const closeD=()=>{$('#drw').classList.remove('on');$('#sh').classList.remove('on')};
+$('#dx').onclick=closeD;$('#sh').onclick=closeD;addEventListener('keydown',e=>{if(e.key==='Escape')closeD()});
+function drawD(){
+ const {c,h,step}=D;$$('.steps i').forEach((i,k)=>i.classList.toggle('on',k<=step));
+ $('#dt').textContent=c?c.n:'Venteliste';
+ $('#ds').textContent=h?`${fmt(h.d)} · ${h.loc}${h.left===0?' · venteliste':''}`:'Vi ringer, når der er et hold';
+ $('#dfoot').style.display=step>2?'none':'';$('#dback').style.visibility=step?'visible':'hidden';$('#dnext').textContent=step===2?(h&&h.left===0||!c?'Skriv mig på venteliste':'Send tilmelding'):'Videre';
+ const db=$('#db');
+ if(step===0){db.innerHTML=c?`<b>Vælg hold</b>${c.holds.map(x=>`<button class="opt ${x===h?'on':''}" type="button" data-hid="${x.id}">${fmt(x.d)} ${x.d.getFullYear()} · ${x.loc}${x.lang==='en'?' · English':''}<small>${x.left===0?'Fuldt – du kommer på venteliste':x.left+' ledige pladser'} · ${c.dur}</small></button>`).join('')}`:`<p style="color:var(--mut)">Skriv dig op, så ringer vi, når der kommer et hold, der passer.</p>`;
+  db.onclick=e=>{const b=e.target.closest('[data-hid]');if(b){D.h=c.holds.find(x=>x.id===b.dataset.hid);drawD()}}}
+ if(step===1){db.onclick=null;db.innerHTML=`<label class="l" for="dn">Fulde navn</label><input class="f" id="dn" autocomplete="name" value="${D.n||''}"><label class="l" for="dp">Telefon</label><input class="f" id="dp" inputmode="tel" autocomplete="tel" value="${D.p||''}"><label class="l" for="dm">Mail</label><input class="f" id="dm" type="email" autocomplete="email" value="${D.m||''}"><div class="err" id="de"></div>`}
+ if(step===2){db.innerHTML=`<b>Hvem betaler?</b>${['Min arbejdsgiver','Jeg er ledig (jobcenter / a-kasse)','Jeg betaler selv','Ved ikke endnu – ring mig op'].map((t,k)=>`<button class="opt ${D.who===k?'on':''}" type="button" data-w="${k}">${t}</button>`).join('')}<p style="color:var(--mut);font-size:13px">Vi ringer og hjælper med betaling og eventuel godtgørelse, før du starter.</p>`;
+  db.onclick=e=>{const b=e.target.closest('[data-w]');if(b){D.who=+b.dataset.w;drawD()}}}
+ if(step===3){db.onclick=null;const wait=!c||(h&&h.left===0);db.innerHTML=`<div class="done"><div class="ck">✓</div><h3 style="font-size:24px">${wait?'Du står på ventelisten':'Tilmelding modtaget'}</h3><p style="color:var(--mut);margin-top:8px">${c?c.n+'<br>'+fmt(h.d)+' '+h.d.getFullYear()+' · '+h.loc:''}</p><p style="margin-top:14px">Vi sender en sms til ${D.p} og ringer inden for 1 hverdag.</p><p style="color:var(--mut);font-size:13px;margin-top:14px">Demo: intet er sendt.</p><button class="btn" type="button" id="dclose" style="margin-top:18px">Luk</button></div>`;$('#dclose').onclick=closeD}
+}
+$('#dback').onclick=()=>{D.step=Math.max(0,D.step-1);drawD()};
+$('#dnext').onclick=()=>{
+ if(D.step===1){D.n=$('#dn').value.trim();D.p=$('#dp').value.trim();D.m=$('#dm').value.trim();const e=$('#de');
+  if(D.n.length<2){e.textContent='Skriv dit fulde navn.';return}if(D.p.replace(/\D/g,'').length<8){e.textContent='Skriv et telefonnummer med 8 cifre.';return}if(D.m&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(D.m)){e.textContent='Mailen ser forkert ud.';return}}
+ if(D.step===0&&D.c&&!D.h){toast('Vælg et hold');return}
+ D.step++;drawD()};
+
+/* path */
+const PATHS={
+ 'Lastbil':[['B','Kørekort B','Du skal have almindeligt kørekort først.'],['C','Kørekort C','Lastbil op til 3,5 t og opefter. Ca. 4 uger.','Se hold'],['95','EU-bevis','Grundlæggende kvalifikation giver kode 95.','Se hold'],['5','Hvert 5. år','5 dages EU-efteruddannelse holder dig kørende.','Tjek din dato']],
+ 'Bus':[['B','Kørekort B','Du skal have almindeligt kørekort først.'],['D','Kørekort D','Kørekort til bus. Ca. 5 uger.','Se hold'],['95','EU-bevis','Grundlæggende kvalifikation for person.','Se hold'],['5','Hvert 5. år','5 dages EU-efteruddannelse for bus.','Tjek din dato']],
+ 'Taxi':[['B','Kørekort B','Du skal have haft kørekort i mindst 3 år.'],['T','Taxikørekort','Kursus og prøve. Ca. 3 uger.','Se hold'],['ID','Kørselskontor','Tilknyt dig et kørselskontor og kom i gang.'],['V','Egen vogn','Vognmandsuddannelse, hvis du vil være selvstændig.','Se hold']]
+};
+const PK={'Lastbil':'last','Bus':'bus','Taxi':'taxi'};let pk='Lastbil';
+function rPath(){$('#ptabs').innerHTML=Object.keys(PATHS).map(k=>`<button class="tab ${k===pk?'on':''}" type="button" data-p="${k}">${k}</button>`).join('');
+ $('#path').innerHTML=PATHS[pk].map(([i,h,p,a])=>`<div class="st"><i>${i}</i><h4>${h}</h4><p>${p}</p>${a?`<small><a href="${a==='Tjek din dato'?'#eu':'#kurser'}" data-pk="${a==='Se hold'?PK[pk]:''}">${a} →</a></small>`:''}</div>`).join('')}
+$('#ptabs').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){pk=b.dataset.p;rPath()}});
+$('#path').addEventListener('click',e=>{const a=e.target.closest('[data-pk]');if(a&&a.dataset.pk){e.preventDefault();goCat(a.dataset.pk)}});
+rPath();
+
+/* EU check */
+$('#euc').onclick=()=>{const v=$('#eud').value,o=$('#euo');if(!v){o.className='out bad on';o.innerHTML='Vælg en dato først.';return}
+ const d=new Date(v+'T00:00:00'),days=Math.round((d-today)/864e5),last=new Date(d);last.setDate(last.getDate()-35);
+ if(days<0){o.className='out bad on';o.innerHTML=`<span class="big">Udløbet for ${-days} dage siden</span>Du må ikke køre erhverv, før beviset er fornyet. Tag EU-efteruddannelse hurtigst muligt.<br><br><button class="btn" type="button" id="eug">Se hold til EU-efteruddannelse</button>`}
+ else if(days<120){o.className='out warn on';o.innerHTML=`<span class="big">${days} dage tilbage</span>Book efteruddannelse senest omkring ${last.getDate()}. ${MONTHS[last.getMonth()]} ${last.getFullYear()}, så du har tid nok.<br><br><button class="btn" type="button" id="eug">Se ledige hold</button>`}
+ else{o.className='out ok on';o.innerHTML=`<span class="big">${Math.floor(days/30)} måneder tilbage</span>Du er godt dækket. Vi anbefaler at tage kurset i god tid før ${d.getDate()}. ${MONTHS[d.getMonth()]} ${d.getFullYear()}.<br><br><button class="btn g" type="button" id="eur">Send mig en påmindelse</button>`}
+ const g=$('#eug');if(g)g.onclick=()=>goCat('eu');const r=$('#eur');if(r)r.onclick=()=>toast('Påmindelse sat (demo)')};
+
+/* payment */
+const PAY=[['Jeg er i job','Din arbejdsgiver betaler deltagergebyret og kan ofte få VEU-godtgørelse for dine kursusdage.'],['Jeg er ledig','Tal med dit jobcenter eller din a-kasse. Mange af vores kurser kan indgå i din jobplan.'],['Jeg er selvstændig','Du kan som selvstændig ofte søge VEU-godtgørelse til AMU-kurser.'],['Jeg er under uddannelse','Kontakt os, så finder vi den bedste løsning for dig.']];
+$('#pay').innerHTML=PAY.map(([t],k)=>`<button class="opt" type="button" data-p="${k}">${t}</button>`).join('');
+$('#pay').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;$$('#pay .opt').forEach(x=>x.classList.toggle('on',x===b));const o=$('#payo');o.innerHTML=PAY[+b.dataset.p][1]+'<br><br><a class="btn" href="#kurser">Find dit kursus</a>';o.classList.add('on')});
+
+/* firm form */
+$('#ff2').addEventListener('submit',e=>{e.preventDefault();const er=$('#fce');er.textContent='';if($('#fcn').value.trim().length<2){er.textContent='Skriv firmanavnet.';return}if($('#fcp').value.replace(/\D/g,'').length<8){er.textContent='Skriv et telefonnummer med 8 cifre.';return}const o=$('#fco');o.innerHTML=`Tak! Vi ringer til ${$('#fcn').value.trim()} inden for 1 hverdag (demo).`;o.classList.add('on')});
+
+/* locations */
+$('#locs').innerHTML=LOCS.map(l=>{const n=COURSES.reduce((a,c)=>a+c.holds.filter(h=>h.loc===l&&h.left>0).length,0);const nx=COURSES.flatMap(c=>c.holds.filter(h=>h.loc===l).map(h=>({c,h}))).sort((a,b)=>a.h.d-b.h.d)[0];
+ return `<div class="loc rv"><div class="mp"></div><div class="b"><h3>${l}</h3><p>Undervisning, køreplads og lastbiler.<br>${n} hold med ledige pladser.${nx?`<br>Næste hold: ${nx.c.n}, ${fmt(nx.h.d)}`:''}</p><button class="btn g" type="button" data-loc="${l}">Se hold i ${l}</button></div></div>`}).join('');
+$('#locs').addEventListener('click',e=>{const b=e.target.closest('[data-loc]');if(!b)return;$('#fl').value=b.dataset.loc;$('#fc').value='';shown=6;render();$('#kurser').scrollIntoView({behavior:'smooth'})});
+
+/* reveal + counters */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.rv').forEach(e=>io.observe(e));
+const cnt=()=>$$('[data-n]').forEach(b=>{const n=+b.dataset.n;let t0=null;const st=ts=>{t0??=ts;const k=cl((ts-t0)/1100);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)};RM?b.textContent=n:requestAnimationFrame(st)});cnt();
+
+/* road + truck + progress */
+const truck=$('#truck'),lane=$('#lane'),whs=$$('.wh');
+function sc(){const y=scrollY,H=document.documentElement.scrollHeight-innerHeight;$('#prog').style.width=cl(y/H)*100+'%';
+ const road=$('.road').offsetWidth,tw=truck.offsetWidth,p=cl(y/(innerHeight*.9));truck.style.transform=`translateX(${-tw*.2+p*(road-tw*.8)}px)`;lane.style.transform=`translateX(${-(y*1.2)%120}px)`;whs.forEach(w=>w.style.transform=`rotate(${y*2}deg)`)}
+addEventListener('scroll',()=>requestAnimationFrame(sc),{passive:true});addEventListener('resize',sc);sc();
+})();
+</script>
+</body>
+</html>
