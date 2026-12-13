@@ -56,9 +56,9 @@ da:'AI-assistent: chat og beskeder 1.195 kr./md., telefon 1.795 kr./md. inkl. 20
 en:'AI assistant: chat and messages DKK 1,195/mo, phone DKK 1,795/mo incl. 200 min, both DKK 2,395/mo (setup DKK 3,495). It knows your prices and hours, books appointments and always says it is an AI.',
 ar:'المساعد الذكي: الدردشة 1.195 كرونة/شهر، الهاتف 1.795 كرونة/شهر مع 200 دقيقة، الاثنان 2.395 كرونة/شهر.'},'alt.html'],
 [/merch|visitkort|t-?shirt|hoodie|trøje|tryk|skilt|krus|kuglepen|print|طباعة|بطاقات/i,{
-da:'Tryk og merch: visitkort, gavekort, NFC-anmeldelseskort, skilte, bannere, roll-ups, menukort, flyers, kuglepenne, krus, samt 1 t-shirt og 1 hoodie med jeres logo (vælg farve, bryst eller ryg, tryk eller broderi). Skriv antal, så får I en pris.',
-en:'Print and merch: business cards, gift cards, NFC review cards, signs, banners, roll-ups, menus, flyers, pens, mugs, plus 1 t-shirt and 1 hoodie with your logo. Tell us the quantity for a price.',
-ar:'الطباعة: بطاقات عمل، بطاقات هدايا، بطاقات NFC، لافتات، قوائم طعام، أقلام، أكواب، وتيشيرت وهودي بشعاركم.'},'merch.html'],
+da:'Tryk og merch er på vej – vi leder efter den rigtige samarbejdspartner til produktionen. Det bliver: visitkort, gavekort, NFC-anmeldelseskort, skilte, bannere, roll-ups, menukort, flyers, kuglepenne, krus, samt 1 t-shirt og 1 hoodie med jeres logo (vælg farve, bryst eller ryg, tryk eller broderi). Skriv dig op, så kontakter vi dig, når vi er klar.',
+en:'Print and merch is coming soon – we are looking for the right production partner. It will include: business cards, gift cards, NFC review cards, signs, banners, roll-ups, menus, flyers, pens, mugs, plus 1 t-shirt and 1 hoodie with your logo. Sign up and we will contact you when we are ready.',
+ar:'الطباعة والمنتجات قريباً – نبحث عن شريك إنتاج مناسب. ستشمل: بطاقات عمل، بطاقات هدايا، بطاقات NFC، لافتات، قوائم طعام، أقلام، أكواب، وتيشيرت وهودي بشعاركم.'},'merch.html'],
 [/binding|opsig|ejer|own|cancel|عقد|إلغاء/i,{
 da:'Månedspakkerne har 12 måneders binding og derefter 1 måneds opsigelse. Hjemmeside, domæne, profiler, billeder og video står i jeres navn fra dag ét – stopper I, tager I det hele med.',
 en:'Monthly packages run 12 months, then 1 month notice. Website, domain, profiles, photos and video are in your name from day one – if you stop, you keep everything.',
