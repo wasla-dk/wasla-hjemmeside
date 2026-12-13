@@ -40,7 +40,9 @@ h1,h2,h3,p{margin:0}
 #toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-90px);background:#fff;color:#0b0d12;font-weight:700;font-size:14px;padding:10px 16px;border-radius:12px;transition:transform .3s;z-index:40;max-width:90vw}
 #toast.on{transform:translate(-50%,0)}
 #labels{position:fixed;inset:0;pointer-events:none;z-index:1}
-.rl{position:absolute;transform:translate(-50%,-50%);font-size:12px;font-weight:800;color:#fff;background:rgba(7,10,15,.6);padding:3px 8px;border-radius:7px;white-space:nowrap;transition:opacity .3s}
+.rl{position:absolute;transform:translate(-50%,-50%);font-size:13px;font-weight:800;color:#fff;background:rgba(7,10,15,.7);padding:6px 11px;border-radius:9px;white-space:nowrap;transition:opacity .3s,background .2s;pointer-events:auto;cursor:pointer;border:1px solid rgba(255,255,255,.18)}
+.rl:hover{background:#ff5a3c}
+#labels.off .rl{pointer-events:none}
 #infobtn{display:none;position:fixed;right:12px;top:14px;z-index:4}
 @media (max-width:860px){#hint{top:70px;font-size:12px}#infobtn{display:block}}
 </style>
@@ -52,7 +54,7 @@ h1,h2,h3,p{margin:0}
   <svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><circle cx="12" cy="17" r="8" fill="none" stroke="#ff5a3c" stroke-width="3.4"/><circle cx="22" cy="17" r="8" fill="none" stroke="#f4f5f7" stroke-width="3.4"/></svg>
   <b>WASLA</b><span>وصلة</span><i>Wasla Bolig</i>
 </div>
-<p id="hint" class="glass">Tryk på en orange prik for at gå ind i boligen</p>
+<p id="hint" class="glass">Tryk på et rum, en orange prik eller et rumnavn</p>
 <button id="infobtn" class="glass btn" type="button">Bolig &amp; plan</button>
 <div id="tip"></div>
 <div id="toast" role="status"></div>
@@ -122,13 +124,19 @@ h1,h2,h3,p{margin:0}
 #where b{font-size:19px;font-weight:800}
 #where p{font-size:13px;color:var(--mute)}
 #nav{display:flex;gap:4px}
-#nav button{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.08);display:grid;place-items:center}
+#nav button{width:50px;height:50px;border-radius:12px;background:rgba(255,255,255,.08);display:grid;place-items:center}
 #nav button:hover{background:rgba(255,255,255,.15)}
 #nav[hidden]{display:none}
+#chips{flex-basis:100%;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;order:-1}
+#chips::-webkit-scrollbar{display:none}
+#chips button{flex:none;min-height:42px;padding:0 15px;border-radius:999px;background:rgba(255,255,255,.08);font-weight:700;font-size:14px;border:1px solid rgba(255,255,255,.1)}
+#chips button:hover{background:rgba(255,255,255,.16)}
+#chips button.on{background:#ff5a3c;border-color:#ff5a3c;color:#fff}
 .acts{display:flex;gap:8px}
 @media (max-width:860px){#bar{right:16px;left:10px;right:10px;bottom:10px;padding:10px 12px}#where p{display:none}}
 </style>
 <div id="bar" class="glass">
+  <div id="chips" role="toolbar" aria-label="Gå til rum"></div>
   <div id="where"><small id="wl">Oversigt</small><b id="wn">Hele boligen</b><p id="wd">Træk for at dreje · scroll for zoom</p></div>
   <div id="nav" hidden>
     <button id="nL" type="button" aria-label="Drej til venstre"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 7 4 12l5 5M4 12h11a5 5 0 0 1 5 5"/></svg></button>
@@ -321,8 +329,8 @@ box(1.2,.45,.4,2,0,7.76,M(OAK));box(1.2,.04,.3,2,1.75,7.86,DK);box(.03,1.2,.6,.0
 /* hotspots */
 const hot=[];
 SCENES.forEach((S,i)=>{const g=new THREE.Group();g.position.set(S.p[0],.015,S.p[1]);
-  const disc=new THREE.Mesh(new THREE.CircleGeometry(.4,40),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.22,depthWrite:false}));
-  const ring=new THREE.Mesh(new THREE.RingGeometry(.3,.4,48),new THREE.MeshBasicMaterial({color:ACC,transparent:true,opacity:.95,depthWrite:false}));
+  const disc=new THREE.Mesh(new THREE.CircleGeometry(.62,40),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.22,depthWrite:false}));
+  const ring=new THREE.Mesh(new THREE.RingGeometry(.46,.62,48),new THREE.MeshBasicMaterial({color:ACC,transparent:true,opacity:.95,depthWrite:false}));
   disc.rotation.x=ring.rotation.x=-Math.PI/2;ring.position.y=.002;disc.userData.i=ring.userData.i=i;g.add(disc,ring);g.userData.ring=ring;scene.add(g);hot.push(g)});
 
 /* optional 360 photo sphere */
@@ -383,6 +391,28 @@ $('rooms').innerHTML=SCENES.map((S,i)=>`<button class="room" data-i="${i}" type=
 $('rooms').addEventListener('click',e=>{const b=e.target.closest('.room');if(b){goTo(+b.dataset.i);$('side').classList.remove('open')}});
 $('labels').innerHTML=ROOMS.map(R=>`<div class="rl" data-r="${R.id}">${R.n}</div>`).join('');
 const lbls=[...document.querySelectorAll('.rl')];
+$('labels').addEventListener('click',e=>{const l=e.target.closest('.rl');if(!l)return;const i=SCENES.findIndex(S=>S.room===l.dataset.r);if(i>=0)goTo(i)});
+$('chips').innerHTML=`<button type="button" data-c="-1">⌂ Hele boligen</button>`+SCENES.map((S,i)=>`<button type="button" data-c="${i}">${S.n}</button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.c;if(i<0)toDoll();else if(i!==cur)goTo(i)});
+/* gør dukkehuset så stort som skærmen tillader */
+function fitDoll(){
+  const w=innerWidth,h=innerHeight,mob=w<860;
+  const tb=Math.max($('top').getBoundingClientRect().bottom,mob?$('hint').getBoundingClientRect().bottom:0)+10;
+  const bb=h-$('bar').getBoundingClientRect().top+10;
+  const rr=mob?0:Math.max(0,w-$('side').getBoundingClientRect().left+10);
+  camera.setViewOffset(w,h,rr/2,(bb-tb)/2,w,h);
+  const uw=w-rr,uh=h-tb-bb,d=(uw<uh?new THREE.Vector3(1,1.5,.28):new THREE.Vector3(.72,.95,1)).normalize(),tg=new THREE.Vector3(6,0,4);
+  const sp=camera.position.clone(),sq=camera.quaternion.clone(),v=new THREE.Vector3();
+  const C=[];for(const x of[0,12])for(const y of[0,H*.42])for(const z of[0,8])C.push([x,y,z]);
+  let lo=3,hi=80;
+  for(let k=0;k<26;k++){const m=(lo+hi)/2;camera.position.copy(tg).addScaledVector(d,m);camera.lookAt(tg);camera.updateMatrixWorld();
+    const ok=C.every(c=>{v.set(c[0],c[1],c[2]).project(camera);const px=(v.x+1)/2*w,py=(1-v.y)/2*h;return px>=14&&px<=w-rr-14&&py>=tb&&py<=h-bb});
+    if(ok)hi=m;else lo=m}
+  camera.position.copy(sp);camera.quaternion.copy(sq);camera.updateMatrixWorld();
+  DOLL.p.copy(tg).addScaledVector(d,hi*1.03);DOLL.t.copy(tg);
+  controls.minDistance=Math.min(6,hi*.5);controls.maxDistance=Math.max(34,hi*1.6);
+  if(mode==='doll'&&!tw){camera.position.copy(DOLL.p);controls.target.copy(DOLL.t);controls.update()}
+}
 
 function ui(){
   need=2;
@@ -390,6 +420,8 @@ function ui(){
   $('mDoll').classList.toggle('on',!walk);$('mWalk').classList.toggle('on',walk);
   document.querySelectorAll('.room').forEach(b=>b.classList.toggle('on',+b.dataset.i===cur));
   plan.querySelectorAll('rect').forEach(r=>r.classList.toggle('on',walk&&r.dataset.r===SCENES[cur].room));
+  document.querySelectorAll('#chips button').forEach(b=>b.classList.toggle('on',+b.dataset.c===cur));
+  $('labels').classList.toggle('off',walk);
   plan.querySelectorAll('circle').forEach(c=>c.setAttribute('fill',+c.dataset.i===cur?'#ff5a3c':'#fff'));
   $('wedge').style.display=walk?'':'none';
   $('nav').hidden=!walk;
@@ -440,7 +472,7 @@ addEventListener('keydown',e=>{if(document.querySelector('.modal.on')||/INPUT|SE
 
 /* ---------- loop ---------- */
 let need=2;
-function resize(){need=2;const w=innerWidth,h=innerHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()}
+function resize(){need=2;const w=innerWidth,h=innerHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();fitDoll()}
 addEventListener('resize',resize);resize();
 const ease=k=>k<.5?4*k*k*k:1-((-2*k+2)**3)/2;
 const tmp=new THREE.Vector3();

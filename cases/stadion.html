@@ -87,7 +87,7 @@ h1,h2,p{margin:0}
   <div>
     <p class="lab"><span>Alle pladser</span><span id="freeTot"></span></p>
     <svg id="map" viewBox="-108 -88 216 176" role="img" aria-label="Oversigtskort over sektioner"></svg>
-    <p id="mapcap">Tryk på en sektion for den bedste ledige plads</p>
+    <p id="mapcap">Tryk på en sektion. Du kan derefter vælge præcis dit sæde.</p>
   </div>
   <button class="bestbtn" id="best" type="button">Find bedste ledige pladser</button>
   <div>
@@ -141,8 +141,43 @@ h1,h2,p{margin:0}
  .acts{flex:1}.acts button{flex:1;padding:0 10px}
 }
 </style>
+<style>
+#pick{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;z-index:31;padding:12px}
+#pick[hidden]{display:none}
+#pick .box{width:min(760px,100%);max-height:calc(100% - 24px);display:flex;flex-direction:column;gap:12px;padding:18px;background:rgba(14,18,25,.97)}
+#pick h2{font-size:20px;font-weight:800}
+#pick .ph{display:flex;justify-content:space-between;align-items:start;gap:10px}
+#pick .ph p{font-size:13px;color:var(--mute)}
+#pick .x{width:44px;height:44px;border-radius:12px;font-size:20px;flex:none}
+#pgw{overflow:auto;flex:1;min-height:120px;-webkit-overflow-scrolling:touch}
+#pgi{width:max-content;margin:0 auto;padding:4px}
+.pfield{margin:0 30px 10px;padding:8px;border-radius:10px;background:#1f5b34;text-align:center;font-size:11px;font-weight:800;letter-spacing:.3em;color:#ffffffcc}
+.prow{display:flex;align-items:center;gap:4px;margin-bottom:4px}
+.prow .rn{width:28px;flex:none;font-size:11px;color:var(--mute);text-align:center}
+.pb{width:30px;height:30px;border-radius:8px;font-size:11px;font-weight:800;color:#0b0d12;flex:none;transition:transform .12s}
+.pb:hover:not(:disabled){transform:scale(1.15)}
+.pb.s{background:#ffd43b!important;box-shadow:0 0 0 2px #fff}
+.pb:disabled{background:#2a2f38!important;color:#ffffff38;cursor:not-allowed}
+#pick .pf{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+#pick .pf span{font-size:14px}
+#pick .pf div{display:flex;gap:8px}
+#pick .pf button{min-height:46px;padding:0 16px;border-radius:12px;font-weight:800}
+#pView{border:1px solid rgba(255,255,255,.25)}
+#pDone{background:#fff;color:#0b0d12}
+@media (max-width:860px){.pb{width:28px;height:30px}.prow{gap:3px}#pick .pf div{width:100%}#pick .pf button{flex:1}}
+#pickbtn{border:1px solid rgba(255,255,255,.25)}
+#pickbtn:disabled{opacity:.35;cursor:default}
+@media (max-width:860px){.acts button{padding:0 6px;font-size:14px}}
+</style>
+<div id="pick" hidden role="dialog" aria-modal="true" aria-labelledby="pT">
+  <div class="box glass">
+    <div class="ph"><div><h2 id="pT">Vælg sæde</h2><p id="pS"></p></div><button class="x" id="pX" type="button" aria-label="Luk">✕</button></div>
+    <div id="pgw"><div id="pgi"></div></div>
+    <div class="pf"><span id="pI">Tryk på en ledig plads</span><div><button id="pView" type="button">Se udsigt herfra</button><button id="pDone" type="button">Færdig</button></div></div>
+  </div>
+</div>
 <div id="bar" class="glass">
-  <div id="empty">Vælg en plads på stadion eller på kortet · <b id="freeBar"></b></div>
+  <div id="empty">Vælg en sektion på kortet eller en plads i 3D · <b id="freeBar"></b></div>
   <div id="info" hidden>
     <div class="nums">
       <div><small>Sektion</small><b id="bS"></b></div>
@@ -153,6 +188,7 @@ h1,h2,p{margin:0}
   </div>
   <div class="qty"><small>Billetter</small><div><button id="qm" type="button" aria-label="Færre billetter">−</button><b id="qn">2</b><button id="qp" type="button" aria-label="Flere billetter">+</button></div></div>
   <div class="acts">
+    <button id="pickbtn" type="button" disabled>Vælg sæde</button>
     <button id="vbtn" type="button" disabled>Se udsigt</button>
     <button id="buy" type="button" disabled>Køb billet</button>
   </div>
@@ -548,7 +584,7 @@ const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-per
     $('empty').hidden=true;$('info').hidden=false;
     $('bS').textContent=s.sec;$('bR').textContent=s.row;$('bN').textContent=G.length>1?s.num+'–'+e.num:s.num;
     $('bC').textContent=`${G.length} × ${kr(cc.p)} · ${info(s)}`;$('bP').textContent=kr(cc.p*G.length);
-    $('vbtn').disabled=$('buy').disabled=false;
+    $('vbtn').disabled=$('buy').disabled=$('pickbtn').disabled=false;
     const dot=$('dot');dot.style.display='';dot.setAttribute('cx',s.x.toFixed(1));dot.setAttribute('cy',s.z.toFixed(1));
     paintMap();
     if(go)toSeat();
@@ -585,7 +621,7 @@ const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-per
     $('vbtn').textContent='Se udsigt';
   }
   $('vbtn').onclick=()=>view==='seat'?toOver():view==='over'&&toSeat();
-  addEventListener('keydown',e=>{if(e.key==='Escape')toOver()});
+  addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('pick').hidden){$('pick').hidden=true;return}toOver()}});
   $('buy').onclick=()=>{
     if(!grp.length)return;
     const s=seats[sel],c=CATS[s.cat],fee=15*grp.length;
@@ -619,13 +655,33 @@ const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-per
     if(b<0){toast(`Sektion ${id} har ikke ${qty} ledige pladser sammen`);return}
     $('side').classList.remove('open');$('mapbtn').textContent='Oversigt';
     if(view==='seat')view='over';
-    select(b,true);
+    select(b,false);openPick(id);
   };
   $('map').addEventListener('click',e=>{const p=e.target.closest('path');if(p)goSec(p.dataset.s)});
   $('map').addEventListener('keydown',e=>{const p=e.target.closest('path');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();goSec(p.dataset.s)}});
   $('map').addEventListener('pointerover',e=>{const p=e.target.closest('path');if(!p)return;const sc=secs[p.dataset.s];$('mapcap').textContent=`Sektion ${sc.id} · ${CATS[sc.cat].n} · ${kr(CATS[sc.cat].p)} · ${secFree(sc)} ledige`});
   $('cats').onclick=e=>{const b=e.target.closest('.cat');if(!b)return;filt=filt==b.dataset.c?0:+b.dataset.c;paintAll()};
   $('mFree').onclick=()=>{mode='free';$('mFree').classList.add('on');$('mReal').classList.remove('on');paintAll()};
+  /* sædevælger for en sektion */
+  let pSec=0;
+  function drawPick(){
+    const sc=secs[pSec],c=CATS[sc.cat],G=new Set(grp);
+    $('pT').textContent=`Sektion ${sc.id}`;$('pS').textContent=`${c.n} · ${kr(c.p)} pr. billet · ${secFree(sc)} ledige · ${qty} ${qty>1?'billetter':'billet'}`;
+    let h='<div class="pfield">BANE</div>';
+    for(let r=1;r<=sc.ring.rows;r++){const L=rowsOf[sc.id+'-'+r];if(!L)continue;
+      h+=`<div class="prow"><span class="rn">${r}</span>`+L.map(j=>{const t=seats[j];return `<button class="pb${G.has(j)?' s':''}" style="background:${hex(c.c)}" data-j="${j}" ${t.sold?'disabled':''} aria-label="Række ${r}, sæde ${t.num}${t.sold?', solgt':''}">${t.num}</button>`}).join('')+`<span class="rn">${r}</span></div>`}
+    $('pgi').innerHTML=h;
+    const s=sel>=0?seats[sel]:null;
+    $('pI').innerHTML=s&&s.sec==pSec?`Række <b>${s.row}</b> · sæde <b>${grp.map(j=>seats[j].num).join(', ')}</b> · ${kr(c.p*grp.length)}`:'Tryk på en ledig plads';
+    $('pView').disabled=!(s&&s.sec==pSec);
+  }
+  function openPick(id){if(view==='fly'||view==='intro')return;pSec=id;$('side').classList.remove('open');$('mapbtn').textContent='Oversigt';drawPick();$('pick').hidden=false;
+    const on=$('pgi').querySelector('.pb.s');if(on)on.scrollIntoView({block:'center',inline:'center'});}
+  $('pgi').addEventListener('click',e=>{const b=e.target.closest('.pb');if(!b||b.disabled)return;if(select(+b.dataset.j,false))drawPick()});
+  $('pX').onclick=$('pDone').onclick=()=>{$('pick').hidden=true};
+  $('pick').onclick=e=>{if(e.target.id==='pick')$('pick').hidden=true};
+  $('pView').onclick=()=>{$('pick').hidden=true;if(view==='seat'||view==='over')toSeat()};
+  $('pickbtn').onclick=()=>{if(sel>=0)openPick(seats[sel].sec)};
   $('mReal').onclick=()=>{mode='real';$('mReal').classList.add('on');$('mFree').classList.remove('on');paintAll()};
 
   const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<700?58:42;camera.updateProjectionMatrix();

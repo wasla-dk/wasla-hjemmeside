@@ -42,8 +42,8 @@ button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 
 <style>
 .hero{position:relative;background:#050302}
-#stage{position:relative;height:calc(100svh - 250px);min-height:420px;max-height:760px}
-@media(max-width:600px){#stage{height:calc(100svh - 370px);min-height:380px}}
+#stage{position:relative;height:calc(100svh - 210px);min-height:480px;max-height:820px}
+@media(max-width:600px){#stage{height:calc(100svh - 300px);min-height:440px}}
 #stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 #stage canvas:active{cursor:grabbing}
 #stage::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,transparent 55%,rgba(0,0,0,.55));z-index:1}
@@ -100,7 +100,7 @@ button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
       <div class="film"><p id="fsal">Sal 1 · Storsal · Stort lærred</p><h1 id="ftitle">Kaiju Nat</h1><span id="fmeta">Storsal · Recliners i alle rækker</span>
         <div class="legend"><span><i style="background:#8e1d2a"></i>Ledig</span><span><i style="background:#c98a34"></i>Premium</span><span><i style="background:#3a3a40"></i>Optaget</span><span><i style="background:#3d7bff"></i>Kørestol</span><span><i style="background:#2fe0a0"></i>Valgt</span></div></div>
     </div>
-    <div class="tip" id="tip">Træk for at dreje · tryk på et sæde for at se din udsigt</div>
+    <div class="tip" id="tip">Træk for at dreje · tryk på et sæde · eller brug sædekortet nedenfor</div>
     <div class="seat" id="seatcard"><div id="seatinfo"></div><div class="score"><span>Udsigt</span><i><b id="scbar"></b></i><strong id="scnum"></strong></div><button id="upsell" class="up"></button></div>
     <div class="toast" id="toast"></div>
     <div class="tools"><button id="zin" aria-label="Zoom ind">+</button><button id="zout" aria-label="Zoom ud">−</button><button id="reset" aria-label="Nulstil visning">⟲</button></div>
@@ -108,6 +108,33 @@ button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
     <div class="mark"><i>WASLA</i> konceptudkast</div>
   </div>
 </section>
+
+<style>
+.smap{background:#0d0807;border-top:1px solid var(--line);padding:22px 0 26px}
+.smh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;margin-bottom:12px}
+.smh h2{font-size:22px}.smh p{margin:0;color:var(--mut);font-size:14px}
+.smw{overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.smi{width:max-content;margin:0 auto}
+.scr{height:10px;margin:0 40px 6px;border-radius:50%/100% 100% 0 0;background:linear-gradient(#ffd79a,#c98a3400);box-shadow:0 -6px 24px #ffd79a55}
+.scrl{text-align:center;font-size:11px;letter-spacing:.3em;color:var(--mut);margin-bottom:14px}
+.srow{display:flex;align-items:center;gap:4px;margin-bottom:5px}
+.srow .rn{width:30px;font-size:12px;color:var(--mut);text-align:center;flex:none}
+.srow .ai{width:22px;flex:none}
+.sb{width:30px;height:30px;border-radius:8px 8px 5px 5px;border:0;background:#8e1d2a;color:#ffffffcc;font-size:11px;font-weight:700;padding:0;flex:none;transition:transform .12s,background .2s}
+.sb:hover:not(:disabled){transform:scale(1.15)}
+.sb.p{background:#c98a34;color:#1a0d00}.sb.w{background:#3d7bff}
+.sb.s{background:#2fe0a0;color:#062a1c;box-shadow:0 0 0 2px #fff}
+.sb:disabled{background:#2c2a2e;color:#ffffff40;cursor:not-allowed}
+.sinfo{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px;min-height:44px;font-size:14px;color:#eee}
+.sinfo button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--amber);background:#c98a3422;color:#ffd79a;font-weight:700}
+@media(max-width:600px){.sb{width:28px;height:30px}.srow{gap:3px}.srow .ai{width:14px}.srow .rn{width:26px}}
+</style>
+<section class="smap" id="saedekort"><div class="wrap">
+  <div class="smh"><h2>Sædekort</h2><p>Tryk på en plads her eller i 3D. Lærredet er øverst.</p></div>
+  <div class="smw" id="smw"><div class="smi"><div class="scr"></div><div class="scrl">LÆRRED</div><div id="smap"></div></div></div>
+  <div class="legend" style="justify-content:center"><span><i style="background:#8e1d2a"></i>Ledig 125 kr.</span><span><i style="background:#c98a34"></i>Premium 145 kr.</span><span><i style="background:#3a3a40"></i>Optaget</span><span><i style="background:#3d7bff"></i>Kørestol</span><span><i style="background:#2fe0a0"></i>Valgt</span></div>
+  <div class="sinfo" id="sinfo"></div>
+</div></section>
 
 <style>
 .cart{background:var(--red);position:sticky;bottom:0;z-index:15;box-shadow:0 -8px 30px rgba(0,0,0,.4)}
@@ -389,8 +416,17 @@ function paint(){
   iBack.setColorAt(s.i,tmpC);iSeat.setColorAt(s.i,tmpC);});
  iBack.instanceColor.needsUpdate=iSeat.instanceColor.needsUpdate=true;
  const sel=seats.filter(s=>s.sel);marks.forEach((m,k)=>{const s=sel[k];m.position.set(s?s.x:0,s?s.y+1.9:-50,s?s.z+.3:0);});
+ if(typeof paintMap2=='function')paintMap2();
 }
 [iBase,iSeat,iBack,iCup,iArm].forEach(i=>i.instanceMatrix.needsUpdate=true);
+// 2D sædekort
+(function(){let h='';for(let r=0;r<ROWS;r++){h+=`<div class="srow"><span class="rn">${r+1}</span>`;for(let c=0;c<PER;c++){if(c==PER/2)h+='<span class="ai"></span>';const s=seats[r*PER+c];h+=`<button class="sb" data-i="${s.i}" aria-label="${s.id}">${c+1}</button>`;}h+=`<span class="rn">${r+1}</span></div>`;}$('#smap').innerHTML=h;})();
+var sbs=[...document.querySelectorAll('#smap .sb')];
+function paintMap2(){if(!sbs)return;seats.forEach(s=>{const b=sbs[s.i];b.className='sb'+(s.sel?' s':s.wc?' w':s.prem?' p':'');b.disabled=s.taken;b.setAttribute('aria-pressed',s.sel);});
+ const sel=seats.filter(s=>s.sel),si=$('#sinfo');
+ si.innerHTML=sel.length?`<span>Valgt: <b>${sel.map(s=>s.short).join(', ')}</b> · udsigt ${Math.round(sel.reduce((a,s)=>a+s.score,0)/sel.length)}/100</span><button type="button" id="seeview">Se udsigten fra pladsen ↑</button>`:'<span style="color:var(--mut)">Ingen pladser valgt endnu.</span>';
+ const sv=$('#seeview');if(sv)sv.onclick=()=>{goSeat(sel[0]);stage.scrollIntoView({behavior:'smooth',block:'center'});};}
+$('#smap').addEventListener('click',e=>{const b=e.target.closest('.sb');if(!b||b.disabled)return;tapSeat(seats[+b.dataset.i],true);});
 const hits=[iBack,iSeat];
 function rand(seed){return()=>((seed=Math.imul(seed^seed>>>15,seed|1)+0x6d2b79f5)>>>0)/4294967296;}
 function layout(){const R=rand(film*31+time*7+day*101+3);seats.forEach(s=>{s.taken=R()<.32;s.sel=false;});paint();cart();}
@@ -454,7 +490,9 @@ function up(e){
  const was=pts.size;pts.delete(e.pointerId);if(!pts.size){dragging=false;mid=null;}
  if(was>1||moved>8)return;
  vy=vp=0;
- const s=pick(e);if(!s)return;
+ const s=pick(e);if(!s)return;tapSeat(s);
+}
+function tapSeat(s,fromMap){
  if(s.taken){toast('Pladsen er optaget');return;}
  if(!s.sel&&seats.filter(x=>x.sel).length>=8){toast('Højst 8 billetter pr. køb');return;}
  s.sel=!s.sel;paint();cart();if(s.sel&&s.wc)toast('Kørestolsplads – ledsager sidder ved siden af');
