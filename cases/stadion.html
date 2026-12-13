@@ -167,7 +167,18 @@ h1,h2,p{margin:0}
 @media (max-width:860px){.pb{width:28px;height:30px}.prow{gap:3px}#pick .pf div{width:100%}#pick .pf button{flex:1}}
 #pickbtn{border:1px solid rgba(255,255,255,.25)}
 #pickbtn:disabled{opacity:.35;cursor:default}
-@media (max-width:860px){.acts button{padding:0 6px;font-size:14px}}
+@media (max-width:860px){
+ .acts button{padding:0 5px;font-size:13px;white-space:nowrap}
+ .acts{gap:6px}
+ .qty button{width:32px}
+ .qty b{min-width:16px}
+ .acts button:disabled{display:none}
+ #live{top:66px!important;font-size:12px!important;padding:6px 10px!important}
+ body:has(#side.open) #live{display:none!important}
+ #zoom{top:110px!important}
+}
+#choose{background:#fff;color:#0b0d12}
+.has-sel #choose{display:none}
 </style>
 <div id="pick" hidden role="dialog" aria-modal="true" aria-labelledby="pT">
   <div class="box glass">
@@ -188,7 +199,8 @@ h1,h2,p{margin:0}
   </div>
   <div class="qty"><small>Billetter</small><div><button id="qm" type="button" aria-label="Færre billetter">−</button><b id="qn">2</b><button id="qp" type="button" aria-label="Flere billetter">+</button></div></div>
   <div class="acts">
-    <button id="pickbtn" type="button" disabled>Vælg sæde</button>
+    <button id="choose" type="button">Vælg plads</button>
+    <button id="pickbtn" type="button" disabled>Skift plads</button>
     <button id="vbtn" type="button" disabled>Se udsigt</button>
     <button id="buy" type="button" disabled>Køb billet</button>
   </div>
@@ -563,6 +575,7 @@ const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-per
     endT(e);
     if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6||view!=='over')return;
     const i=pick(e);if(i<0)return;
+    if(e.pointerType==='touch'||innerWidth<860){if(!seats[i].sold)select(i,false);openPick(seats[i].sec);return}
     if(seats[i].sold){toast('Pladsen er solgt – vælg en anden');return}
     select(i,true);
   });
@@ -584,7 +597,7 @@ const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-per
     $('empty').hidden=true;$('info').hidden=false;
     $('bS').textContent=s.sec;$('bR').textContent=s.row;$('bN').textContent=G.length>1?s.num+'–'+e.num:s.num;
     $('bC').textContent=`${G.length} × ${kr(cc.p)} · ${info(s)}`;$('bP').textContent=kr(cc.p*G.length);
-    $('vbtn').disabled=$('buy').disabled=$('pickbtn').disabled=false;
+    $('vbtn').disabled=$('buy').disabled=$('pickbtn').disabled=false;document.body.classList.add('has-sel');
     const dot=$('dot');dot.style.display='';dot.setAttribute('cx',s.x.toFixed(1));dot.setAttribute('cy',s.z.toFixed(1));
     paintMap();
     if(go)toSeat();
@@ -683,6 +696,7 @@ const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-per
   $('pick').onclick=e=>{if(e.target.id==='pick')$('pick').hidden=true};
   $('pView').onclick=()=>{$('pick').hidden=true;if(view==='seat'||view==='over')toSeat()};
   $('pickbtn').onclick=()=>{if(sel>=0)openPick(seats[sel].sec)};
+  $('choose').onclick=()=>{if(innerWidth<860){$("side").classList.add("open");$('mapbtn').textContent='Luk'}else toast('Tryk på en sektion på kortet til højre')};
   $('mReal').onclick=()=>{mode='real';$('mReal').classList.add('on');$('mFree').classList.remove('on');paintAll()};
 
   const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<700?58:42;camera.updateProjectionMatrix();

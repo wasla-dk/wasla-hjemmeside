@@ -152,6 +152,30 @@ button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 .pay{min-height:48px;padding:0 22px;border-radius:12px;border:0;background:#fff;color:#7a1219;font-weight:800;font-size:16px}
 .pay:disabled{opacity:.5;cursor:default}
 </style>
+<style>
+@media(max-width:600px){
+ .top{position:relative}
+ #stage{height:calc(100svh - 128px)!important;min-height:400px!important;max-height:none!important}
+ .hud{padding:10px 12px;transition:opacity .35s}
+ .film h1{font-size:22px}
+ .film p{font-size:12px!important;margin:0 0 2px}
+ .hud .legend{display:none}
+ .pov .hud{opacity:0;pointer-events:none}
+ .tools{top:10px;right:10px;transform:none;gap:6px}
+ .tools button{width:38px;height:38px;font-size:18px;border-radius:10px}
+ .pov .tools{display:none}
+ .seat{left:10px!important;right:10px;bottom:62px;transform:none!important;min-width:0!important;padding:8px 12px;font-size:13px;text-align:left}
+ .score{margin-top:4px}
+ .up{min-height:36px;margin-top:6px;font-size:13px}
+ .back{left:10px;bottom:10px;min-height:42px}
+ .mark{display:none}
+ .tip{bottom:14px}
+ .cart .wrap{padding-block:8px;gap:6px}
+ .cart h2{font-size:17px}
+ .cart p{font-size:12px!important}
+ .qty button{min-height:42px}.best,.pay{min-height:42px}
+}
+</style>
 <section class="cart"><div class="wrap">
   <div><h2 id="ctitle">Vælg dine sæder</h2><span class="hold" id="hold"></span><button class="clr" id="clr" hidden>Ryd</button><p id="cseats">Ingen sæder valgt endnu</p></div>
   <div class="btns"><div class="qty"><button id="qm" aria-label="Færre billetter">−</button><span id="qn" aria-live="polite">2</span><button id="qp" aria-label="Flere billetter">+</button></div><button class="best" id="best">Find 2 pladser</button><button class="pay" id="pay" disabled>Til betaling</button></div>
@@ -426,7 +450,7 @@ var sbs=[...document.querySelectorAll('#smap .sb')];
 function paintMap2(){if(!sbs)return;seats.forEach(s=>{const b=sbs[s.i];b.className='sb'+(s.sel?' s':s.wc?' w':s.prem?' p':'');b.disabled=s.taken;b.setAttribute('aria-pressed',s.sel);});
  const sel=seats.filter(s=>s.sel),si=$('#sinfo');
  si.innerHTML=sel.length?`<span>Valgt: <b>${sel.map(s=>s.short).join(', ')}</b> · udsigt ${Math.round(sel.reduce((a,s)=>a+s.score,0)/sel.length)}/100</span><button type="button" id="seeview">Se udsigten fra pladsen ↑</button>`:'<span style="color:var(--mut)">Ingen pladser valgt endnu.</span>';
- const sv=$('#seeview');if(sv)sv.onclick=()=>{goSeat(sel[0]);stage.scrollIntoView({behavior:'smooth',block:'center'});};}
+ const sv=$('#seeview');if(sv)sv.onclick=()=>{goSeat(sel[0]);if(innerWidth>600)stage.scrollIntoView({behavior:'smooth',block:'center'});};}
 $('#smap').addEventListener('click',e=>{const b=e.target.closest('.sb');if(!b||b.disabled)return;tapSeat(seats[+b.dataset.i],true);});
 const hits=[iBack,iSeat];
 function rand(seed){return()=>((seed=Math.imul(seed^seed>>>15,seed|1)+0x6d2b79f5)>>>0)/4294967296;}
@@ -452,8 +476,11 @@ function seatCard(s){
  const u=$('#upsell');u.classList.toggle('on',!!alt);
  if(alt){u.textContent=`Se fra premium ${alt.short} · udsigt ${alt.score}/100 (+20 kr.)`;u.onclick=()=>{s.sel=false;alt.sel=true;paint();cart();goSeat(alt);toast('Opgraderet til premium');};}
 }
-function goSeat(s){
- seatCard(s);st.pf=1;
+function sizeStage(){if(innerWidth>600){stage.style.height='';return}stage.style.setProperty('height',Math.max(380,innerHeight-document.querySelector('.cart').offsetHeight)+'px','important');}
+sizeStage();addEventListener('resize',sizeStage);
+function fitStage(){if(innerWidth>600)return;const go=b=>{const r=stage.getBoundingClientRect();if(Math.abs(r.top)>2)scrollTo({top:scrollY+r.top,behavior:b})};go('smooth');setTimeout(()=>go('auto'),700);}
+function goSeat(s,noScroll){
+ seatCard(s);st.pf=1;if(!noScroll)fitStage();
  st.eye.set(s.x,s.y+1.42,s.z+.12);
  const d=new THREE.Vector3(0,6.6,-10.3).sub(st.eye);
  st.ly=Math.atan2(d.x,d.z);st.lp=Math.atan2(d.y,Math.hypot(d.x,d.z));
@@ -497,7 +524,7 @@ function tapSeat(s,fromMap){
  if(s.taken){toast('Pladsen er optaget');return;}
  if(!s.sel&&seats.filter(x=>x.sel).length>=8){toast('Højst 8 billetter pr. køb');return;}
  s.sel=!s.sel;paint();cart();if(s.sel&&s.wc)toast('Kørestolsplads – ledsager sidder ved siden af');
- if(s.sel)goSeat(s);else{toast(`${s.short} fjernet`);if(st.mode=='pov')goOver();}
+ if(s.sel)goSeat(s,fromMap);else{toast(`${s.short} fjernet`);if(st.mode=='pov')goOver();}
 }
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);if(!pts.size)dragging=false;});
 cv.addEventListener('pointerleave',()=>{if(hover>=0){hover=-1;paint();}});
