@@ -53,6 +53,22 @@ h3.big em{font-style:italic;color:var(--acc2)}
 .load{display:flex;gap:8px;flex-wrap:wrap}
 .chip{border:1px solid var(--ln);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;font:11px "JetBrains Mono";letter-spacing:.15em;cursor:pointer}
 .chip:hover{border-color:#ffffff40}.chip.on{background:var(--ink);color:#000;border-color:var(--ink)}
+.srch{position:relative;padding:14px 18px;border-bottom:1px solid var(--ln);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.srch input{flex:1;min-width:200px;background:#0a0a0b;border:1px solid var(--ln);color:var(--ink);border-radius:999px;padding:12px 18px;font:15px "Inter Tight"}
+.srch input:focus{outline:none;border-color:var(--acc)}
+.up{border:1px dashed #ffffff40;color:var(--ink);border-radius:999px;padding:11px 18px;font:500 11px "JetBrains Mono";letter-spacing:.15em;cursor:pointer;white-space:nowrap}
+.up:hover{border-color:var(--acc);color:var(--acc2)}
+.res{position:absolute;left:18px;right:18px;top:calc(100% - 6px);z-index:20;background:#0e0e10;border:1px solid var(--ln);border-radius:12px;max-height:360px;overflow:auto;display:none;box-shadow:0 30px 60px #000c}
+.res.on{display:block}
+.ri{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;padding:10px 12px;cursor:pointer;border-bottom:1px solid #ffffff0a}
+.ri:hover,.ri:focus{background:#ff5f1f12;outline:none}
+.ri img{width:48px;height:48px;border-radius:4px;object-fit:cover;background:#1a1a1d}
+.ri b{display:block;font-weight:500;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ri span{font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.ri small{font:10px "JetBrains Mono";color:var(--mut);letter-spacing:.1em}
+.res .msg{padding:16px;color:var(--mut);font:12px "JetBrains Mono"}
+.attr{font:10px "JetBrains Mono";letter-spacing:.12em;color:var(--mut);padding:0 18px 12px}
+.attr a{color:var(--acc2)}
 .wave{position:relative;height:110px;border-bottom:1px solid var(--ln);cursor:pointer}
 #wv{width:100%;height:100%;display:block}
 .drop{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font:12px "JetBrains Mono";letter-spacing:.2em;pointer-events:none;opacity:0;transition:opacity .2s;background:#ff5f1f14;border:1px dashed var(--acc)}
@@ -179,9 +195,11 @@ footer{padding:60px 4vw 120px;border-top:1px solid var(--ln);display:flex;justif
 <section id="lab">
  <div class="lbl rv">01 · LYTTERUMMET</div>
  <h3 class="big serif rv">Hør din egen sang. <em>Mastered. Nu.</em></h3>
- <p class="lead rv">Træk din sang ind. Den bliver i din browser og sendes ingen steder hen. Drej på knapperne, sammenlign før og efter i samme lydstyrke, og hør, hvad Spotify gør ved din master.</p>
+ <p class="lead rv">Søg efter en rigtig sang, eller upload din egen. Din fil bliver i din browser og sendes ingen steder hen. Drej på knapperne, sammenlign før og efter i samme lydstyrke, og hør, hvad Spotify gør ved din master.</p>
  <div class="lab rv">
-  <div class="top"><span><span class="led" id="led"></span><span id="src">DEMO · "NATLYS" · 118 BPM</span></span><div class="load"><button class="chip on" type="button" id="useDemo">DEMO</button><label class="chip" for="fi">INDLÆS DIN SANG ↑</label><input type="file" id="fi" accept="audio/*" hidden></div></div>
+  <div class="top"><span><span class="led" id="led"></span><span id="src">DEMO · "NATLYS" · 118 BPM</span></span><div class="load"><button class="chip on" type="button" id="useDemo">DEMO</button><input type="file" id="fi" accept="audio/*" hidden></div></div>
+  <div class="srch"><input id="q" type="search" placeholder="Søg efter en rigtig sang – kunstner eller titel" autocomplete="off" aria-label="Søg efter sang"><label class="up" for="fi">⇪ UPLOAD DIN EGEN SANG</label><div class="res" id="res" role="listbox"></div></div>
+  <div class="attr" id="attr" hidden></div>
   <div class="wave" id="wave"><canvas id="wv"></canvas><div class="drop">SLIP FILEN HER</div></div>
   <div class="grid">
    <div><div class="h"><span>SPEKTRUM</span><span id="mode">FØR</span></div><canvas id="spec"></canvas></div>
@@ -325,9 +343,29 @@ $('plat').innerHTML=PLAT.map((p,i)=>`<button type="button" class="chip ${i===0?'
 $('plat').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;plat=+b.dataset.p;integ=[];if(PLAT[plat][1]!==null&&match){match=false;$('lm').checked=false;setAB()}[...$('plat').children].forEach((c,i)=>c.classList.toggle('on',i===plat))};
 const fmtT=s=>{s=Math.max(0,s||0);return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')};
 async function loadFile(f){if(!f)return;ensureDemo();$('src').textContent='INDLÆSER …';try{const ab=await f.arrayBuffer();buf=await new Promise((ok,no)=>{const p=ctx.decodeAudioData(ab,ok,no);if(p&&p.then)p.then(ok,no)});peaks=null;integ=[];
- $('src').textContent=f.name.replace(/\.[^.]+$/,'').toUpperCase().slice(0,40)+' · '+fmtT(buf.duration)+' · KUN I DIN BROWSER';$('useDemo').classList.remove('on');play(0)}catch(e){$('src').textContent='FILEN KUNNE IKKE LÆSES · PRØV WAV ELLER MP3'}}
+ $('src').textContent=f.name.replace(/\.[^.]+$/,'').toUpperCase().slice(0,40)+' · '+fmtT(buf.duration)+' · KUN I DIN BROWSER';$('useDemo').classList.remove('on');$('attr').hidden=true;play(0)}catch(e){$('src').textContent='FILEN KUNNE IKKE LÆSES · PRØV WAV ELLER MP3'}}
 $('fi').onchange=e=>loadFile(e.target.files[0]);
-$('useDemo').onclick=()=>{buf=null;peaks=null;integ=[];$('useDemo').classList.add('on');$('src').textContent='DEMO · "NATLYS" · 118 BPM';ensureDemo();play(0)};
+
+/* søg rigtige sange (Apple Music previews) */
+let qt=null,jn=0;
+function itunes(term){return new Promise((ok,no)=>{const cb='__it'+(++jn),sc=document.createElement('script');const t=setTimeout(()=>{cl();no(new Error('timeout'))},8000);
+ function cl(){clearTimeout(t);delete window[cb];sc.remove()}window[cb]=d=>{cl();ok(d)};sc.onerror=()=>{cl();no(new Error('net'))};
+ sc.src='https://itunes.apple.com/search?media=music&entity=song&limit=12&country=dk&term='+encodeURIComponent(term)+'&callback='+cb;document.head.appendChild(sc)})}
+const res=$('res');
+$('q').addEventListener('input',e=>{clearTimeout(qt);const v=e.target.value.trim();if(v.length<2){res.classList.remove('on');return}
+ qt=setTimeout(async()=>{res.innerHTML='<div class="msg">SØGER …</div>';res.classList.add('on');
+  try{const d=await itunes(v);const R=(d.results||[]).filter(r=>r.previewUrl);
+   res.innerHTML=R.length?R.map((r,i)=>`<div class="ri" role="option" tabindex="0" data-i="${i}"><img alt="" loading="lazy" src="${(r.artworkUrl100||'').replace(/[<>"]/g,'')}"><div style="min-width:0"><b>${(r.trackName||'').replace(/[<>&]/g,'')}</b><span>${(r.artistName||'').replace(/[<>&]/g,'')}</span></div><small>0:30</small></div>`).join(''):'<div class="msg">INGEN SANGE FUNDET</div>';
+   res._r=R}catch(err){res.innerHTML='<div class="msg">SØGNINGEN VIRKER IKKE LIGE NU · UPLOAD DIN SANG I STEDET</div>'}},350)});
+async function pick(r){res.classList.remove('on');$('q').value=r.trackName+' – '+r.artistName;ensureDemo();$('src').textContent='HENTER PREVIEW …';
+ try{const a=await fetch(r.previewUrl);if(!a.ok)throw 0;const ab=await a.arrayBuffer();buf=await new Promise((ok,no)=>{const p=ctx.decodeAudioData(ab,ok,no);if(p&&p.then)p.then(ok,no)});peaks=null;integ=[];
+  $('src').textContent=(r.trackName+' · '+r.artistName).toUpperCase().slice(0,60)+' · PREVIEW 0:30';$('useDemo').classList.remove('on');
+  const at=$('attr');at.hidden=false;at.innerHTML='PREVIEW FRA APPLE MUSIC · <a href="'+String(r.trackViewUrl||'https://music.apple.com').replace(/"/g,'')+'" target="_blank" rel="noopener">HØR HELE SANGEN ↗</a>';play(0)}
+ catch(e){$('src').textContent='DENNE SANG KAN IKKE INDLÆSES · PRØV EN ANDEN ELLER UPLOAD DIN EGEN'}}
+res.addEventListener('click',e=>{const it=e.target.closest('[data-i]');if(it)pick(res._r[+it.dataset.i])});
+res.addEventListener('keydown',e=>{if(e.key==='Enter'){const it=e.target.closest('[data-i]');if(it)pick(res._r[+it.dataset.i])}});
+document.addEventListener('click',e=>{if(!e.target.closest('.srch'))res.classList.remove('on')});
+$('useDemo').onclick=()=>{buf=null;$('attr').hidden=true;$('q').value='';peaks=null;integ=[];$('useDemo').classList.add('on');$('src').textContent='DEMO · "NATLYS" · 118 BPM';ensureDemo();play(0)};
 const wave=$('wave');['dragenter','dragover'].forEach(v=>wave.addEventListener(v,e=>{e.preventDefault();wave.classList.add('ov')}));
 ['dragleave','drop'].forEach(v=>wave.addEventListener(v,e=>{e.preventDefault();wave.classList.remove('ov')}));
 wave.addEventListener('drop',e=>loadFile(e.dataTransfer.files[0]));
