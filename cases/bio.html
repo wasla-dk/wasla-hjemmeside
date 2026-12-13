@@ -422,6 +422,7 @@ function paint(){
 // 2D sædekort
 (function(){let h='';for(let r=0;r<ROWS;r++){h+=`<div class="srow"><span class="rn">${r+1}</span>`;for(let c=0;c<PER;c++){if(c==PER/2)h+='<span class="ai"></span>';const s=seats[r*PER+c];h+=`<button class="sb" data-i="${s.i}" aria-label="${s.id}">${c+1}</button>`;}h+=`<span class="rn">${r+1}</span></div>`;}$('#smap').innerHTML=h;})();
 var sbs=[...document.querySelectorAll('#smap .sb')];
+{const w=$('#smw');requestAnimationFrame(()=>{w.scrollLeft=(w.scrollWidth-w.clientWidth)/2});}
 function paintMap2(){if(!sbs)return;seats.forEach(s=>{const b=sbs[s.i];b.className='sb'+(s.sel?' s':s.wc?' w':s.prem?' p':'');b.disabled=s.taken;b.setAttribute('aria-pressed',s.sel);});
  const sel=seats.filter(s=>s.sel),si=$('#sinfo');
  si.innerHTML=sel.length?`<span>Valgt: <b>${sel.map(s=>s.short).join(', ')}</b> · udsigt ${Math.round(sel.reduce((a,s)=>a+s.score,0)/sel.length)}/100</span><button type="button" id="seeview">Se udsigten fra pladsen ↑</button>`:'<span style="color:var(--mut)">Ingen pladser valgt endnu.</span>';

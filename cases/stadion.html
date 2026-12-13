@@ -144,7 +144,7 @@ h1,h2,p{margin:0}
 <style>
 #pick{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;z-index:31;padding:12px}
 #pick[hidden]{display:none}
-#pick .box{width:min(760px,100%);max-height:calc(100% - 24px);display:flex;flex-direction:column;gap:12px;padding:18px;background:rgba(14,18,25,.97)}
+#pick .box{width:min(760px,100%);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);display:flex;flex-direction:column;gap:12px;padding:18px;background:rgba(14,18,25,.97)}
 #pick h2{font-size:20px;font-weight:800}
 #pick .ph{display:flex;justify-content:space-between;align-items:start;gap:10px}
 #pick .ph p{font-size:13px;color:var(--mute)}
@@ -635,7 +635,7 @@ const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-per
   const setQ=n=>{qty=Math.max(1,Math.min(8,n));$('qn').textContent=qty;if(sel>=0&&!select(sel,false))select(sel,false)};
   $('qm').onclick=()=>setQ(qty-1);$('qp').onclick=()=>setQ(qty+1);
   $('best').onclick=()=>{
-    if(view==='fly'||view==='intro')return;
+    skipIntro();if(view==='fly')return;
     for(const c of filt?[filt]:[1,2,3,4]){
       const list=Object.values(secs).filter(x=>x.cat==c).sort((a,b)=>Math.abs(pt(20,(a.k+.5)/NS)[0])-Math.abs(pt(20,(b.k+.5)/NS)[0]));
       for(const sc of list){const b=bestIn(sc);if(b>=0){$('side').classList.remove('open');$('mapbtn').textContent='Oversigt';if(view==='seat')view='over';select(b,true);return}}
@@ -650,7 +650,7 @@ const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-per
     return best;
   };
   const goSec=id=>{
-    if(view==='fly'||view==='intro')return;
+    skipIntro();if(view==='fly')return;
     const sc=secs[id],b=bestIn(sc);
     if(b<0){toast(`Sektion ${id} har ikke ${qty} ledige pladser sammen`);return}
     $('side').classList.remove('open');$('mapbtn').textContent='Oversigt';
@@ -675,7 +675,8 @@ const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-per
     $('pI').innerHTML=s&&s.sec==pSec?`Række <b>${s.row}</b> · sæde <b>${grp.map(j=>seats[j].num).join(', ')}</b> · ${kr(c.p*grp.length)}`:'Tryk på en ledig plads';
     $('pView').disabled=!(s&&s.sec==pSec);
   }
-  function openPick(id){if(view==='fly'||view==='intro')return;pSec=id;$('side').classList.remove('open');$('mapbtn').textContent='Oversigt';drawPick();$('pick').hidden=false;
+  function skipIntro(){if(view==='intro'){anim=null;view='over';controls.enabled=true}}
+  function openPick(id){skipIntro();if(view==='fly')return;pSec=id;$('side').classList.remove('open');$('mapbtn').textContent='Oversigt';drawPick();$('pick').hidden=false;
     const on=$('pgi').querySelector('.pb.s');if(on)on.scrollIntoView({block:'center',inline:'center'});}
   $('pgi').addEventListener('click',e=>{const b=e.target.closest('.pb');if(!b||b.disabled)return;if(select(+b.dataset.j,false))drawPick()});
   $('pX').onclick=$('pDone').onclick=()=>{$('pick').hidden=true};

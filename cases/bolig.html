@@ -44,7 +44,7 @@ h1,h2,h3,p{margin:0}
 .rl:hover{background:#ff5a3c}
 #labels.off .rl{pointer-events:none}
 #infobtn{display:none;position:fixed;right:12px;top:14px;z-index:4}
-@media (max-width:860px){#hint{top:70px;font-size:12px}#infobtn{display:block}}
+@media (max-width:860px){#hint{top:70px;font-size:12px;white-space:normal;text-align:center;width:max-content;max-width:calc(100vw - 24px)}#infobtn{display:block}#top i{display:none}}
 </style>
 <div id="stage"></div>
 <div id="labels"></div>
@@ -54,7 +54,7 @@ h1,h2,h3,p{margin:0}
   <svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><circle cx="12" cy="17" r="8" fill="none" stroke="#ff5a3c" stroke-width="3.4"/><circle cx="22" cy="17" r="8" fill="none" stroke="#f4f5f7" stroke-width="3.4"/></svg>
   <b>WASLA</b><span>وصلة</span><i>Wasla Bolig</i>
 </div>
-<p id="hint" class="glass">Tryk på et rum, en orange prik eller et rumnavn</p>
+<p id="hint" class="glass">Tryk på en orange prik for at gå ind i boligen</p>
 <button id="infobtn" class="glass btn" type="button">Bolig &amp; plan</button>
 <div id="tip"></div>
 <div id="toast" role="status"></div>
@@ -428,7 +428,7 @@ function ui(){
   $('wl').textContent=walk?'Du står i':'Oversigt';
   $('wn').textContent=walk?SCENES[cur].n:'Hele boligen';
   $('wd').textContent=walk?SCENES[cur].d:'Træk for at dreje · scroll for zoom';
-  $('hint').textContent=walk?'Træk for at kigge rundt · tryk på en prik på gulvet for at gå':'Tryk på en orange prik for at gå ind i boligen';
+  $('hint').textContent=walk?'Træk for at kigge rundt · tryk på et rum nedenfor for at gå':'Tryk på et rum, en orange prik eller et rumnavn';
   hot.forEach((h,i)=>h.visible=!(walk&&i===cur&&mode!=='trans'));
 }
 $('mDoll').onclick=toDoll;
