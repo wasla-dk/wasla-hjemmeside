@@ -201,7 +201,7 @@ footer{padding:50px 5vw 120px;color:var(--mut);font-size:13px;border-top:1px sol
 </section>
 
 <section id="book">
- <div class="sh rv"><h2 class="serif">Book din <em>tid.</em></h2><p class="lead">Tre trin. Du får en SMS-påmindelse dagen før, og du kan flytte tiden selv.</p></div>
+ <div class="sh rv"><h2 class="serif">Book din <em>tid.</em></h2><p class="lead">Fire trin. Du får en SMS-påmindelse dagen før, og du kan flytte tiden selv.</p></div>
  <div class="bk">
   <div class="rv">
    <div class="steps" id="steps"><div class="on"><b>01</b>Behandling</div><div><b>02</b>Frisør</div><div><b>03</b>Tid</div><div><b>04</b>Dig</div></div>
@@ -258,7 +258,7 @@ const CAT={Herre:[['Herreklip','Klip, vask og styling',30,349],['Skin fade','Fad
 const TEAM=[['Omar','Fade og skæg','#c9a35b',[0,1]],['Sara','Dameklip og farve','#d9b6a3',[1]],['Karim','Klassisk og børn','#a3b8c9',[0,1]],['Første ledige','Hurtigste tid','#3a3428',[0,1]]];
 let cat='Herre',sv=null,tm=null,day=null,slot=null,step=0;
 // walk-in
-(function(){const h=new Date().getHours();let q=h<10?0:h<13?2:h<17?3:1;$('wq').textContent=q;$('wt').textContent=q*12||'0';$('wqd').innerHTML=[0,1,2,3,4].map(i=>`<i class="${i<q?'f':''}"></i>`).join('');
+(function(){const h=new Date().getHours(),W=[null,[10,19],[10,19],[10,19],[10,20],[9,20],[9,16]][new Date().getDay()];if(!W||h<W[0]||h>=W[1]){$('wq').textContent='–';$('wt').textContent='–';$('wf').textContent='0';$('wqd').innerHTML='<span style="font-size:13px;color:var(--mut)">Lukket nu. Køen åbner, når vi åbner.</span>';return}let q=h<10?0:h<13?2:h<17?3:1;$('wq').textContent=q;$('wt').textContent=q*12||'0';$('wqd').innerHTML=[0,1,2,3,4].map(i=>`<i class="${i<q?'f':''}"></i>`).join('');
  setInterval(()=>{q=Math.max(0,Math.min(5,q+(Math.random()<.5?-1:1)));$('wq').textContent=q;$('wt').textContent=q*12;$('wqd').innerHTML=[0,1,2,3,4].map(i=>`<i class="${i<q?'f':''}"></i>`).join('')},9000)})();
 // åbningstider
 const HRS=[['Søndag',null],['Mandag',[10,19]],['Tirsdag',[10,19]],['Onsdag',[10,19]],['Torsdag',[10,20]],['Fredag',[9,20]],['Lørdag',[9,16]]];
