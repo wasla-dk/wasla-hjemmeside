@@ -268,7 +268,8 @@ function start(){
   const stage=$('stage');
   const W0=innerWidth<760;
   const Lc=h=>new THREE.Color(h).convertSRGBToLinear();
-  const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+  if(!(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}})()){const o=document.createElement('div');o.setAttribute('role','alert');o.style.cssText='position:fixed;inset:auto 16px 16px 16px;z-index:9999;background:#111;color:#fff;border:1px solid #ffffff33;border-radius:14px;padding:16px 18px;font:15px/1.5 system-ui,sans-serif;box-shadow:0 10px 40px #000a';o.innerHTML='<b>3D kan ikke vises på denne enhed.</b><br>Åbn siden i Chrome eller Safari på en nyere telefon eller computer, eller <a href="https://wasla.dk/#kontakt" style="color:#5fe0a3">kontakt Wasla</a> for en gennemgang.';document.body.appendChild(o);const l=document.getElementById('load');if(l)l.textContent='3D kan ikke vises på denne enhed.';throw new Error('WebGL mangler');}
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
   renderer.setPixelRatio(Math.min(W0?1.5:2,devicePixelRatio));
   renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;

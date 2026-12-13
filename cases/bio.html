@@ -97,7 +97,7 @@ button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
     <div id="load">Bygger salen i 3D …</div>
     <div class="wm"><span>WASLA</span></div>
     <div class="hud">
-      <div class="film"><p id="fsal">Sal 1 · Storsal · Stort lærred</p><h1 id="ftitle">Godzilla Minus Zero</h1><span id="fmeta">Storsal · Recliners i alle rækker</span>
+      <div class="film"><p id="fsal">Sal 1 · Storsal · Stort lærred</p><h1 id="ftitle">Kaiju Nat</h1><span id="fmeta">Storsal · Recliners i alle rækker</span>
         <div class="legend"><span><i style="background:#8e1d2a"></i>Ledig</span><span><i style="background:#c98a34"></i>Premium</span><span><i style="background:#3a3a40"></i>Optaget</span><span><i style="background:#3d7bff"></i>Kørestol</span><span><i style="background:#2fe0a0"></i>Valgt</span></div></div>
     </div>
     <div class="tip" id="tip">Træk for at dreje · tryk på et sæde for at se din udsigt</div>
@@ -205,12 +205,12 @@ footer b{color:var(--amber);letter-spacing:.12em}
 <script>
 {
 const FILMS=[
- {t:'Godzilla Minus Zero',sal:'Sal 1 · Storsal · Stort lærred',m:'Storsal · Recliners i alle rækker',c:['#0b2a2a','#38e0b0']},
- {t:'The Hunger Games: Sunrise on the Reaping',sal:'Sal 2 · Laser · Dolby',m:'Premiere · Recliners',c:['#3a0c10','#ff7a3d']},
- {t:'Focker In-Law',sal:'Sal 4 · Dolby',m:'Komedie · Recliners',c:['#1d3f8a','#ffd25e']},
- {t:'Hexed',sal:'Sal 3 · RealD 3D',m:'Familie · 3D og 2D',c:['#2b1e4a','#d89be0']},
- {t:'Wild Horse Nine',sal:'Sal 5 · Dolby',m:'Recliners',c:['#5a2a07','#ffb347']},
- {t:'Wicker',sal:'Sal 8 · Intimsal',m:'Recliners',c:['#10200f','#9fd36b']}
+ {t:'Kaiju Nat',sal:'Sal 1 · Storsal · Stort lærred',m:'Storsal · Recliners i alle rækker',c:['#0b2a2a','#38e0b0']},
+ {t:'Høstens Spil',sal:'Sal 2 · Laser · Dolby',m:'Premiere · Recliners',c:['#3a0c10','#ff7a3d']},
+ {t:'Svigerfar Igen',sal:'Sal 4 · Dolby',m:'Komedie · Recliners',c:['#1d3f8a','#ffd25e']},
+ {t:'Forhekset',sal:'Sal 3 · RealD 3D',m:'Familie · 3D og 2D',c:['#2b1e4a','#d89be0']},
+ {t:'Ni Vilde Heste',sal:'Sal 5 · Dolby',m:'Recliners',c:['#5a2a07','#ffb347']},
+ {t:'Kurven',sal:'Sal 8 · Intimsal',m:'Recliners',c:['#10200f','#9fd36b']}
 ];
 const TIMES=['14:30','17:15','19:45','22:10'];
 let film=0,time=2;
@@ -230,6 +230,7 @@ const stage=$('#stage');
 if(!window.THREE){$('#load').textContent='3D-salen kunne ikke indlæses. Tjek forbindelsen og genindlæs siden.';throw new Error('three mangler');}
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const lin=h=>new THREE.Color(h).convertSRGBToLinear();
+if(!(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}})()){const o=document.createElement('div');o.setAttribute('role','alert');o.style.cssText='position:fixed;inset:auto 16px 16px 16px;z-index:9999;background:#111;color:#fff;border:1px solid #ffffff33;border-radius:14px;padding:16px 18px;font:15px/1.5 system-ui,sans-serif;box-shadow:0 10px 40px #000a';o.innerHTML='<b>3D kan ikke vises på denne enhed.</b><br>Åbn siden i Chrome eller Safari på en nyere telefon eller computer, eller <a href="https://wasla.dk/#kontakt" style="color:#5fe0a3">kontakt Wasla</a> for en gennemgang.';document.body.appendChild(o);const l=document.getElementById('load');if(l)l.textContent='3D kan ikke vises på denne enhed.';throw new Error('WebGL mangler');}
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
 renderer.outputEncoding=THREE.sRGBEncoding;
