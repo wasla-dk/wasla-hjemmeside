@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wasla Julecafé – scroll-skabelon</title>
+<meta name="description" content="Skabelon fra Wasla: julecafé, hvor en tom kop fyldes med varm kakao, flødeskum og skumfiduser, når du scroller. Menu, byg din kakao, julekalender, bordbooking og gavekort.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--night:#0d1726;--bg:#1d0e0a;--card:#2a1611;--ink:#fbf3e6;--mut:#d6c2ac;--red:#d0293a;--grn:#2f7a55;--gold:#e9b44c;--cream:#fffaf2}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+a{color:inherit}
+.ser{font-family:Fraunces,Georgia,"Times New Roman",serif}
+.hand{font-family:Caveat,"Segoe Print","Bradley Hand",cursive}
+button{font:inherit;cursor:pointer}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:linear-gradient(#0b1220cc,#0b122000)}
+.lg{font-size:26px;font-weight:900;letter-spacing:-.5px;text-decoration:none}.lg i{color:var(--gold);font-style:normal}
+nav .r{display:flex;gap:20px;align-items:center;font-size:14px}
+nav .r a{text-decoration:none;opacity:.85}nav .r a:hover{opacity:1}
+.cartb{background:var(--red);color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:800;font-size:14px}
+/* stage */
+.stage{height:540vh;position:relative}
+.pin{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--night)}
+.warm{position:absolute;inset:0;background:radial-gradient(55% 50% at 50% 60%,#ff9b4a66,transparent 70%);opacity:0}
+.win{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 120%,#00000080,transparent 60%)}
+.ttl{position:absolute;top:14vh;left:0;right:0;text-align:center;padding:0 6vw;pointer-events:none}
+.ttl h1{font-size:clamp(46px,8.5vw,124px);line-height:.95;font-weight:900;letter-spacing:-2px}
+.ttl h1 em{font-style:italic;font-weight:500;color:var(--gold)}
+.ttl p{margin-top:16px;color:var(--mut);font-size:clamp(14px,1.5vw,18px)}
+.mug{pointer-events:none;position:absolute;left:50%;bottom:6vh;transform:translateX(-50%);width:min(400px,72vw,52vh)}
+.mug svg{display:block;width:100%;height:auto;overflow:visible}
+.cap{position:absolute;left:0;right:0;top:15vh;text-align:center;padding:0 6vw;opacity:0;transition:opacity .35s;pointer-events:none}
+.cap .k{font-size:13px;letter-spacing:4px;color:var(--gold);text-transform:uppercase}
+.cap h2{font-size:clamp(34px,5.4vw,72px);font-weight:700;line-height:1;margin:8px 0 8px;letter-spacing:-1px}
+.cap p{color:var(--mut);font-size:clamp(14px,1.5vw,18px)}
+.prog{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;display:flex;gap:6px}
+.prog i{width:26px;height:3px;border-radius:2px;background:#ffffff26;overflow:hidden}.prog i b{display:block;height:100%;width:0;background:var(--gold)}
+.hint{position:absolute;left:0;right:0;bottom:34px;text-align:center;font-size:12px;letter-spacing:3px;color:var(--mut)}
+.cta{z-index:3;position:absolute;left:50%;top:calc(15vh + 150px);transform:translateX(-50%);display:flex;gap:10px;flex-wrap:wrap;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s;width:max-content;max-width:90vw}
+.cta.on{opacity:1;pointer-events:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--red);color:#fff;border:0;border-radius:999px;padding:13px 22px;font-weight:800;text-decoration:none;font-size:15px}
+.btn.g{background:#1d0e0acc;border:1.5px solid var(--gold);color:var(--gold)}
+.btn:hover{filter:brightness(1.08)}
+@keyframes rise{0%{stroke-dashoffset:120;opacity:0}30%{opacity:.75}100%{stroke-dashoffset:-120;opacity:0}}
+.stm path{stroke-dasharray:60 120;animation:rise 3.4s linear infinite}
+.stm path:nth-child(2){animation-delay:1.1s}.stm path:nth-child(3){animation-delay:2.2s}
+/* sections */
+section{position:relative;z-index:6;scroll-margin-top:64px}
+body{overflow-x:clip}
+.wrap{max-width:1160px;margin:0 auto;padding:0 5vw}
+.sec{padding:110px 0}
+.eye{font-size:13px;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}
+h2.h{font-size:clamp(34px,4.6vw,60px);line-height:1.02;font-weight:700;letter-spacing:-1px;margin:10px 0 14px}
+h2.h em{font-style:italic;font-weight:500;color:var(--gold)}
+.lead{color:var(--mut);max-width:620px;font-size:17px}
+.mq{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;padding:16px 0;transform:rotate(-1.5deg);margin:-20px 0 0;position:relative;z-index:7;width:100%}
+.mq div{display:inline-block;animation:mq 26s linear infinite;font-family:Fraunces,Georgia,serif;font-size:26px;font-weight:700;font-style:italic}
+@keyframes mq{to{transform:translateX(-50%)}}
+.story{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.note{font-size:30px;color:var(--gold);transform:rotate(-3deg);display:inline-block;margin-top:18px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.st{background:var(--card);border:1px solid #ffffff12;border-radius:22px;padding:24px}
+.st b{display:block;font-family:Fraunces,Georgia,serif;font-size:46px;font-weight:900;color:var(--gold);line-height:1}
+.st span{color:var(--mut);font-size:14px}
+/* menu */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0}
+.tab{background:transparent;border:1.5px solid #ffffff30;color:var(--ink);border-radius:999px;padding:9px 18px;font-weight:700;font-size:14px}
+.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.it{background:var(--card);border:1px solid #ffffff12;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:10px;transition:transform .25s}
+.it:hover{transform:translateY(-4px)}
+.it .ic{height:120px;border-radius:16px;display:grid;place-items:center;background:radial-gradient(70% 80% at 50% 60%,#ffb36a33,transparent 70%),#1a0c08}
+.it .ic svg{height:96px;width:auto}
+.it h3{font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:700}
+.it p{color:var(--mut);font-size:14px;flex:1}
+.it .row{display:flex;justify-content:space-between;align-items:center}
+.it .pr{font-weight:800;font-size:18px}
+.add{background:var(--grn);color:#fff;border:0;border-radius:999px;padding:9px 16px;font-weight:800;font-size:14px}
+.tag{display:inline-block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;background:#e9b44c22;color:var(--gold);border-radius:999px;padding:3px 9px;align-self:flex-start}
+/* builder */
+.bld{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:start;margin-top:30px}
+.prev{position:sticky;top:90px;background:var(--card);border-radius:28px;padding:30px;text-align:center;border:1px solid #ffffff12}
+.prev svg{width:min(240px,60vw);height:auto}
+.prev .tot{font-family:Fraunces,Georgia,serif;font-size:40px;font-weight:900;margin-top:6px}
+.prev .sum{color:var(--mut);font-size:14px;min-height:42px}
+.grp{margin-bottom:22px}
+.grp h4{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--mut);margin-bottom:10px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:transparent;border:1.5px solid #ffffff2a;color:var(--ink);border-radius:14px;padding:10px 14px;font-weight:700;font-size:14px;text-align:left}
+.chip small{display:block;font-weight:500;color:var(--mut);font-size:12px}
+.chip.on{border-color:var(--gold);background:#e9b44c1c}
+/* advent */
+.adv{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:30px}
+.dr{aspect-ratio:1;perspective:700px;position:relative}
+.dr button{position:absolute;inset:0;border:0;border-radius:16px;background:linear-gradient(145deg,#b3202f,#7d1420);color:#fff;font-family:Fraunces,Georgia,serif;font-size:clamp(20px,2.6vw,34px);font-weight:900;transform-origin:left center;transition:transform .7s cubic-bezier(.3,.1,.2,1);backface-visibility:hidden;z-index:2;box-shadow:inset 0 0 0 2px #ffffff22}
+.dr:nth-child(3n) button{background:linear-gradient(145deg,#2f7a55,#1c4d35)}
+.dr:nth-child(4n) button{background:linear-gradient(145deg,#d9a441,#a8741f)}
+.dr button:disabled{cursor:not-allowed;filter:saturate(.45) brightness(.7)}
+.dr button.today{box-shadow:0 0 0 3px var(--gold),0 0 30px #e9b44c77}
+.dr .in{position:absolute;inset:0;border-radius:16px;background:var(--cream);color:#2a1611;display:grid;place-items:center;text-align:center;padding:8px;font-size:clamp(10px,1.1vw,13px);font-weight:700;line-height:1.25}
+.dr.op button{transform:rotateY(-105deg)}
+.advinfo{margin-top:16px;color:var(--mut);font-size:14px}
+/* booking */
+.book{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:30px;margin-top:30px}
+.panel{background:var(--card);border:1px solid #ffffff12;border-radius:26px;padding:26px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.day{background:transparent;border:1.5px solid #ffffff22;color:var(--ink);border-radius:14px;padding:10px 4px;text-align:center;font-weight:800;font-size:15px}
+.day small{display:block;font-size:11px;color:var(--mut);font-weight:600;text-transform:uppercase}
+.day.on{background:var(--gold);color:#2a1611;border-color:var(--gold)}.day.on small{color:#2a1611}
+.day:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:18px}
+.slot{background:transparent;border:1.5px solid #ffffff22;color:var(--ink);border-radius:12px;padding:9px 2px;font-weight:700;font-size:14px;position:relative}
+.slot.on{background:var(--ink);color:var(--bg)}
+.slot:disabled{opacity:.3;cursor:not-allowed}
+.slot .f{position:absolute;top:-8px;right:-4px;background:var(--red);color:#fff;font-size:9px;border-radius:6px;padding:1px 4px;letter-spacing:.5px}
+.gst{display:flex;align-items:center;gap:14px;margin-top:18px}
+.gst button{width:40px;height:40px;border-radius:50%;border:1.5px solid #ffffff33;background:transparent;color:var(--ink);font-size:20px;font-weight:800}
+.gst b{font-size:22px;min-width:24px;text-align:center}
+label.f{display:block;font-size:13px;color:var(--mut);margin:14px 0 6px}
+input.f,select.f,textarea.f{width:100%;background:#160a07;border:1.5px solid #ffffff22;border-radius:12px;color:var(--ink);padding:12px;font:inherit;font-size:15px}
+input.f:focus,textarea.f:focus,select.f:focus{outline:none;border-color:var(--gold)}
+.okm{display:none;margin-top:14px;background:#2f7a5533;border:1px solid var(--grn);border-radius:14px;padding:14px;font-weight:700}
+.err{color:#ff8a8a;font-size:13px;margin-top:8px;min-height:18px}
+/* gift */
+.gift{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;margin-top:30px}
+.gc{aspect-ratio:1.6;border-radius:24px;background:linear-gradient(135deg,#b3202f,#5c0f18);padding:28px;position:relative;overflow:hidden;box-shadow:0 30px 60px #0008;display:flex;flex-direction:column;justify-content:space-between}
+.gc:before{content:"";position:absolute;right:-40px;top:-40px;width:200px;height:200px;border-radius:50%;background:radial-gradient(#e9b44c55,transparent 70%)}
+.gc .a{font-family:Fraunces,Georgia,serif;font-size:clamp(40px,5vw,64px);font-weight:900;line-height:1}
+.gc .m{font-family:Caveat,cursive;font-size:24px;opacity:.95;min-height:30px}
+.gc .t{display:flex;justify-content:space-between;align-items:flex-end;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+.gc .rib{position:absolute;left:62%;top:0;bottom:0;width:22px;background:var(--gold);opacity:.9}
+/* hours */
+.hours{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;margin-top:30px}
+.hl{list-style:none}
+.hl li{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px dashed #ffffff22;font-size:16px}
+.hl li.td{color:var(--gold);font-weight:800}
+.hl li .x{color:#ff8a8a}
+.badge{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:7px 14px;font-weight:800;font-size:14px;background:#2f7a5533;color:#9be3bd}
+.badge:before{content:"";width:8px;height:8px;border-radius:50%;background:#45d58b;box-shadow:0 0 10px #45d58b}
+.badge.cl{background:#d0293a33;color:#ffb0b8}.badge.cl:before{background:#ff5d6c;box-shadow:0 0 10px #ff5d6c}
+.map{border-radius:24px;min-height:260px;background:
+ linear-gradient(90deg,#ffffff08 1px,transparent 1px) 0 0/40px 40px,linear-gradient(#ffffff08 1px,transparent 1px) 0 0/40px 40px,#160a07;position:relative;overflow:hidden;border:1px solid #ffffff12}
+.map .rd{position:absolute;background:#ffffff14}
+.map .pin2{position:absolute;left:52%;top:46%;transform:translate(-50%,-100%);background:var(--red);color:#fff;border-radius:14px;padding:8px 12px;font-weight:800;font-size:13px;white-space:nowrap}
+.map .pin2:after{content:"";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);border:7px solid transparent;border-top-color:var(--red);border-bottom:0}
+footer{position:relative;z-index:6;text-align:center;color:var(--mut);font-size:13px;padding:40px 5vw 110px;border-top:1px solid #ffffff12}
+/* cart */
+.shade{position:fixed;inset:0;background:#0009;z-index:40;opacity:0;pointer-events:none;transition:opacity .3s}
+.shade.on{opacity:1;pointer-events:auto}
+.drw{visibility:hidden;position:fixed;top:0;right:0;bottom:0;width:min(400px,92vw);background:#21110d;z-index:41;transform:translateX(105%);transition:transform .35s,visibility .35s;display:flex;flex-direction:column;padding:22px;border-left:1px solid #ffffff14}
+.drw.on{transform:none;visibility:visible}
+.drw h3{font-family:Fraunces,Georgia,serif;font-size:26px;display:flex;justify-content:space-between;align-items:center}
+.drw h3 button{background:none;border:0;color:var(--ink);font-size:30px;line-height:1}
+.lines{flex:1;overflow:auto;margin:16px 0}
+.ln{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #ffffff12;font-size:15px}
+.ln .q{display:flex;align-items:center;gap:8px}
+.ln .q button{width:28px;height:28px;border-radius:50%;border:1px solid #ffffff33;background:none;color:var(--ink);font-weight:800}
+.empty{color:var(--mut);text-align:center;margin-top:40px}
+.drw .tt{display:flex;justify-content:space-between;font-size:20px;font-weight:800;margin:8px 0 14px}
+.mob{display:none}
+.toast{position:fixed;left:50%;top:76px;transform:translate(-50%,-20px);background:var(--ink);color:var(--bg);font-weight:800;border-radius:999px;padding:10px 18px;z-index:50;opacity:0;transition:.3s;pointer-events:none;font-size:14px}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+.wbar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:30;display:flex;gap:10px;align-items:center;background:#06100c;color:#eef7f2;border-radius:999px;padding:8px 8px 8px 16px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.3);white-space:nowrap}
+.wbar a{background:#0faf6a;color:#03130b;text-decoration:none;border-radius:999px;padding:8px 14px;font-weight:700}
+@media (max-width:860px){
+ nav .r a{display:none}
+ .story,.bld,.book,.gift,.hours{grid-template-columns:minmax(0,1fr)}
+ .menu{grid-template-columns:minmax(0,1fr)}
+ .adv{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .prev{position:relative;top:0}
+ .slots{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .days{gap:5px}.day{padding:8px 2px;font-size:14px}
+ .mob{display:flex;position:fixed;left:12px;right:12px;bottom:62px;z-index:29;background:var(--red);color:#fff;border:0;border-radius:16px;padding:14px 18px;justify-content:space-between;font-weight:800;font-size:15px;box-shadow:0 10px 30px #0008}
+ .wbar{font-size:12px}
+ .sec{padding:80px 0}
+ .cta{top:calc(15vh + 104px)}
+ .cta .btn{padding:11px 16px;font-size:14px}
+ .mug{bottom:128px;width:min(270px,64vw,35vh)}
+ .days{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+ .day{padding:10px 2px}
+ .hint{bottom:140px}
+ .prog{bottom:124px}
+}
+@media (max-width:860px) and (max-height:660px){.mug{width:min(220px,30vh)}}
+@media (prefers-reduced-motion:reduce){.stm path,.mq div{animation:none}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<nav>
+ <a class="lg ser" href="#top">Vinterly<i>.</i></a>
+ <div class="r"><a href="#menu">Menu</a><a href="#byg">Byg din kakao</a><a href="#kalender">Julekalender</a><a href="#book">Book bord</a><a href="#gavekort">Gavekort</a><button class="cartb" id="cb">Kurv · 0</button></div>
+</nav>
+
+<div class="stage" id="top">
+ <div class="pin" id="pin">
+  <div class="warm" id="warm"></div><div class="win"></div>
+  <div class="ttl" id="ttl"><h1 class="ser">Fra kold dag<br>til <em>varm kop.</em></h1><p>Scroll og se din kakao blive til.</p></div>
+  <div class="cap" id="cap"><div class="k" id="ck"></div><h2 class="ser" id="ch"></h2><p id="cp"></p></div>
+  <div class="cta" id="cta"><button class="btn" data-add="vk">Bestil en Vinterkakao · 55 kr.</button><a class="btn g" href="#menu">Se hele julemenuen</a></div>
+  <div class="mug">
+  <svg viewBox="0 -150 400 560" aria-label="Glas der fyldes med varm kakao">
+   <defs>
+    <linearGradient id="choc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3f1f"/><stop offset=".5" stop-color="#55260f"/><stop offset="1" stop-color="#3a1808"/></linearGradient>
+    <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#ffffff30"/><stop offset=".25" stop-color="#ffffff0a"/><stop offset=".8" stop-color="#ffffff06"/><stop offset="1" stop-color="#ffffff28"/></linearGradient>
+    <linearGradient id="cop" x1="0" x2="1"><stop offset="0" stop-color="#e08a4a"/><stop offset=".5" stop-color="#b8602a"/><stop offset="1" stop-color="#7a3a16"/></linearGradient>
+    <clipPath id="inner"><path d="M108 92 L118 360 Q120 384 150 386 L250 386 Q280 384 282 360 L292 92 Z"/></clipPath>
+    <radialGradient id="shad" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+   </defs>
+   <ellipse cx="200" cy="408" rx="150" ry="18" fill="url(#shad)"/>
+   <g class="stm" id="stm" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity="0">
+    <path d="M170 0 C150 -30 190 -50 170 -80 C155 -100 180 -120 172 -140"/>
+    <path d="M205 -4 C185 -34 225 -54 205 -84 C190 -104 215 -124 207 -144"/>
+    <path d="M238 2 C220 -28 258 -48 238 -78 C224 -98 248 -118 240 -138"/>
+   </g>
+   <!-- jug -->
+   <g id="jug" opacity="0">
+    <g id="jugr">
+     <path d="M250 -120 L330 -120 Q340 -60 330 -30 L250 -30 Q238 -60 250 -120Z" fill="url(#cop)"/>
+     <path d="M250 -120 L232 -128 L250 -108Z" fill="#c7713a"/>
+     <path d="M330 -110 C370 -110 370 -48 330 -48" fill="none" stroke="#7a3a16" stroke-width="10"/>
+     <rect x="246" y="-124" width="88" height="8" rx="4" fill="#f0a465"/>
+    </g>
+   </g>
+   <rect id="stream" x="194" y="-110" width="11" height="0" rx="5" fill="#5e2b12"/>
+   <!-- glass back rim -->
+   <ellipse cx="200" cy="90" rx="100" ry="14" fill="#ffffff08" stroke="#ffffff40" stroke-width="2"/>
+   <!-- liquid -->
+   <g clip-path="url(#inner)">
+    <rect id="liq" x="80" y="400" width="240" height="320" fill="url(#choc)"/>
+    <ellipse id="surf" cx="200" cy="400" rx="90" ry="9" fill="#8b4a26"/>
+    <ellipse id="surf2" cx="185" cy="398" rx="40" ry="3" fill="#b06a3c" opacity=".6"/>
+   </g>
+   <!-- glass body -->
+   <path d="M100 90 L112 370 Q116 402 150 404 L250 404 Q284 402 288 370 L300 90" fill="url(#glass)" stroke="#ffffffa0" stroke-width="3" stroke-linejoin="round"/>
+   <path d="M118 386 Q200 394 282 386" stroke="#ffffff50" stroke-width="2" fill="none"/>
+   <path d="M298 150 C372 150 374 300 290 302" fill="none" stroke="#ffffff70" stroke-width="16" stroke-linecap="round"/>
+   <path d="M298 150 C372 150 374 300 290 302" fill="none" stroke="#ffffff18" stroke-width="9" stroke-linecap="round"/>
+   <path d="M126 120 L134 340" stroke="#ffffff70" stroke-width="5" stroke-linecap="round"/>
+   <path d="M142 140 L146 230" stroke="#ffffff30" stroke-width="3" stroke-linecap="round"/>
+   <path d="M100 90 Q200 116 300 90" fill="none" stroke="#ffffffb0" stroke-width="3"/>
+   <!-- cream -->
+   <g id="cream" style="transform-origin:200px 100px;transform:scale(0)">
+    <path d="M94 100 Q86 72 122 66 Q116 38 158 38 Q162 10 200 12 Q240 10 242 38 Q284 38 278 66 Q314 72 306 100 Q200 118 94 100Z" fill="#fffaf2"/>
+    <path d="M110 92 Q150 70 200 82 Q250 92 292 80" stroke="#ead9c4" stroke-width="3" fill="none"/>
+    <path d="M132 64 Q170 46 210 58 Q246 66 266 56" stroke="#ead9c4" stroke-width="3" fill="none"/>
+    <path d="M168 36 Q200 26 230 36" stroke="#ead9c4" stroke-width="3" fill="none"/>
+    <g id="dust" opacity="0" fill="#6b3a1f"></g>
+   </g>
+   <g id="mms"></g>
+   <g id="cin" opacity="0">
+    <g transform="rotate(24 262 20)">
+     <rect x="254" y="-70" width="20" height="150" rx="9" fill="#8b4a22"/>
+     <rect x="258" y="-70" width="5" height="150" rx="2" fill="#a8622f"/>
+     <path d="M254 -40 h20 M254 0 h20 M254 40 h20" stroke="#6a3416" stroke-width="2"/>
+    </g>
+    <g transform="translate(150 30) rotate(-12)">
+     <path d="M0 -16 L4 -4 L16 0 L4 4 L0 16 L-4 4 L-16 0 L-4 -4Z" fill="#7a3d1b"/><circle r="3" fill="#c98a4a"/>
+    </g>
+   </g>
+  </svg>
+  </div>
+  <div class="hint" id="hint">SCROLL ↓</div>
+  <div class="prog" id="prog"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+ </div>
+</div>
+
+<div class="mq" aria-hidden="true"><div>Varm kakao ✦ Æbleskiver ✦ Gløgg ✦ Kanelsnegle ✦ Risalamande ✦ Åbent hele december ✦ Varm kakao ✦ Æbleskiver ✦ Gløgg ✦ Kanelsnegle ✦ Risalamande ✦ Åbent hele december ✦&nbsp;</div></div>
+
+<section class="sec"><div class="wrap story">
+ <div class="rv"><div class="eye">Om Vinterly</div><h2 class="h ser">Jul skal kunne <em>smages</em>, ikke bare ses.</h2><p class="lead">Vi smelter belgisk chokolade langsomt i dansk sødmælk, pisker fløden i hånden og bager skumfiduserne selv hver morgen. Det tager lidt længere tid. Det kan man smage.</p><div class="note hand">– kom ind og varm dig ♥</div></div>
+ <div class="stats rv">
+  <div class="st"><b data-n="72">0</b><span>% kakao i husets chokolade</span></div>
+  <div class="st"><b data-n="4">0</b><span>minutter fra bestilling til kop</span></div>
+  <div class="st"><b data-n="24">0</b><span>låger i vores julekalender</span></div>
+  <div class="st"><b data-n="38">0</b><span>pladser ved pejsen og vinduet</span></div>
+ </div>
+</div></section>
+
+<section class="sec" id="menu" style="padding-top:20px"><div class="wrap">
+ <div class="rv"><div class="eye">Julemenu</div><h2 class="h ser">Det hele er <em>lavet her.</em></h2><p class="lead">Bestil til afhentning, så står det klar, når du kommer.</p></div>
+ <div class="tabs" id="tabs"></div>
+ <div class="menu" id="mgrid"></div>
+</div></section>
+
+<section class="sec" id="byg"><div class="wrap">
+ <div class="rv"><div class="eye">Byg din kakao</div><h2 class="h ser">Præcis som <em>du</em> kan lide den.</h2><p class="lead">Vælg chokolade, mælk og topping. Koppen ændrer sig, mens du vælger.</p></div>
+ <div class="bld">
+  <div class="prev">
+   <svg viewBox="0 -40 200 230" id="mini" aria-label="Din kakao">
+    <defs><clipPath id="mi"><path d="M52 40 L58 160 Q60 172 74 172 L126 172 Q140 172 142 160 L148 40Z"/></clipPath></defs>
+    <g clip-path="url(#mi)"><rect id="mliq" x="40" y="58" width="120" height="130" fill="#55260f"/><ellipse id="msurf" cx="100" cy="58" rx="48" ry="5" fill="#8b4a26"/></g>
+    <path d="M48 40 L56 162 Q58 176 74 176 L126 176 Q142 176 144 162 L152 40" fill="#ffffff10" stroke="#ffffffa0" stroke-width="2.5"/>
+    <path d="M150 70 C188 70 188 140 146 140" fill="none" stroke="#ffffff70" stroke-width="9" stroke-linecap="round"/>
+    <g id="mcream"><path d="M46 46 Q42 30 62 28 Q60 12 82 12 Q86 -2 100 -2 Q114 -2 118 12 Q140 12 138 28 Q158 30 154 46 Q100 54 46 46Z" fill="#fffaf2"/></g>
+    <g id="mmm"><rect x="68" y="14" width="16" height="13" rx="4" fill="#fff" transform="rotate(-12 76 20)"/><rect x="96" y="4" width="16" height="13" rx="4" fill="#f7c6cf" transform="rotate(10 104 10)"/><rect x="116" y="22" width="16" height="13" rx="4" fill="#fff" transform="rotate(18 124 28)"/></g>
+    <g id="mx"></g>
+   </svg>
+   <div class="tot" id="btot">45 kr.</div>
+   <div class="sum" id="bsum"></div>
+   <button class="btn" id="badd" style="margin-top:12px">Læg i kurven</button>
+  </div>
+  <div id="opts"></div>
+ </div>
+</div></section>
+
+<section class="sec" id="kalender"><div class="wrap">
+ <div class="rv"><div class="eye">Julekalender</div><h2 class="h ser">Én låge. <em>Hver dag.</em></h2><p class="lead">Åbn dagens låge og vis den ved kassen. Tilbuddet gælder kun den dag.</p></div>
+ <div class="adv" id="adv"></div>
+ <div class="advinfo" id="advinfo"></div>
+</div></section>
+
+<section class="sec" id="book"><div class="wrap">
+ <div class="rv"><div class="eye">Book bord</div><h2 class="h ser">Sikr dig en plads <em>ved pejsen.</em></h2><p class="lead">December er travl. Book bord på under et minut. Bekræftelsen kommer med det samme.</p></div>
+ <div class="book">
+  <div class="panel">
+   <h4 class="eye" style="margin-bottom:12px">1 · Vælg dag</h4><div class="days" id="days"></div>
+   <h4 class="eye" style="margin:24px 0 0">2 · Vælg tid</h4><div class="slots" id="slots"></div>
+   <h4 class="eye" style="margin:24px 0 0">3 · Antal gæster</h4>
+   <div class="gst"><button id="gm" aria-label="Færre">−</button><b id="gn">2</b><button id="gp" aria-label="Flere">+</button><span style="color:var(--mut);font-size:14px">Over 8 personer? Ring til os.</span></div>
+  </div>
+  <div class="panel">
+   <h4 class="eye">4 · Dine oplysninger</h4>
+   <div style="margin-top:12px;font-weight:800;font-size:18px" id="bsel">Vælg dag og tid</div>
+   <label class="f" for="bn">Navn</label><input class="f" id="bn" autocomplete="name">
+   <label class="f" for="bt">Telefon</label><input class="f" id="bt" inputmode="tel" autocomplete="tel">
+   <label class="f" for="bw">Ønsker (valgfrit)</label><select class="f" id="bw"><option>Ingen særlige ønsker</option><option>Bord ved pejsen</option><option>Bord ved vinduet</option><option>Plads til barnevogn</option><option>Fødselsdag</option></select>
+   <div class="err" id="berr"></div>
+   <button class="btn" id="bgo" style="width:100%;margin-top:6px">Book bordet</button>
+   <div class="okm" id="bok"></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec" id="gavekort"><div class="wrap">
+ <div class="rv"><div class="eye">Gavekort</div><h2 class="h ser">Den nemmeste <em>julegave.</em></h2><p class="lead">Vælg beløb, skriv en hilsen og send det på mail. Gyldigt i 3 år.</p></div>
+ <div class="gift">
+  <div class="gc" id="gc"><div class="rib"></div><div class="t"><span class="ser" style="font-size:20px;letter-spacing:0;text-transform:none;font-weight:900">Vinterly.</span><span>Gavekort</span></div><div class="a" id="ga">300 kr.</div><div class="m" id="gmx">Glædelig jul!</div></div>
+  <div>
+   <div class="chips" id="gam"></div>
+   <label class="f" for="gmsg">Din hilsen</label><input class="f" id="gmsg" maxlength="40" value="Glædelig jul!">
+   <label class="f" for="gmail">Modtagerens mail</label><input class="f" id="gmail" type="email" placeholder="navn@mail.dk">
+   <div class="err" id="gerr"></div>
+   <button class="btn" id="gbuy" style="width:100%">Køb gavekort (demo)</button>
+   <div class="okm" id="gok"></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec" id="tider"><div class="wrap">
+ <div class="rv"><div class="eye">Åbningstider i julen</div><h2 class="h ser">Vi holder åbent, <em>når du har fri.</em></h2><div id="opn" style="margin-top:6px"></div></div>
+ <div class="hours">
+  <ul class="hl" id="hl"></ul>
+  <div class="map"><div class="rd" style="left:0;right:0;top:46%;height:16px"></div><div class="rd" style="top:0;bottom:0;left:30%;width:14px"></div><div class="rd" style="top:0;bottom:0;left:74%;width:10px;transform:rotate(8deg)"></div><div class="pin2">Vinterly · Julegade 12</div></div>
+ </div>
+</div></section>
+
+<footer>Vinterly er et eksempel. Skabelonen er lavet af Wasla, og navn, priser, tider og tilbud skiftes ud med dine.</footer>
+
+<div class="shade" id="sh"></div>
+<aside class="drw" id="drw" aria-label="Kurv">
+ <h3>Din bestilling <button id="cx" aria-label="Luk">×</button></h3>
+ <div class="lines" id="lines"></div>
+ <label class="f" for="pk">Afhentning</label><select class="f" id="pk"></select>
+ <div class="tt" style="margin-top:14px"><span>I alt</span><span id="tt">0 kr.</span></div>
+ <button class="btn" id="pay">Betal (demo)</button>
+ <div class="okm" id="pok"></div>
+</aside>
+<button class="mob" id="mob"><span>Bestil til afhentning</span><span id="mt">Kurv · 0</span></button>
+<div class="toast" id="toast"></div>
+<div class="wbar">Skabelon fra Wasla <a href="https://wasla.dk/#kontakt">Få den til din forretning</a></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const kr=n=>n.toLocaleString('da-DK')+' kr.';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const back=t=>{const c=1.5;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+const lerp=(a,b,t)=>a+(b-a)*t;
+const mix=(c1,c2,t)=>{const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));const a=p(c1),b=p(c2);return 'rgb('+a.map((v,i)=>Math.round(lerp(v,b[i],t))).join(',')+')'};
+
+/* ---------- snow ---------- */
+const cv=$('#snow'),cx=cv.getContext('2d');let fl=[],W=0,H=0;
+function rs(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);const n=W<700?45:90;fl=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.4+.6,s:Math.random()*.6+.25,w:Math.random()*6.28}))}
+rs();addEventListener('resize',rs);
+function snow(){cx.clearRect(0,0,W,H);cx.fillStyle='rgba(255,255,255,.8)';for(const f of fl){f.y+=f.s;f.w+=.01;f.x+=Math.sin(f.w)*.35;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}cx.globalAlpha=.35+f.r/5;cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fill()}cx.globalAlpha=1;if(!RM)requestAnimationFrame(snow)}
+snow();
+
+/* ---------- hero ---------- */
+const dust=$('#dust');let ds='';for(let i=0;i<46;i++){const a=Math.random()*6.283,r=Math.sqrt(Math.random());const x=200+Math.cos(a)*r*88,y=62+Math.sin(a)*r*30-(1-r)*14;ds+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(Math.random()*1.8+.8).toFixed(1)}"/>`}dust.innerHTML=ds;
+const MM=[[150,54,-14,'#fff'],[204,30,8,'#f7c6cf'],[248,60,20,'#fff'],[178,78,-6,'#f7c6cf'],[226,84,12,'#fff'],[128,84,-22,'#fff']];
+$('#mms').innerHTML=MM.map(([x,y,r,c],i)=>`<g id="m${i}" opacity="0"><rect x="${x-14}" y="${y-12}" width="28" height="24" rx="7" fill="${c}" stroke="#e7d6c6" stroke-width="1.5" transform="rotate(${r} ${x} ${y})"/></g>`).join('');
+const STEPS=[[.0,'',''],[.12,'Trin 1 · Chokolade','Belgisk, 72 % kakao','Smeltet langsomt i dansk sødmælk.'],[.5,'Trin 2 · Fløde','Hjemmepisket flødeskum','Let sødet med bourbon-vanilje.'],[.64,'Trin 3 · Skumfiduser','Bagt her hver morgen','Bløde, luftige og let ristede.'],[.78,'Trin 4 · Krydderi','Kakao og kanel','Drysset på lige før vi serverer.'],[.88,'Vinterkakao','Klar på 4 minutter','55 kr. · også med havremælk']];
+const stage=$('#top'),pin=$('#pin'),liq=$('#liq'),surf=$('#surf'),surf2=$('#surf2'),stream=$('#stream'),jug=$('#jug'),jugr=$('#jugr'),cream=$('#cream'),cin=$('#cin'),stm=$('#stm');
+const bars=$$('#prog b');let lastStep=-1;
+function hero(){
+ const r=stage.getBoundingClientRect(),tot=stage.offsetHeight-innerHeight;let p=RM?1:cl(-r.top/tot);
+ pin.style.background=mix('#0d1726','#2a120c',cl(p/.85));
+ $('#warm').style.opacity=cl((p-.15)/.7);
+ $('#ttl').style.opacity=1-cl(p/.08);$('#ttl').style.transform=`translateY(${-cl(p/.08)*30}px)`;
+ $('#hint').style.opacity=1-cl(p/.05);
+ const pour=ease(cl((p-.1)/.38));const L=lerp(388,132,pour);
+ liq.setAttribute('y',L);const hw=92-(L-92)*.0373;surf.setAttribute('cy',L);surf.setAttribute('rx',hw);surf2.setAttribute('cy',L-1);surf2.setAttribute('rx',hw*.45);
+ const jv=cl((p-.06)/.05)*(1-cl((p-.48)/.05));jug.setAttribute('opacity',jv);
+ const tilt=cl((p-.08)/.06)*(1-cl((p-.47)/.04));jugr.setAttribute('transform',`rotate(${-38*tilt} 250 -110) translate(${(1-jv)*60} ${(1-jv)*-40})`);
+ const so=p>.11&&p<.48?1:0;stream.setAttribute('height',so?Math.max(0,L-(-110)):0);stream.setAttribute('opacity',so);
+ const c=cl((p-.5)/.13);cream.style.transform=`scale(${c?back(c):0})`;
+ MM.forEach((m,i)=>{const t=cl((p-.63-i*.018)/.06);const g=$('#m'+i);g.setAttribute('opacity',t?1:0);g.setAttribute('transform',`translate(0 ${-(1-ease(t))*260})`)});
+ dust.setAttribute('opacity',cl((p-.78)/.05));
+ const ci=ease(cl((p-.81)/.07));cin.setAttribute('opacity',ci?1:0);cin.setAttribute('transform',`translate(0 ${-(1-ci)*240})`);
+ stm.setAttribute('opacity',cl((p-.87)/.06));
+ $('#cta').classList.toggle('on',p>.92);
+ let s=0;for(let i=0;i<STEPS.length;i++)if(p>=STEPS[i][0])s=i;
+ if(s!==lastStep){lastStep=s;const cp=$('#cap');if(s===0){cp.style.opacity=0}else{cp.style.opacity=0;setTimeout(()=>{$('#ck').textContent=STEPS[s][1];$('#ch').textContent=STEPS[s][2];$('#cp').textContent=STEPS[s][3];cp.style.opacity=1},140)}}
+ bars.forEach((b,i)=>{const a=i===0?.06:STEPS[i][0],e=i<STEPS.length-1?STEPS[i+1][0]:1;b.style.width=cl((p-a)/(e-a))*100+'%'});
+}
+let tk=false;addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(()=>{hero();tk=false})}},{passive:true});addEventListener('resize',hero);hero();
+
+/* ---------- reveal + count ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(b=>{const n=+b.dataset.n;let t0=null;const st=ts=>{t0??=ts;const k=cl((ts-t0)/1200);b.textContent=Math.round(n*ease(k));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)});io.unobserve(e.target)}}),{threshold:.2});
+$$('.rv').forEach(e=>io.observe(e));
+
+/* ---------- menu ---------- */
+const IC={
+ cup:(c='#55260f')=>`<svg viewBox="0 0 120 110"><path d="M22 34 L28 92 Q30 102 42 102 L78 102 Q90 102 92 92 L98 34Z" fill="#fbf3e6"/><path d="M96 46 C120 46 120 80 92 80" fill="none" stroke="#fbf3e6" stroke-width="7"/><ellipse cx="60" cy="34" rx="38" ry="7" fill="${c}"/><path d="M48 24 C44 16 52 10 48 2 M64 24 C60 16 68 10 64 2" stroke="#fff" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/></svg>`,
+ cream:`<svg viewBox="0 0 120 110"><path d="M26 46 L32 96 Q34 104 44 104 L76 104 Q86 104 88 96 L94 46Z" fill="#fbf3e6"/><path d="M22 48 Q18 34 34 32 Q32 18 50 18 Q54 6 60 6 Q72 6 72 18 Q90 18 88 32 Q104 34 98 48 Q60 56 22 48Z" fill="#fffaf2" stroke="#ead9c4"/><rect x="44" y="20" width="12" height="10" rx="3" fill="#f7c6cf"/><rect x="62" y="26" width="12" height="10" rx="3" fill="#fff" stroke="#ead9c4"/></svg>`,
+ glogg:`<svg viewBox="0 0 120 110"><path d="M34 30 L40 96 Q42 104 52 104 L68 104 Q78 104 80 96 L86 30Z" fill="#ffffff22" stroke="#fff" stroke-width="2"/><path d="M37 50 L41 96 Q43 102 52 102 L68 102 Q77 102 79 96 L83 50Z" fill="#8e1a2a"/><circle cx="74" cy="34" r="12" fill="#f08a2a"/><circle cx="74" cy="34" r="8" fill="#ffb35a"/><rect x="50" y="6" width="6" height="50" rx="3" fill="#8b4a22" transform="rotate(12 53 30)"/></svg>`,
+ ball:`<svg viewBox="0 0 120 110"><ellipse cx="60" cy="86" rx="50" ry="12" fill="#fbf3e6"/><circle cx="38" cy="70" r="17" fill="#c98a3c"/><circle cx="64" cy="64" r="17" fill="#d4973f"/><circle cx="86" cy="74" r="15" fill="#c48233"/><g fill="#fff"><circle cx="34" cy="60" r="2"/><circle cx="44" cy="66" r="2"/><circle cx="62" cy="54" r="2"/><circle cx="70" cy="60" r="2"/><circle cx="84" cy="66" r="2"/></g><circle cx="96" cy="56" r="8" fill="#b3202f"/></svg>`,
+ bun:`<svg viewBox="0 0 120 110"><circle cx="60" cy="60" r="40" fill="#c98a3c"/><path d="M60 60 m0 -30 a30 30 0 1 1 -1 0 M60 60 m0 -20 a20 20 0 1 1 -1 0 M60 60 m0 -10 a10 10 0 1 1 -1 0" fill="none" stroke="#7a4318" stroke-width="5"/><path d="M30 40 Q60 30 90 44" stroke="#fffaf2" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
+ ris:`<svg viewBox="0 0 120 110"><path d="M18 50 Q60 112 102 50Z" fill="#fbf3e6"/><ellipse cx="60" cy="50" rx="42" ry="10" fill="#fffaf2"/><path d="M36 48 Q60 64 84 48 Q74 58 60 58 Q46 58 36 48Z" fill="#b3202f"/><circle cx="52" cy="44" r="3" fill="#f0d9b5"/></svg>`,
+ bag:`<svg viewBox="0 0 120 110"><path d="M30 36 L90 36 L96 102 L24 102Z" fill="#b3202f"/><path d="M44 36 Q44 14 60 14 Q76 14 76 36" fill="none" stroke="#e9b44c" stroke-width="5"/><path d="M60 54 L64 64 L74 66 L66 72 L68 82 L60 76 L52 82 L54 72 L46 66 L56 64Z" fill="#e9b44c"/></svg>`
+};
+const MENU={
+ 'Drikke':[
+  {id:'vk',n:'Vinterkakao',d:'Husets kakao med flødeskum, skumfiduser og kanel.',p:55,ic:IC.cream,t:'Mest bestilt'},
+  {id:'mk',n:'Mørk kakao 70 %',d:'Ren og intens. Til dem, der ikke vil have det sødt.',p:48,ic:IC.cup('#3a1808')},
+  {id:'hk',n:'Hvid kakao & kardemomme',d:'Hvid chokolade, kardemomme og et strejf appelsin.',p:52,ic:IC.cup('#e8d6b8'),t:'Kun i december'},
+  {id:'gl',n:'Gløgg med rosiner og mandler',d:'Husets gløgg, varmet langsomt. Også alkoholfri.',p:59,ic:IC.glogg},
+  {id:'cl',n:'Chai latte',d:'Kanel, ingefær, kardemomme og stegt mælk.',p:46,ic:IC.cup('#b07a4a')},
+  {id:'kf',n:'Julekaffe',d:'Ristet med appelsinskal og nelliker.',p:39,ic:IC.cup('#2a140a')}
+ ],
+ 'Bagværk':[
+  {id:'ab',n:'Æbleskiver, 3 stk.',d:'Med flormelis og hjemmelavet hindbærsyltetøj.',p:45,ic:IC.ball,t:'Bages på bestilling'},
+  {id:'ks',n:'Kanelsnegl',d:'Dejen hviler i 24 timer. Ekstra meget kanel.',p:35,ic:IC.bun},
+  {id:'rs',n:'Risalamande',d:'Med kirsebærsauce. Find mandlen, og få en kakao gratis.',p:49,ic:IC.ris,t:'Vind en kakao'},
+  {id:'sm',n:'Skumfiduser, 6 stk.',d:'Vanilje, kanel og hindbær. Bagt her i huset.',p:40,ic:IC.cream}
+ ],
+ 'Til at tage med':[
+  {id:'kp',n:'Kakaopose til 10 kopper',d:'Vores chokolade, klar til at smelte derhjemme.',p:129,ic:IC.bag,t:'God gave'},
+  {id:'gp',n:'Gløggpakke',d:'Krydderier, rosiner og mandler til 2 liter.',p:149,ic:IC.bag},
+  {id:'jk',n:'Julekasse',d:'Kakaopose, skumfiduser og 6 kanelsnegle.',p:249,ic:IC.bag,t:'Begrænset antal'}
+ ]
+};
+const ALL={};Object.values(MENU).flat().forEach(i=>ALL[i.id]=i);
+let curTab='Drikke';
+function rMenu(){$('#tabs').innerHTML=Object.keys(MENU).map(k=>`<button class="tab ${k===curTab?'on':''}" data-t="${k}">${k}</button>`).join('');
+ $('#mgrid').innerHTML=MENU[curTab].map(i=>`<div class="it"><div class="ic">${i.ic}</div>${i.t?`<span class="tag">${i.t}</span>`:''}<h3>${i.n}</h3><p>${i.d}</p><div class="row"><span class="pr">${kr(i.p)}</span><button class="add" data-add="${i.id}">Tilføj +</button></div></div>`).join('')}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){curTab=b.dataset.t;rMenu()}});rMenu();
+
+/* ---------- cart ---------- */
+let cart=[];
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1600)}
+function add(it){const f=cart.find(c=>c.k===it.k);if(f)f.q++;else cart.push({...it,q:1});rCart();toast(it.n+' er lagt i kurven')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b){const i=ALL[b.dataset.add];add({k:i.id,n:i.n,p:i.p})}});
+function rCart(){const n=cart.reduce((a,c)=>a+c.q,0),t=cart.reduce((a,c)=>a+c.q*c.p,0);$('#cb').textContent='Kurv · '+n;$('#mt').textContent='Kurv · '+n;$('#tt').textContent=kr(t);
+ $('#lines').innerHTML=cart.length?cart.map((c,i)=>`<div class="ln"><div><b>${c.n}</b><div style="color:var(--mut);font-size:13px">${kr(c.p)}</div></div><div class="q"><button data-q="${i}" data-d="-1" aria-label="Færre">−</button>${c.q}<button data-q="${i}" data-d="1" aria-label="Flere">+</button></div></div>`).join(''):'<div class="empty">Kurven er tom.<br>Start med en Vinterkakao ☕</div>';$('#pay').disabled=!cart.length;$('#pay').style.opacity=cart.length?1:.5}
+$('#lines').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const c=cart[+b.dataset.q];c.q+= +b.dataset.d;if(c.q<1)cart.splice(+b.dataset.q,1);rCart()});
+const open=()=>{$('#drw').classList.add('on');$('#sh').classList.add('on');$('#pok').style.display='none'},close=()=>{$('#drw').classList.remove('on');$('#sh').classList.remove('on')};
+$('#cb').onclick=open;$('#mob').onclick=open;$('#cx').onclick=close;$('#sh').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+(function(){const s=$('#pk'),d=new Date();let o='<option>Hurtigst muligt (ca. 10 min.)</option>';const m=new Date(d);m.setMinutes(Math.ceil((m.getMinutes()+20)/15)*15,0,0);for(let i=0;i<8;i++){o+=`<option>I dag kl. ${String(m.getHours()).padStart(2,'0')}:${String(m.getMinutes()).padStart(2,'0')}</option>`;m.setMinutes(m.getMinutes()+15)}s.innerHTML=o})();
+$('#pay').onclick=()=>{if(!cart.length)return;const p=$('#pok');p.innerHTML=`Tak! Ordren er modtaget (demo).<br>Afhentning: ${$('#pk').value.toLowerCase()}.`;p.style.display='block';cart=[];rCart()};
+rCart();
+
+/* ---------- builder ---------- */
+const OPT=[
+ {k:'ch',h:'Chokolade',o:[['Mørk 70 %','Intens',0,'#3a1808'],['Mælkechokolade','Klassisk',0,'#6b3418'],['Hvid & kardemomme','Blød og krydret',4,'#e8d6b8'],['Ruby','Frugtig og rosa',6,'#b5485e']]},
+ {k:'mk',h:'Mælk',o:[['Sødmælk','',0],['Havremælk','',5],['Laktosefri','',3]]},
+ {k:'tp',h:'Topping',o:[['Flødeskum','',0],['Skumfiduser','',0],['Begge dele','',8],['Ingen','',0]]},
+ {k:'ex',h:'Ekstra smag',multi:1,o:[['Kanel','',0],['Chili','',4],['Appelsin','',4],['Pebermynte','',4]]},
+ {k:'sz',h:'Størrelse',o:[['Normal','30 cl',0],['Stor','45 cl',12]]}
+];
+const sel={ch:0,mk:0,tp:2,ex:[0],sz:0};
+function rB(){$('#opts').innerHTML=OPT.map(g=>`<div class="grp"><h4>${g.h}${g.multi?' · vælg flere':''}</h4><div class="chips">${g.o.map((o,i)=>`<button class="chip ${(g.multi?sel[g.k].includes(i):sel[g.k]===i)?'on':''}" data-g="${g.k}" data-i="${i}">${o[0]}${o[2]?` <span style="color:var(--gold)">+${o[2]} kr.</span>`:''}${o[1]?`<small>${o[1]}</small>`:''}</button>`).join('')}</div></div>`).join('');
+ let t=45;const parts=[];OPT.forEach(g=>{if(g.multi){sel[g.k].forEach(i=>{t+=g.o[i][2];parts.push(g.o[i][0].toLowerCase())})}else{const o=g.o[sel[g.k]];t+=o[2];parts.push(o[0].toLowerCase())}});
+ $('#btot').textContent=kr(t);$('#bsum').textContent=parts.filter(x=>x!=='ingen').join(' · ');
+ const c=OPT[0].o[sel.ch][3];$('#mliq').setAttribute('fill',c);$('#msurf').setAttribute('fill',c==='#e8d6b8'?'#f4e8d2':c==='#b5485e'?'#d06a80':'#8b4a26');
+ const tp=sel.tp;$('#mcream').style.display=(tp===0||tp===2)?'':'none';$('#mmm').style.display=(tp===1||tp===2)?'':'none';$('#mmm').setAttribute('transform',tp===1?'translate(0 22)':'');
+ const big=sel.sz===1;$('#mini').style.transform=big?'scale(1.08)':'';$('#mini').style.transition='transform .3s';
+ const ex=sel.ex;$('#mx').innerHTML=(ex.includes(0)?'<rect x="120" y="-34" width="10" height="80" rx="5" fill="#8b4a22" transform="rotate(22 125 6)"/>':'')+(ex.includes(1)?'<path d="M60 -20 q14 -6 22 8 q-14 14 -26 4z" fill="#d0293a"/>':'')+(ex.includes(2)?'<circle cx="150" cy="40" r="14" fill="#f08a2a"/><circle cx="150" cy="40" r="9" fill="#ffb35a"/>':'')+(ex.includes(3)?'<path d="M70 -10 q8 -14 18 -6 q-6 14 -18 6z" fill="#3fa35e"/>':'');
+ rB.t=t;rB.d=parts.filter(x=>x!=='ingen').join(', ')}
+$('#opts').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=OPT.find(x=>x.k===b.dataset.g),i=+b.dataset.i;if(g.multi){const a=sel[g.k];a.includes(i)?a.splice(a.indexOf(i),1):a.push(i)}else sel[g.k]=i;rB()});
+$('#badd').onclick=()=>add({k:'b'+Date.now(),n:'Din kakao ('+OPT[0].o[sel.ch][0]+')',p:rB.t});
+rB();
+
+/* ---------- advent ---------- */
+const OFF=['Gratis skumfidus i din kakao','2 for 1 på kanelsnegle','Æbleskiver til halv pris','Gratis kakao til børn under 12','10 % på gavekort','Gløgg + æbleskiver for 79 kr.','Stor kakao til normal pris','Gratis kanel-sirup','Køb 2 kakaoposer, få 1 gratis','Risalamande til 29 kr.','Chai latte til 30 kr.','Gratis ekstra flødeskum','2 for 1 på julekaffe','15 % på julekassen','Gratis æbleskive til alle kakaoer','Hvid kakao til 35 kr.','Gratis skumfiduser til at tage med','Kanelsnegl + kaffe for 55 kr.','Gløgg til 39 kr.','20 % på alt til at tage med','Gratis kakao, hvis du har nissehue på','Gratis gaveindpakning','Juleaftensdag: æbleskiver til 25 kr.','Glædelig jul! Kakao til alle til 25 kr.'];
+const now=new Date(),isDec=now.getMonth()===11,today=isDec?now.getDate():24;
+let opened=[];try{opened=JSON.parse(localStorage.getItem('vl_adv')||'[]')}catch(e){}
+$('#adv').innerHTML=OFF.map((o,i)=>{const d=i+1,lock=d>today;return `<div class="dr ${opened.includes(d)&&!lock?'op':''}"><div class="in">${o}</div><button data-d="${d}" ${lock?'disabled':''} class="${d===today&&isDec?'today':''}" aria-label="Låge ${d}${lock?', åbner '+d+'. december':''}">${d}</button></div>`}).join('');
+$('#advinfo').textContent=isDec?`I dag er det ${today}. december. Lågerne efter i dag kan ikke åbnes endnu.`:'Demo: alle 24 låger kan åbnes. I december åbner de én om dagen.';
+$('#adv').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b||b.disabled)return;const d=+b.dataset.d;b.parentElement.classList.add('op');if(!opened.includes(d))opened.push(d);try{localStorage.setItem('vl_adv',JSON.stringify(opened))}catch(e){}});
+
+/* ---------- hours ---------- */
+const HRS=[[1,'8–19'],[2,'8–19'],[3,'8–19'],[4,'8–19'],[5,'8–20'],[6,'9–18'],[0,'9–18']];
+const DN=['Søndag','Mandag','Tirsdag','Onsdag','Torsdag','Fredag','Lørdag'];
+const SPEC={'12-24':['Juleaften','9–13'],'12-25':['1. juledag','Lukket'],'12-26':['2. juledag','Lukket'],'12-31':['Nytårsaften','9–14'],'1-1':['Nytårsdag','Lukket']};
+function hoursFor(d){const k=(d.getMonth()+1)+'-'+d.getDate();if(SPEC[k])return SPEC[k][1];return HRS.find(h=>h[0]===d.getDay())[1]}
+function isOpen(d){const h=hoursFor(d);if(h==='Lukket')return false;const [a,b]=h.split('–').map(Number);const x=d.getHours()+d.getMinutes()/60;return x>=a&&x<b}
+$('#hl').innerHTML=HRS.map(([d,h])=>`<li class="${d===now.getDay()&&!SPEC[(now.getMonth()+1)+'-'+now.getDate()]?'td':''}"><span>${DN[d]}</span><span>${h}</span></li>`).join('')+Object.entries(SPEC).map(([k,[n,h]])=>`<li class="${k===(now.getMonth()+1)+'-'+now.getDate()?'td':''}"><span>${n} (${k.split('-')[1]}/${k.split('-')[0]})</span><span class="${h==='Lukket'?'x':''}">${h}</span></li>`).join('');
+const op=isOpen(now);$('#opn').innerHTML=`<span class="badge ${op?'':'cl'}">${op?'Åbent nu · til kl. '+hoursFor(now).split('–')[1]:'Lukket lige nu'}</span>`;
+
+/* ---------- booking ---------- */
+let bd=null,bs=null,gn=2;
+const days=[];{const d=new Date();d.setHours(12,0,0,0);for(let i=0;i<7;i++){days.push(new Date(d));d.setDate(d.getDate()+1)}}
+const DS=['søn','man','tir','ons','tor','fre','lør'];
+function rDays(){$('#days').innerHTML=days.map((d,i)=>{const c=hoursFor(d)==='Lukket';return `<button class="day ${bd===i?'on':''}" data-day="${i}" ${c?'disabled':''}><small>${i===0?'i dag':DS[d.getDay()]}</small>${d.getDate()}/${d.getMonth()+1}</button>`}).join('')}
+function rSlots(){if(bd===null){$('#slots').innerHTML='<div style="grid-column:1/-1;color:var(--mut);font-size:14px;margin-top:6px">Vælg en dag først.</div>';return}
+ const d=days[bd],h=hoursFor(d);const [a,b]=h.split('–').map(Number);const out=[];const nowH=new Date().getHours()+new Date().getMinutes()/60;
+ for(let t=a;t<=b-1;t+=.5){const lab=String(Math.floor(t)).padStart(2,'0')+':'+(t%1?'30':'00');const past=bd===0&&t<=nowH+.5;const seed=(d.getDate()*7+t*3)%10;const full=seed<2;const few=!full&&seed<4;out.push(`<button class="slot ${bs===lab?'on':''}" data-s="${lab}" ${past||full?'disabled':''}>${lab}${few&&!past?'<span class="f">FÅ</span>':''}</button>`)}
+ $('#slots').innerHTML=out.join('')||'<div style="grid-column:1/-1;color:var(--mut)">Ingen ledige tider.</div>'}
+function rSel(){$('#bsel').textContent=bd===null||!bs?'Vælg dag og tid':`${DN[days[bd].getDay()]} ${days[bd].getDate()}/${days[bd].getMonth()+1} kl. ${bs} · ${gn} ${gn===1?'person':'personer'}`}
+$('#days').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b||b.disabled)return;bd=+b.dataset.day;bs=null;rDays();rSlots();rSel()});
+$('#slots').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b||b.disabled)return;bs=b.dataset.s;rSlots();rSel()});
+$('#gm').onclick=()=>{gn=Math.max(1,gn-1);$('#gn').textContent=gn;rSel()};$('#gp').onclick=()=>{gn=Math.min(8,gn+1);$('#gn').textContent=gn;rSel()};
+$('#bgo').onclick=()=>{const e=$('#berr');e.textContent='';if(bd===null||!bs){e.textContent='Vælg dag og tid.';return}if($('#bn').value.trim().length<2){e.textContent='Skriv dit navn.';return}if($('#bt').value.replace(/\D/g,'').length<8){e.textContent='Skriv et telefonnummer med 8 cifre.';return}
+ const o=$('#bok');o.innerHTML=`Bordet er booket (demo).<br>${$('#bsel').textContent}. Vi sender en sms til ${$('#bt').value.trim()}.`;o.style.display='block'};
+const first=days.findIndex(d=>hoursFor(d)!=='Lukket');bd=first;rDays();rSlots();rSel();
+
+/* ---------- gift ---------- */
+let ga=300;const GA=[100,200,300,500,1000];
+function rG(){$('#gam').innerHTML=GA.map(a=>`<button class="chip ${a===ga?'on':''}" data-a="${a}">${kr(a)}</button>`).join('');$('#ga').textContent=kr(ga);$('#gmx').textContent=$('#gmsg').value||' '}
+$('#gam').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){ga=+b.dataset.a;rG()}});$('#gmsg').addEventListener('input',rG);
+$('#gbuy').onclick=()=>{const m=$('#gmail').value.trim(),e=$('#gerr');e.textContent='';if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){e.textContent='Skriv en gyldig mail.';return}const o=$('#gok');o.innerHTML=`Gavekort på ${kr(ga)} er sendt til ${m} (demo).`;o.style.display='block'};
+rG();
+})();
+</script>
+</body>
+</html>
