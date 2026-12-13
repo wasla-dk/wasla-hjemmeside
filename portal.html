@@ -114,18 +114,18 @@ let toastT;const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('
 const DK='wasla_portal_demo';
 const seed=()=>{const f1='f-frisor',f2='f-mad',now=Date.now();return{
  firmaer:[{id:f1,navn:'Karims Frisør',cvr:'12345678',pakke:'Alt-i-én',ai_aktiv:true},{id:f2,navn:'Beirut Grill',cvr:'87654321',pakke:'Vækst',ai_aktiv:true}],
- profiler:[{id:'u-ali',navn:'Ali',email:'ali@wasla.dk',rolle:'admin'},{id:'u-aland',navn:'Aland',email:'aland@wasla.dk',rolle:'admin'},{id:'u-karim',navn:'Karim',email:'karim@frisor.dk',rolle:'kunde',firma_id:f1},{id:'u-rami',navn:'Rami',email:'rami@beirutgrill.dk',rolle:'kunde',firma_id:f2}],
- beskeder:[{id:1,firma_id:f1,fra:'kunde',navn:'Karim',tekst:'Hej! Kan I sætte vores nye åbningstider på Google?',oprettet:now-3600e3},{id:2,firma_id:f1,fra:'ai',navn:'Wasla AI',tekst:'Hej Karim. Jeg er Waslas AI-assistent. Skriv de nye tider her, så sørger Ali eller Aland for at de kommer på Google i dag.',oprettet:now-3590e3},{id:3,firma_id:f1,fra:'admin',navn:'Ali',tekst:'Hej Karim, det er Ali. Send tiderne, så er det klaret inden kl. 16.',oprettet:now-1800e3},{id:4,firma_id:f2,fra:'kunde',navn:'Rami',tekst:'Har I fået mine bilag for november?',oprettet:now-600e3}],
+ profiler:[{id:'u-ali',navn:'Ali',email:'ali@wasla.dk',rolle:'admin'},{id:'u-karim',navn:'Karim',email:'karim@frisor.dk',rolle:'kunde',firma_id:f1},{id:'u-rami',navn:'Rami',email:'rami@beirutgrill.dk',rolle:'kunde',firma_id:f2}],
+ beskeder:[{id:1,firma_id:f1,fra:'kunde',navn:'Karim',tekst:'Hej! Kan I sætte vores nye åbningstider på Google?',oprettet:now-3600e3},{id:2,firma_id:f1,fra:'ai',navn:'Wasla AI',tekst:'Hej Karim. Jeg er Waslas AI-assistent. Skriv de nye tider her, så sørger Ali for at de kommer på Google i dag.',oprettet:now-3590e3},{id:3,firma_id:f1,fra:'admin',navn:'Ali',tekst:'Hej Karim, det er Ali. Send tiderne, så er det klaret inden kl. 16.',oprettet:now-1800e3},{id:4,firma_id:f2,fra:'kunde',navn:'Rami',tekst:'Har I fået mine bilag for november?',oprettet:now-600e3}],
  opgaver:[{id:1,firma_id:f1,titel:'Google-profil opdateret',status:'Færdig'},{id:2,firma_id:f1,titel:'Ny hjemmeside med booking',status:'I gang'},{id:3,firma_id:f1,titel:'250 visitkort',status:'Venter'},{id:4,firma_id:f2,titel:'Moms 3. kvartal',status:'Færdig'},{id:5,firma_id:f2,titel:'Menukort til tryk',status:'I gang'}],
  bilag:[{id:1,firma_id:f2,beskrivelse:'Metro – køkkenvarer',beloeb:4312,status:'Bogført',oprettet:now-86400e3*5},{id:2,firma_id:f2,beskrivelse:'Husleje december',beloeb:18000,status:'Modtaget',oprettet:now-86400e3}],
  nid:100}};
 let D;try{D=JSON.parse(localStorage.getItem(DK))}catch(e){}if(!D)D=seed();
 const save=()=>{try{localStorage.setItem(DK,JSON.stringify(D))}catch(e){}};
 const subs=new Set();
-const demoAI=(f,t)=>{t=t.toLowerCase();if(/pris|koste|pakke/.test(t))return 'Jeg er Waslas AI-assistent. Vores pakker starter ved 1.795 kr./md. (Synlig) og Alt-i-én koster 3.495 kr./md. Ali eller Aland ringer gerne og finder den rigtige pakke til jer.';
- if(/bilag|moms|bogf/.test(t))return 'Jeg er Waslas AI-assistent. Upload bilag under fanen "Bilag", så bogfører vi dem. Ali eller Aland bekræfter, når de er gennemgået.';
- if(/tryk|visitkort|merch|t-shirt|krus/.test(t))return 'Jeg er Waslas AI-assistent. Vi laver visitkort, NFC-kort, tøj, krus og meget mere med jeres logo. Skriv antal og hvad I skal bruge, så får I en fast pris fra Ali eller Aland.';
- return `Tak for beskeden, ${f.navn}. Jeg er Waslas AI-assistent og har sendt den videre. Ali eller Aland vender tilbage personligt hurtigst muligt.`};
+const demoAI=(f,t)=>{t=t.toLowerCase();if(/pris|koste|pakke/.test(t))return 'Jeg er Waslas AI-assistent. Vores pakker starter ved 1.795 kr./md. (Synlig) og Alt-i-én koster 3.495 kr./md. Ali ringer gerne og finder den rigtige pakke til jer.';
+ if(/bilag|moms|bogf/.test(t))return 'Jeg er Waslas AI-assistent. Upload bilag under fanen "Bilag", så bogfører vi dem. Ali bekræfter, når de er gennemgået.';
+ if(/tryk|visitkort|merch|t-shirt|krus/.test(t))return 'Jeg er Waslas AI-assistent. Vi laver visitkort, NFC-kort, tøj, krus og meget mere med jeres logo. Skriv antal og hvad I skal bruge, så får I en fast pris fra Ali.';
+ return `Tak for beskeden, ${f.navn}. Jeg er Waslas AI-assistent og har sendt den videre. Ali vender tilbage personligt hurtigst muligt.`};
 
 /* ---------- API (samme funktioner i demo og live) ---------- */
 const API={
@@ -168,7 +168,7 @@ function loginView(mode='ind'){
  <h1>Kundeportal</h1><p>Chat med Wasla, se jeres opgaver og send bilag.</p>
  ${LIVE?`<div class="tabs"><button class="${mode=='ind'?'on':''}" data-m="ind">Log ind</button><button class="${mode=='ny'?'on':''}" data-m="ny">Opret bruger</button></div>
  <form id="lf">${mode=='ny'?'<label for="ln">Navn</label><input id="ln" required autocomplete="name">':''}<label for="le">E-mail</label><input id="le" type="email" required autocomplete="email"><label for="lp">Adgangskode</label><input id="lp" type="password" required minlength="8" autocomplete="${mode=='ny'?'new-password':'current-password'}"><div class="err" id="lerr" role="alert"></div><button class="btn g" style="width:100%">${mode=='ny'?'Opret bruger':'Log ind'}</button></form>`
- :`<p class="banner" style="margin-top:16px">Demo-tilstand: portalen kører med eksempeldata i jeres egen browser, indtil Supabase er koblet på.</p><div class="demo"><small>Prøv som</small><button class="btn g" data-demo="u-ali">Ali · admin</button><button class="btn" data-demo="u-aland">Aland · admin</button><button class="btn" data-demo="u-karim">Karim · kunde (Karims Frisør)</button><button class="btn" data-demo="u-rami">Rami · kunde (Beirut Grill)</button><button class="btn s" data-reset style="margin-top:6px">Nulstil demo</button></div>`}
+ :`<p class="banner" style="margin-top:16px">Demo-tilstand: portalen kører med eksempeldata i jeres egen browser, indtil Supabase er koblet på.</p><div class="demo"><small>Prøv som</small><button class="btn g" data-demo="u-ali">Ali · admin</button><button class="btn" data-demo="u-karim">Karim · kunde (Karims Frisør)</button><button class="btn" data-demo="u-rami">Rami · kunde (Beirut Grill)</button><button class="btn s" data-reset style="margin-top:6px">Nulstil demo</button></div>`}
  </div></div>`;
  root.onclick=e=>{const m=e.target.closest('[data-m]');if(m)loginView(m.dataset.m);const d=e.target.closest('[data-demo]');if(d){ME=D.profiler.find(p=>p.id==d.dataset.demo);boot()}if(e.target.closest('[data-reset]')){D=seed();save();toast('Demo nulstillet')}};
  const f=$('#lf');if(f)f.onsubmit=async e=>{e.preventDefault();const er=$('#lerr');er.textContent='';
@@ -177,7 +177,7 @@ function loginView(mode='ind'){
 /* ---------- APP ---------- */
 async function boot(){
  const adm=ME.rolle=='admin';const fs=await API.firmaer();const last=await API.seneste();
- if(!adm&&!fs.length){root.innerHTML=`<div class="login"><div class="lbox"><h1>Velkommen, ${esc(ME.navn)}</h1><p>Din bruger er oprettet. Ali eller Aland kobler den til jeres virksomhed, og så kan du chatte, se opgaver og sende bilag her.</p><button class="btn" id="lo" style="margin-top:16px">Log ud</button></div></div>`;$('#lo').onclick=API.logout;return}
+ if(!adm&&!fs.length){root.innerHTML=`<div class="login"><div class="lbox"><h1>Velkommen, ${esc(ME.navn)}</h1><p>Din bruger er oprettet. Ali kobler den til jeres virksomhed, og så kan du chatte, se opgaver og sende bilag her.</p><button class="btn" id="lo" style="margin-top:16px">Log ud</button></div></div>`;$('#lo').onclick=API.logout;return}
  if(!CUR||!fs.find(f=>f.id==CUR))CUR=fs[0]?.id;
  root.innerHTML=`<div class="app"><aside class="side" id="side"><div class="hd"><div class="logo"><svg width="30" height="20" viewBox="0 0 34 22" aria-hidden="true"><path d="M5 16 C 11 2, 23 2, 29 16" fill="none" stroke="#0faf6a" stroke-width="3" stroke-linecap="round"/><circle cx="5" cy="16" r="4.5" fill="#fff"/><circle cx="29" cy="16" r="4.5" fill="#0faf6a"/></svg>WASLA <small>${adm?'Admin':'Kundeportal'}</small></div>
  <div class="who"><span class="av">${esc(ME.navn[0])}</span><div>${esc(ME.navn)}<small>${adm?'Administrator':esc(fs[0].navn)}</small></div></div></div>
@@ -195,7 +195,7 @@ async function renderMain(fs){
  if(TAB=='oversigt'&&adm)return oversigt(fs);
  if(TAB=='ny'&&adm)return nyKunde(fs);
  m.innerHTML=`<div class="top"><div style="display:flex;align-items:center;gap:10px"><button class="btn s menu" id="mb" aria-label="Menu">☰</button><div><h2>${esc(f.navn)}</h2><small>${esc(f.pakke||'')}${f.cvr?' · CVR '+esc(f.cvr):''}</small></div></div>
- ${adm?`<label class="sw" style="margin:0"><input type="checkbox" id="aisw" ${f.ai_aktiv?'checked':''}> AI svarer, når ingen af os er online</label>`:'<span class="sw"><span class="av ai" style="width:24px;height:24px;font-size:11px">AI</span> AI svarer, når Ali og Aland er optaget</span>'}</div>
+ ${adm?`<label class="sw" style="margin:0"><input type="checkbox" id="aisw" ${f.ai_aktiv?'checked':''}> AI svarer, når Ali ikke er online</label>`:'<span class="sw"><span class="av ai" style="width:24px;height:24px;font-size:11px">AI</span> AI svarer, når Ali er optaget</span>'}</div>
  <div class="nav2">${[['chat','Chat'],['opg','Opgaver'],['bilag','Bilag og bogføring']].map(t=>`<button data-t="${t[0]}" class="${TAB==t[0]?'on':''}">${t[1]}</button>`).join('')}</div><div class="pane" id="pane"></div>`;
  $('#mb').onclick=()=>$('#side').classList.add('open');
  m.querySelector('.nav2').onclick=e=>{const b=e.target.closest('[data-t]');if(b){TAB=b.dataset.t;renderMain(fs)}};

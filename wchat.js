@@ -1,29 +1,29 @@
 /* Wasla-assistent: chat og mødebooking på wasla.dk (ingen nøgler, kører i browseren) */
 (function(){
 if(window.__wchat)return;window.__wchat=1;
-var FORM='https://docs.google.com/forms/d/e/1FAIpQLScw_bkQncbWB_L1-tOPuCHmiWe8b0I_RMz8Nk7XDziTE82Jlw/formResponse',FIELD='entry.1793443643',WA='4552814648';
+var FORM='https://docs.google.com/forms/d/e/1FAIpQLScw_bkQncbWB_L1-tOPuCHmiWe8b0I_RMz8Nk7XDziTE82Jlw/formResponse',FIELD='entry.1793443643',WA='4560484470';
 function L(){var l=(document.documentElement.lang||'da').slice(0,2);return l==='ar'?'ar':(l==='en'||l==='ku'||l==='tr')?'en':'da'}
 var T={
-da:{title:'Wasla-assistent',sub:'Automatisk assistent · Ali og Aland læser med',hi:'Hej! Jeg er Waslas assistent. Hvad kan jeg hjælpe med?',ph:'Skriv dit spørgsmål …',send:'Send',
+da:{title:'Wasla-assistent',sub:'Automatisk assistent · Ali læser med',hi:'Hej! Jeg er Waslas assistent. Hvad kan jeg hjælpe med?',ph:'Skriv dit spørgsmål …',send:'Send',
 chips:['Priser','Hjemmeside','Bogføring','Start virksomhed','Book et møde','Tal med et menneske'],
 book:'Book et møde',bookq:'Vælg en dag til et gratis møde på 20 minutter (telefon eller video):',timeq:'Vælg et tidspunkt:',nameq:'Hvad hedder du, og hvilket nummer kan vi ringe på?',name:'Navn',tel:'Telefon',firm:'Virksomhed (valgfri)',confirm:'Book mødet',
-booked:function(d){return 'Tak! Dit møde er booket '+d+'. Ali eller Aland ringer til dig på det aftalte tidspunkt. Du kan også skrive på WhatsApp, hvis noget ændrer sig.'},
-human:'Skriv til os på WhatsApp, så svarer Ali eller Aland personligt. Du kan også ringe på +45 52 81 46 48.',wa:'Åbn WhatsApp',call:'Ring nu',
-fallback:'Det kan jeg ikke svare sikkert på. Book et kort møde, eller skriv direkte til Ali og Aland på WhatsApp, så får du et præcist svar.',
+booked:function(d){return 'Tak! Dit møde er booket '+d+'. Ali ringer til dig på det aftalte tidspunkt. Du kan også skrive på WhatsApp, hvis noget ændrer sig.'},
+human:'Skriv til os på WhatsApp, så svarer Ali personligt. Du kan også ringe på +45 60 48 44 70.',wa:'Åbn WhatsApp',call:'Ring nu',
+fallback:'Det kan jeg ikke svare sikkert på. Book et kort møde, eller skriv direkte til Ali på WhatsApp, så får du et præcist svar.',
 err:'Beskeden kunne ikke sendes. Skriv i stedet på WhatsApp.',days:['søn','man','tir','ons','tor','fre','lør'],at:'kl.',open:'Chat med Wasla'},
-en:{title:'Wasla assistant',sub:'Automated assistant · Ali and Aland read along',hi:'Hi! I am Wasla\'s assistant. How can I help?',ph:'Type your question …',send:'Send',
+en:{title:'Wasla assistant',sub:'Automated assistant · Ali reads along',hi:'Hi! I am Wasla\'s assistant. How can I help?',ph:'Type your question …',send:'Send',
 chips:['Prices','Website','Bookkeeping','Start a company','Book a meeting','Talk to a person'],
 book:'Book a meeting',bookq:'Pick a day for a free 20-minute meeting (phone or video):',timeq:'Pick a time:',nameq:'What is your name, and which number can we call?',name:'Name',tel:'Phone',firm:'Company (optional)',confirm:'Book the meeting',
-booked:function(d){return 'Thank you! Your meeting is booked '+d+'. Ali or Aland will call you at that time. You can also message us on WhatsApp if anything changes.'},
-human:'Message us on WhatsApp and Ali or Aland will reply personally. You can also call +45 52 81 46 48.',wa:'Open WhatsApp',call:'Call now',
-fallback:'I cannot answer that for sure. Book a short meeting or message Ali and Aland on WhatsApp for an exact answer.',
+booked:function(d){return 'Thank you! Your meeting is booked '+d+'. Ali will call you at that time. You can also message us on WhatsApp if anything changes.'},
+human:'Message us on WhatsApp and Ali will reply personally. You can also call +45 60 48 44 70.',wa:'Open WhatsApp',call:'Call now',
+fallback:'I cannot answer that for sure. Book a short meeting or message Ali on WhatsApp for an exact answer.',
 err:'The message could not be sent. Please use WhatsApp instead.',days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],at:'at',open:'Chat with Wasla'},
-ar:{title:'مساعد وصلة',sub:'مساعد آلي · علي وآلاند يتابعون المحادثة',hi:'أهلاً! أنا مساعد وصلة. كيف أستطيع مساعدتك؟',ph:'اكتب سؤالك …',send:'إرسال',
+ar:{title:'مساعد وصلة',sub:'مساعد آلي · علي يتابع المحادثة',hi:'أهلاً! أنا مساعد وصلة. كيف أستطيع مساعدتك؟',ph:'اكتب سؤالك …',send:'إرسال',
 chips:['الأسعار','موقع إلكتروني','مسك الدفاتر','تأسيس شركة','احجز اجتماعاً','تحدث مع شخص'],
 book:'احجز اجتماعاً',bookq:'اختر يوماً لاجتماع مجاني مدته 20 دقيقة (هاتف أو فيديو):',timeq:'اختر الوقت:',nameq:'ما اسمك، وما الرقم الذي نتصل به؟',name:'الاسم',tel:'الهاتف',firm:'الشركة (اختياري)',confirm:'احجز الاجتماع',
-booked:function(d){return 'شكراً! تم حجز اجتماعك '+d+'. سيتصل بك علي أو آلاند في الموعد. يمكنك أيضاً مراسلتنا على واتساب إذا تغير شيء.'},
-human:'راسلنا على واتساب وسيرد عليك علي أو آلاند شخصياً. أو اتصل على ‎+45 52 81 46 48.',wa:'افتح واتساب',call:'اتصل الآن',
-fallback:'لا أستطيع الإجابة على ذلك بدقة. احجز اجتماعاً قصيراً أو راسل علي وآلاند على واتساب.',
+booked:function(d){return 'شكراً! تم حجز اجتماعك '+d+'. سيتصل بك علي في الموعد. يمكنك أيضاً مراسلتنا على واتساب إذا تغير شيء.'},
+human:'راسلنا على واتساب وسيرد عليك علي شخصياً. أو اتصل على ‎+45 60 48 44 70.',wa:'افتح واتساب',call:'اتصل الآن',
+fallback:'لا أستطيع الإجابة على ذلك بدقة. احجز اجتماعاً قصيراً أو راسل علي على واتساب.',
 err:'تعذر إرسال الرسالة. استخدم واتساب بدلاً من ذلك.',days:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],at:'الساعة',open:'تحدث مع وصلة'}};
 /* vidensbase: [nøgleord, svar pr. sprog, link] */
 var KB=[
@@ -103,7 +103,7 @@ function form(when){var x=t();if(bfEl)bfEl.remove();bfEl=add('a','<div>'+esc(x.n
   var msg='MØDEBOOKING via chat\nTid: '+when+'\nNavn: '+f.n.value+'\nTelefon: '+f.p.value+'\nVirksomhed: '+(f.f.value||'-')+'\nSprog: '+L()+'\nSide: '+location.pathname+'\n\nSamtale:\n'+log.join('\n');
   send(msg).then(function(){f.remove();add('a',esc(x.booked(when)),x.booked(when))},function(){b.disabled=false;add('a',esc(x.err),x.err);human()})}}
 function send(msg){var fd=new URLSearchParams();fd.append(FIELD,msg);return fetch(FORM,{method:'POST',mode:'no-cors',body:fd})}
-function reply(q){var hit=null;if(/møde|meeting|book|ring.*mig|call me|اجتماع|موعد/i.test(q))return book();if(/menneske|person|ali|aland|whatsapp|human|شخص|واتساب/i.test(q))return human();
+function reply(q){var hit=null;if(/møde|meeting|book|ring.*mig|call me|اجتماع|موعد/i.test(q))return book();if(/menneske|person|ali|whatsapp|human|شخص|واتساب/i.test(q))return human();
  for(var i=0;i<KB.length;i++){if(KB[i][0].test(q)){hit=KB[i];break}}
  if(hit)return answer(hit);var x=t();setTimeout(function(){add('a',esc(x.fallback),x.fallback);chips([x.chips[4],x.chips[5]],function(i){add('u',esc([x.chips[4],x.chips[5]][i]),'');i?human():book()})},350)}
 box.querySelector('form.in').onsubmit=function(e){e.preventDefault();var q=inp.value.trim();if(!q)return;inp.value='';add('u',esc(q),q);reply(q)};

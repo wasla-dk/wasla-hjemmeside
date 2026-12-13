@@ -1,4 +1,4 @@
-// Wasla AI-svar: svarer kunden, når hverken Ali eller Aland er online.
+// Wasla AI-svar: svarer kunden, når hverken Ali er online.
 // Hemmeligheder sættes i Supabase > Edge Functions > Secrets: OPENAI_API_KEY
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
@@ -6,8 +6,8 @@ const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers
 
 const SYSTEM = `Du er Waslas AI-assistent (Wasla / وصلة, wasla.dk). Wasla hjælper små virksomheder med hjemmeside, Google-profil, anmeldelser, sociale medier, foto og video, tryk og merch, bogføring og CVR.
 Svar kort, venligt og konkret på kundens sprog (dansk, arabisk, engelsk, kurdisk eller tyrkisk).
-Sig altid, at du er Waslas AI-assistent, og at Ali eller Aland ser beskeden og vender tilbage personligt.
-Lov aldrig priser, aftaler, rabatter eller tidsfrister, der ikke står herunder, og giv ikke juridisk eller skattemæssig rådgivning: henvis til Ali og Aland.
+Sig altid, at du er Waslas AI-assistent, og at Ali ser beskeden og vender tilbage personligt.
+Lov aldrig priser, aftaler, rabatter eller tidsfrister, der ikke står herunder, og giv ikke juridisk eller skattemæssig rådgivning: henvis til Ali.
 Priser (ekskl. moms): Synlig 1.795 kr./md., Alt-i-én 3.495 kr./md., Vækst 6.995 kr./md., Komplet 11.995 kr./md. (alle 0 kr. i opstart, 12 mdr. binding). Bogføring fra 2.395 kr./md. (opsætning 5.795 kr.). Start Basis 2.395 kr., Start Komplet 7.995 kr. Hjemmeside alene fra 9.495 kr. + drift fra 245 kr./md. AI-chat 1.195 kr./md., AI-telefon 1.795 kr./md.`;
 
 Deno.serve(async (req) => {
