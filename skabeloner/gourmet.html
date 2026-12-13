@@ -78,13 +78,55 @@ footer{padding:40px 18px 110px;text-align:center;color:var(--soft);font-size:14p
 .wbar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:30;display:flex;gap:10px;align-items:center;background:#06100c;color:#eef7f2;border-radius:999px;padding:8px 8px 8px 16px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.3);white-space:nowrap}
 .wbar a{background:#0faf6a;color:#03130b;text-decoration:none;border-radius:999px;padding:8px 14px;font-weight:700}
 @media(max-height:760px){.hero-t h1{font-size:clamp(28px,4.2vw,48px)}.now p{display:none}}
-@media(prefers-reduced-motion:reduce){.ring svg{animation:none}*{transition:none!important}}
+
+.mq{overflow:hidden;background:var(--ink);color:var(--bg);padding:16px 0;transition:color .8s}
+.mq div{display:flex;gap:46px;white-space:nowrap;width:max-content;animation:mq 30s linear infinite}
+.mq span{font-family:Fraunces,serif;font-size:30px;font-style:italic}
+.mq em{color:var(--acc);font-style:normal;transition:color .8s}
+@keyframes mq{to{transform:translateX(-50%)}}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+.stats div{border-top:2px solid var(--acc);padding-top:12px}
+.stats b{font-family:Fraunces,serif;font-size:clamp(34px,4.5vw,54px);display:block}
+.stats span{color:var(--soft);font-size:14px}
+.pair{display:grid;grid-template-columns:260px 1fr;gap:26px;margin-top:26px;align-items:center}
+.tabs{display:flex;flex-direction:column;gap:8px}
+.tabs button{text-align:left;border:1px solid rgba(42,26,18,.12);background:var(--card);border-radius:16px;padding:12px 16px;font:600 15px Inter;cursor:pointer;color:var(--ink)}
+.tabs button.on{background:var(--acc);color:#fff;border-color:transparent}
+.pv{background:var(--card);border-radius:28px;padding:30px;display:grid;grid-template-columns:140px 1fr;gap:24px;align-items:center;min-height:240px}
+.pv ul{list-style:none;padding:0;display:grid;gap:10px}
+.pv li{display:flex;gap:10px;align-items:center;font-size:16px}
+.pv li:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--acc);flex:none}
+.bx{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.box{position:relative;background:#8b5a3c;border-radius:22px;padding:26px 20px 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;box-shadow:inset 0 -10px 0 rgba(0,0,0,.15),0 30px 60px rgba(0,0,0,.25)}
+.box:before{content:"WASLA GOURMET";position:absolute;top:6px;left:0;right:0;text-align:center;font:700 10px Inter;letter-spacing:.3em;color:#f3dcc6}
+.slot{aspect-ratio:120/170;border-radius:16px;border:2px dashed #f3dcc688;display:grid;place-items:center;color:#f3dcc6;font-size:28px;position:relative}
+.slot svg{width:100%;animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
+.slot button{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;border:0;background:#fff;cursor:pointer;font-weight:700}
+@keyframes pop{from{transform:scale(.4) translateY(-40px);opacity:0}}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.pick button{display:flex;align-items:center;gap:8px;border:1px solid #ffffff30;background:#ffffff10;color:#fff;border-radius:999px;padding:8px 14px;font:600 14px Inter;cursor:pointer}
+.pick i{width:12px;height:12px;border-radius:50%}
+.sub{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:24px}
+.plan{background:var(--card);border-radius:24px;padding:26px;border:2px solid transparent;cursor:pointer;transition:border-color .3s}
+.plan.on{border-color:var(--acc)}
+.plan b{font-family:Fraunces,serif;font-size:36px;display:block;margin:6px 0}
+.plan small{color:var(--soft)}
+.tag{display:inline-block;background:var(--acc);color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;transition:background .8s}
+.nl{display:flex;gap:10px;max-width:520px;margin-top:18px}
+.nl input{flex:1;border:1.5px solid rgba(42,26,18,.2);border-radius:999px;padding:14px 18px;font:15px Inter;background:var(--card)}
+.ship{font-size:13px;color:var(--soft);margin:-6px 0 12px}
+.ship i{display:block;height:6px;border-radius:3px;background:rgba(42,26,18,.1);margin-top:6px;overflow:hidden}
+.ship i b{display:block;height:100%;background:var(--acc);transition:width .4s}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr}.tabs{flex-direction:row;overflow:auto}.tabs button{white-space:nowrap}.pv{grid-template-columns:90px 1fr;padding:20px}.bx,.sub{grid-template-columns:1fr}.nl{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.ring svg,.mq div{animation:none}.rv{opacity:1;transform:none}*{transition:none!important}}
 </style>
 </head>
 <body>
 <header class="top">
  <a class="logo" href="#top"><i></i>Wasla Gourmet</a>
- <nav><a href="#sortiment">Sortiment</a><a href="#historie">Sådan laver vi det</a><a href="#gave">Gaveæsker</a>
+ <nav><a href="#sortiment">Sortiment</a><a href="#par">Smagsguide</a><a href="#gave">Gaveæsker</a><a href="#abo">Abonnement</a>
  <button class="cartb" id="cartb" type="button">Kurv<b id="cnt">0</b></button></nav>
 </header>
 
@@ -99,18 +141,32 @@ footer{padding:40px 18px 110px;text-align:center;color:var(--soft);font-size:14p
  </div>
 </div>
 
+<div class="mq"><div><span>Små partier <em>✦</em></span><span>Ægte råvarer <em>✦</em></span><span>Fyldt i hånden <em>✦</em></span><span>Sendt samme dag <em>✦</em></span><span>Små partier <em>✦</em></span><span>Ægte råvarer <em>✦</em></span><span>Fyldt i hånden <em>✦</em></span><span>Sendt samme dag <em>✦</em></span><span>Små partier <em>✦</em></span><span>Ægte råvarer <em>✦</em></span><span>Fyldt i hånden <em>✦</em></span><span>Sendt samme dag <em>✦</em></span><span>Små partier <em>✦</em></span><span>Ægte råvarer <em>✦</em></span><span>Fyldt i hånden <em>✦</em></span><span>Sendt samme dag <em>✦</em></span></div></div>
 <section class="s" id="sortiment"><div class="k">SORTIMENT</div><h2>Fem glas. Fem historier.</h2><p style="color:var(--soft);max-width:36em">Alt laves i små partier på danske og middelhavs-råvarer. Bestil før kl. 14, så sender vi samme dag.</p><div class="grid" id="grid"></div></section>
 
 <section class="s" id="historie"><div class="k">SÅDAN LAVER VI DET</div><h2>Fra marken til glasset.</h2>
- <div class="steps"><div><b>01</b><h3>Plukket modent</h3><p>Vi køber direkte hos små avlere, når frugten er på sit bedste.</p></div><div><b>02</b><h3>Kogt langsomt</h3><p>I små gryder, uden konserveringsmidler og med mindre sukker.</p></div><div><b>03</b><h3>Fyldt i hånden</h3><p>Hvert glas nummereres, så du kan se, hvilket parti det kommer fra.</p></div></div>
+ <div class="stats rv"><div><b data-n="5">0</b><span>glas i sortimentet</span></div><div><b data-n="40">0</b><span>glas pr. parti, højst</span></div><div><b data-n="0">0</b><span>konserveringsmidler</span></div><div><b data-n="14">0</b><span>bestil før kl. 14, sendt i dag</span></div></div>
+ <div class="steps rv"><div><b>01</b><h3>Plukket modent</h3><p>Vi køber direkte hos små avlere, når frugten er på sit bedste.</p></div><div><b>02</b><h3>Kogt langsomt</h3><p>I små gryder, uden konserveringsmidler og med mindre sukker.</p></div><div><b>03</b><h3>Fyldt i hånden</h3><p>Hvert glas nummereres, så du kan se, hvilket parti det kommer fra.</p></div></div>
 </section>
 
-<section class="s" id="gave"><div class="gift"><div><div class="k" style="color:#ffb59e">GAVEÆSKER</div><h2 style="color:#fff">Til jul, værtinden eller firmaet.</h2><p>Vælg 3 eller 5 glas i en æske med navn på kortet. Firmagaver fra 10 stk. med jeres logo.</p><p style="margin-top:18px"><button class="btn" type="button" data-add="gave3">Gaveæske med 3 glas · 349 kr.</button></p></div>
- <div style="text-align:center" id="giftart"></div></div></section>
+<section class="s" id="par"><div class="k">SMAGSGUIDE</div><h2>Hvad passer til hvad?</h2><p style="color:var(--soft)">Vælg et glas og se, hvad det smager bedst sammen med.</p>
+ <div class="pair rv"><div class="tabs" id="tabs"></div><div class="pv" id="pv"></div></div></section>
+
+<section class="s" id="gave"><div class="gift"><div class="bx" style="grid-column:1/-1"><div><div class="k" style="color:#ffb59e">BYG DIN GAVEÆSKE</div><h2 style="color:#fff">Vælg 3 glas. Vi pakker den.</h2><p>Klik på glassene, og se æsken fylde op. Med håndskrevet kort og navn. Firmagaver fra 10 stk. med jeres logo.</p>
+ <div class="pick" id="pick"></div>
+ <p style="margin-top:8px"><button class="btn" type="button" id="gadd" disabled style="opacity:.5">Vælg 3 glas · 349 kr.</button></p></div>
+ <div class="box" id="box"></div></div></div></section>
+
+<section class="s" id="abo"><div class="k">MÅNEDENS GLAS</div><h2>Få en overraskelse hver måned.</h2><p style="color:var(--soft)">To nye glas fra det seneste parti, sendt direkte til døren. Stop når du vil.</p>
+ <div class="sub rv" id="plans"><div class="plan on" data-pl="0"><span class="tag">Fleksibel</span><b>179 kr./md.</b>2 glas hver måned<br><small>Fri fragt · stop når du vil</small></div><div class="plan" data-pl="1"><span class="tag" style="background:var(--ink)">Spar 15%</span><b>457 kr./kvt.</b>6 glas hver 3. måned<br><small>Fri fragt · betales kvartalsvis</small></div></div>
+ <p style="margin-top:18px"><button class="btn" type="button" id="aadd">Start abonnement</button></p>
+ <form class="nl" id="nl"><input type="email" required placeholder="Din e-mail" aria-label="E-mail"><button class="btn" type="submit">Få 10% rabat</button></form>
+</section>
+
 
 <footer>Wasla Gourmet er en demo-skabelon fra Wasla. Priser og produkter er eksempler.<br>© 2026 Wasla · wasla.dk</footer>
 
-<aside class="dr" id="dr" aria-label="Kurv"><button class="x" id="dx" type="button" aria-label="Luk kurv">×</button><h3>Din kurv</h3><ul id="dl"></ul><div class="tot"><span>I alt</span><span id="dt">0 kr.</span></div><button class="btn" type="button" id="pay">Gå til betaling (demo)</button></aside>
+<aside class="dr" id="dr" aria-label="Kurv"><button class="x" id="dx" type="button" aria-label="Luk kurv">×</button><h3>Din kurv</h3><ul id="dl"></ul><div class="ship" id="ship"></div><div class="tot"><span>I alt</span><span id="dt">0 kr.</span></div><button class="btn" type="button" id="pay">Gå til betaling (demo)</button></aside>
 <div class="toast" id="toast"></div>
 <div class="wbar">Skabelon fra Wasla <a href="https://wasla.dk/#kontakt">Få den til din forretning</a></div>
 
@@ -122,7 +178,7 @@ const P=[
  {id:'figen',n:'Figen & Valnød',d:'Mørk og fyldig. Lavet til ostebordet.',p:95,bg:'#f3e8ee',disc:'#7a2f52',fill:'#8f3b62',lab:'#fff3e3',lid:'#3a1426'},
  {id:'honning',n:'Lynghonning',d:'Rå honning fra Rold Skov med en dyb, krydret smag.',p:109,bg:'#f8ecdd',disc:'#b4620f',fill:'#d9851c',lab:'#2a1a12',lid:'#6b3a07'}
 ];
-const EXTRA={gave3:{n:'Gaveæske med 3 glas',p:349}};
+const EXTRA={gave3:{n:'Gaveæske med 3 glas',p:349},abo0:{n:'Månedens glas (månedlig)',p:179},abo1:{n:'Månedens glas (kvartal)',p:457}};
 const jarSVG=(o,num)=>`<svg viewBox="0 0 120 170" aria-hidden="true"><defs><linearGradient id="g${o.id}${num}" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".25" stop-color="#fff" stop-opacity=".05"/><stop offset=".8" stop-color="#000" stop-opacity=".12"/></linearGradient></defs>
 <rect x="22" y="10" width="76" height="26" rx="6" fill="${o.lid}"/><rect x="22" y="14" width="76" height="3" fill="#fff" opacity=".18"/>
 <rect x="14" y="34" width="92" height="126" rx="22" fill="${o.fill}"/><rect x="14" y="34" width="92" height="126" rx="22" fill="url(#g${o.id}${num})"/>
@@ -133,7 +189,7 @@ const jarSVG=(o,num)=>`<svg viewBox="0 0 120 170" aria-hidden="true"><defs><line
 const $=id=>document.getElementById(id);
 $('jars').innerHTML=P.map((o,i)=>`<div class="jar" tabindex="0" role="button" aria-label="${o.n}, ${o.p} kr." data-i="${i}">${jarSVG(o,'j')}</div>`).join('');
 $('grid').innerHTML=P.map(o=>`<div class="pc">${jarSVG(o,'g')}<h3>${o.n}</h3><p>${o.d}</p><div class="pr"><b>${o.p} kr.</b><button type="button" data-add="${o.id}">Læg i kurv</button></div></div>`).join('');
-$('giftart').innerHTML=P.slice(0,3).map((o,i)=>`<span style="display:inline-block;width:100px;transform:rotate(${(i-1)*8}deg) translateY(${i==1?-14:0}px)">${jarSVG(o,'x')}</span>`).join('');
+
 const jars=[...document.querySelectorAll('.jar')],root=document.documentElement,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let cur=-1,rot=0,target=0;
 function setActive(i){if(i===cur)return;cur=i;const o=P[i];document.body.style.background=o.bg;root.style.setProperty('--disc',o.disc);root.style.setProperty('--acc',o.disc);
@@ -155,12 +211,31 @@ const cart={};
 function item(id){return P.find(p=>p.id==id)||EXTRA[id]}
 function draw(){const ids=Object.keys(cart);$('cnt').textContent=ids.reduce((a,k)=>a+cart[k],0);
  $('dl').innerHTML=ids.length?ids.map(k=>`<li><span>${cart[k]} × ${item(k).n}</span><span>${cart[k]*item(k).p} kr. <button type="button" data-rm="${k}" aria-label="Fjern">−</button></span></li>`).join(''):'<li>Kurven er tom.</li>';
- $('dt').textContent=ids.reduce((a,k)=>a+cart[k]*item(k).p,0)+' kr.';}
+ const tot=ids.reduce((a,k)=>a+cart[k]*item(k).p,0);$('dt').textContent=tot+' kr.';const left=400-tot;$('ship').innerHTML=(left>0?`Køb for ${left} kr. mere, så får du <b>fri fragt</b>`:'🎉 Du har <b>fri fragt</b>')+`<i><b style="width:${Math.min(100,tot/4)}%"></b></i>`;}
 let tt;function toast(m){$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),1800)}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){const id=a.dataset.add;cart[id]=(cart[id]||0)+1;draw();toast(item(id).n+' lagt i kurven')}
  const r=e.target.closest('[data-rm]');if(r){const id=r.dataset.rm;if(--cart[id]<=0)delete cart[id];draw()}});
 $('cartb').onclick=()=>$('dr').classList.add('on');$('dx').onclick=()=>$('dr').classList.remove('on');
 $('pay').onclick=()=>toast('Demo – her kobler vi MobilePay og kort på');
+
+// smagsguide
+const PAIR={chili:['Pizza med salami','Lagret cheddar','Grillet kylling','Halloumi'],citron:['Ristet brød og smør','Yoghurt med granola','Citronkage','Gin & tonic'],pistacie:['Croissant','Vaniljeis','Pandekager','Brioche'],figen:['Blåskimmelost','Gedeost','Serrano','Rødvin'],honning:['Te og ingefær','Græsk yoghurt','Brie i ovn','Salatdressing']};
+let pi=0;function pdraw(){$('tabs').innerHTML=P.map((o,i)=>`<button type="button" class="${i===pi?'on':''}" data-pi="${i}">${o.n}</button>`).join('');const o=P[pi];$('pv').innerHTML=`<div>${jarSVG(o,'p'+pi)}</div><div><h3 style="font-family:Fraunces,serif;font-size:26px;margin-bottom:12px">${o.n} passer til</h3><ul>${PAIR[o.id].map(x=>`<li>${x}</li>`).join('')}</ul><p style="margin-top:16px"><button class="btn" type="button" data-add="${o.id}">Læg i kurv · ${o.p} kr.</button></p></div>`}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-pi]');if(b){pi=+b.dataset.pi;pdraw()}});pdraw();
+// gaveæske
+let gb=[];function gdraw(){$('pick').innerHTML=P.map((o,i)=>`<button type="button" data-g="${i}"><i style="background:${o.fill}"></i>${o.n}</button>`).join('');
+ $('box').innerHTML=[0,1,2].map(k=>gb[k]!==undefined?`<div class="slot">${jarSVG(P[gb[k]],'b'+k+gb[k])}<button type="button" data-gr="${k}" aria-label="Fjern">×</button></div>`:'<div class="slot">+</div>').join('');
+ const ok=gb.length===3,b=$('gadd');b.disabled=!ok;b.style.opacity=ok?1:.5;b.textContent=ok?'Læg gaveæsken i kurv · 349 kr.':`Vælg ${3-gb.length} glas mere · 349 kr.`}
+$('pick').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b&&gb.length<3){gb.push(+b.dataset.g);gdraw()}});
+$('box').addEventListener('click',e=>{const b=e.target.closest('[data-gr]');if(b){gb.splice(+b.dataset.gr,1);gdraw()}});
+$('gadd').onclick=()=>{const k='gave'+Date.now();EXTRA[k]={n:'Gaveæske: '+gb.map(i=>P[i].n).join(', '),p:349};cart[k]=1;gb=[];gdraw();draw();toast('Gaveæsken er lagt i kurven')};gdraw();
+// abonnement
+let pl=0;$('plans').addEventListener('click',e=>{const c=e.target.closest('[data-pl]');if(!c)return;pl=+c.dataset.pl;document.querySelectorAll('.plan').forEach(x=>x.classList.toggle('on',x===c))});
+$('aadd').onclick=()=>{const k='abo'+pl;cart[k]=1;draw();toast(item(k).n+' lagt i kurven')};
+$('nl').onsubmit=e=>{e.preventDefault();e.target.innerHTML='<p style="font-weight:600">Tak! Din kode er <b>VELKOMMEN10</b> (demo).</p>'};
+// reveal + tællere
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;en.target.classList.add('in');io.unobserve(en.target);en.target.querySelectorAll('[data-n]').forEach(el=>{const n=+el.dataset.n,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1200);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)})}),{threshold:.2});
+document.querySelectorAll('.rv,.pc').forEach(el=>{if(el.classList.contains('pc'))el.classList.add('rv');io.observe(el)});
 draw();
 </script>
 </body>
