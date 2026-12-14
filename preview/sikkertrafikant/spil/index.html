@@ -87,11 +87,28 @@ canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
 .pause{position:fixed;right:14px;top:calc(max(14px,env(safe-area-inset-top)) + 110px);z-index:8;width:44px;height:44px;border-radius:12px;background:#0a0a0acc;border:1px solid #ffffff33;display:none;font-weight:900}
 .pause.on{display:block}
 @media (pointer:coarse){.spd{bottom:calc(140px + env(safe-area-inset-bottom))!important}.gear{bottom:calc(146px + env(safe-area-inset-bottom))!important}.blinks{bottom:calc(140px + env(safe-area-inset-bottom))!important}}
+#cz{position:fixed;inset:0;display:none}#cz.on{display:block}#cz .cesium-viewer-bottom{bottom:2px}
+#dash{position:fixed;left:0;right:0;bottom:0;z-index:4;pointer-events:none;display:none}#dash svg{width:100%;height:min(40vh,34vw);display:block}
+body.cock #dash{display:block}body.cock .dial{display:none}body.cock .blinks{display:none}body.cock .gear{display:none}
+#mirror{position:fixed;left:50%;top:10px;transform:translateX(-50%);width:26vw;height:6.5vw;border:5px solid #0b0b0b;border-radius:14px;z-index:4;pointer-events:none;display:none;box-shadow:0 4px 14px #0008}
+body.cock:not(.real) #mirror{display:block}body.cock .ex{top:calc(6.5vw + 24px)}body.cock .arrow{top:calc(6.5vw + 104px)}
+.modes{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}.modes button{border:2px solid #ffffff2a;border-radius:999px;padding:10px 16px;font-weight:800;font-size:14px;background:#141414}.modes button.on{background:var(--y);color:#111;border-color:var(--y)}
+.g3d{margin-top:16px;border:1px solid #ffffff22;border-radius:18px;padding:14px 16px;background:#101010;display:grid;gap:8px;max-width:760px}
+.g3d input{width:100%;background:#000;border:1px solid #ffffff33;border-radius:10px;padding:11px 12px;font:inherit;font-size:16px;color:#fff}
+.g3d .r{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.g3d small{color:var(--mut);font-size:12.5px}
+.tbk{top:calc(max(14px,env(safe-area-inset-top)) + 216px);width:58px;height:44px;border-radius:14px;background:#0a0a0acc;border:1px solid #ffffff33;font-weight:900;font-size:13px;display:grid;place-items:center}.tbkl{left:14px}.tbkr{left:80px}
+.tip{background:#ffc700;color:#111}
 @media (max-width:760px){#mini{width:110px;height:110px}.street{top:calc(max(14px,env(safe-area-inset-top)) + 130px)}.ex{top:calc(max(14px,env(safe-area-inset-top)) + 0px);left:auto;right:12px;transform:none;width:calc(100% - 140px)}.ex b{font-size:14px}.arrow{top:calc(max(14px,env(safe-area-inset-top)) + 84px);left:auto;right:12px;transform:none}.fejl{top:calc(max(14px,env(safe-area-inset-top)) + 120px)}.blinks{gap:60px;bottom:140px}.spd{bottom:140px}.gear{bottom:146px;right:150px}.sign{width:52px;height:52px;font-size:18px;border-width:6px}.dial b{font-size:36px}}
 </style>
 </head>
 <body>
-<canvas id="gl"></canvas>
+<canvas id="gl"></canvas><div id="cz"></div><div id="mirror"></div>
+<div id="dash"><svg viewBox="0 0 1000 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1c1e"/><stop offset="1" stop-color="#050505"/></linearGradient><radialGradient id="wg" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#2a2a2c"/><stop offset="1" stop-color="#0c0c0d"/></radialGradient></defs>
+<path d="M-50 300 L-50 150 Q120 98 500 92 Q880 98 1050 150 L1050 300Z" fill="url(#dg)"/><path d="M-50 152 Q120 100 500 94 Q880 100 1050 152" fill="none" stroke="#3a3a3c" stroke-width="2"/>
+<g transform="translate(215 182)"><circle r="62" fill="#000" stroke="#333" stroke-width="3"/><g id="dtk"></g><text y="34" text-anchor="middle" fill="#888" font-family="Arial" font-size="11" font-weight="700">KM/T</text><text id="dkmh" y="16" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="800" font-size="22">0</text><line id="dnd" x1="0" y1="0" x2="0" y2="-50" stroke="#ff3b30" stroke-width="4" stroke-linecap="round" transform="rotate(-135)"/><circle r="6" fill="#ff3b30"/>
+ <path id="dbl" d="M-40 -74 l-14 8 l14 8z" fill="#33d17a" opacity=".12"/><path id="dbr" d="M40 -74 l14 8 l-14 8z" fill="#33d17a" opacity=".12"/></g>
+<g transform="translate(790 170)"><rect x="-70" y="-30" width="140" height="60" rx="12" fill="#000" stroke="#333" stroke-width="2"/><text id="dgear" y="10" text-anchor="middle" fill="#ffc700" font-family="Arial" font-weight="900" font-size="30">D</text><text y="-14" x="-58" fill="#777" font-family="Arial" font-size="10" font-weight="700">GEAR</text></g>
+<g id="dwheel" transform="translate(500 360) rotate(0)"><circle r="215" fill="none" stroke="#141415" stroke-width="40"/><circle r="215" fill="none" stroke="#2b2b2d" stroke-width="4"/><path d="M-200 10 L-60 30 L60 30 L200 10" fill="none" stroke="#171718" stroke-width="44"/><path d="M0 40 L0 200" stroke="#171718" stroke-width="50"/><circle r="70" fill="url(#wg)" stroke="#333" stroke-width="3"/><text y="12" text-anchor="middle" fill="#ffc700" font-family="Archivo,Arial" font-weight="900" font-size="34">ST</text></g></svg></div>
 <div class="brand">Sikker<b>Trafikant</b> · sikkertrafikant.dk</div>
 <div class="osm">Kortdata © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-bidragydere</div>
 
@@ -115,14 +132,18 @@ canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
  <div class="tz tb tbr" id="tR">▶</div>
  <div class="tz tb tbg" id="tG">D/R</div>
  <div class="tz tb tbc" id="tC">CAM</div>
+ <div class="tz tbk tbkl" id="tKL">◀ KIG</div>
+ <div class="tz tbk tbkr" id="tKR">KIG ▶</div>
 </div>
 
 <div class="scr" id="menu"><div class="menu">
  <div style="font-weight:700;letter-spacing:.2em;font-size:12px;color:var(--y);text-transform:uppercase">SikkerTrafikant · Køreprøve-simulator</div>
  <h1 class="H" style="margin-top:12px">Kør din <span>køreprøve</span> før køreprøven.</h1>
  <p class="l">De rigtige veje, rundkørsler, lyskryds, stopskilte og fodgængerfelter omkring prøvestedet – hentet fra OpenStreetMap. Den prøvesagkyndige giver dig anvisninger undervejs og bedømmer din kørsel til sidst. Til træning: der findes ingen faste prøveruter.</p>
+ <div class="modes" id="modes"><button type="button" data-m="prove" class="on">Køreprøve med prøvesagkyndig</button><button type="button" data-m="laerer">Øvekørsel med kørelærer</button></div>
  <div class="sites" id="sites"></div>
- <div class="keys"><span><kbd>↑</kbd><kbd>W</kbd>Gas</span><span><kbd>↓</kbd><kbd>S</kbd>Brems / bak</span><span><kbd>←</kbd><kbd>→</kbd>Styr</span><span><kbd>Q</kbd><kbd>E</kbd>Blink venstre / højre</span><span><kbd>R</kbd>Bakgear</span><span><kbd>C</kbd>Kamera</span><span><kbd>P</kbd>Pause</span><span>På mobil: vend telefonen ned på langs</span></div>
+ <div class="g3d" id="g3d"><b>Ægte 3D-by fra Google</b><small id="gst">Slå de rigtige huse, træer og kryds til (som Google Earth). Indsæt din Google Maps-nøgle én gang – den gemmes kun i denne browser.</small><div class="r"><input id="gkey" type="password" autocomplete="off" placeholder="Google Maps-nøgle (Map Tiles API)"><button class="btn y" type="button" id="gsave" style="min-height:44px">Gem</button><button class="btn o" type="button" id="gdel" style="min-height:44px">Fjern</button></div></div>
+ <div class="keys"><span><kbd>↑</kbd><kbd>W</kbd>Gas</span><span><kbd>↓</kbd><kbd>S</kbd>Brems / bak</span><span><kbd>←</kbd><kbd>→</kbd>Styr</span><span><kbd>Q</kbd><kbd>E</kbd>Blink venstre / højre</span><span><kbd>R</kbd>Bakgear</span><span><kbd>Z</kbd><kbd>X</kbd>Skulderkig venstre / højre</span><span><kbd>C</kbd>Kamera</span><span><kbd>P</kbd>Pause</span><span>På mobil: vend telefonen ned på langs</span></div>
 </div></div>
 
 <div class="scr off" id="loading"><div class="load" id="loadT">Henter vejene…<small id="loadS">Det tager typisk 5–15 sekunder.</small></div></div>
@@ -259,7 +280,7 @@ function buildWorld(osm,s){const nodes=new Map();for(const e of osm.elements)if(
  segs.forEach((s,k)=>{const x0=Math.min(s.a.x,s.b.x)-s.w,x1=Math.max(s.a.x,s.b.x)+s.w,z0=Math.min(s.a.z,s.b.z)-s.w,z1=Math.max(s.a.z,s.b.z)+s.w;for(let i=Math.floor(x0/CELL);i<=Math.floor(x1/CELL);i++)for(let j=Math.floor(z0/CELL);j<=Math.floor(z1/CELL);j++){const h=hk(i,j);let a=hash.get(h);if(!a)hash.set(h,a=[]);a.push(k)}});
  function near(x,z,r=12){const out=[];const i0=Math.floor((x-r)/CELL),i1=Math.floor((x+r)/CELL),j0=Math.floor((z-r)/CELL),j1=Math.floor((z+r)/CELL);const seen=new Set();for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++){const a=hash.get(hk(i,j));if(a)for(const k of a)if(!seen.has(k)){seen.add(k);out.push(segs[k])}}return out}
  function proj(s,x,z){const dx=s.b.x-s.a.x,dz=s.b.z-s.a.z,L2=dx*dx+dz*dz||1;const t=cl(((x-s.a.x)*dx+(z-s.a.z)*dz)/L2,0,1);const px=s.a.x+dx*t,pz=s.a.z+dz*t;const L=Math.sqrt(L2);const side=((x-s.a.x)*(-dz)+(z-s.a.z)*dx)/L;return{t,px,pz,d:Math.hypot(x-px,z-pz),side,L,hd:Math.atan2(dx,-dz)}}
- W={nodes,ways,blds,trees,G,segs,near,proj,s};
+ W={nodes,ways,blds,trees,G,segs,near,proj,s,kx,kz};
  buildMeshes();
  setupSignals();
 }
@@ -345,8 +366,9 @@ function sigState(sg,t){const c=(t+sg.off)%30;return c<13?'g':c<16?'y':'r'}
 
 /* ---------- car & input ---------- */
 const car={x:0,z:0,h:0,v:0,st:0,rev:false,blink:0,bt:0};
-const key={};let camMode=0,paused=false;
-addEventListener('keydown',e=>{const k=e.key.toLowerCase();key[k]=true;if(!state.run)return;if(k==='q')toggleBlink(-1);if(k==='e')toggleBlink(1);if(k==='r')toggleGear();if(k==='c')camMode=(camMode+1)%3;if(k==='p'||k==='escape')togglePause();if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault()});
+const key={};let camMode=1,paused=false,MODE='prove',REAL=false;const LOOK={d:0,t:0},lastLook={'-1':-99,'1':-99};
+function doLook(d){LOOK.d=d;LOOK.t=.8;lastLook[d]=state.t}
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();key[k]=true;if(!state.run)return;if(k==='q')toggleBlink(-1);if(k==='e')toggleBlink(1);if(k==='r')toggleGear();if(k==='c')camMode=(camMode+1)%3;if(k==='z')doLook(-1);if(k==='x')doLook(1);if(k==='p'||k==='escape')togglePause();if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault()});
 addEventListener('keyup',e=>{key[e.key.toLowerCase()]=false});
 function toggleBlink(d){car.blink=car.blink===d?0:d;car.bt=0;car.blinkHead=car.h;tick()}
 function toggleGear(){if(Math.abs(car.v)>.5){say('Stands bilen helt, før du skifter gear.',1);return}car.rev=!car.rev;$('#gear').textContent=car.rev?'R':'D';$('#gear').classList.toggle('r',car.rev)}
@@ -354,7 +376,7 @@ const T={gas:0,brk:0,steer:0};
 function bindHold(el,k){const on=e=>{e.preventDefault();T[k]=1;el.classList.add('dn')},off=e=>{T[k]=0;el.classList.remove('dn')};el.addEventListener('pointerdown',on);el.addEventListener('pointerup',off);el.addEventListener('pointercancel',off);el.addEventListener('pointerleave',off)}
 bindHold($('#gas'),'gas');bindHold($('#brk'),'brk');
 (()=>{const w=$('#wheel'),kn=$('#knob');let id=null,cx=0;w.addEventListener('pointerdown',e=>{id=e.pointerId;w.setPointerCapture(id);const r=w.getBoundingClientRect();cx=r.left+r.width/2;mv(e)});const mv=e=>{if(e.pointerId!==id)return;const r=w.getBoundingClientRect();const d=cl((e.clientX-cx)/(r.width/2-35),-1,1);T.steer=d;kn.style.transform=`translateX(${d*(r.width/2-35)}px)`};w.addEventListener('pointermove',mv);const up=e=>{if(e.pointerId!==id)return;id=null;T.steer=0;kn.style.transform=''};w.addEventListener('pointerup',up);w.addEventListener('pointercancel',up)})();
-$('#tL').onpointerdown=e=>{e.preventDefault();toggleBlink(-1)};$('#tR').onpointerdown=e=>{e.preventDefault();toggleBlink(1)};$('#tG').onpointerdown=e=>{e.preventDefault();toggleGear()};$('#tC').onpointerdown=e=>{e.preventDefault();camMode=(camMode+1)%3};
+$('#tL').onpointerdown=e=>{e.preventDefault();toggleBlink(-1)};$('#tR').onpointerdown=e=>{e.preventDefault();toggleBlink(1)};$('#tG').onpointerdown=e=>{e.preventDefault();toggleGear()};$('#tC').onpointerdown=e=>{e.preventDefault();camMode=(camMode+1)%3};$('#tKL').onpointerdown=e=>{e.preventDefault();doLook(-1)};$('#tKR').onpointerdown=e=>{e.preventDefault();doLook(1)};
 $('#pauseB').onclick=()=>togglePause();
 const TOUCH=matchMedia('(pointer:coarse)').matches;
 
@@ -366,11 +388,13 @@ function say(t,quiet){$('#exT').textContent=t;const ex=$('#ex');ex.classList.add
 
 /* ---------- exam ---------- */
 const state={run:false,t:0,faults:[],route:null,ri:0,announced:new Set(),done:false,stopMin:{},over:{},lastF:{}};
+const TIPS={sp:'Hold øje med farten og fartgrænsen.',blink:'Husk at blinke i god tid, før du drejer.',blinkr:'Blink til højre, før du kører ud af rundkørslen.',lane:'Hold dig i højre side af vejen.',stop:'Ved stopskilt skal bilen holde helt stille.',gw:'Sæt farten ned ved ubetinget vigepligt.',red:'Rødt lys betyder stop.',ped:'Hold altid tilbage for fodgængere i fodgængerfeltet.',off:'Kig langt frem og hold bilen på vejen.',far:'Kig langt frem og hold bilen på vejen.',ow:'Det er ensrettet – vend sikkert om.',skul:'Husk skulderkig, før du drejer – især til højre for cyklister.',park:'Kør helt ind til kantstenen, når du parkerer.',blinkoff:'Sluk blinklyset, når du holder stille.'};
 function fault(code,txt,grave){const now=state.t;if(state.lastF[code]&&now-state.lastF[code]<10)return;state.lastF[code]=now;state.faults.push({txt,grave,where:curStreet,t:now});
+ if(MODE==='laerer'){const base=code.replace(/\d+$/,'');const tip=TIPS[base]||TIPS[code.slice(0,4)]||txt;const d=document.createElement('div');d.className='fj tip';d.textContent='Tip: '+tip;$('#fejl').prepend(d);setTimeout(()=>d.remove(),4600);say(tip);return}
  const d=document.createElement('div');d.className='fj'+(grave?'':' w');d.textContent=(grave?'Alvorlig fejl: ':'Fejl: ')+txt;$('#fejl').prepend(d);setTimeout(()=>d.remove(),4600);
  if(grave&&!state.ending){state.ending=true;say(grave===2?'Stop bilen. Vi stopper prøven her.':'Det noterer jeg. Vi kører videre.');if(grave===2)setTimeout(()=>finish(),2500)}}
 let curSeg=null,curStreet='';
-function startExam(){state.run=true;state.t=0;state.faults=[];state.done=false;state.ending=false;state.lastF={};state.stopMin={};state.over={};
+function startExam(){document.querySelector('.ex .av').textContent=MODE==='laerer'?'KL':'PS';document.querySelector('.ex small').textContent=MODE==='laerer'?'Kørelærer':'Prøvesagkyndig';state.run=true;state.t=0;state.faults=[];state.done=false;state.ending=false;state.lastF={};state.stopMin={};state.over={};
  // find start: node nearest center with a drivable non-ring edge
  const rings=[];W.G.forEach(g=>{if(g.e.some(e=>e.s.ring))rings.push(g)});
  let best=null,bd=1e9;W.G.forEach(g=>{if(g.e.length<1||g.e.every(e=>e.wrong)||g.tag)return;const s=g.e.find(e=>!e.wrong).s;if(/motorway|trunk|service/.test(s.hw)||g.e.some(e=>e.s.ring))return;if(rings.some(r=>Math.hypot(r.x-g.x,r.z-g.z)<70))return;const deg=g.e.length;const d=Math.hypot(g.x,g.z)+(deg>2?40:0);if(d<bd){bd=d;best=g}});
@@ -383,7 +407,7 @@ function startExam(){state.run=true;state.t=0;state.faults=[];state.done=false;s
  const right=[Math.cos(hd),Math.sin(hd)]; car.x+=right[0]*off; car.z+=right[1]*off;
  state.route=makeRoute(best,e,14);state.ri=0;state.announced=new Set();
  $('#gear').textContent='D';$('#gear').classList.remove('r');
- say('Goddag. Jeg er prøvesagkyndig i dag. Følg vejen ligeud, indtil jeg siger andet. Kør, når du er klar.');}
+ say(MODE==='laerer'?'Hej! Vi tager en øvetur. Juster sædet og spejlene, spænd selen, og kør, når du er klar. Jeg giver dig tips undervejs.':'Goddag. Jeg er prøvesagkyndig i dag. Følg vejen ligeud, indtil jeg siger andet. Kør, når du er klar.');}
 /* route: list of junction decisions along a path */
 function heading(a,b){return Math.atan2(b.x-a.x,-(b.z-a.z))}
 function angDiff(a,b){let d=b-a;while(d>Math.PI)d-=TAU;while(d<-Math.PI)d+=TAU;return d}
@@ -416,6 +440,8 @@ function arrowText(s){return s.type==='ring'?`↻ ${s.n}. afkørsel`:s.type==='s
 
 function finish(){if(state.done)return;state.done=true;state.run=false;try{og&&(og.gain.value=0);speechSynthesis.cancel()}catch(_){}
  const grave=state.faults.filter(f=>f.grave).length,small=state.faults.length-grave;const ok=grave===0&&small<=4;
+ if(MODE==='laerer'){$('#resB').innerHTML=`<div style="font-weight:700;letter-spacing:.2em;font-size:12px;color:var(--y);text-transform:uppercase">Øvekørsel med kørelærer · ${W.s.n}</div><h2 class="H">Lektion færdig</h2><p style="color:#cfcfca">${state.faults.length?'Det her skal vi øve mere på:':'Flot kørt – du er klar til at prøve en køreprøve.'} Køretid ${Math.round(state.t/60)} min.</p><ul>${state.faults.map(f=>`<li><i class="s">ØV</i><span>${f.txt}${f.where?` <span style="color:var(--mut)">· ${esc(f.where)}</span>`:''}</span></li>`).join('')}</ul><div class="row"><button class="btn y" type="button" id="again">Kør igen</button><button class="btn o" type="button" id="toMenu">Menu</button><a class="btn o" href="https://sikkertrafikant.dk" target="_blank" rel="noopener">Book køretime</a></div>`;
+  $('#result').classList.remove('off');$('#hud').classList.remove('on');$('#touch').classList.remove('on');$('#pauseB').classList.remove('on');$('#again').onclick=()=>{$('#result').classList.add('off');go()};$('#toMenu').onclick=()=>{$('#result').classList.add('off');$('#menu').classList.remove('off')};return}
  $('#resB').innerHTML=`<div style="font-weight:700;letter-spacing:.2em;font-size:12px;color:var(--y);text-transform:uppercase">Prøvesagkyndigens vurdering · ${W.s.n}</div><h2 class="H" style="color:${ok?'var(--ok)':'var(--r)'}">${ok?'Bestået':'Ikke bestået'}</h2><p style="color:#cfcfca">${ok?(small?'Godt kørt. Der var et par ting, du skal arbejde videre med.':'Flot og sikker kørsel hele vejen.'):(grave?'Der var en eller flere alvorlige fejl, som ville betyde ikke bestået til den rigtige prøve.':'For mange fejl til, at kørslen kan godkendes.')} Køretid ${Math.round(state.t/60)} min.</p>
  <ul>${state.faults.length?state.faults.map(f=>`<li><i class="${f.grave?'g':'s'}">${f.grave?'ALVORLIG':'FEJL'}</i><span>${f.txt}${f.where?` <span style="color:var(--mut)">· ${esc(f.where)}</span>`:''}</span></li>`).join(''):'<li><i class="s" style="background:var(--ok)">OK</i><span>Ingen fejl registreret.</span></li>'}</ul>
  <p style="font-size:12px;color:var(--mut)">Simulatoren er træning og ikke en officiel bedømmelse. Til den rigtige prøve vurderer den prøvesagkyndige hele din kørsel.</p>
@@ -464,13 +490,13 @@ function step(dt){state.t+=dt;
  // route & instructions
  const R=state.route;if(R){const pr=routeProgress();if(pr.i>=0){state.ri=Math.floor(pr.i);const pos=R.cum[state.ri]+(pr.i-state.ri)*((R.cum[state.ri+1]||R.cum[state.ri])-R.cum[state.ri]);
    const nx=R.steps.find(s=>!s.passed&&(s.type==='ring'||s.d>pos-6));
-   if(nx){const dist=nx.d-pos;const far=Math.max(70,sp*5.5);if(dist<far&&!nx.a1){nx.a1=1;say(instrText(nx,false))}if(dist<22&&!nx.a2&&nx.type!=='straight'){nx.a2=1;say(instrText(nx,true))}
+   if(nx){const dist=nx.d-pos;if(MODE==='laerer'&&!nx.coach&&dist<60&&dist>15&&kmh>35){nx.coach=1;setTimeout(()=>say('Slip speederen og sæt farten ned før krydset.'),1800)}if(MODE==='laerer'&&!nx.coach2&&dist<28&&dist>5&&(nx.type==='right'||nx.type==='left')&&state.t-lastLook[nx.type==='right'?1:-1]>9){nx.coach2=1;setTimeout(()=>say(nx.type==='right'?'Spejl, blink og skulderkig til højre – tjek for cyklister.':'Spejl, blink og skulderkig til venstre.'),900)}const far=Math.max(70,sp*5.5);if(dist<far&&!nx.a1){nx.a1=1;say(instrText(nx,false))}if(dist<22&&!nx.a2&&nx.type!=='straight'){nx.a2=1;say(instrText(nx,true))}
     $('#arrow').style.display=dist<far?'block':'none';$('#arrow').textContent=arrowText(nx)+' · '+Math.max(0,Math.round(dist))+' m';
     // blinker check
     if(nx.type==='left'||nx.type==='right'){if(dist<55&&dist>0&&car.blink===(nx.type==='right'?1:-1))nx.sig=1}
     if(nx.type==='ring'){const ed=Math.hypot(car.x-nx.exitNode.x,car.z-nx.exitNode.z);if(ed<30&&car.blink===1)nx.sig=1;if(ed<4&&!nx.passed){nx.passed=1;if(!nx.sig)fault('blinkr','Manglende tegngivning (højre blink) ved udkørsel af rundkørsel',0)}}
    }else{$('#arrow').style.display='none';if(!state.parkAsk&&pos>R.end-120){state.parkAsk=1;say('Godt. Find et sikkert sted og stop ind til højre i vejsiden. Så er vi færdige.')}}
-   R.steps.forEach(s=>{if(!s.passed&&s.type!=='ring'&&s.d<pos-6){s.passed=1;if((s.type==='left'||s.type==='right')&&!s.sig)fault('blink'+s.pi,`Manglende tegngivning ved sving til ${s.type==='right'?'højre':'venstre'}`,0)}});
+   R.steps.forEach(s=>{if(!s.passed&&s.type!=='ring'&&s.d<pos-6){s.passed=1;if(s.type==='right'||s.type==='left'){const d=s.type==='right'?1:-1;if(state.t-lastLook[d]>9)fault('skul'+s.pi,`Manglende skulderkig ved sving til ${s.type==='right'?'højre':'venstre'}`,0)}if((s.type==='left'||s.type==='right')&&!s.sig)fault('blink'+s.pi,`Manglende tegngivning ved sving til ${s.type==='right'?'højre':'venstre'}`,0)}});
    // off route
    if(pr.d>18&&sp>2){state.over.route=(state.over.route||0)+dt;if(state.over.route>3){state.over.route=0;say('Det er i orden, vi kører en anden vej. Følg vejen, indtil jeg siger andet.');rerouteFromCar()}}else state.over.route=0}
   if(state.parkAsk&&sp<.2&&curSeg&&!car.rev){state.parkT=(state.parkT||0)+dt;if(state.parkT>1.5){const p=W.proj(curSeg,car.x,car.z);const side=Math.cos(angDiff(p.hd,car.h))>0?p.side:-p.side;if(side<curSeg.w/2-1.8&&!curSeg.ow)fault('park','Parkering: holdt for langt fra kantstenen',0);if(car.blink!==0)fault('blinkoff','Blinklyset var stadig tændt ved standsning',0);say('Tak for i dag. Sluk motoren – jeg giver dig min vurdering nu.');setTimeout(finish,2200);state.parkAsk=2}}else state.parkT=0}
@@ -485,7 +511,7 @@ const CAM={x:0,y:3,z:0,tx:0,ty:1,tz:0,init:false};
 function render(){const w=cv.clientWidth,h=cv.clientHeight,dpr=Math.min(devicePixelRatio||1,TOUCH?1.5:2);if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
  const fx=Math.sin(car.h),fz=-Math.cos(car.h),rx=Math.cos(car.h),rz=Math.sin(car.h);let eye,ctr;const sp=Math.abs(car.v);
  if(camMode===0){const back=car.rev?-1:1;eye=[car.x-fx*7.2*back+rx*.0,2.7+sp*.02,car.z-fz*7.2*back];ctr=[car.x+fx*7*back,1.1,car.z+fz*7*back]}
- else if(camMode===1){eye=[car.x+fx*.1-rx*.38,1.3,car.z+fz*.1-rz*.38];ctr=[car.x+fx*20-rx*.38,1.1,car.z+fz*20-rz*.38]}
+ else if(camMode===1){const la=LOOK.t>0?LOOK.d*1.7*Math.sin(Math.min(1,LOOK.t/.8)*Math.PI):0;const lh=car.h+la;eye=[car.x+fx*.1-rx*.38,1.38,car.z+fz*.1-rz*.38];ctr=[eye[0]+Math.sin(lh)*20,1.2,eye[2]-Math.cos(lh)*20]}
  else{eye=[car.x-fx*14,8,car.z-fz*14];ctr=[car.x+fx*8,0,car.z+fz*8]}
  if(!CAM.init||camMode===1){CAM.x=eye[0];CAM.y=eye[1];CAM.z=eye[2];CAM.tx=ctr[0];CAM.ty=ctr[1];CAM.tz=ctr[2];CAM.init=true}else{const k=.14;CAM.x+=(eye[0]-CAM.x)*k;CAM.y+=(eye[1]-CAM.y)*k;CAM.z+=(eye[2]-CAM.z)*k;CAM.tx+=(ctr[0]-CAM.tx)*.3;CAM.ty+=(ctr[1]-CAM.ty)*.3;CAM.tz+=(ctr[2]-CAM.tz)*.3}
  const E=[CAM.x,CAM.y,CAM.z],C=[CAM.tx,CAM.ty,CAM.tz];
@@ -505,23 +531,65 @@ function render(){const w=cv.clientWidth,h=cv.clientHeight,dpr=Math.min(devicePi
  if(camMode!==1)draw(MESH.car,modelM(car.x,.15,car.z,-car.h+Math.PI));
  for(const sg of SIG){if(Math.hypot(sg.x-car.x,sg.z-car.z)>400)continue;const M=modelM(sg.x,.14,sg.z,sg.h);draw(MESH.pole,M);draw(MESH['L'+sigState(sg,state.t)],M)}
  for(const p of PEDS)if(p.st==='walk')draw(MESH.ped,modelM(p.x,.15,p.z,p.h||0));
+ if(camMode===1){const mw=Math.round(cv.width*.26),mh=Math.round(mw*.25),mx=Math.round((cv.width-mw)/2),my=Math.round(cv.height-10*dpr-mh);gl.enable(gl.SCISSOR_TEST);gl.scissor(mx,my,mw,mh);gl.viewport(mx,my,mw,mh);gl.clearColor(.62,.72,.85,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  const me=[car.x-rx*.0+fx*.4,1.35,car.z+fz*.4],mc=[me[0]-fx*30,1.2,me[2]-fz*30];const FL=new Float32Array([-1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]);const MV=mul(mul(FL,persp(.5,mw/mh,.5,600)),look(me,mc,[0,1,0]));gl.uniformMatrix4fv(PM.u.V,false,MV);gl.uniform3fv(PM.u.E,me);
+  draw(MESH.static);draw(MESH.mark);draw(MESH.bld);gl.disable(gl.SCISSOR_TEST);gl.viewport(0,0,cv.width,cv.height)}
  minimap();}
 function minimap(){const c=$('#mini'),x=c.getContext('2d'),S=c.width,sc=S/360;x.clearRect(0,0,S,S);x.save();x.beginPath();x.arc(S/2,S/2,S/2,0,TAU);x.clip();x.fillStyle='#1b2420';x.fillRect(0,0,S,S);x.translate(S/2,S/2);x.rotate(-car.h);x.scale(sc,sc);x.translate(-car.x,-car.z);
  x.strokeStyle='#5d6762';x.lineCap='round';W.near(car.x,car.z,200).forEach(s=>{x.lineWidth=Math.max(4,s.w);x.beginPath();x.moveTo(s.a.x,s.a.z);x.lineTo(s.b.x,s.b.z);x.stroke()});
  const R=state.route;if(R){x.strokeStyle='#ffc700';x.lineWidth=5;x.beginPath();for(let i=Math.max(0,state.ri);i<Math.min(R.path.length,state.ri+40);i++){const p=R.path[i];i===state.ri?x.moveTo(p.x,p.z):x.lineTo(p.x,p.z)}x.stroke()}
  x.restore();x.fillStyle='#fff';x.beginPath();x.moveTo(S/2,S/2-12);x.lineTo(S/2+8,S/2+9);x.lineTo(S/2-8,S/2+9);x.closePath();x.fill()}
-function loop(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;if(state.run&&W)step(dt);if(W&&gl)render();requestAnimationFrame(loop)}
+function dash(){document.body.classList.toggle('cock',camMode===1&&!!W);document.body.classList.toggle('real',REAL);if(camMode!==1)return;const k=Math.abs(car.v)*3.6;$('#dkmh').textContent=Math.round(k);$('#dnd').setAttribute('transform',`rotate(${-135+Math.min(k,160)/160*270})`);$('#dwheel').setAttribute('transform',`translate(500 360) rotate(${car.st/.6*200})`);$('#dgear').textContent=car.rev?'R':'D';
+ const on=(car.bt*2.5|0)%2===0;$('#dbl').setAttribute('opacity',car.blink===-1&&on?1:.12);$('#dbr').setAttribute('opacity',car.blink===1&&on?1:.12)}
+(()=>{let h='';for(let v=0;v<=160;v+=20){const a=(-135+v/160*270-90)*Math.PI/180;h+=`<line x1="${Math.cos(a)*54}" y1="${Math.sin(a)*54}" x2="${Math.cos(a)*46}" y2="${Math.sin(a)*46}" stroke="#bbb" stroke-width="2"/>`}$('#dtk').innerHTML=h})();
+function loop(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;if(LOOK.t>0)LOOK.t=Math.max(0,LOOK.t-dt);if(state.run&&W)step(dt);if(W){if(REAL&&CZ){realFrame()}else if(gl)render()}dash();requestAnimationFrame(loop)}
 
 /* ---------- flow ---------- */
 let chosen=null;
+$('#modes').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;MODE=b.dataset.m;document.querySelectorAll('#modes button').forEach(x=>x.classList.toggle('on',x===b))};
+const GK=()=>{try{return localStorage.getItem('st_gkey')||''}catch(_){return''}};
+function gUI(){const k=GK();$('#gst').textContent=k?'Ægte 3D-by er slået til (nøgle gemt i denne browser). Vælg et prøvested for at køre i Google-byen.':'Slå de rigtige huse, træer og kryds til (som Google Earth). Indsæt din Google Maps-nøgle én gang – den gemmes kun i denne browser.';$('#gkey').value='';$('#gkey').placeholder=k?'Nøgle gemt ••••••'+k.slice(-4):'Google Maps-nøgle (Map Tiles API)'}
+$('#gsave').onclick=()=>{const v=$('#gkey').value.trim();if(v.length<20){$('#gst').textContent='Nøglen ser forkert ud. Den starter typisk med "AIza".';return}try{localStorage.setItem('st_gkey',v)}catch(_){}gUI()};$('#gdel').onclick=()=>{try{localStorage.removeItem('st_gkey')}catch(_){}gUI()};gUI();
+/* ---------- REAL mode: Google Photorealistic 3D Tiles via CesiumJS ---------- */
+let CZ=null;const CVER='1.124.0',CBASE=`https://cdn.jsdelivr.net/npm/cesium@${CVER}/Build/Cesium/`;
+function loadJS(u){return new Promise((r,j)=>{const s=document.createElement('script');s.src=u;s.onload=r;s.onerror=j;document.head.appendChild(s)})}
+function loadCSS(u){const l=document.createElement('link');l.rel='stylesheet';l.href=u;document.head.appendChild(l)}
+async function initReal(site){const key=GK();if(!key||site.id==='ove')return false;
+ try{$('#loadS').textContent='Henter Googles 3D-by…';window.CESIUM_BASE_URL=CBASE;if(!window.Cesium){loadCSS(CBASE+'Widgets/widgets.css');await loadJS(CBASE+'Cesium.js')}const C=window.Cesium;
+  if(!CZ){const v=new C.Viewer('cz',{globe:false,baseLayer:false,baseLayerPicker:false,geocoder:false,homeButton:false,sceneModePicker:false,navigationHelpButton:false,animation:false,timeline:false,fullscreenButton:false,infoBox:false,selectionIndicator:false,shouldAnimate:true});
+   v.scene.screenSpaceCameraController.enableInputs=false;v.clock.currentTime=C.JulianDate.fromIso8601('2026-06-15T10:30:00Z');v.clock.shouldAnimate=false;v.scene.skyAtmosphere.show=true;v.camera.frustum.fov=1.15;v.scene.camera.frustum.near=.2;
+   C.GoogleMaps.defaultApiKey=key;const ts=await C.createGooglePhotorealistic3DTileset();ts.maximumScreenSpaceError=10;v.scene.primitives.add(ts);
+   CZ={C,v,ts,h:null,ents:[]}}
+  CZ.site=site;CZ.h=null;
+  // car body for chase view
+  CZ.ents.forEach(e=>CZ.v.entities.remove(e));CZ.ents=[];
+  CZ.car=CZ.v.entities.add({box:{dimensions:new CZ.C.Cartesian3(1.8,4.4,1.45),material:CZ.C.Color.WHITE},position:CZ.C.Cartesian3.fromDegrees(site.lon,site.lat,0)});CZ.ents.push(CZ.car);
+  CZ.sig=SIG.map(sg=>{const e=CZ.v.entities.add({position:CZ.C.Cartesian3.fromDegrees(site.lon,site.lat,0),point:{pixelSize:14,color:CZ.C.Color.GREEN,outlineColor:CZ.C.Color.BLACK,outlineWidth:3}});CZ.ents.push(e);return{sg,e}});
+  CZ.ped=PEDS.map(p=>{const e=CZ.v.entities.add({show:false,position:CZ.C.Cartesian3.fromDegrees(site.lon,site.lat,0),cylinder:{length:1.7,topRadius:.25,bottomRadius:.25,material:CZ.C.Color.ORANGE}});CZ.ents.push(e);return{p,e}});
+  // ground height at start
+  const ll=xz2ll(car.x,car.z);let h=null;try{const r=await Promise.race([CZ.v.scene.sampleHeightMostDetailed([CZ.C.Cartographic.fromDegrees(ll[0],ll[1])],CZ.ents),new Promise(r=>setTimeout(()=>r(null),9000))]);if(r&&r[0]&&isFinite(r[0].height))h=r[0].height}catch(_){}
+  CZ.h=h??42;$('#cz').classList.add('on');cv.style.display='none';REAL=true;return true}
+ catch(err){console.error(err);REAL=false;$('#cz').classList.remove('on');cv.style.display='';say('Google-3D kunne ikke hentes (tjek nøglen og at Map Tiles API er slået til). Vi kører med den tegnede by.',true);return false}}
+function xz2ll(x,z){return[W.s.lon+x/W.kx,W.s.lat-z/W.kz]}
+function realFrame(){const C=CZ.C,v=CZ.v;const fx=Math.sin(car.h),fz=-Math.cos(car.h),rx=Math.cos(car.h),rz=Math.sin(car.h);
+ // follow ground of the 3D tiles
+ const ll=xz2ll(car.x,car.z);const probe=C.Cartesian3.fromDegrees(ll[0],ll[1],CZ.h+40);let cl=null;try{cl=v.scene.clampToHeight(probe,CZ.ents)}catch(_){}
+ if(cl){const g=C.Cartographic.fromCartesian(cl);const dh=g.height-CZ.h;if(Math.abs(dh)<2.5)CZ.h+=dh*.25}
+ const H=CZ.h;CZ.car.position=C.Cartesian3.fromDegrees(ll[0],ll[1],H+.75);CZ.car.orientation=C.Transforms.headingPitchRollQuaternion(CZ.car.position.getValue(C.JulianDate.now()),new C.HeadingPitchRoll(car.h,0,0));CZ.car.show=camMode!==1;
+ CZ.sig.forEach(({sg,e})=>{const q=xz2ll(sg.x,sg.z);e.position=C.Cartesian3.fromDegrees(q[0],q[1],H+3.8);const st=sigState(sg,state.t);e.point.color=st==='r'?C.Color.RED:st==='y'?C.Color.ORANGE:C.Color.LIME});
+ CZ.ped.forEach(({p,e})=>{e.show=p.st==='walk';if(e.show){const q=xz2ll(p.x,p.z);e.position=C.Cartesian3.fromDegrees(q[0],q[1],H+.85)}});
+ let ex,ez,ey,hd=car.h,pitch=-.05;
+ if(camMode===1){const la=LOOK.t>0?LOOK.d*1.7*Math.sin(Math.min(1,LOOK.t/.8)*Math.PI):0;hd=car.h+la;ex=car.x+fx*.1-rx*.38;ez=car.z+fz*.1-rz*.38;ey=H+1.3}
+ else if(camMode===0){ex=car.x-fx*7.5;ez=car.z-fz*7.5;ey=H+2.9;pitch=-.2}else{ex=car.x-fx*15;ez=car.z-fz*15;ey=H+9;pitch=-.45}
+ const e=xz2ll(ex,ez);v.camera.setView({destination:C.Cartesian3.fromDegrees(e[0],e[1],ey),orientation:{heading:hd,pitch,roll:0}});minimap()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;chosen=b.dataset.s;go()});
 async function go(){if(!gl)return;$('#menu').classList.add('off');$('#loading').classList.remove('off');$('#loadT').firstChild.textContent='Henter vejene…';
  try{if(!AC)audio();AC&&AC.resume&&AC.resume()}catch(_){}
  let s=SITES.find(x=>x.id===chosen);let osm;
  try{if(!s)throw 0;osm=await fetchOSM(s)}catch(err){const p=practiceOSM();s={id:'ove',n:'Øvebane',lat:p.lat0,lon:p.lon0};osm=p;if(chosen!=='ove')say('Kortet kunne ikke hentes lige nu, så vi kører på øvebanen.',true)}
  $('#loadS').textContent='Bygger byen…';await new Promise(r=>setTimeout(r,30));
- seed=7;buildWorld(osm,s);
- $('#loading').classList.add('off');$('#hud').classList.add('on');$('#pauseB').classList.add('on');if(TOUCH)$('#touch').classList.add('on');paused=false;startExam()}
+ seed=7;buildWorld(osm,s);REAL=false;$('#cz').classList.remove('on');cv.style.display='';
+ $('#loading').classList.add('off');$('#hud').classList.add('on');$('#pauseB').classList.add('on');if(TOUCH)$('#touch').classList.add('on');paused=false;startExam();if(GK()&&s.id!=='ove'){state.run=false;$('#loading').classList.remove('off');const ok=await initReal(s);$('#loading').classList.add('off');state.run=true}}
 window.__sim={state,car,get W(){return W},go:id=>{chosen=id;return go()},key,T,step};
 requestAnimationFrame(loop);
 })();
