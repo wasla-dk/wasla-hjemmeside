@@ -164,6 +164,28 @@ footer{padding:60px 4vw 120px;border-top:1px solid var(--ln);display:flex;justif
  section{padding:110px 5vw}
  .snd{top:20px;bottom:auto;left:auto;right:5vw}
 }
+
+/* gearet: roterende plade */
+.gx{height:520vh;position:relative}
+.gxpin{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(60% 70% at 15% 50%,#1a120d,#050505 70%)}
+.gxrec{position:absolute;transform:translate(-50%,-50%)}
+.gxdisc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#050505 0 14%,transparent 14.2%),repeating-radial-gradient(circle,#141416 0 1.5px,#0b0b0c 1.5px 3.5px);box-shadow:0 0 0 2px #ff5f1f55,0 0 90px #ff5f1f22,inset 0 0 120px #000}
+.gxdisc:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 30deg,#ffffff10 45deg,transparent 60deg 200deg,#ffffff0b 215deg,transparent 230deg)}
+.gxdl{position:absolute;left:50%;top:50%;width:26%;height:26%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#050505 0 7%,var(--acc) 7.5% 100%);display:grid;place-items:center;font:500 11px "JetBrains Mono",monospace;letter-spacing:.2em;color:#160600;text-align:center}
+.gxit{position:absolute;left:50%;top:50%;cursor:pointer;transition:filter .3s;filter:brightness(.45) saturate(.5)}
+.gxit.on{filter:none;z-index:2}
+.gxit svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 18px 20px #000c)}
+.gxinf{position:absolute;right:6vw;top:50%;transform:translateY(-50%);width:min(430px,38vw);z-index:3}
+.gxinf .n{font:500 11px "JetBrains Mono",monospace;letter-spacing:.25em;color:var(--acc)}
+.gxinf h4{font-family:inherit;font-size:clamp(34px,3.6vw,58px);overflow-wrap:anywhere;line-height:.95;margin:12px 0 6px;font-weight:400;font-style:italic}
+.gxinf .k{font:500 11px "JetBrains Mono",monospace;letter-spacing:.2em;color:var(--mut);text-transform:uppercase}
+.gxinf p{color:var(--mut);margin-top:14px;font-size:16px}
+.gxinf .fx{margin-top:16px;border-left:2px solid var(--acc);padding:6px 0 6px 14px;color:var(--ink);font-size:15px}
+.gxinf>div{transition:opacity .3s,transform .3s}
+.gxgd{position:absolute;right:6vw;bottom:34px;display:flex;gap:8px;z-index:3;align-items:center}
+.gxgd span{width:8px;height:8px;border-radius:50%;background:#ffffff30}.gxgd span.on{background:var(--acc);box-shadow:0 0 10px var(--acc)}
+.gxgh{position:absolute;left:6vw;top:12vh;z-index:3;max-width:340px}
+@media(max-width:760px){.gxinf{left:6vw;right:6vw;top:120px;transform:none;width:auto}.gxinf p{display:none}.gxinf h4{font-size:40px}.gxgh{top:70px}.gxgh .big{font-size:26px}.gxgd{left:50%;right:auto;transform:translateX(-50%);bottom:74px}}
 @media(max-width:520px){.cal{grid-template-columns:repeat(2,1fr)}.gear div{grid-template-columns:1fr;gap:4px}.wbar{font-size:12px}.knobs{gap:4px}.mtr .v{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.grain{animation:none}.rv{opacity:1;transform:none}}
 </style>
@@ -244,6 +266,13 @@ footer{padding:60px 4vw 120px;border-top:1px solid var(--ln);display:flex;justif
   </div>
  </div>
 </section>
+
+<div class="gx" id="gearet"><div class="gxpin">
+ <div class="gxgh"><div class="lbl">GEARET</div></div>
+ <div class="gxrec" id="gxRec"><div class="gxdisc" id="gxDisc"><div class="gxdl">STUDIO<br>NORD</div></div><div id="gxOrb" style="position:absolute;inset:0"></div></div>
+ <div class="gxinf"><div id="gxInf"><div class="n" id="gxN">01 / 06</div><h4 class="serif" id="gxT"></h4><div class="k" id="gxK"></div><p id="gxD"></p><div class="fx" id="gxF"></div></div></div>
+ <div class="gxgd" id="gxDots"></div>
+</div></div>
 
 <section id="session">
  <div class="lbl rv">04 · DIT SESSIONSRUM</div>
@@ -464,6 +493,38 @@ const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.t
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 function rs(){gS=fit(cvS);gW=fit(cvW);gG=fit(cvG);gR=fit(cvR);peaks=null;drawRoom();drawSess()}
 addEventListener('resize',rs);rs();requestAnimationFrame(frame);
+})();
+</script>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ART={
+mon:'<svg viewBox="0 0 200 200"><rect x="52" y="20" width="96" height="160" rx="10" fill="#1b1b1e" stroke="#333"/><circle cx="100" cy="58" r="20" fill="#0b0b0c" stroke="#ff5f1f" stroke-width="2"/><circle cx="100" cy="58" r="7" fill="#2a2a2e"/><circle cx="100" cy="126" r="36" fill="#0b0b0c" stroke="#ff5f1f" stroke-width="2"/><circle cx="100" cy="126" r="13" fill="#2a2a2e"/><rect x="88" y="168" width="24" height="4" rx="2" fill="#ff5f1f"/></svg>',
+eq:'<svg viewBox="0 0 200 200"><rect x="10" y="64" width="180" height="72" rx="4" fill="#c9c3b8"/><rect x="10" y="64" width="180" height="10" fill="#a39d91"/>'+[40,80,120,160].map(x=>`<circle cx="${x}" cy="108" r="16" fill="#2a2a2e" stroke="#111" stroke-width="2"/><path d="M${x} 108 L${x+8} 96" stroke="#ecebe7" stroke-width="3"/>`).join('')+'<rect x="20" y="126" width="8" height="5" fill="#ff5f1f"/></svg>',
+comp:'<svg viewBox="0 0 200 200"><rect x="10" y="70" width="180" height="62" rx="4" fill="#1b1b1e" stroke="#333"/><rect x="24" y="82" width="56" height="38" rx="3" fill="#f2e6c9"/><path d="M30 114 Q52 84 74 100" stroke="#111" stroke-width="2" fill="none"/><circle cx="52" cy="116" r="3" fill="#111"/><circle cx="110" cy="101" r="14" fill="#2a2a2e" stroke="#ff5f1f" stroke-width="2"/><circle cx="150" cy="101" r="14" fill="#2a2a2e" stroke="#ff5f1f" stroke-width="2"/><path d="M110 101 L118 91 M150 101 L142 91" stroke="#ecebe7" stroke-width="3"/></svg>',
+tape:'<svg viewBox="0 0 200 200"><rect x="20" y="30" width="160" height="140" rx="8" fill="#2a2a2e" stroke="#444"/><circle cx="64" cy="80" r="34" fill="#141416" stroke="#8c6b45" stroke-width="10"/><circle cx="64" cy="80" r="8" fill="#c9c3b8"/><circle cx="136" cy="80" r="34" fill="#141416" stroke="#8c6b45" stroke-width="4"/><circle cx="136" cy="80" r="8" fill="#c9c3b8"/><path d="M64 114 L100 140 L136 114" stroke="#8c6b45" stroke-width="3" fill="none"/><rect x="40" y="148" width="120" height="12" rx="3" fill="#141416"/><circle cx="160" cy="154" r="4" fill="#ff4b4b"/></svg>',
+conv:'<svg viewBox="0 0 200 200"><rect x="10" y="80" width="180" height="44" rx="4" fill="#d9d9dc"/><rect x="22" y="92" width="60" height="20" rx="2" fill="#0b0b0c"/><text x="52" y="107" text-anchor="middle" font-family="monospace" font-size="12" fill="#7dffb2">192k</text>'+[100,112,124,136,148,160,172].map((x,i)=>`<rect x="${x}" y="${108-i*2}" width="6" height="${6+i*2}" fill="${i>4?'#ff5f1f':'#7dffb2'}"/>`).join('')+'</svg>',
+cut:'<svg viewBox="0 0 200 200"><rect x="14" y="110" width="172" height="60" rx="6" fill="#c9c3b8"/><circle cx="96" cy="100" r="64" fill="#0b0b0c"/><circle cx="96" cy="100" r="56" fill="none" stroke="#1d1d20" stroke-width="10"/><circle cx="96" cy="100" r="16" fill="#ff5f1f"/><path d="M170 40 L170 76 L128 96" stroke="#555" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="120" y="90" width="16" height="10" rx="2" fill="#ff5f1f"/></svg>'};
+const G=[
+ {a:'mon',n:'Hovedmonitorerne',k:'Monitorering',d:'3-vejs monitorer med aktivt delefilter i et målt rum. Ingen farvning, ingen pynt.',f:'Du hører præcis det, dine lyttere hører. Også bassen.'},
+ {a:'eq',n:'Rør-equalizeren',k:'Analog kæde',d:'Brede, musikalske løft i top og bund gennem rør.',f:'Gør vokalen luftig og bassen varm uden at det bliver skarpt.'},
+ {a:'comp',n:'Kompressoren',k:'Analog kæde',d:'Optisk og VCA-kompression, der limer mixet sammen.',f:'Sangen hænger sammen og står stærkt på telefonhøjttalere.'},
+ {a:'tape',n:'½" båndmaskinen',k:'Analog kæde',d:'Mixet kører gennem bånd, når sangen har brug for det.',f:'Bløde transienter og den varme, man ikke kan fake i et plugin.'},
+ {a:'conv',n:'Konverteringen',k:'AD/DA · 32 bit / 192 kHz',d:'Referenceklasse ind og ud af det analoge, med masterclock.',f:'Ingen detaljer går tabt mellem computer og hardware.'},
+ {a:'cut',n:'Skæremasteren',k:'Leverancer',d:'Egen master til vinyl, klar til pressefabrikken.',f:'Din plade lyder som den skal, og nålen hopper ikke.'}];
+const rec=$('#gxRec'),orb=$('#gxOrb'),st=$('#gearet');let D,R,ACT,MOB;
+function geo(){MOB=innerWidth<760;const w=innerWidth,h=innerHeight;if(MOB){D=Math.min(w*1.5,h*.95);rec.style.left='50%';rec.style.top=(h+D*.08)+'px';ACT=-90}else{D=Math.min(w*.95,h*1.5);rec.style.left=(w*.06)+'px';rec.style.top='50%';ACT=0}
+ rec.style.width=rec.style.height=D+'px';R=D*.36;const ps=MOB?Math.min(130,D*.2):Math.min(200,D*.2);orb.querySelectorAll('.gxit').forEach(e=>{e.style.width=e.style.height=ps+'px';e.style.margin=(-ps/2)+'px 0 0 '+(-ps/2)+'px'})}
+orb.innerHTML=G.map((g,i)=>`<div class="gxit" data-i="${i}">${ART[g.a]}</div>`).join('');$('#gxDots').innerHTML=G.map(()=>'<span></span>').join('');geo();
+const its=[...orb.querySelectorAll('.gxit')];let rot=0,cur=-1,auto=0;
+function place(){its.forEach((el,i)=>{const a=(ACT+i*60+rot)*Math.PI/180;el.style.transform=`translate(${Math.cos(a)*R}px,${Math.sin(a)*R}px) scale(${el.classList.contains('on')?1.15:.85})`})}
+function upd(){const r=st.getBoundingClientRect(),tot=st.offsetHeight-innerHeight,p=cl(-r.top/tot),f=p*(G.length-1);rot=-f*60;const i=Math.round(f);
+ if(i!==cur){cur=i;its.forEach((e,k)=>e.classList.toggle('on',k===i));const g=G[i],box=$('#gxInf');box.style.opacity=0;box.style.transform='translateY(8px)';setTimeout(()=>{$('#gxN').textContent=`0${i+1} / 0${G.length}`;$('#gxT').textContent=g.n;$('#gxK').textContent=g.k;$('#gxD').textContent=g.d;$('#gxF').textContent=g.f;box.style.opacity=1;box.style.transform='none'},140);[...$('#gxDots').children].forEach((s,k)=>s.classList.toggle('on',k===i))}
+ place()}
+let tk=0;addEventListener('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(()=>{upd();tk=0})}},{passive:true});addEventListener('resize',()=>{geo();upd()});upd();
+orb.addEventListener('click',e=>{const el=e.target.closest('.gxit');if(!el)return;const tot=st.offsetHeight-innerHeight;scrollTo({top:st.offsetTop+(+el.dataset.i)/(G.length-1)*tot+1,behavior:'smooth'})});
+if(!RM){(function spin(){auto+=.08;$('#gxDisc').style.transform=`rotate(${rot+auto}deg)`;requestAnimationFrame(spin)})()}
 })();
 </script>
 </body>
