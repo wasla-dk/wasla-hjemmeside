@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TRÅD – cykelbutik · Skabelon fra Wasla</title>
+<meta name="description" content="Skabelon til cykelbutik: scroll for at cykle – hjulene drejer, landskabet suser forbi og kilometertælleren kører. Modeller, farvevælger og værksted.">
+<link rel="canonical" href="https://wasla.dk/skabeloner/cykel.html">
+<meta property="og:title" content="TRÅD – scroll for at cykle · Skabelon fra Wasla"><meta property="og:image" content="https://wasla.dk/og-wasla.jpg">
+<meta name="theme-color" content="#f3efe6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3efe6;--tx:#121212;--mut:#6b665c;--ac:#ff4d1f;--line:#d9d3c6}
+*{box-sizing:border-box}html{overflow-x:clip;scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 Archivo,system-ui,sans-serif}
+h1,h2,h3{margin:0;line-height:.88;letter-spacing:-.03em;font-weight:900;text-transform:uppercase}button{font:inherit;cursor:pointer}a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(16px,4vw,40px)}
+.logo{font-weight:900;font-size:26px;letter-spacing:-.04em;text-decoration:none}.logo i{color:var(--ac);font-style:normal}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:13px 22px;background:var(--tx);color:#fff;font-weight:600;text-decoration:none}.btn.a{background:var(--ac)}.btn.o{background:transparent;color:var(--tx);border:1.5px solid var(--tx)}
+.stage{position:relative;height:520vh}.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+.hud{position:absolute;left:clamp(18px,5vw,60px);top:14vh;z-index:3}
+.hud h1{font-size:clamp(56px,10vw,160px)}.hud h1 span{color:var(--ac)}
+.meter{position:absolute;right:clamp(18px,5vw,60px);top:14vh;z-index:3;text-align:right;font-variant-numeric:tabular-nums}
+.meter b{display:block;font-size:clamp(44px,6vw,90px);font-weight:900;line-height:.9}.meter small{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--mut)}
+.gear{display:flex;gap:4px;justify-content:flex-end;margin-top:10px}.gear i{width:8px;height:22px;border-radius:3px;background:var(--line)}.gear i.on{background:var(--ac)}
+.msg{position:absolute;left:clamp(18px,5vw,60px);bottom:9vh;z-index:3;max-width:420px;font-size:18px;color:#cfc8b8}.msg b{color:#fff}
+@media(max-width:700px){.meter{top:auto;bottom:96px;right:18px;color:#fff}.meter small{color:#cfc8b8}.msg{display:none}.hud{top:84px}}
+section{padding:clamp(80px,10vw,130px) 0}.sh h2{font-size:clamp(48px,7vw,104px)}.sh h2 span{color:var(--ac)}.sh p{color:var(--mut);max-width:520px}.mono{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--ac);font-weight:600}
+.models{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}@media(max-width:900px){.models{grid-template-columns:1fr}}
+.md{background:#fff;border-radius:28px;padding:22px;border:1px solid var(--line)}.md svg{width:100%;height:auto}.md h3{font-size:30px;margin-top:6px}.md .p{font-size:28px;font-weight:900}.md ul{color:var(--mut);padding-left:18px;font-size:14px}
+.cfg{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center}@media(max-width:900px){.cfg{grid-template-columns:1fr}}
+.cbox{background:#fff;border-radius:30px;padding:20px;border:1px solid var(--line)}
+.sw{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 18px}.sw button{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line)}.sw button.on{box-shadow:0 0 0 2.5px var(--tx)}
+.ch{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}.ch button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px}.ch button.on{background:var(--tx);color:#fff;border-color:var(--tx)}
+label{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.tot{display:flex;justify-content:space-between;align-items:baseline;font-size:20px;border-top:1px solid var(--line);padding-top:16px;margin:10px 0 16px}.tot b{font-size:40px;font-weight:900}
+.ws{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}@media(max-width:900px){.ws{grid-template-columns:1fr 1fr}}
+.ws div{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px}.ws b{display:block;font-size:24px;font-weight:900}.ws span{color:var(--mut);font-size:14px}
+footer{padding:40px 0 110px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+.wbar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;display:flex;gap:10px;align-items:center;background:#06100c;color:#eef7f2;border-radius:999px;padding:8px 8px 8px 16px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.3);white-space:nowrap}.wbar a{background:#0faf6a;color:#03130b;border-radius:999px;padding:7px 14px;text-decoration:none;font-weight:600}
+.rv{opacity:0;transform:translateY(26px);transition:.8s}.rv.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<nav><a class="logo" href="#">TRÅD<i>.</i></a><a class="btn a" href="#byg">Byg din cykel</a></nav>
+<div class="stage" id="stage"><div class="pin">
+ <canvas id="cv"></canvas>
+ <div class="hud"><h1>Scroll<br>for at<br><span>cykle.</span></h1></div>
+ <div class="meter"><small>Hastighed</small><b id="kmh">0</b><small>km/t · <span id="km">0,00</span> km</small><div class="gear" id="gr"></div></div>
+ <div class="msg" id="msg"><b>Klar?</b> Jo hurtigere du scroller, jo hurtigere kører du.</div>
+</div></div>
+
+<section id="modeller"><div class="wrap"><div class="sh rv"><div class="mono">Modeller</div><h2>Tre cykler.<br><span>Én til dig.</span></h2><p>Priser og modeller er eksempler i skabelonen.</p></div><div class="models" id="models"></div></div></section>
+
+<section id="byg" style="background:#fff"><div class="wrap"><div class="sh rv"><div class="mono">Byg din egen</div><h2>Din farve.<br><span>Dine gear.</span></h2></div>
+<div class="cfg"><div class="cbox rv" style="background:var(--bg)"><svg viewBox="0 0 520 320" id="cb"></svg></div>
+<div class="rv"><label>Stelfarve</label><div class="sw" id="sw"></div><label>Type</label><div class="ch" id="ty"></div><label>Gear</label><div class="ch" id="gs"></div><label>Ekstra</label><div class="ch" id="ex"></div><div class="tot"><span>Pris</span><b id="pr"></b></div><button class="btn a" id="go" style="width:100%;justify-content:center">Book prøvetur</button><p id="ms" style="color:var(--ac);min-height:22px;font-weight:600"></p></div></div></div></section>
+
+<section><div class="wrap"><div class="sh rv"><div class="mono">Værksted</div><h2>Fikset<br><span>samme dag.</span></h2></div>
+<div class="ws rv"><div><b>149 kr.</b><span>Lappe slange</span></div><div><b>395 kr.</b><span>Lille eftersyn</span></div><div><b>895 kr.</b><span>Stort eftersyn</span></div><div><b>Gratis</b><span>Tjek af lys og bremser</span></div></div></div></section>
+<footer><div class="wrap">TRÅD er en skabelon og en fiktiv cykelbutik lavet af Wasla. Priser er eksempler. <a href="https://wasla.dk/skabeloner.html">Se alle skabeloner</a></div></footer>
+<div class="wbar">Skabelon fra Wasla <a href="https://wasla.dk/#kontakt">Få den til din forretning</a></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],kr=n=>n.toLocaleString('da-DK')+' kr.';
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});$$('.rv').forEach(el=>io.observe(el));
+function bike(col,type,id,deco){const st=type==='el'?`<rect x="196" y="160" width="70" height="26" rx="10" transform="rotate(-38 230 172)" fill="#222"/>`:'';const drop=type==='racer';
+ return `<g id="${id||''}"><g class="wb" style="transform-origin:120px 220px"><circle cx="120" cy="220" r="78" fill="none" stroke="#151515" stroke-width="12"/><circle cx="120" cy="220" r="66" fill="none" stroke="#c9c3b6" stroke-width="2"/>${Array.from({length:12},(_,i)=>`<line x1="120" y1="220" x2="${120+Math.cos(i*.5236)*66}" y2="${220+Math.sin(i*.5236)*66}" stroke="#9a948a" stroke-width="1.4"/>`).join('')}<circle cx="120" cy="220" r="8" fill="#333"/></g>
+<g class="wf" style="transform-origin:400px 220px"><circle cx="400" cy="220" r="78" fill="none" stroke="#151515" stroke-width="12"/><circle cx="400" cy="220" r="66" fill="none" stroke="#c9c3b6" stroke-width="2"/>${Array.from({length:12},(_,i)=>`<line x1="400" y1="220" x2="${400+Math.cos(i*.5236)*66}" y2="${220+Math.sin(i*.5236)*66}" stroke="#9a948a" stroke-width="1.4"/>`).join('')}<circle cx="400" cy="220" r="8" fill="#333"/></g>
+<path d="M120 220 L240 220 L210 120 Z M240 220 L370 120 L210 120 M370 120 L400 220 M210 120 L200 96" fill="none" stroke="${col}" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>${st}
+<path d="M370 120 L362 92 ${drop?'L396 90 Q410 100 400 116':'L392 84'}" fill="none" stroke="#151515" stroke-width="8" stroke-linecap="round"/><rect x="176" y="86" width="56" height="12" rx="6" fill="#151515"/>
+<g class="cr" style="transform-origin:240px 220px"><circle cx="240" cy="220" r="20" fill="none" stroke="#333" stroke-width="5"/><line x1="240" y1="220" x2="240" y2="252" stroke="#333" stroke-width="7" stroke-linecap="round"/><line x1="240" y1="220" x2="240" y2="188" stroke="#333" stroke-width="7" stroke-linecap="round"/></g>
+${deco&&deco.k?'<rect x="380" y="86" width="56" height="40" rx="6" fill="none" stroke="#8a6a3a" stroke-width="5"/>':''}${deco&&deco.l?'<circle cx="400" cy="100" r="8" fill="#ffd34d"/>':''}${deco&&deco.s?'<path d="M60 196 Q120 128 180 196" fill="none" stroke="#333" stroke-width="6"/><path d="M340 196 Q400 128 460 196" fill="none" stroke="#333" stroke-width="6"/>':''}</g>`}
+/* hero canvas */
+const cv=$('#cv'),c=cv.getContext('2d');let W,H,D=Math.min(2,devicePixelRatio||1);function sz(){W=cv.offsetWidth;H=cv.offsetHeight;cv.width=W*D;cv.height=H*D;c.setTransform(D,0,0,D,0,0)}sz();addEventListener('resize',sz);
+const frameImg=new Image();frameImg.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 320"><path d="M120 220 L240 220 L210 120 Z M240 220 L370 120 L210 120 M370 120 L400 220 M210 120 L200 96" fill="none" stroke="#ff4d1f" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/><path d="M370 120 L362 92 L392 84" fill="none" stroke="#151515" stroke-width="8" stroke-linecap="round"/><rect x="176" y="86" width="56" height="12" rx="6" fill="#151515"/></svg>`);
+let lastY=scrollY,v=0,dist=0,rot=0,dPos=0;
+const trees=Array.from({length:30},(_,i)=>({x:i*140+Math.random()*80,h:60+Math.random()*90}));
+const hills=Array.from({length:12},(_,i)=>({x:i*380,h:80+Math.random()*120}));
+function wheel(x,y,r,a){c.save();c.translate(x,y);c.rotate(a);c.strokeStyle='#151515';c.lineWidth=r*.15;c.beginPath();c.arc(0,0,r,0,7);c.stroke();c.strokeStyle='#9a948a';c.lineWidth=1.2;for(let i=0;i<12;i++){c.beginPath();c.moveTo(0,0);c.lineTo(Math.cos(i*.5236)*r*.85,Math.sin(i*.5236)*r*.85);c.stroke()}c.fillStyle='#333';c.beginPath();c.arc(0,0,r*.1,0,7);c.fill();c.restore()}
+const MSG=[[0,'<b>Klar?</b> Jo hurtigere du scroller, jo hurtigere kører du.'],[15,'<b>Rolig tur.</b> Perfekt til byen.'],[28,'<b>Nu går det stærkt.</b> Skift gear!'],[42,'<b>Racerfart!</b> Husk hjelmen.']];
+function frame(){const dy=scrollY-lastY;lastY=scrollY;const inStage=$('#stage').getBoundingClientRect().bottom>0;v+=(Math.min(60,Math.abs(dy)*.9)-v)*(Math.abs(dy)>0?.25:.03);if(!inStage)v*=.9;else v=Math.max(v,6);
+ dist+=v*.0009;dPos+=v*1.2;rot+=v*.012;
+ const sky=c.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#f6f2e9');sky.addColorStop(1,'#efe6d3');c.fillStyle=sky;c.fillRect(0,0,W,H);
+ c.fillStyle='#ffcf8a';c.beginPath();c.arc(W*.78,H*.3,Math.min(W,H)*.09,0,7);c.fill();
+ const gy=H*.78;
+ c.fillStyle='#d9ccb0';for(const h of hills){let x=((h.x-dPos*.15)%(380*12)+380*12)%(380*12)-380;c.beginPath();c.moveTo(x,gy);c.quadraticCurveTo(x+190,gy-h.h*2,x+380,gy);c.fill()}
+ c.fillStyle='#8aa36b';for(const t of trees){let x=((t.x-dPos*.5)%(140*30)+140*30)%(140*30)-100;c.fillRect(x+18,gy-t.h*.4,6,t.h*.4);c.beginPath();c.arc(x+21,gy-t.h*.5,t.h*.32,0,7);c.fill()}
+ c.fillStyle='#2b2b2b';c.fillRect(0,gy,W,H-gy);c.fillStyle='#f3efe6';for(let x=-((dPos)%120);x<W;x+=120)c.fillRect(x,gy+(H-gy)*.45,60,6);
+ // speed lines
+ if(v>12){c.strokeStyle=`rgba(18,18,18,${Math.min(.35,(v-12)/80)})`;c.lineWidth=2;for(let i=0;i<14;i++){const y=gy-30-i*((gy*.6)/14),x=((i*197-dPos*2)%W+W)%W;c.beginPath();c.moveTo(x,y);c.lineTo(x+60+v*3,y);c.stroke()}}
+ // bike
+ const sc=Math.min(W*(W<700?.8:.46),H*.55)/520,bx=(W<700?W/2:W*.66)-260*sc,by=gy-300*sc+Math.sin(rot*2)*v*.02;
+ c.save();c.translate(bx,by);c.scale(sc,sc);wheel(120,220,78,rot);wheel(400,220,78,rot);if(frameImg.complete)c.drawImage(frameImg,0,0,520,320);
+ c.save();c.translate(240,220);c.rotate(rot*.6);c.strokeStyle='#333';c.lineWidth=7;c.lineCap='round';c.beginPath();c.moveTo(0,-32);c.lineTo(0,32);c.stroke();c.lineWidth=5;c.beginPath();c.arc(0,0,20,0,7);c.stroke();c.restore();c.restore();
+ const kmh=Math.round(v*.9);$('#kmh').textContent=kmh;$('#km').textContent=dist.toFixed(2).replace('.',',');const g=Math.min(7,Math.max(1,Math.ceil(kmh/7)));$('#gr').innerHTML=Array.from({length:7},(_,i)=>`<i class="${i<g?'on':''}"></i>`).join('');
+ let m=MSG[0][1];MSG.forEach(x=>{if(kmh>=x[0])m=x[1]});if($('#msg').innerHTML!==m)$('#msg').innerHTML=m;
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+/* models */
+const MD=[['Bycykel','by','#2b6b5a',5995,['7 gear i navet','Kurv og lys med','Skærme og kædeskjold']],['El-cykel','el','#1d3557',16995,['Op til 80 km pr. opladning','Hjælp op til 25 km/t','Hydrauliske skivebremser']],['Racer','racer','#ff4d1f',12495,['Carbon-forgaffel','22 gear','8,9 kg']]];
+$('#models').innerHTML=MD.map(m=>`<div class="md rv in"><svg viewBox="0 0 520 320">${bike(m[2],m[1],'',{l:1})}</svg><h3>${m[0]}</h3><ul>${m[4].map(x=>`<li>${x}</li>`).join('')}</ul><div class="p">${kr(m[3])}</div></div>`).join('');
+/* config */
+const COL=['#ff4d1f','#1d3557','#2b6b5a','#f2c14e','#151515','#e8e2d4'];const TY=[['Bycykel','by',5995],['El-cykel','el',16995],['Racer','racer',12495]];const GS=[['3 gear',0],['7 gear',600],['11 gear',1400]];const EX=[['Kurv','k',349],['Lys','l',299],['Skærme','s',249]];
+let ci=0,ti=0,gi=1,ex={l:1};
+function r(){$('#sw').innerHTML=COL.map((x,i)=>`<button style="background:${x}" class="${i===ci?'on':''}" data-i="${i}" aria-label="Farve ${i+1}"></button>`).join('');$$('#sw button').forEach(b=>b.onclick=()=>{ci=+b.dataset.i;r()});
+ $('#ty').innerHTML=TY.map((x,i)=>`<button class="${i===ti?'on':''}" data-i="${i}">${x[0]}</button>`).join('');$$('#ty button').forEach(b=>b.onclick=()=>{ti=+b.dataset.i;r()});
+ $('#gs').innerHTML=GS.map((x,i)=>`<button class="${i===gi?'on':''}" data-i="${i}">${x[0]}</button>`).join('');$$('#gs button').forEach(b=>b.onclick=()=>{gi=+b.dataset.i;r()});
+ $('#ex').innerHTML=EX.map(x=>`<button class="${ex[x[1]]?'on':''}" data-k="${x[1]}">${x[0]} +${x[2]} kr.</button>`).join('');$$('#ex button').forEach(b=>b.onclick=()=>{ex[b.dataset.k]=!ex[b.dataset.k];r()});
+ $('#cb').innerHTML=bike(COL[ci],TY[ti][1],'',ex);$('#pr').textContent=kr(TY[ti][2]+GS[gi][1]+EX.reduce((a,x)=>a+(ex[x[1]]?x[2]:0),0))}
+r();$('#go').onclick=()=>{$('#ms').textContent=`Demo: prøvetur på ${TY[ti][0].toLowerCase()} er booket. Vi ringer og aftaler tid.`};
+</script>
+</body></html>

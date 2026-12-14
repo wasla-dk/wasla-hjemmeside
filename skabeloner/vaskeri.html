@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SKUM – vaskeri og rens · Skabelon fra Wasla</title>
+<meta name="description" content="Skabelon til vaskeri og renseri: drej på programknappen, og tromlen skifter vask, vand og pris live. Afhentning, abonnement og prisliste.">
+<link rel="canonical" href="https://wasla.dk/skabeloner/vaskeri.html">
+<meta property="og:title" content="SKUM – drej på knappen · Skabelon fra Wasla"><meta property="og:image" content="https://wasla.dk/og-wasla.jpg">
+<meta name="theme-color" content="#eef3f6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f6;--card:#fff;--tx:#0d1b26;--mut:#5d7080;--ac:#2f6bff;--ac2:#7fd6ff;--line:#d5dfe6}
+*{box-sizing:border-box}html{overflow-x:clip;scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 'Space Grotesk',system-ui,sans-serif}
+h1,h2,h3{margin:0;line-height:.95;letter-spacing:-.03em}button{font:inherit;cursor:pointer}a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(16px,4vw,40px);background:rgba(238,243,246,.85);backdrop-filter:blur(10px)}
+.logo{font-weight:700;font-size:24px;letter-spacing:-.04em;text-decoration:none}.logo i{color:var(--ac);font-style:normal}
+.btn{display:inline-flex;gap:8px;align-items:center;border:0;border-radius:999px;padding:13px 22px;background:var(--tx);color:#fff;font-weight:600;text-decoration:none}.btn.a{background:var(--ac)}.btn.o{background:transparent;color:var(--tx);border:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:center;min-height:calc(100svh - 70px);padding:20px 0 60px}
+@media(max-width:880px){.hero{grid-template-columns:1fr;min-height:0}}
+.hero h1{font-size:clamp(48px,7vw,104px)}.hero h1 span{color:var(--ac)}
+.lead{color:var(--mut);font-size:18px;max-width:460px;margin:18px 0 26px}
+.machine{position:relative;width:min(520px,100%);aspect-ratio:1/1.12;margin:auto;background:linear-gradient(160deg,#fff,#dfe7ec);border-radius:44px;box-shadow:0 40px 80px -30px rgba(13,27,38,.35),inset 0 -6px 0 rgba(0,0,0,.05);padding:6%}
+.panel{display:flex;align-items:center;gap:5%;height:24%}
+.dialw{position:relative;width:30%;aspect-ratio:1;touch-action:none}
+.dial{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#cdd8df);box-shadow:0 8px 18px rgba(0,0,0,.18),inset 0 -4px 8px rgba(0,0,0,.08);cursor:grab}
+.dial:after{content:"";position:absolute;left:50%;top:7%;width:6%;height:26%;margin-left:-3%;border-radius:4px;background:var(--ac)}
+.ticks{position:absolute;inset:-14%;pointer-events:none}
+.scr{flex:1;background:#0d1b26;color:#9ff0ff;border-radius:18px;padding:12px 16px;font-variant-numeric:tabular-nums;box-shadow:inset 0 0 20px rgba(127,214,255,.25)}
+.scr b{display:block;font-size:clamp(18px,2.4vw,26px);color:#fff}.scr small{opacity:.8}
+.door{position:relative;margin:7% auto 0;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#c7d2da 0 64%,#9fb0bc 65% 70%,#e9eff3 71%);box-shadow:0 14px 30px rgba(0,0,0,.18)}
+#drum{position:absolute;inset:12%;border-radius:50%;width:76%;height:76%;background:#123}
+.hint{font-size:13px;color:var(--mut);text-align:center;margin-top:14px}
+.progs{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.progs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px}.progs button.on{background:var(--tx);color:#fff;border-color:var(--tx)}
+section{padding:clamp(70px,9vw,120px) 0}.sh{margin-bottom:34px}.sh h2{font-size:clamp(40px,6vw,76px)}.sh p{color:var(--mut);max-width:520px}
+.mono{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--ac);font-weight:700}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:880px){.grid3{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:26px;padding:26px}
+.card h3{font-size:28px;margin:10px 0}.card .p{font-size:40px;font-weight:700;letter-spacing:-.04em}.card ul{padding-left:18px;color:var(--mut)}
+.card.hl{background:var(--tx);color:#fff;border-color:var(--tx)}.card.hl ul{color:#b9c7d2}
+.pl{display:grid;grid-template-columns:1fr auto;gap:0 20px}.pl div{padding:14px 0;border-bottom:1px solid var(--line)}
+.book{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:880px){.book{grid-template-columns:1fr}}
+label{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:14px 0 6px;font-weight:700}
+.ip{width:100%;border:1px solid var(--line);border-radius:14px;padding:13px;font:inherit;background:#fff}
+.bag{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}.qty{display:flex;gap:10px;align-items:center}.qty button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff}
+.tot{display:flex;justify-content:space-between;font-size:22px;font-weight:700;margin:18px 0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}@media(max-width:880px){.steps{grid-template-columns:1fr 1fr}}
+.steps div{background:#fff;border-radius:22px;padding:20px;border:1px solid var(--line)}.steps b{display:block;font-size:44px;color:var(--ac);letter-spacing:-.05em}
+footer{padding:40px 0 110px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+.wbar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;display:flex;gap:10px;align-items:center;background:#06100c;color:#eef7f2;border-radius:999px;padding:8px 8px 8px 16px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.3);white-space:nowrap}.wbar a{background:#0faf6a;color:#03130b;border-radius:999px;padding:7px 14px;text-decoration:none;font-weight:600}
+.rv{opacity:0;transform:translateY(26px);transition:.8s}.rv.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<nav><a class="logo" href="#">SKUM<i>.</i></a><a class="btn a" href="#bestil">Bestil afhentning</a></nav>
+<div class="wrap"><div class="hero">
+ <div><div class="mono">Vaskeri &amp; rens · afhentning i hele byen</div><h1>Drej knappen.<br><span>Vi klarer resten.</span></h1><p class="lead">Vælg program på knappen – se vask, temperatur og pris med det samme. Vi henter, vasker, folder og leverer.</p>
+  <div class="progs" id="progs"></div>
+  <div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap"><button class="btn a" id="addP">Læg i posen</button><a class="btn o" href="#priser">Se priser</a></div></div>
+ <div><div class="machine">
+  <div class="panel"><div class="dialw" id="dialw"><svg class="ticks" id="ticks" viewBox="-100 -100 200 200"></svg><div class="dial" id="dial" role="slider" tabindex="0" aria-label="Vaskeprogram"></div></div>
+   <div class="scr" aria-live="polite"><small id="sN">Program</small><b id="sT">40° · 55 min</b><small id="sP">Pris</small></div></div>
+  <div class="door"><canvas id="drum"></canvas></div>
+ </div><div class="hint">Træk i knappen eller brug piletasterne</div></div>
+</div></div>
+
+<section style="background:#fff"><div class="wrap"><div class="sh rv"><div class="mono">Sådan virker det</div><h2>4 trin. 0 vasketøj.</h2></div>
+<div class="steps rv"><div><b>01</b>Book afhentning på 30 sek.</div><div><b>02</b>Vi henter posen ved døren</div><div><b>03</b>Vasket, tørret og foldet</div><div><b>04</b>Leveret igen inden 48 timer</div></div></div></section>
+
+<section id="priser"><div class="wrap"><div class="sh rv"><div class="mono">Abonnement</div><h2>Fast vask hver uge.</h2><p>Priserne er eksempler i skabelonen og rettes til din forretning.</p></div>
+<div class="grid3"><div class="card rv"><div class="mono">Single</div><h3>1 pose / uge</h3><div class="p">349 kr.<small style="font-size:16px">/md</small></div><ul><li>Op til 6 kg</li><li>Fri afhentning</li></ul><button class="btn o" data-sub="Single 349">Vælg</button></div>
+<div class="card hl rv"><div class="mono" style="color:var(--ac2)">Mest valgt</div><h3>Familie</h3><div class="p">649 kr.<small style="font-size:16px">/md</small></div><ul><li>2 poser / uge</li><li>Skjorter strøget</li><li>Levering samme dag</li></ul><button class="btn a" data-sub="Familie 649">Vælg</button></div>
+<div class="card rv"><div class="mono">Erhverv</div><h3>Restaurant &amp; kontor</h3><div class="p">Tilbud</div><ul><li>Duge, forklæder, håndklæder</li><li>Faste ruter</li></ul><a class="btn o" href="#bestil">Kontakt</a></div></div>
+<div class="card rv" style="margin-top:18px"><h3>Prisliste – rens</h3><div class="pl" id="pl"></div></div></div></section>
+
+<section id="bestil" style="background:#fff"><div class="wrap"><div class="sh rv"><div class="mono">Bestil</div><h2>Din pose</h2></div>
+<div class="book"><div class="card rv"><div id="bag"></div><div class="tot"><span>I alt</span><span id="tot">0 kr.</span></div><p style="color:var(--mut);font-size:14px">Tilføj programmer ved at dreje på knappen øverst.</p></div>
+<div class="card rv"><label>Adresse</label><input class="ip" id="ad" autocomplete="street-address" placeholder="Vej og nr."><label>Afhentning</label><select class="ip" id="dt"></select><label>Tidsrum</label><select class="ip" id="tr"><option>08–10</option><option>16–18</option><option>18–20</option></select><button class="btn a" id="go" style="margin-top:18px;width:100%;justify-content:center">Bestil afhentning</button><p id="msg" style="color:var(--ac);min-height:22px"></p></div></div></div></section>
+<footer><div class="wrap">SKUM er en skabelon og et fiktivt vaskeri lavet af Wasla. Priser og programmer er eksempler. <a href="https://wasla.dk/skabeloner.html">Se alle skabeloner</a></div></footer>
+<div class="wbar">Skabelon fra Wasla <a href="https://wasla.dk/#kontakt">Få den til din forretning</a></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],kr=n=>n.toLocaleString('da-DK')+' kr.';
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});$$('.rv').forEach(el=>io.observe(el));
+const P=[
+{n:'Hverdag',t:40,m:55,p:89,w:.38,sp:2.2,c:['#7a9cc6','#e5b8a0','#9fc7a8','#d8d0c0'],u:'pr. pose'},
+{n:'Skjorter',t:40,m:35,p:39,w:.3,sp:1.4,c:['#ffffff','#bcd4f0','#eef2f8'],u:'pr. stk. inkl. strygning'},
+{n:'Dyne',t:60,m:90,p:229,w:.5,sp:1,c:['#ffffff','#f4f1ea'],u:'pr. stk.'},
+{n:'Uld & silke',t:30,m:40,p:129,w:.28,sp:.7,c:['#b67b8f','#d9c3a5','#7d6b5a'],u:'pr. pose'},
+{n:'Sport',t:30,m:45,p:99,w:.4,sp:2.8,c:['#ff5a3c','#1f2a44','#29d39c'],u:'pr. pose'},
+{n:'Rens',t:0,m:0,p:149,w:0,sp:1.2,c:['#222a36','#5a4a3c'],u:'pr. jakke/kjole',dry:1},
+{n:'Express 24 t',t:40,m:30,p:139,w:.36,sp:3.4,c:['#7a9cc6','#ffcc4d','#e5b8a0'],u:'pr. pose'}];
+let k=0,ang=0;const step=360/P.length;
+$('#ticks').innerHTML=P.map((p,i)=>{const a=(i*step-90)*Math.PI/180;return `<circle cx="${Math.cos(a)*92}" cy="${Math.sin(a)*92}" r="4" fill="${i===0?'#2f6bff':'#9fb0bc'}" data-i="${i}"/>`}).join('');
+$('#progs').innerHTML=P.map((p,i)=>`<button data-i="${i}">${p.n}</button>`).join('');
+function set(i,fromDial){k=(i+P.length)%P.length;const p=P[k];if(!fromDial)ang=k*step;$('#dial').style.transform=`rotate(${ang}deg)`;
+ $('#sN').textContent=String(k+1).padStart(2,'0')+' · '+p.n;$('#sT').textContent=p.dry?'Kemisk rens · 48 t':`${p.t}° · ${p.m} min`;$('#sP').textContent=kr(p.p)+' '+p.u;
+ $$('#progs button').forEach((b,j)=>b.classList.toggle('on',j===k));$$('#ticks circle').forEach((c,j)=>c.setAttribute('fill',j===k?'#2f6bff':'#9fb0bc'));
+ $('#dial').setAttribute('aria-valuetext',p.n);if(navigator.vibrate&&fromDial)navigator.vibrate(8);seed()}
+$$('#progs button').forEach(b=>b.onclick=()=>set(+b.dataset.i));
+const dw=$('#dialw');let drag=false;
+dw.addEventListener('pointerdown',e=>{drag=true;dw.setPointerCapture(e.pointerId);mv(e)});
+dw.addEventListener('pointermove',e=>{if(drag)mv(e)});dw.addEventListener('pointerup',()=>{drag=false;ang=k*step;$('#dial').style.transform=`rotate(${ang}deg)`});
+function mv(e){const r=dw.getBoundingClientRect(),a=Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI+90;ang=(a+360)%360;$('#dial').style.transform=`rotate(${ang}deg)`;const i=Math.round(ang/step)%P.length;if(i!==k)set(i,true)}
+$('#dial').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowUp'){set(k+1);e.preventDefault()}if(e.key==='ArrowLeft'||e.key==='ArrowDown'){set(k-1);e.preventDefault()}});
+/* drum */
+const cv=$('#drum'),c=cv.getContext('2d');let S;function sz(){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);S=r.width;cv.width=S*d;cv.height=S*d;c.setTransform(d,0,0,d,0,0)}sz();addEventListener('resize',sz);
+let cl=[],bub=[],rot=0,wl=0;
+function seed(){const p=P[k];cl=Array.from({length:9},(_,i)=>({a:i/9*6.28,r:.2+Math.random()*.2,s:.16+Math.random()*.08,c:p.c[i%p.c.length],w:Math.random()*.5}));bub=Array.from({length:p.w?40:0},()=>({x:Math.random(),y:Math.random(),r:2+Math.random()*6}))}
+function draw(t){const p=P[k],R=S/2;c.clearRect(0,0,S,S);c.save();c.beginPath();c.arc(R,R,R,0,7);c.clip();
+ const g=c.createRadialGradient(R*.7,R*.6,5,R,R,R);g.addColorStop(0,'#3a5366');g.addColorStop(1,'#0c1824');c.fillStyle=g;c.fillRect(0,0,S,S);
+ rot+=p.sp*.012;wl+=(p.w-wl)*.05;
+ c.save();c.translate(R,R);c.rotate(rot);c.strokeStyle='rgba(255,255,255,.07)';c.lineWidth=2;for(let i=0;i<60;i++){const a=i/60*6.28;c.beginPath();c.arc(Math.cos(a)*R*.78,Math.sin(a)*R*.78,2,0,7);c.stroke()}
+ for(let i=0;i<3;i++){c.rotate(2.094);c.fillStyle='#8fa2b1';c.fillRect(-R*.06,R*.72,R*.12,R*.24)}c.restore();
+ for(const o of cl){const a=o.a+rot*(1+o.w*.2)+Math.sin(t/600+o.w*9)*.25,fall=Math.max(0,Math.sin(a))*.15;const x=R+Math.cos(a)*R*(.55-o.r*.3),y=R+Math.sin(a)*R*(.55-o.r*.3)+fall*R;
+  c.save();c.translate(x,y);c.rotate(a*1.3);c.fillStyle=o.c;c.beginPath();c.ellipse(0,0,R*o.s,R*o.s*.62,0,0,7);c.fill();c.strokeStyle='rgba(0,0,0,.12)';c.beginPath();c.moveTo(-R*o.s*.6,0);c.quadraticCurveTo(0,R*o.s*.3,R*o.s*.6,0);c.stroke();c.restore()}
+ if(wl>.01){const top=S*(1-wl);c.fillStyle='rgba(127,214,255,.32)';c.beginPath();c.moveTo(0,S);for(let x=0;x<=S;x+=6)c.lineTo(x,top+Math.sin(x/18+t/260)*5+Math.sin(x/7-t/180)*2);c.lineTo(S,S);c.fill();
+  c.fillStyle='rgba(255,255,255,.55)';for(const b of bub){b.y-=.004*p.sp;if(b.y<0)b.y=1;const y=top+b.y*(S-top);c.beginPath();c.arc(b.x*S,y,b.r,0,7);c.fill()}}
+ if(p.dry){c.fillStyle='rgba(200,230,255,.08)';c.fillRect(0,0,S,S)}
+ const sh=c.createLinearGradient(0,0,S,S);sh.addColorStop(0,'rgba(255,255,255,.35)');sh.addColorStop(.35,'rgba(255,255,255,0)');c.fillStyle=sh;c.fillRect(0,0,S,S);
+ c.restore();requestAnimationFrame(draw)}
+set(0);requestAnimationFrame(draw);
+/* price list */
+const PL=[['Skjorte vask + strygning',39],['Bukser rens',99],['Jakkesæt rens',199],['Kjole rens',149],['Frakke rens',249],['Dyne enkelt',229],['Hovedpude',89],['Gardiner pr. kg',69]];
+$('#pl').innerHTML=PL.map(x=>`<div>${x[0]}</div><div><b>${kr(x[1])}</b></div>`).join('');
+/* bag */
+let bag=[];function add(n,p){const e=bag.find(b=>b.n===n);e?e.q++:bag.push({n,p,q:1});rb()}
+function rb(){$('#bag').innerHTML=bag.length?bag.map((b,i)=>`<div class="bag"><div><b>${b.n}</b><br><small style="color:var(--mut)">${kr(b.p)}</small></div><div class="qty"><button data-i="${i}" data-d="-1" aria-label="Færre">−</button>${b.q}<button data-i="${i}" data-d="1" aria-label="Flere">+</button></div></div>`).join(''):'<p style="color:var(--mut)">Posen er tom.</p>';
+ $('#tot').textContent=kr(bag.reduce((a,b)=>a+b.p*b.q,0));$$('.qty button').forEach(x=>x.onclick=()=>{const b=bag[+x.dataset.i];b.q+=+x.dataset.d;if(b.q<1)bag.splice(+x.dataset.i,1);rb()})}
+rb();$('#addP').onclick=()=>{add(P[k].n,P[k].p);$('#addP').textContent='Lagt i posen ✓';setTimeout(()=>$('#addP').textContent='Læg i posen',1200)};
+$$('[data-sub]').forEach(b=>b.onclick=()=>{const [n,p]=b.dataset.sub.split(' ');add('Abonnement '+n+' (1. md)',+p);location.hash='bestil'});
+const d0=new Date();$('#dt').innerHTML=Array.from({length:7},(_,i)=>{const d=new Date(d0);d.setDate(d.getDate()+i+1);return `<option>${d.toLocaleDateString('da-DK',{weekday:'long',day:'numeric',month:'long'})}</option>`}).join('');
+$('#go').onclick=()=>{if(!bag.length)return $('#msg').textContent='Tilføj mindst ét program';if(!$('#ad').value.trim())return $('#msg').textContent='Skriv din adresse';$('#msg').textContent=`Demo: afhentning ${$('#dt').value} kl. ${$('#tr').value} er booket.`};
+</script>
+</body></html>

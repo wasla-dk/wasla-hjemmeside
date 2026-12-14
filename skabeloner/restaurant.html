@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SAHTEN – libanesisk køkken · Levende menukort · Skabelon fra Wasla</title>
+<meta name="description" content="Skabelon til restaurant: et levende menukort, hvor retterne er lavet af tusindvis af partikler, der eksploderer og samler sig til næste ret, mens du scroller.">
+<link rel="canonical" href="https://wasla.dk/skabeloner/restaurant.html">
+<meta property="og:title" content="SAHTEN – levende menukort · Skabelon fra Wasla">
+<meta property="og:description" content="Retterne samler sig af partikler, mens du scroller. Bestil, book bord og catering.">
+<meta property="og:image" content="https://wasla.dk/og-wasla.jpg">
+<meta name="theme-color" content="#0c0907">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0907;--bg2:#15100c;--tx:#f5ead8;--mut:#a8977f;--gold:#e9b45a;--red:#c8432b;--line:rgba(245,234,216,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:700;margin:0;line-height:.95}
+button{font:inherit;cursor:pointer}a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:13px 24px;font-weight:600;text-decoration:none;border:1px solid var(--gold);color:var(--bg);background:var(--gold);transition:transform .15s}
+.btn.o{background:transparent;color:var(--tx);border-color:var(--line)}.btn:active{transform:scale(.97)}
+.mono{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--mut)}
+nav.top{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px clamp(16px,4vw,44px)}
+.logo{font-family:'Playfair Display',serif;font-weight:900;font-size:26px;letter-spacing:.18em;text-decoration:none}
+.logo small{display:block;font-family:Inter;font-size:10px;letter-spacing:.4em;color:var(--mut);font-weight:500}
+.nr{display:flex;gap:10px;align-items:center}
+.cartb{border:1px solid var(--line);background:rgba(12,9,7,.6);backdrop-filter:blur(8px);color:var(--tx);border-radius:999px;padding:9px 16px;font-weight:600}
+.cartb b{color:var(--gold)}
+/* stage */
+.stage{position:relative}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(60% 55% at 58% 52%,#2a1c12,#0c0907 72%)}
+#pc{position:absolute;inset:0;width:100%;height:100%}
+.vig{position:absolute;inset:0;background:radial-gradient(80% 80% at 50% 50%,transparent 55%,rgba(0,0,0,.65));pointer-events:none}
+.info{position:absolute;left:clamp(18px,6vw,90px);top:50%;transform:translateY(-50%);width:min(380px,42vw);z-index:3}
+.num{font-family:'Playfair Display',serif;font-size:clamp(54px,7vw,96px);font-style:italic;color:var(--gold);line-height:1}
+.num sup{font-size:.28em;font-style:normal;letter-spacing:.2em;color:var(--mut);vertical-align:top;margin-left:6px}
+.dn{font-size:clamp(30px,3.4vw,48px);margin:10px 0 4px}
+.dn i{display:block;font-weight:500;color:var(--gold);font-size:.62em;margin-top:6px}
+.dd{color:var(--mut);font-size:15px;margin:12px 0 18px}
+.pr{display:flex;align-items:center;gap:16px}.pr b{font-family:'Playfair Display',serif;font-size:30px}
+.side{position:absolute;right:clamp(18px,4vw,60px);top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;gap:10px;text-align:right}
+.side button{background:none;border:0;color:var(--mut);font-size:12px;letter-spacing:.2em;text-transform:uppercase;padding:2px 0;transition:color .3s}
+.side button.on{color:var(--tx)}.side button.on:after{content:" —";color:var(--gold)}
+.big{position:absolute;left:0;right:0;bottom:15vh;text-align:center;z-index:2;font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(70px,15vw,230px);line-height:.85;color:var(--tx);text-shadow:0 10px 60px rgba(0,0,0,.6);pointer-events:none;transition:opacity .35s,transform .35s}
+.big.out{opacity:0;transform:translateY(20px)}
+.mq{position:absolute;left:0;right:0;bottom:4vh;z-index:3;overflow:hidden;white-space:nowrap;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(22px,2.6vw,36px);color:var(--gold);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mq div{display:inline-block;will-change:transform}
+.mq span{margin:0 18px}.mq em{color:var(--tx);font-style:normal;font-size:.6em;vertical-align:middle}
+.hint{position:absolute;left:50%;top:14vh;transform:translateX(-50%);z-index:3;text-align:center;transition:opacity .4s}
+.hint h1{font-size:clamp(46px,8vw,120px);font-weight:900}.hint h1 i{font-weight:500;color:var(--gold)}
+@media(max-width:760px){.info{left:18px;right:18px;width:auto;top:auto;bottom:22vh;transform:none}.dn{font-size:28px}.dd{display:none}.side{display:none}.big{bottom:auto;top:12vh;font-size:20vw}.num{font-size:44px}.hint{top:12vh;width:100%}}
+/* sections */
+section.s{padding:clamp(80px,10vw,130px) 0}
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px;margin-bottom:40px}
+.sh h2{font-size:clamp(48px,7vw,96px)}.sh h2 i{font-weight:500;color:var(--gold)}.sh p{color:var(--mut);max-width:420px;margin:0}
+.mlist{display:grid;grid-template-columns:1fr 1fr;gap:0 50px}
+@media(max-width:820px){.mlist{grid-template-columns:1fr}}
+.ml{display:flex;gap:14px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
+.ml b{font-family:'Playfair Display',serif;font-size:22px;font-weight:700}.ml small{display:block;color:var(--mut)}
+.ml .dots{flex:1;border-bottom:1px dotted var(--line);transform:translateY(-6px)}
+.ml .p{font-weight:600}.ml button{border:1px solid var(--line);background:transparent;color:var(--tx);width:34px;height:34px;border-radius:50%}
+.mcats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.mcats button{border:1px solid var(--line);background:transparent;color:var(--mut);border-radius:999px;padding:8px 16px}.mcats button.on{background:var(--tx);color:var(--bg)}
+.book{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:820px){.book{grid-template-columns:1fr}}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:26px;padding:clamp(20px,3vw,32px)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label.f{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin:16px 0 6px}
+.ip{width:100%;background:transparent;border:1px solid var(--line);border-radius:14px;color:var(--tx);font:inherit;padding:13px 14px;outline:none;color-scheme:dark}.ip:focus{border-color:var(--gold)}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}.times button{border:1px solid var(--line);background:transparent;color:var(--tx);border-radius:12px;padding:10px 0}.times button.on{background:var(--gold);color:var(--bg);border-color:var(--gold)}.times button:disabled{opacity:.3;text-decoration:line-through}
+.hours div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line)}.hours .td{color:var(--gold)}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);z-index:60;background:var(--bg2);border-left:1px solid var(--line);transform:translateX(105%);transition:transform .35s;display:flex;flex-direction:column;padding:22px}.drawer.on{transform:none}
+.ci{display:flex;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}.qty{display:flex;align-items:center;gap:8px}.qty button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--tx)}
+.shade{position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.5);display:none}.shade.on{display:block}
+.toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%) translateY(120px);background:var(--gold);color:var(--bg);font-weight:600;padding:12px 20px;border-radius:999px;transition:transform .3s;z-index:70}.toast.on{transform:translateX(-50%)}
+footer{padding:50px 0 110px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+.wbar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;display:flex;gap:10px;align-items:center;background:#06100c;color:#eef7f2;border-radius:999px;padding:8px 8px 8px 16px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.3);white-space:nowrap}
+.wbar a{background:#0faf6a;color:#03130b;border-radius:999px;padding:7px 14px;text-decoration:none;font-weight:600}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav class="top"><a class="logo" href="#">SAHTEN<small>صحتين · LIBANESISK KØKKEN</small></a><div class="nr"><a class="btn o" href="#bord" style="padding:9px 16px">Book bord</a><button class="cartb" id="cartBtn">Kurv <b id="cc">0</b></button></div></nav>
+
+<div class="stage" id="stage"><div class="pin">
+ <canvas id="pc"></canvas><div class="vig"></div>
+ <div class="hint" id="hint"><div class="mono">Et levende menukort</div><h1>Smag <i>Libanon.</i></h1><div class="mono" style="margin-top:14px">Scroll ↓</div></div>
+ <div class="info" id="info"><div class="num" id="num">01<sup>/ 07</sup></div><h3 class="dn" id="dn"></h3><p class="dd" id="dd"></p><div class="pr"><b id="dp"></b><button class="btn" id="dadd">Læg i kurven</button></div></div>
+ <div class="side" id="side"></div>
+ <div class="big" id="big"></div>
+ <div class="mq"><div id="mq"></div></div>
+</div></div>
+
+<section class="s" id="menu"><div class="wrap">
+ <div class="sh rv"><div><div class="mono">Hele menuen</div><h2>Menu<i>kort</i></h2></div><p>Alt laves fra bunden hver dag. Brødet bages i ovnen, mens du venter.</p></div>
+ <div class="mcats rv" id="mcats"></div><div class="mlist rv" id="mlist"></div>
+</div></section>
+
+<section class="s" id="bord" style="background:var(--bg2)"><div class="wrap">
+ <div class="sh rv"><div><div class="mono">Reservation</div><h2>Book <i>bord</i></h2></div><p>Vi holder bordet i 15 minutter. Er I mere end 10, så skriv om catering eller selskab.</p></div>
+ <div class="book"><div class="panel rv"><div class="row2"><div><label class="f">Dato</label><input class="ip" type="date" id="bd"></div><div><label class="f">Personer</label><select class="ip" id="bp"></select></div></div><label class="f">Tid</label><div class="times" id="bt"></div><div class="row2"><div><label class="f">Navn</label><input class="ip" id="bn" autocomplete="name"></div><div><label class="f">Telefon</label><input class="ip" id="bph" inputmode="tel" autocomplete="tel"></div></div><button class="btn" id="bbook" style="margin-top:20px;width:100%;justify-content:center">Book bordet</button><p class="mono" id="bmsg" style="margin-top:12px;min-height:16px"></p></div>
+ <div class="panel rv"><h3 style="font-size:36px;margin-bottom:10px">Åbningstider</h3><div class="hours" id="hours"></div><p style="color:var(--mut);margin-top:18px">Strøget 18, Eksempelby<br>Catering fra 8 personer – mezze-buffet med 10 retter fra 189 kr. pr. person.</p></div></div>
+</div></section>
+
+<footer><div class="wrap">SAHTEN er en skabelon og en fiktiv restaurant lavet af Wasla. Navn, priser og adresse er eksempler. <a href="https://wasla.dk/skabeloner.html">Se alle skabeloner</a></div></footer>
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="font-size:40px">Kurv</h3><button class="btn o" id="cx" style="padding:8px 14px">Luk</button></div><div id="cl" style="flex:1;overflow:auto"></div><div style="display:flex;justify-content:space-between;font-weight:600;font-size:20px;margin:14px 0"><span>I alt</span><span id="ct">0 kr.</span></div><button class="btn" id="pay" style="justify-content:center">Bestil til afhentning</button></aside>
+<div class="toast" id="toast"></div>
+<div class="wbar">Skabelon fra Wasla <a href="https://wasla.dk/#kontakt">Få den til din forretning</a></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const kr=n=>n.toLocaleString('da-DK')+' kr.';
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.rv').forEach(el=>io.observe(el));
+/* ---------- dish art (drawn on offscreen canvas, sampled into particles) ---------- */
+const D=[
+{n:'Hummus',s:'med olivenolie og paprika',ar:'حمص',p:79,big:'Hummus',d:'Kikærter, tahin, citron og hvidløg. Pisket i 10 minutter, så den bliver helt cremet.',ing:['Kikærter','Tahin','Citron','Hvidløg','Olivenolie','Paprika'],draw:(c)=>{plate(c,'#e9dcc6');blob(c,200,205,120,'#d9bd8a',9);blob(c,200,205,85,'#c9a46a',7);c.fillStyle='#c89a1f';blob(c,200,200,42,'#b88a18',5);dots(c,200,205,115,40,7,'#b8361d');dots(c,200,205,95,16,9,'#d8b878');dots(c,200,205,105,14,5,'#2f6b2a')}},
+{n:'Falafel',s:'med tahinsauce',ar:'فلافل',p:69,big:'Falafel',d:'Kikærter og friske krydderurter, formet i hånden og stegt sprøde lige før servering.',ing:['Kikærter','Persille','Koriander','Spidskommen','Tahin','Sesam'],draw:(c)=>{plate(c,'#e9dcc6');[[150,170],[250,165],[200,240],[130,255],[270,250]].forEach(([x,y],i)=>{ball(c,x,y,46,'#7a4a1c','#a8692a');if(i===2){c.fillStyle='#3f7a2a';c.beginPath();c.arc(x,y,30,0,7);c.fill();dots(c,x,y,28,14,4,'#7aa84a')}});drizzle(c)}},
+{n:'Shawarma',s:'kylling i saj-brød',ar:'شاورما',p:95,big:'Shawarma',d:'Kylling marineret i 24 timer, rullet i varmt saj-brød med hvidløgscreme og syltede agurker.',ing:['Kylling','Toum','Saj-brød','Pickles','Sumak','Persille'],draw:(c)=>{c.save();c.translate(200,205);c.rotate(-.55);grad(c,-150,-55,300,110,['#e8c98f','#c99a58']);c.fillStyle='#d8b27a';for(let i=-140;i<150;i+=26){c.fillRect(i,-55,4,110)}c.fillStyle='#f2e6cf';c.beginPath();c.ellipse(150,0,22,55,0,0,7);c.fill();dots(c,150,0,45,40,7,'#c58a3a');dots(c,150,0,45,14,5,'#3f8a2e');dots(c,150,0,40,10,5,'#c33a24');c.restore()}},
+{n:"Manakish",s:"med za'atar",ar:'مناقيش',p:59,big:"Manakish",d:"Fladbrød bagt i stenovn med za'atar, sesam og masser af olivenolie.",ing:["Za'atar","Sesam","Olivenolie","Timian","Sumak"],draw:(c)=>{c.fillStyle='#b77a35';c.beginPath();c.arc(200,205,160,0,7);c.fill();c.fillStyle='#d9a860';c.beginPath();c.arc(200,205,140,0,7);c.fill();dots(c,200,205,135,420,4,'#4d6b25');dots(c,200,205,135,120,3,'#f3e3b8');dots(c,200,205,140,30,9,'#7c4a1a')}},
+{n:'Tabbouleh',s:'persille, bulgur og tomat',ar:'تبولة',p:65,big:'Tabbouleh',d:'Masser af frisk persille med mynte, tomat, løg og citron. Libanons grønneste salat.',ing:['Persille','Mynte','Bulgur','Tomat','Citron','Løg'],draw:(c)=>{bowl(c);dots(c,200,200,120,700,4,'#3f8a2e');dots(c,200,200,115,240,3,'#7ab84a');dots(c,200,200,110,70,8,'#d0331e');dots(c,200,200,110,40,5,'#efe2b8')}},
+{n:'Baklava',s:'med pistacie',ar:'بقلاوة',p:45,big:'Baklava',d:'Tynde lag filodej, smør og knuste pistacier, overhældt med sirup med rosenvand.',ing:['Filodej','Pistacie','Smør','Rosenvand','Honning'],draw:(c)=>{plate(c,'#e9dcc6');for(let r=0;r<3;r++)for(let k=0;k<3;k++){const x=120+k*80+(r%2)*40-20,y=140+r*65;dia(c,x,y)}}},
+{n:'Mynte-limonade',s:'frisk presset',ar:'ليموناضة',p:39,big:'Limonade',d:'Citron, frisk mynte og et strejf af blomstervand. Rystet med is.',ing:['Citron','Mynte','Is','Blomstervand'],draw:(c)=>{c.fillStyle='rgba(220,240,200,.25)';c.beginPath();c.moveTo(130,60);c.lineTo(270,60);c.lineTo(250,350);c.lineTo(150,350);c.closePath();c.fill();grad(c,138,120,124,225,['#e5f08a','#8dc43c']);[[175,150],[225,175],[190,210]].forEach(([x,y])=>{c.fillStyle='rgba(255,255,255,.75)';c.fillRect(x-18,y-18,36,36)});dots(c,200,130,40,12,9,'#2f8a2a');c.fillStyle='#f3e04a';c.beginPath();c.arc(262,70,34,0,7);c.fill();c.fillStyle='#fff7b0';c.beginPath();c.arc(262,70,24,0,7);c.fill()}}];
+function rnd(s){return()=>(s=(s*16807)%2147483647)/2147483647}
+let R=rnd(9);
+function plate(c,col){c.fillStyle='#3a2b20';c.beginPath();c.arc(200,205,175,0,7);c.fill();c.fillStyle=col;c.beginPath();c.arc(200,200,168,0,7);c.fill();c.fillStyle='#d8c8ac';c.beginPath();c.arc(200,200,140,0,7);c.fill()}
+function bowl(c){c.fillStyle='#2c4a5a';c.beginPath();c.arc(200,205,165,0,7);c.fill();c.fillStyle='#e8e1d0';c.beginPath();c.arc(200,200,140,0,7);c.fill()}
+function blob(c,x,y,r,col,w){c.fillStyle=col;c.beginPath();for(let i=0;i<=60;i++){const a=i/60*7,rr=r*(1+Math.sin(a*w)*.06);c.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}c.fill()}
+function dots(c,x,y,r,n,s,col){c.fillStyle=col;for(let i=0;i<n;i++){const a=R()*7,d=Math.sqrt(R())*r;c.beginPath();c.arc(x+Math.cos(a)*d,y+Math.sin(a)*d,s*(.5+R()*.6),0,7);c.fill()}}
+function ball(c,x,y,r,a,b){const g=c.createRadialGradient(x-r*.3,y-r*.3,2,x,y,r);g.addColorStop(0,b);g.addColorStop(1,a);c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+function drizzle(c){c.strokeStyle='#f4ead2';c.lineWidth=7;c.beginPath();for(let x=110;x<300;x+=4)c.lineTo(x,210+Math.sin(x/14)*40);c.stroke()}
+function grad(c,x,y,w,h,cs){const g=c.createLinearGradient(x,y,x,y+h);g.addColorStop(0,cs[0]);g.addColorStop(1,cs[1]);c.fillStyle=g;c.fillRect(x,y,w,h)}
+function dia(c,x,y){c.save();c.translate(x,y);c.fillStyle='#c98a2a';c.beginPath();c.moveTo(0,-40);c.lineTo(36,0);c.lineTo(0,40);c.lineTo(-36,0);c.closePath();c.fill();c.strokeStyle='#f0c56a';c.lineWidth=3;for(let i=-24;i<=24;i+=12){c.beginPath();c.moveTo(-36+Math.abs(i)*.9,i);c.lineTo(36-Math.abs(i)*.9,i);c.stroke()}dots(c,0,0,14,16,4,'#4f8a2a');c.restore()}
+/* sample */
+const N=innerWidth<760?2200:3400;
+const targets=D.map(dsh=>{const o=document.createElement('canvas');o.width=o.height=400;const c=o.getContext('2d');R=rnd(11);dsh.draw(c);const im=c.getImageData(0,0,400,400).data,pts=[];
+ for(let t=0;t<N*6&&pts.length<N;t++){const x=Math.random()*400|0,y=Math.random()*400|0,i=(y*400+x)*4;if(im[i+3]>60)pts.push([x,y,im[i],im[i+1],im[i+2]])}
+ while(pts.length<N)pts.push(pts[pts.length*Math.random()|0]||[200,200,200,180,140]);return pts});
+/* particles */
+const cv=$('#pc'),cx=cv.getContext('2d');let W,H,DPR=Math.min(2,devicePixelRatio||1),SC,OX,OY;
+function size(){W=cv.offsetWidth;H=cv.offsetHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);const mob=W<760;SC=Math.min(W*(mob?.85:.5),H*(mob?.5:.78))/400;OX=mob?W/2-200*SC:W*.58-200*SC;OY=mob?H*.47-200*SC:H/2-200*SC}
+size();addEventListener('resize',size);
+const P=Array.from({length:N},(_,i)=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:0,vy:0,r:180,g:140,b:90,tx:0,ty:0}));
+let cur=-1,mx=-999,my=-999;
+function setDish(k,burst){if(k===cur)return;const prev=cur;cur=k;const T=targets[k];
+ P.forEach((p,i)=>{const t=T[i];p.tx=t[0];p.ty=t[1];p.tr=t[2];p.tg=t[3];p.tb=t[4];if(burst&&prev>=0){const a=Math.random()*7,s=4+Math.random()*16;p.vx+=Math.cos(a)*s;p.vy+=Math.sin(a)*s}});
+ const d=D[k];$('#num').innerHTML=String(k+1).padStart(2,'0')+'<sup>/ 0'+D.length+'</sup>';$('#dn').innerHTML=`${d.n}<i>${d.s}</i>`;$('#dd').textContent=d.d;$('#dp').textContent=kr(d.p);
+ const big=$('#big');big.classList.add('out');setTimeout(()=>{big.textContent=d.big;big.classList.remove('out')},220);
+ $('#mq').innerHTML=Array(6).fill(d.ing.map(x=>`<span>${x}</span><em>✦</em>`).join('')+`<span>${d.ar}</span><em>✦</em>`).join('');
+ $$('#side button').forEach((b,i)=>b.classList.toggle('on',i===k))}
+$('#side').innerHTML=D.map((d,i)=>`<button data-i="${i}">${d.n}</button>`).join('');
+const stage=$('#stage');stage.style.height=(D.length*100+60)+'vh';
+$$('#side button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,top=stage.offsetTop+(i+.6)*innerHeight;scrollTo({top,behavior:'smooth'})});
+$('#dadd').onclick=()=>addCart(D[cur].n,D[cur].p);
+cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});cv.addEventListener('pointerleave',()=>{mx=my=-999});
+let lastY=scrollY,vel=0,mqx=0;
+function onScroll(){const r=stage.getBoundingClientRect(),p=-r.top/innerHeight;const k=Math.max(0,Math.min(D.length-1,Math.floor(p-.25)));
+ $('#hint').style.opacity=Math.max(0,1-p*3);$('#info').style.opacity=Math.min(1,Math.max(0,p*3-.3));setDish(k<0?0:k,true)}
+addEventListener('scroll',onScroll,{passive:true});setDish(0,false);onScroll();
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let t0=performance.now();
+function tick(now){const t=(now-t0)/1000;vel+=(scrollY-lastY-vel)*.2;lastY=scrollY;
+ cx.clearRect(0,0,W,H);cx.globalCompositeOperation='lighter';
+ const sz=Math.max(1.4,SC*2.3);
+ for(const p of P){const gx=OX+p.tx*SC+Math.sin(t*1.3+p.ty*.05)*1.2,gy=OY+p.ty*SC+Math.cos(t*1.1+p.tx*.05)*1.2;
+  p.vx+=(gx-p.x)*.045;p.vy+=(gy-p.y)*.045;
+  const dx=p.x-mx,dy=p.y-my,dd=dx*dx+dy*dy;if(dd<9000){const f=(9000-dd)/9000*3;p.vx+=dx/Math.sqrt(dd+1)*f;p.vy+=dy/Math.sqrt(dd+1)*f}
+  p.vx*=.82;p.vy*=.82;p.x+=p.vx;p.y+=p.vy;
+  p.r+=(p.tr-p.r)*.08;p.g+=(p.tg-p.g)*.08;p.b+=(p.tb-p.b)*.08;
+  cx.fillStyle=`rgba(${p.r|0},${p.g|0},${p.b|0},.78)`;cx.fillRect(p.x,p.y,sz,sz)}
+ cx.globalCompositeOperation='source-over';
+ mqx-=.6+Math.abs(vel)*.25;const m=$('#mq');if(m.firstChild){const w=m.scrollWidth/6;if(-mqx>w)mqx+=w;m.style.transform=`translateX(${mqx}px)`}
+ if(!rm)requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+/* ---------- menu list ---------- */
+const MENU={'Mezze':[['Hummus','Kikærter, tahin, olivenolie',79],['Mutabbal','Røget aubergine og tahin',75],['Falafel','6 stk. med tahinsauce',69],['Tabbouleh','Persille, bulgur, tomat',65],['Fattoush','Salat med sprødt brød og sumak',69],['Warak enab','Fyldte vinblade',72]],'Hovedretter':[['Shawarma kylling','I saj-brød med toum',95],['Shish tawook','Grillspyd med kylling',139],['Kafta','Grillede lammefrikadeller',149],['Mezze for to','8 retter og brød',349]],'Fra ovnen':[["Manakish za'atar",'Fladbrød med krydderurter',59],['Manakish ost','Akkawi og mozzarella',69],['Lahm bi ajeen','Med hakket lam',75]],'Søde sager & drikke':[['Baklava','4 stk. med pistacie',45],['Knafeh','Varm ost, semulje og sirup',65],['Mynte-limonade','Frisk presset',39],['Ayran','Kold yoghurtdrik',29]]};
+let mc='Mezze';
+function rMenu(){$('#mcats').innerHTML=Object.keys(MENU).map(k=>`<button class="${k===mc?'on':''}">${k}</button>`).join('');$$('#mcats button').forEach(b=>b.onclick=()=>{mc=b.textContent;rMenu()});
+ $('#mlist').innerHTML=MENU[mc].map((m,i)=>`<div class="ml"><div><b>${m[0]}</b><small>${m[1]}</small></div><span class="dots"></span><span class="p">${kr(m[2])}</span><button data-i="${i}" aria-label="Tilføj ${m[0]}">+</button></div>`).join('');
+ $$('#mlist button').forEach(b=>b.onclick=()=>{const m=MENU[mc][+b.dataset.i];addCart(m[0],m[2])})}
+rMenu();
+/* ---------- cart ---------- */
+let cart=[];function addCart(n,p){const e=cart.find(c=>c.n===n);if(e)e.q++;else cart.push({n,p,q:1});rCart();toast(n+' er lagt i kurven')}
+function rCart(){$('#cc').textContent=cart.reduce((a,c)=>a+c.q,0);$('#ct').textContent=kr(cart.reduce((a,c)=>a+c.q*c.p,0));
+ $('#cl').innerHTML=cart.length?cart.map((c,i)=>`<div class="ci"><div><b>${c.n}</b><br><small style="color:var(--mut)">${kr(c.p)}</small></div><div class="qty"><button data-i="${i}" data-d="-1">−</button>${c.q}<button data-i="${i}" data-d="1">+</button></div></div>`).join(''):'<p style="color:var(--mut)">Kurven er tom.</p>';
+ $$('.qty button').forEach(b=>b.onclick=()=>{const c=cart[+b.dataset.i];c.q+=+b.dataset.d;if(c.q<1)cart.splice(+b.dataset.i,1);rCart()})}
+rCart();
+const oc=()=>{$('#drawer').classList.add('on');$('#shade').classList.add('on')},cc=()=>{$('#drawer').classList.remove('on');$('#shade').classList.remove('on')};
+$('#cartBtn').onclick=oc;$('#cx').onclick=cc;$('#shade').onclick=cc;$('#pay').onclick=()=>{if(!cart.length)return toast('Kurven er tom');cc();toast('Demo: klar til afhentning om ca. 20 min.')};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200)}
+/* ---------- booking ---------- */
+const today=new Date();$('#bd').value=today.toISOString().slice(0,10);$('#bd').min=$('#bd').value;
+$('#bp').innerHTML=Array.from({length:10},(_,i)=>`<option ${i===1?'selected':''}>${i+1}</option>`).join('');
+let bt=null;function rTimes(){const d=new Date($('#bd').value+'T00:00'),isT=d.toDateString()===today.toDateString(),nowm=today.getHours()*60+today.getMinutes();
+ const ts=['17:00','17:30','18:00','18:30','19:00','19:30','20:00','20:30','21:00'];
+ $('#bt').innerHTML=ts.map((t,i)=>{const [h,m]=t.split(':').map(Number),past=isT&&h*60+m<nowm+30,full=((d.getDate()+i*3+(+$('#bp').value))%7)===0;return `<button ${past||full?'disabled':''} class="${bt===t?'on':''}">${t}</button>`}).join('');
+ $$('#bt button').forEach(b=>b.onclick=()=>{bt=b.textContent;rTimes()})}
+['bd','bp'].forEach(i=>$('#'+i).onchange=()=>{bt=null;rTimes()});rTimes();
+$('#bbook').onclick=()=>{if(!bt){$('#bmsg').textContent='Vælg et tidspunkt';return}if(!$('#bn').value.trim()){$('#bmsg').textContent='Skriv dit navn';return}$('#bmsg').textContent=`Demo: bord til ${$('#bp').value} kl. ${bt} er booket. Bekræftelse sendes på SMS.`};
+const HR=[['Mandag','Lukket'],['Tirsdag','16–22'],['Onsdag','16–22'],['Torsdag','16–22'],['Fredag','12–23'],['Lørdag','12–23'],['Søndag','12–21']];const td=(today.getDay()+6)%7;
+$('#hours').innerHTML=HR.map((h,i)=>`<div class="${i===td?'td':''}"><span>${h[0]}</span><span>${h[1]}</span></div>`).join('');
+</script>
+</body>
+</html>

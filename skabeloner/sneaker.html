@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LØB – sneakers · Skabelon fra Wasla</title>
+<meta name="description" content="Skabelon til skobutik: skoen skilles ad i alle sine lag, mens du scroller, og samles igen. Design din egen sko, størrelsesguide og webshop.">
+<link rel="canonical" href="https://wasla.dk/skabeloner/sneaker.html">
+<meta property="og:title" content="LØB – skil den ad, sæt den sammen · Skabelon fra Wasla"><meta property="og:image" content="https://wasla.dk/og-wasla.jpg">
+<meta name="theme-color" content="#0e0e10">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--tx:#f4f4f2;--mut:#9a9aa2;--ac:#c6ff3d;--line:rgba(244,244,242,.14)}
+*{box-sizing:border-box}html{overflow-x:clip;scroll-behavior:smooth}body{margin:0;background:#0e0e10;color:var(--tx);font:16px/1.55 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;margin:0;line-height:.9;text-transform:uppercase}button{font:inherit;cursor:pointer}a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(16px,4vw,40px)}
+.logo{font-family:Anton;font-size:30px;text-decoration:none;letter-spacing:.04em}.logo i{color:var(--ac);font-style:normal}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:13px 22px;background:var(--ac);color:#0e0e10;font-weight:800;text-decoration:none;text-transform:uppercase;font-size:14px}.btn.o{background:transparent;color:var(--tx);border:1px solid var(--line)}
+.stage{position:relative;height:560vh}.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.bg{position:absolute;inset:0;display:grid;place-items:center;font-family:Anton;font-size:clamp(120px,30vw,460px);color:rgba(244,244,242,.04);line-height:.8;text-align:center;pointer-events:none}
+#sh{position:absolute;left:50%;top:52%;width:min(980px,96vw);transform:translate(-50%,-50%);overflow:visible}
+.lb{position:absolute;z-index:3;font-size:13px;font-weight:600;opacity:0;transition:opacity .4s;pointer-events:none;white-space:nowrap}.lb b{display:block;color:var(--ac);font-family:Anton;font-size:22px;font-weight:400;text-transform:uppercase;letter-spacing:.02em}.lb.on{opacity:1}
+.hd{position:absolute;left:clamp(18px,5vw,60px);top:13vh;z-index:3}.hd h1{font-size:clamp(54px,9vw,150px)}.hd h1 span{color:var(--ac)}
+.ct{position:absolute;right:clamp(18px,5vw,60px);top:14vh;z-index:3;text-align:right;font-family:Anton;font-size:clamp(40px,5vw,72px);font-variant-numeric:tabular-nums}.ct small{display:block;font-family:Inter;font-size:11px;letter-spacing:.24em;color:var(--mut)}
+@media(max-width:700px){.hd{top:80px}.hd h1{font-size:52px}.ct{top:auto;bottom:90px}#lbs{display:none}}
+section{padding:clamp(80px,10vw,130px) 0}.sh2 h2{font-size:clamp(50px,7vw,110px)}.sh2 h2 span{color:var(--ac)}.sh2 p{color:var(--mut);max-width:520px}.mono{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--ac);font-weight:800}
+.cfg{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center;margin-top:30px}@media(max-width:900px){.cfg{grid-template-columns:1fr}}
+.pv{background:#18181c;border-radius:30px;padding:20px;border:1px solid var(--line)}
+.part{margin:14px 0}.part label{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.sw{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.sw button{width:36px;height:36px;border-radius:50%;border:3px solid #18181c;box-shadow:0 0 0 1px var(--line)}.sw button.on{box-shadow:0 0 0 2px var(--ac)}
+.sz{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}.sz button{border:1px solid var(--line);background:transparent;color:var(--tx);border-radius:10px;padding:9px 0}.sz button.on{background:var(--tx);color:#0e0e10}.sz button:disabled{opacity:.3;text-decoration:line-through}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0}.tot b{font-family:Anton;font-size:44px}
+.drop{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}@media(max-width:900px){.drop{grid-template-columns:1fr}}
+.dc{background:#18181c;border:1px solid var(--line);border-radius:24px;padding:18px}.dc h3{font-size:30px;margin-top:6px}.dc .r{display:flex;justify-content:space-between;align-items:center;color:var(--mut)}.dc .r b{color:var(--tx);font-size:20px}
+footer{padding:40px 0 110px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+.wbar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;display:flex;gap:10px;align-items:center;background:#06100c;color:#eef7f2;border-radius:999px;padding:8px 8px 8px 16px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.3);white-space:nowrap}.wbar a{background:#0faf6a;color:#03130b;border-radius:999px;padding:7px 14px;text-decoration:none;font-weight:600}
+.rv{opacity:0;transform:translateY(26px);transition:.8s}.rv.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<nav><a class="logo" href="#">LØB<i>.</i></a><a class="btn" href="#design">Design din</a></nav>
+<div class="stage" id="stage"><div class="pin">
+ <div class="bg">LØB<br>01</div>
+ <div class="hd"><h1 id="hh">Skil den<br><span>ad.</span></h1></div>
+ <div class="ct"><small>Lag</small><span id="ln">1/6</span></div>
+ <svg id="sh" viewBox="0 0 1000 560"></svg>
+ <div id="lbs"></div>
+</div></div>
+
+<section id="design"><div class="wrap"><div class="sh2 rv"><div class="mono">Design din egen</div><h2>Dine farver.<br><span>Din sko.</span></h2><p>Vælg farve på hvert lag. Vi laver den på bestilling og sender den inden for 14 dage.</p></div>
+<div class="cfg"><div class="pv rv"><svg viewBox="0 0 1000 560" id="pv"></svg></div>
+<div class="rv"><div id="parts"></div><div class="part"><label>Størrelse (EU)</label><div class="sz" id="sz"></div></div><div class="tot"><span>Pris</span><b>1.299 kr.</b></div><button class="btn" id="go" style="width:100%;justify-content:center">Læg i kurven</button><p id="msg" style="color:var(--ac);min-height:22px;font-weight:600"></p></div></div></div></section>
+
+<section style="background:#141417"><div class="wrap"><div class="sh2 rv"><div class="mono">Næste drop</div><h2>Kommer <span>snart.</span></h2></div><div class="drop" id="drop"></div></div></section>
+<footer><div class="wrap">LØB er en skabelon og et fiktivt skomærke lavet af Wasla. Produkter og priser er eksempler. <a href="https://wasla.dk/skabeloner.html">Se alle skabeloner</a></div></footer>
+<div class="wbar">Skabelon fra Wasla <a href="https://wasla.dk/#kontakt">Få den til din forretning</a></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});$$('.rv').forEach(el=>io.observe(el));
+const L=[
+{k:'sole',n:'Ydersål',d:'Gummi med greb',c:'#2a2a2e',dy:150,svg:c=>`<path d="M120 430 Q110 470 160 478 L840 478 Q900 474 900 440 L890 424 L130 424Z" fill="${c}"/>${Array.from({length:18},(_,i)=>`<rect x="${150+i*40}" y="466" width="22" height="10" rx="3" fill="#000" opacity=".35"/>`).join('')}`},
+{k:'mid',n:'Mellemsål',d:'Skum med 40 % mere retur',c:'#f4f4f2',dy:70,svg:c=>`<path d="M118 424 Q100 380 150 372 L560 372 Q700 360 820 330 Q900 320 905 380 L900 424Z" fill="${c}"/><path d="M160 400 Q500 392 880 372" stroke="#000" stroke-opacity=".08" stroke-width="6" fill="none"/>`},
+{k:'air',n:'Luftpude',d:'Synlig i hælen',c:'#c6ff3d',dy:0,svg:c=>`<rect x="170" y="380" width="200" height="34" rx="17" fill="${c}" opacity=".85"/><rect x="180" y="386" width="180" height="8" rx="4" fill="#fff" opacity=".5"/>`},
+{k:'upper',n:'Overdel',d:'Åndbar mesh',c:'#e8e6e1',dy:-60,svg:c=>`<path d="M150 372 Q130 250 220 200 Q300 160 360 190 L470 250 Q600 290 760 300 Q860 306 870 340 L860 370 L560 372Z" fill="${c}"/>${Array.from({length:40},(_,i)=>`<circle cx="${300+(i%10)*40}" cy="${250+Math.floor(i/10)*26}" r="3" fill="#000" opacity=".07"/>`).join('')}`},
+{k:'swoosh',n:'Sidepanel',d:'Ruskind',c:'#ff4d2e',dy:-130,svg:c=>`<path d="M260 350 Q420 300 560 260 Q680 230 760 250 Q640 300 520 340 Q400 372 270 372Z" fill="${c}"/>`},
+{k:'lace',n:'Snørebånd',d:'Genbrugsmateriale',c:'#f4f4f2',dy:-210,svg:c=>`${Array.from({length:6},(_,i)=>`<path d="M${370+i*40} ${210+i*14} L${420+i*40} ${222+i*14}" stroke="${c}" stroke-width="8" stroke-linecap="round"/>`).join('')}<path d="M360 204 Q330 160 300 190" stroke="${c}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M370 208 Q400 150 430 180" stroke="${c}" stroke-width="7" fill="none" stroke-linecap="round"/>`}];
+const LBX=[[78,82],[82,66],[14,62],[80,38],[16,47],[70,18]];
+function shoe(cols,spread){return `<ellipse cx="510" cy="${500+spread*170}" rx="${400-spread*60}" ry="20" fill="#000" opacity=".45"/>`+L.map((l,i)=>`<g transform="translate(0,${l.dy*spread*1.2}) rotate(${(i-2.5)*spread*2} 510 400)">${l.svg(cols[l.k]||l.c)}</g>`).join('')}
+$('#lbs').innerHTML=L.map((l,i)=>`<div class="lb" style="left:${LBX[i][0]}%;top:${LBX[i][1]}%"><b>${String(i+1).padStart(2,'0')} ${l.n}</b>${l.d}</div>`).join('');
+let P=0,tp=0;function onS(){const r=$('#stage').getBoundingClientRect();tp=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)))}addEventListener('scroll',onS,{passive:true});onS();
+const def={};let last='';
+function frame(now){P+=(tp-P)*.1;const sp=P<.45?Math.sin(Math.min(1,P/.45)*Math.PI/2):P<.7?1:Math.cos(Math.min(1,(P-.7)/.25)*Math.PI/2);const fl=Math.sin(now/600)*.015*sp;
+ const key=(sp+fl).toFixed(3);if(key!==last){last=key;$('#sh').innerHTML=shoe(def,sp+fl)}
+ const n=Math.max(1,Math.min(6,Math.ceil(sp*6.2)));$$('.lb').forEach((e,i)=>e.classList.toggle('on',sp>.25&&i<n));$('#ln').textContent=(P>.7?6:n)+'/6';
+ const st=P<.45?0:P<.7?1:2;const H=['Skil den<br><span>ad.</span>','6 lag.<br><span>1 sko.</span>','Sæt den<br><span>sammen.</span>'];if($('#hh').dataset.s!=st){$('#hh').dataset.s=st;$('#hh').innerHTML=H[st]}
+ requestAnimationFrame(frame)}requestAnimationFrame(frame);
+/* config */
+const PAL=['#f4f4f2','#2a2a2e','#ff4d2e','#c6ff3d','#3d6bff','#e8c9a0','#ff8fc4'];const cfg={sole:'#2a2a2e',mid:'#f4f4f2',air:'#c6ff3d',upper:'#e8e6e1',swoosh:'#ff4d2e',lace:'#f4f4f2'};let sz=null;
+function rc(){$('#parts').innerHTML=L.map(l=>`<div class="part"><label>${l.n}</label><div class="sw">${PAL.map(p=>`<button style="background:${p}" class="${cfg[l.k]===p?'on':''}" data-k="${l.k}" data-c="${p}" aria-label="${l.n} farve"></button>`).join('')}</div></div>`).join('');
+ $$('#parts button').forEach(b=>b.onclick=()=>{cfg[b.dataset.k]=b.dataset.c;rc()});$('#pv').innerHTML=shoe(cfg,0);
+ $('#sz').innerHTML=Array.from({length:12},(_,i)=>36+i).map(s=>`<button ${s===41||s===46?'disabled':''} class="${sz===s?'on':''}">${s}</button>`).join('');$$('#sz button').forEach(b=>b.onclick=()=>{sz=+b.textContent;rc()})}
+rc();$('#go').onclick=()=>{$('#msg').textContent=sz?`Demo: din sko i str. ${sz} er lagt i kurven.`:'Vælg en størrelse'};
+const DR=[['LØB 01 Kul',{sole:'#2a2a2e',mid:'#2a2a2e',air:'#ff4d2e',upper:'#2a2a2e',swoosh:'#ff4d2e',lace:'#2a2a2e'},'Fredag kl. 10'],['LØB 01 Lime',{sole:'#2a2a2e',mid:'#f4f4f2',air:'#c6ff3d',upper:'#f4f4f2',swoosh:'#c6ff3d',lace:'#c6ff3d'},'Om 2 uger'],['LØB 01 Sand',{sole:'#e8c9a0',mid:'#f4f4f2',air:'#e8c9a0',upper:'#e8c9a0',swoosh:'#f4f4f2',lace:'#f4f4f2'},'Januar']];
+$('#drop').innerHTML=DR.map(d=>`<div class="dc rv in"><svg viewBox="0 0 1000 560">${shoe(d[1],0)}</svg><h3>${d[0]}</h3><div class="r"><span>${d[2]}</span><b>1.299 kr.</b></div></div>`).join('');
+</script>
+</body></html>

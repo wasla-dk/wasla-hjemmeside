@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SØM – tøjbutik · Skabelon fra Wasla</title>
+<meta name="description" content="Skabelon til tøjbutik: tøjet syr sig selv – mønsterdele flyver sammen og sys til en jakke, mens du scroller. Lookbook, størrelsesguide og webshop.">
+<link rel="canonical" href="https://wasla.dk/skabeloner/mode.html">
+<meta property="og:title" content="SØM – tøj, der syr sig selv · Skabelon fra Wasla"><meta property="og:image" content="https://wasla.dk/og-wasla.jpg">
+<meta name="theme-color" content="#ecebe6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ecebe6;--tx:#161616;--mut:#77756e;--ac:#3a4a2e;--line:#d3d1c8}
+*{box-sizing:border-box}html{overflow-x:clip;scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:'Instrument Serif',serif;font-weight:400;margin:0;line-height:.9}button{font:inherit;cursor:pointer}a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(16px,4vw,40px)}
+.logo{font-family:'Instrument Serif';font-size:32px;letter-spacing:.2em;text-decoration:none}
+.cartb{border:1px solid var(--tx);background:transparent;border-radius:999px;padding:9px 16px;font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:13px 22px;background:var(--tx);color:#fff;font-weight:600;text-decoration:none}.btn.o{background:transparent;color:var(--tx);border:1px solid var(--tx)}
+.stage{position:relative;height:560vh}.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:40px 40px;background-position:center}
+#js{position:absolute;left:50%;top:54%;width:min(620px,92vw);height:min(70vh,640px);transform:translate(-50%,-50%);overflow:visible}
+.big{position:absolute;left:clamp(18px,5vw,60px);top:13vh;z-index:3}.big h1{font-size:clamp(58px,10vw,170px)}.big h1 i{color:var(--ac)}
+.spec{position:absolute;right:clamp(18px,5vw,60px);top:14vh;z-index:3;text-align:right;font-size:13px;color:var(--mut);line-height:1.9}.spec b{color:var(--tx)}
+.stitch{position:absolute;left:clamp(18px,5vw,60px);bottom:10vh;z-index:3;font-family:'Instrument Serif';font-size:clamp(28px,3vw,44px)}.stitch small{display:block;font-family:Inter;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mut)}
+@media(max-width:700px){.spec{display:none}.big{top:80px}.stitch{bottom:90px}}
+section{padding:clamp(80px,10vw,130px) 0}.sh h2{font-size:clamp(50px,7vw,110px)}.sh h2 i{color:var(--ac)}.sh p{color:var(--mut);max-width:520px}.mono{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--ac);font-weight:600}
+.lk{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}@media(max-width:900px){.lk{grid-template-columns:1fr 1fr}}
+.pc{cursor:pointer}.pc .im{aspect-ratio:3/4;border-radius:18px;display:grid;place-items:center;overflow:hidden}.pc .im svg{width:78%}.pc h3{font-size:26px;margin-top:10px}.pc .r{display:flex;justify-content:space-between;color:var(--mut)}.pc .r b{color:var(--tx)}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.4);display:none;place-items:center;padding:16px}.modal.on{display:grid}
+.mb{background:#fff;border-radius:26px;max-width:820px;width:100%;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;max-height:92vh}@media(max-width:700px){.mb{grid-template-columns:1fr;overflow:auto}}
+.mb .im{display:grid;place-items:center;min-height:300px}.mb .im svg{width:70%}.mb .in{padding:26px}
+.sz{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}.sz button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px}.sz button.on{background:var(--tx);color:#fff}.sz button:disabled{opacity:.3;text-decoration:line-through}
+.sg{background:#fff;border-radius:26px;padding:26px;border:1px solid var(--line);margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}@media(max-width:700px){.sg{grid-template-columns:1fr}}
+.sg input{width:100%;accent-color:var(--ac)}.sg .r{font-family:'Instrument Serif';font-size:64px;line-height:1}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100vw);z-index:70;background:#fff;transform:translateX(105%);transition:transform .35s;display:flex;flex-direction:column;padding:22px}.drawer.on{transform:none}
+.ci{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+footer{padding:40px 0 110px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+.wbar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;display:flex;gap:10px;align-items:center;background:#06100c;color:#eef7f2;border-radius:999px;padding:8px 8px 8px 16px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.3);white-space:nowrap}.wbar a{background:#0faf6a;color:#03130b;border-radius:999px;padding:7px 14px;text-decoration:none;font-weight:600}
+.rv{opacity:0;transform:translateY(26px);transition:.8s}.rv.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<nav><a class="logo" href="#">SØM</a><button class="cartb" id="cb">Kurv <b id="cc">0</b></button></nav>
+<div class="stage" id="stage"><div class="pin">
+ <div class="big"><h1 id="hh">Tøj, der<br><i>syr sig selv.</i></h1></div>
+ <div class="spec"><b>Overshirt Nº 04</b><br>100 % uldfilt<br>Syet i Portugal<br>7 mønsterdele</div>
+ <div class="stitch"><small>Sting</small><span id="st">0</span></div>
+ <svg id="js" viewBox="0 0 600 640"></svg>
+</div></div>
+
+<section id="lookbook"><div class="wrap"><div class="sh rv"><div class="mono">Vinter 2026</div><h2>Look<i>book</i></h2><p>Klik på et stykke tøj for at vælge størrelse. Produkter og priser er eksempler.</p></div><div class="lk" id="lk"></div>
+<div class="sg rv"><div><div class="mono">Størrelsesguide</div><h3 style="font-size:40px;margin:6px 0">Hvad er din størrelse?</h3><p style="color:var(--mut)">Mål brystvidden under armene.</p><input type="range" id="bw" min="80" max="124" value="98"><p>Brystvidde: <b id="bwv"></b> cm</p></div><div style="text-align:center"><div class="mono">Anbefalet</div><div class="r" id="bwr"></div></div></div></div></section>
+<footer><div class="wrap">SØM er en skabelon og et fiktivt tøjmærke lavet af Wasla. Produkter og priser er eksempler. <a href="https://wasla.dk/skabeloner.html">Se alle skabeloner</a></div></footer>
+<div class="modal" id="md"><div class="mb"><div class="im" id="mi"></div><div class="in"><div class="mono" id="mk"></div><h3 style="font-size:44px;margin:6px 0" id="mn"></h3><b id="mp" style="font-size:22px"></b><p style="color:var(--mut)" id="mt"></p><div class="sz" id="ms"></div><button class="btn" id="madd" style="width:100%;justify-content:center">Læg i kurven</button><button class="btn o" id="mx" style="width:100%;justify-content:center;margin-top:8px">Luk</button><p id="mm" style="color:var(--ac);min-height:22px"></p></div></div></div>
+<aside class="drawer" id="dr"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="font-size:40px">Kurv</h3><button class="cartb" id="cx">Luk</button></div><div id="cl" style="flex:1;overflow:auto"></div><div style="display:flex;justify-content:space-between;font-weight:600;font-size:20px;margin:14px 0"><span>I alt</span><span id="ct"></span></div><p style="color:var(--mut);font-size:14px">Fri fragt over 499 kr. · 30 dages retur</p></aside>
+<div class="wbar">Skabelon fra Wasla <a href="https://wasla.dk/#kontakt">Få den til din forretning</a></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],kr=n=>n.toLocaleString('da-DK')+' kr.';
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});$$('.rv').forEach(el=>io.observe(el));
+// pattern pieces of an overshirt: [path, fromX, fromY, fromRot]
+const PCS=[
+['M220 120 L300 140 L300 520 L200 520 L196 200 Z',-260,-80,-40],   // left front
+['M380 120 L300 140 L300 520 L400 520 L404 200 Z',260,-60,35],     // right front
+['M220 120 L150 150 L60 360 L110 384 L196 250 Z',-320,120,-70],    // left sleeve
+['M380 120 L450 150 L540 360 L490 384 L404 250 Z',320,140,65],     // right sleeve
+['M240 112 Q300 150 360 112 L380 120 L300 160 L220 120 Z',0,-260,20], // collar
+['M220 330 L280 330 L280 390 L220 390 Z',-200,260,30],              // pocket L
+['M320 330 L380 330 L380 390 L320 390 Z',200,280,-25]];             // pocket R
+const ease=t=>1-Math.pow(1-t,3);
+function jacket(col,p,id){let s='';PCS.forEach((pc,i)=>{const t=Math.max(0,Math.min(1,(p*PCS.length*1.15)-i*.95));const e=ease(t);const dx=pc[1]*(1-e),dy=pc[2]*(1-e),r=pc[3]*(1-e);const shade=i>=5?'#000':'#fff';
+ s+=`<g transform="translate(${dx} ${dy}) rotate(${r} 300 300)"><path d="${pc[0]}" fill="${col}" stroke="${t<1?'#161616':'none'}" stroke-dasharray="${t<1?'6 5':'0'}" stroke-width="1.5"/><path d="${pc[0]}" fill="${shade}" opacity="${i>=5?.08:.0}"/></g>`});
+ const sew=Math.max(0,Math.min(1,(p-.55)/.35));if(sew>0){const L=900;s+=`<path d="M300 150 L300 520 M220 125 L196 250 M380 125 L404 250 M222 332 L278 332 M322 332 L378 332" fill="none" stroke="#e9e1c8" stroke-width="2.2" stroke-dasharray="5 6" pathLength="${L}" style="stroke-dashoffset:0" opacity="${sew}"/>`;
+  [190,240,290,340,390,440].forEach((y,i)=>{if(sew>i/6)s+=`<circle cx="310" cy="${y}" r="6" fill="#d9cfb4" stroke="#161616" stroke-opacity=".3"/>`})}
+ return s}
+let P=0,tp=0;function onS(){const r=$('#stage').getBoundingClientRect();tp=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)))}addEventListener('scroll',onS,{passive:true});onS();
+let last=-1;function frame(){P+=(tp-P)*.1;const k=Math.round(P*400);if(k!==last){last=k;$('#js').innerHTML=`<ellipse cx="300" cy="590" rx="${180*Math.min(1,P*1.6)}" ry="14" fill="#000" opacity=".12"/>`+jacket('#3a4a2e',Math.min(1,P*1.15),'h');
+ $('#st').textContent=Math.round(Math.max(0,Math.min(1,(P-.48)/.4))*2140).toLocaleString('da-DK');const st=P<.45?0:P<.85?1:2;const HH=['Tøj, der<br><i>syr sig selv.</i>','Syet <i>sammen.</i>','Klar til <i>dig.</i>'];if($('#hh').dataset.s!=st){$('#hh').dataset.s=st;$('#hh').innerHTML=HH[st]}}
+ requestAnimationFrame(frame)}requestAnimationFrame(frame);
+const IT=[['Overshirt Nº 04','#3a4a2e','#dfe2d6',1499,'Uldfilt · olivengrøn'],['Overshirt Nº 04','#2a2a2e','#d9d8d4',1499,'Uldfilt · antracit'],['Overshirt Nº 04','#a8794a','#ece0d2',1499,'Uldfilt · kamel'],['Overshirt Nº 04','#e8e2d4','#cfcbc0',1499,'Uldfilt · natur']];
+$('#lk').innerHTML=IT.map((x,i)=>`<div class="pc rv in" data-i="${i}"><div class="im" style="background:${x[2]}"><svg viewBox="40 90 520 450">${jacket(x[1],1,'l'+i)}</svg></div><h3>${x[4].split(' · ')[1].replace(/^./,c=>c.toUpperCase())}</h3><div class="r"><span>${x[0]}</span><b>${kr(x[3])}</b></div></div>`).join('');
+let cur=0,sz=null,cart=[];
+function om(i){cur=i;sz=null;const x=IT[i];$('#mi').style.background=x[2];$('#mi').innerHTML=`<svg viewBox="40 90 520 450">${jacket(x[1],1,'m')}</svg>`;$('#mk').textContent=x[4];$('#mn').textContent=x[0];$('#mp').textContent=kr(x[3]);$('#mt').textContent='Løs pasform. Vælg din normale størrelse. Kan vaskes på uldprogram.';rs();$('#mm').textContent='';$('#md').classList.add('on')}
+function rs(){$('#ms').innerHTML=['XS','S','M','L','XL','XXL'].map((s,i)=>`<button ${(cur+i)%5===4?'disabled':''} class="${sz===s?'on':''}">${s}</button>`).join('');$$('#ms button').forEach(b=>b.onclick=()=>{sz=b.textContent;rs()})}
+$$('.pc').forEach(p=>p.onclick=()=>om(+p.dataset.i));$('#mx').onclick=()=>$('#md').classList.remove('on');$('#md').onclick=e=>{if(e.target.id==='md')$('#md').classList.remove('on')};
+$('#madd').onclick=()=>{if(!sz)return $('#mm').textContent='Vælg en størrelse';cart.push({n:IT[cur][4],s:sz,p:IT[cur][3]});rc();$('#md').classList.remove('on');$('#dr').classList.add('on')};
+function rc(){$('#cc').textContent=cart.length;$('#cl').innerHTML=cart.length?cart.map((c,i)=>`<div class="ci"><span>${c.n} · ${c.s}</span><span>${kr(c.p)} <button data-i="${i}" style="border:0;background:none">✕</button></span></div>`).join(''):'<p style="color:var(--mut)">Kurven er tom.</p>';$('#ct').textContent=kr(cart.reduce((a,c)=>a+c.p,0));$$('#cl button').forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.i,1);rc()})}rc();
+$('#cb').onclick=()=>$('#dr').classList.add('on');$('#cx').onclick=()=>$('#dr').classList.remove('on');
+const bw=()=>{const v=+$('#bw').value;$('#bwv').textContent=v;$('#bwr').textContent=v<88?'XS':v<94?'S':v<102?'M':v<110?'L':v<118?'XL':'XXL'};$('#bw').oninput=bw;bw();
+</script>
+</body></html>
