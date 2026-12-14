@@ -151,6 +151,34 @@ select{font:inherit;font-weight:700;background:var(--card);color:var(--tx);borde
 .mb .vs .ar{font-size:24px;text-align:center}
 .x{float:right;border:0;background:rgba(255,255,255,.08);color:var(--tx);width:40px;height:40px;border-radius:50%;font-size:20px}
 .dim{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity 3s;z-index:59}
+.qsearch{width:100%;max-width:520px;background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:14px;padding:13px 16px;font:inherit}
+.surs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.sur{display:flex;align-items:center;gap:12px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;color:var(--tx)}
+.sur:hover{border-color:var(--gold)}.sur .sn{width:38px;height:38px;flex:none;border-radius:12px;background:rgba(255,207,107,.15);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:Fredoka;font-weight:700}
+.sur .sm{flex:1;display:flex;flex-direction:column}.sur small{color:var(--mut);font-size:12.5px}.sur .ar{font-size:22px;line-height:1.2}
+.qctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}.qctl label{font-size:14px;color:var(--mut);font-weight:700}.qctl select{padding:7px 10px;margin-left:4px}
+.qtg{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;font-weight:700;color:var(--mut);margin-bottom:12px}.qtg input{accent-color:var(--gold)}
+.bism{text-align:center;font-size:28px;margin:6px 0 14px;color:var(--gold)}
+.ayah{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;background:rgba(255,255,255,.03);transition:background .3s,border-color .3s}
+.ayah.cur{background:rgba(255,207,107,.1);border-color:var(--gold)}
+.ah{display:flex;align-items:center;gap:8px;margin-bottom:6px}.an{width:30px;height:30px;border-radius:50%;border:2px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.ly.am{opacity:.45}.ly.am.on{opacity:1;background:var(--gold);color:#2a1d00}
+.qa{font-size:27px;text-align:right;line-height:2.1}.qt{font-style:italic;color:var(--sky);font-size:15px;margin-top:4px}.qd{font-size:15.5px;margin-top:4px}
+#ayat.notr .qt,#ayat.noda .qd{display:none}#ayat.hidear .qa{filter:blur(9px);cursor:pointer}#ayat.hidear .ayah.peek .qa{filter:none}
+.atabs{margin-bottom:18px}
+.forms{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.fm{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}.fh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.frow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;direction:rtl}.frow span{display:flex;flex-direction:column;align-items:center;background:rgba(255,255,255,.04);border-radius:10px;padding:6px 0}.frow i{font-style:normal;font-size:30px;line-height:1.3}.frow small{font-size:11px;color:var(--mut);direction:ltr}
+.vi h3{font-size:19px}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.wc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 10px;color:var(--tx);display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .15s}
+.wc:hover{transform:translateY(-3px);border-color:var(--gold)}.wc .em{font-size:34px}.wc .ar{font-size:28px;line-height:1.5}.wc small{color:var(--sky);font-style:italic}.wc b{font-family:Fredoka;font-size:16px}
+#wgrp{flex-wrap:wrap}
+.skriv{max-width:560px}#pad{width:100%;height:300px;background:#0f1740;border:1px solid var(--line);border-radius:22px;display:block}
+.skbar{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}.skbar b{flex:1;text-align:center;font-family:Fredoka;font-size:20px}
+.gfloat{position:sticky;top:72px;z-index:5;background:var(--gold);color:#2a1d00;font-family:Fredoka;font-weight:600;font-size:18px;border-radius:14px;padding:10px 14px;margin-bottom:10px}
+.gfloat b{color:#2a1d00!important}
+.vs .btn{margin-top:4px}
 /* parents + footer */
 .par{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
 .par .card h3{font-size:19px}
@@ -172,7 +200,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 30px;color:var(--mut);fon
 <div class="recbar" id="recbar" hidden>🎙️ Optage-tilstand: Tryk 🎙️ ved en historie, dua eller et bogstav, og læs op. Filen bliver hentet ned. Send filerne til Wasla, så kommer de på siden for alle.</div>
 <header><div class="wrap hd">
 <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M22 4a13 13 0 1 0 8 20A11 11 0 1 1 22 4z" fill="#ffcf6b"/><circle cx="25" cy="10" r="1.6" fill="#fff"/></svg>Nour</a>
-<nav class="top"><a href="#bon">Bønnetider</a><a href="#historier">Godnathistorier</a><a href="#duaer">Duaer</a><a href="#hadith">Hadith</a><a href="#arabisk">Arabisk</a><a href="#quiz">Quiz</a><a href="#qibla">Qibla</a><a href="#foraeldre">Forældre</a></nav>
+<nav class="top"><a href="#bon">Bønnetider</a><a href="#historier">Historier</a><a href="#koran">Koranen</a><a href="#duaer">Duaer</a><a href="#hadith">Hadith</a><a href="#arabisk">Arabisk</a><a href="#quiz">Quiz</a><a href="#qibla">Qibla</a><a href="#foraeldre">Forældre</a></nav>
 <a class="btn b1" href="#historier" style="padding:9px 16px;font-size:14px">🌙 Godnat</a>
 </div></header>
 
@@ -226,7 +254,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 30px;color:var(--mut);fon
 </div></section>
 
 <section class="s" id="historier"><div class="wrap">
-<div class="sh"><div><span class="tag">Godnathistorier · 2–12 år</span><h2>Fem rolige historier fra Koranen</h2><p>De er genfortalt kort og roligt til sengetid, og kilden står under hver historie. Tryk på "Læs højt", hvis du vil have den læst op.</p></div></div>
+<div class="sh"><div><span class="tag">Godnathistorier · 2–12 år</span><h2>26 historier · alle 25 profeter</h2><p>Fra Adam til Muhammad ﷺ, genfortalt roligt til sengetid. Hver historie har sin kilde og et vers fra Koranen, som man kan høre reciteret.</p></div><div class="qtabs" id="sfil"><button data-f="alle" class="on">Alle</button><button data-f="profeter">Profeter</button><button data-f="andre">Andre historier</button></div></div>
 <div class="grid" id="stories"></div>
 </div></section>
 
@@ -236,17 +264,30 @@ footer{border-top:1px solid var(--line);padding:40px 0 30px;color:var(--mut);fon
 <div class="grid" id="duas"></div>
 </div></section>
 
-<section class="s" id="hadith"><div class="wrap">
+<section class="s" id="koran"><div class="wrap">
+<div class="sh"><div><span class="tag">Koranen</span><h2>Læs og lyt til Koranen</h2><p>Alle 114 suraer med arabisk tekst, udtale og oversættelse (engelsk, Saheeh International). Du kan høre recitation af hvert vers, gentage det, til du kan det udenad, og markere de vers, du har lært.</p></div><div class="qtabs" id="qkf"><button data-f="kort" class="on">Korte suraer for børn</button><button data-f="alle">Alle 114</button></div></div>
+<input id="qsearch" class="qsearch" placeholder="Søg: Fatiha, Ikhlas, Yasin eller et nummer" autocomplete="off"><div id="qcont" style="margin:12px 0"></div>
+<div class="surs" id="surs"></div>
+</div></section>
+<section class="s" id="hadith" style="background:var(--bg2)"><div class="wrap">
 <div class="sh"><div><span class="tag">Hadith · 7–18 år</span><h2>Hadith til hverdagen</h2><p>Hver hadith har sin kilde fra samlingen og et forslag til, hvordan man kan bruge den i dag, uden at det bliver en moralprædiken.</p></div></div>
 <div class="grid" id="hadiths"></div>
 </div></section>
 
-<section class="s" id="arabisk" style="background:var(--bg2)"><div class="wrap">
-<div class="sh"><div><span class="tag">Arabisk fra 0</span><h2>Det arabiske alfabet</h2><p>Tryk på et bogstav for at høre det. Bagefter kan du spille "Find bogstavet".</p></div></div>
-<div class="abc" id="abc"></div>
-<div class="game"><div><div class="note" style="margin:0">Spil: Find bogstavet</div><div class="ask" id="gAsk">Tryk Start</div></div><span class="sc" id="gSc">0 point</span><button class="btn b1" id="gBtn">▶ Start</button></div>
+<section class="s" id="arabisk"><div class="wrap">
+<div class="sh"><div><span class="tag">Arabisk fra 0</span><h2>Lær arabisk – trin for trin</h2><p>Start med bogstaverne, lær deres former og vokalerne, og øv dig så på ord, tal og at skrive. Alt har lyd.</p></div></div>
+<div class="qtabs atabs" id="atabs"><button data-t="bog" class="on">1 · Bogstaver</button><button data-t="form">2 · Former</button><button data-t="vok">3 · Vokaler</button><button data-t="ord">4 · Ord</button><button data-t="tal">5 · Tal</button><button data-t="skriv">6 · Skriv</button><button data-t="spil">7 · Spil</button></div>
+<div class="apane" data-t="bog"><div class="gfloat" id="gfloat" hidden>🎯 <span id="gAsk2"></span> · <b id="gSc2"></b></div><div class="abc" id="abc"></div></div>
+<div class="apane" data-t="form" hidden><p class="note">Arabisk skrives fra højre mod venstre, og bogstaverne ændrer form efter, hvor de står i ordet. Seks bogstaver (ا د ذ ر ز و) bindes aldrig til det næste bogstav.</p><div class="forms" id="forms"></div></div>
+<div class="apane" data-t="vok" hidden><div class="grid" id="vinfo2"></div><div class="game" style="margin-top:16px"><div><div class="note" style="margin:0">Vælg et bogstav og hør det med a, i og u</div><select id="vsel" aria-label="Vælg bogstav"></select></div><div class="abc" id="syl" style="flex:1;grid-template-columns:repeat(3,90px)"></div></div></div>
+<div class="apane" data-t="ord" hidden><div class="qtabs" id="wgrp"></div><div class="words" id="words"></div></div>
+<div class="apane" data-t="tal" hidden><div class="words" id="nums"></div></div>
+<div class="apane" data-t="skriv" hidden><div class="skriv"><canvas id="pad" aria-label="Skriv bogstavet"></canvas><div class="skbar"><button class="btn b2" id="skp">←</button><b id="skl"></b><button class="btn b2" id="skn">→</button><button class="btn b2" id="sks">🔊</button><button class="btn b1" id="skc">Ryd</button></div><p class="note">Følg det gule bogstav med fingeren. Husk at starte fra højre.</p></div></div>
+<div class="apane" data-t="spil" hidden>
+<div class="game"><div><div class="note" style="margin:0">Spil 1: Find bogstavet</div><div class="ask" id="gAsk">Tryk Start</div></div><span class="sc" id="gSc">0 point</span><button class="btn b1" id="gBtn">▶ Start</button></div>
+<div class="qz" style="margin-top:16px"><div class="note" style="margin:0 0 10px">Spil 2: Hvad hedder det på arabisk?</div><div id="wgame"><button class="btn b1" id="wstart">▶ Start ordspillet</button></div></div>
+<p class="note">I "Find bogstavet" skal du trykke på bogstaverne under fanen 1 · Bogstaver.</p></div>
 </div></section>
-
 <section class="s" id="quiz"><div class="wrap">
 <div class="sh"><div><span class="tag">Quiz</span><h2>Test dig selv</h2><p>Der er tre niveauer, og du får en forklaring efter hvert svar.</p></div></div>
 <div class="qz"><div class="qtabs" id="qtabs"><button data-l="0" class="on">2–6 år</button><button data-l="1">7–12 år</button><button data-l="2">13–18 år</button></div>
@@ -266,10 +307,10 @@ footer{border-top:1px solid var(--line);padding:40px 0 30px;color:var(--mut);fon
 
 <footer><div class="wrap">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px"><div><b style="font-family:Fredoka;font-size:20px;color:var(--tx)">🌙 Nour</b><p style="margin:6px 0 0">Gode historier. Ærlig læring. For børn og familier i Danmark.</p></div><div>Bygget af <a href="https://wasla.dk">Wasla</a></div></div>
-<div class="disc"><b>Vigtigt:</b> Indholdet er et udkast. En imam eller islamlærer skal gennemgå det, før det bruges i undervisning. Historierne er genfortællinger, og kilden står under hver af dem. Hadith står med samling og nummer. Oplæsningen bruger naturlige AI-stemmer (dansk og arabisk), som er lagt på siden som lydfiler. Koranvers læses kun op med en menneskestemme. Bønnetiderne er beregnet (Muslim World League, Asr efter Shafi'i) og kan afvige et par minutter fra din lokale moskés kalender.</div>
+<div class="disc"><b>Vigtigt:</b> Indholdet er et udkast. En imam eller islamlærer skal gennemgå det, før det bruges i undervisning. Historierne er genfortællinger, og kilden står under hver af dem. Hadith står med samling og nummer. Oplæsningen bruger naturlige AI-stemmer (dansk og arabisk), som er lagt på siden som lydfiler. Koranvers afspilles som ægte recitation (Mishary Alafasy). Bønnetiderne er beregnet (Muslim World League, Asr efter Shafi'i) og kan afvige et par minutter fra din lokale moskés kalender.</div>
 </div></footer>
 
-<nav class="mnav"><a href="#bon"><span>🕌</span>Bøn</a><a href="#historier"><span>🌙</span>Historier</a><a href="#duaer"><span>🤲</span>Duaer</a><a href="#arabisk"><span>أ</span>Arabisk</a><a href="#quiz"><span>⭐</span>Quiz</a></nav>
+<nav class="mnav"><a href="#bon"><span>🕌</span>Bøn</a><a href="#historier"><span>🌙</span>Historier</a><a href="#koran"><span>📖</span>Koran</a><a href="#arabisk"><span>أ</span>Arabisk</a><a href="#quiz"><span>⭐</span>Quiz</a></nav>
 
 <div class="mod" id="mod" role="dialog" aria-modal="true"><div class="mb" id="mbody"></div></div>
 <div class="dim" id="dim"></div>
@@ -380,37 +421,86 @@ async function record(id,btn){if(btn.dataset.rec){btn._mr.stop();return}
  catch(e){btn.textContent='Mikrofon ikke tilladt'}}
 
 /* ---------- stories ---------- */
+/* Historier i rækkefølge. ref = Koranvers, der vises med arabisk, dansk oversættelse og recitation. pr = profetnummer (af 25) */
 const STORIES=[
-{ic:'🚢',t:'Nuh og den store båd',min:4,src:'Koranen, sura Hud 11:25–48',
- p:['For lang tid siden levede profeten Nuh. Han fortalte sit folk om Allah, dag og nat, i rigtig mange år. Han var tålmodig, selv når folk grinede af ham.','Allah sagde til Nuh, at han skulle bygge en stor båd. Nuh byggede og byggede, langt fra havet. Folk gik forbi og lo: "En båd? Her på landet?"','Men Nuh blev ved. Da båden var færdig, kom regnen. Vandet steg og steg. Nuh, de troende og dyrene, to og to, gik om bord.','Båden sejlede på store bølger, men Allah passede på dem. Til sidst stilnede regnen, og båden lagde til på bjerget al-Judi.','Når noget føles svært, kan vi huske Nuh: Han stolede på Allah og blev ved med at gøre det rigtige. Godnat. 🌙'],
- v:{ar:'وَقَالَ ارْكَبُوا فِيهَا بِسْمِ اللَّهِ مَجْرَاهَا وَمُرْسَاهَا',da:'"Stig om bord. I Allahs navn sejler den og lægger til." (11:41)'}},
-{ic:'🔥',t:'Ibrahim og ilden',min:4,src:'Koranen, sura al-Anbiya 21:51–70',
- p:['Ibrahim var en ung mand, der tænkte meget. Hans folk tilbad statuer af sten og træ. "Hvordan kan en statue hjælpe nogen?" spurgte han.','Ibrahim ville vise dem det. Han slog statuerne i stykker, men lod den største stå. Da folk kom, spurgte han: "Spørg den store. Måske kan den fortælle, hvad der skete?"','Folk blev vrede, fordi de vidste, at statuer ikke kan tale. De byggede et kæmpe bål og kastede Ibrahim i ilden.','Men Allah sagde til ilden: Vær kølig og fredfyldt for Ibrahim. Ilden kunne ikke skade ham. Ibrahim gik ud igen, rolig og tryg.','Ibrahim var modig, fordi han vidste, at Allah er med dem, der holder fast i sandheden. Godnat. 🌙'],
- v:{ar:'قُلْنَا يَا نَارُ كُونِي بَرْدًا وَسَلَامًا عَلَىٰ إِبْرَاهِيمَ',da:'"Vi sagde: Ild, vær kølig og fred for Ibrahim." (21:69)'}},
-{ic:'🌟',t:'Yusuf og drømmen',min:5,src:'Koranen, sura Yusuf 12:4–100',
- p:['En nat drømte drengen Yusuf, at elleve stjerner, solen og månen bøjede sig for ham. Han fortalte det til sin far, profeten Yaqub, som sagde: "Fortæl det ikke til dine brødre."','Brødrene var jaloux på Yusuf. De tog ham med ud og lod ham blive i en brønd. Rejsende fandt ham og tog ham med til Egypten.','I Egypten skete der mange svære ting for Yusuf, men han var altid ærlig og god. Allah gav ham evnen til at forklare drømme, og han blev en af landets vigtigste mænd.','Mange år senere kom brødrene til Egypten for at købe mad. Yusuf genkendte dem. I stedet for at blive vred, tilgav han dem.','Til sidst blev familien samlet igen, og drømmen fra dengang blev sand. Det er smukt at tilgive. Godnat. 🌙'],
- v:{ar:'إِنِّي رَأَيْتُ أَحَدَ عَشَرَ كَوْكَبًا وَالشَّمْسَ وَالْقَمَرَ',da:'"Jeg så elleve stjerner, solen og månen." (12:4)'}},
-{ic:'🐋',t:'Yunus og den store fisk',min:3,src:'Koranen, sura al-Anbiya 21:87–88 og as-Saffat 37:139–148',
- p:['Profeten Yunus blev ked af det, fordi hans folk ikke ville lytte. Han gik sin vej og steg om bord på et skib.','Ude på havet blev der storm. Yunus endte i vandet, og en kæmpe fisk slugte ham. Der inde var der mørkt, helt mørkt.','I mørket bad Yunus til Allah: "Der er ingen gud uden dig. Ære være dig. Jeg har gjort forkert."','Allah hørte ham. Fisken lagde Yunus på stranden, og Allah lod en plante vokse og give ham skygge. Yunus fik det godt igen.','Selv i det mørkeste mørke kan vi tale med Allah. Han hører altid. Godnat. 🌙'],
- v:{ar:'لَا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ',da:'"Der er ingen gud uden dig. Ære være dig. Jeg har gjort uret." (21:87)'}},
-{ic:'🌊',t:'Musa og havet',min:4,src:'Koranen, sura ash-Shu\'ara 26:52–67',
- p:['Profeten Musa førte sit folk væk fra Faraos uretfærdighed. De gik og gik, til de stod ved havet.','Bag dem kom Farao med sin store hær. Folket blev bange: "Nu fanger de os!"','Men Musa sagde roligt: "Nej. Min Herre er med mig. Han vil vise mig vejen."','Allah sagde til Musa: Slå havet med din stav. Havet delte sig, og der blev en tør vej mellem to vægge af vand. Folket gik trygt over.','Når vi er bange, kan vi sige som Musa: Allah er med mig. Godnat. 🌙'],
- v:{ar:'قَالَ كَلَّا ۖ إِنَّ مَعِيَ رَبِّي سَيَهْدِينِ',da:'"Nej! Min Herre er med mig, Han vil vejlede mig." (26:62)'}}];
-$('#stories').innerHTML=STORIES.map((s,i)=>`<button class="card story" data-i="${i}"><span class="ic">${s.ic}</span><span class="len">${s.min} min · læs eller lyt</span><h3>${s.t}</h3><span class="src">Kilde: ${s.src}</span></button>`).join('');
+{id:'adam',ic:'🌱',t:'Adam – det første menneske',min:4,pr:['Adam'],src:'Koranen 2:30–38 og 7:11–25',ref:'7:23',
+ p:['Allah skabte det første menneske, Adam, af ler. Han blæste liv i ham og lærte ham navnene på alle ting.','Englene bøjede sig for Adam, sådan som Allah havde befalet. Kun Iblis nægtede. Han var stolt og sagde: "Jeg er bedre end ham."','Adam og hans hustru boede i Paradisets have. De måtte spise af alt, undtagen fra ét træ. Men Shaytan hviskede til dem, og de spiste af træet.','De fortrød med det samme og bad Allah om tilgivelse. Allah tilgav dem, for Han er Den Tilgivende. Så sendte Han dem ned på jorden for at leve der.','Alle mennesker begår fejl. Det fine er at sige undskyld og prøve igen, ligesom Adam. Godnat. 🌙']},
+{id:'tre',ic:'📜',t:'Idris, Al-Yasa\' og Dhul-Kifl',min:2,pr:['Idris','Al-Yasa\'','Dhul-Kifl'],src:'Koranen 19:56–57, 21:85–86, 38:48 og 6:86',ref:'19:56',
+ p:['Koranen fortæller kort om tre profeter: Idris, Al-Yasa\' og Dhul-Kifl.','Om Idris siger Koranen, at han var sandfærdig og en profet, og at Allah hævede ham til en høj plads.','Dhul-Kifl nævnes blandt de tålmodige, og Al-Yasa\' blandt de bedste mennesker.','Vi ved ikke så meget om dem, men Allah valgte dem. Det viser, at man kan være et godt menneske, selvom ikke alle kender ens historie. Godnat. 🌙']},
+{id:'nuh',ic:'🚢',t:'Nuh og den store båd',min:4,pr:['Nuh'],src:'Koranen, sura Hud 11:25–48',ref:'11:41',
+ p:['For lang tid siden levede profeten Nuh. Han fortalte sit folk om Allah, dag og nat, i rigtig mange år. Han var tålmodig, selv når folk grinede af ham.','Allah sagde til Nuh, at han skulle bygge en stor båd. Nuh byggede og byggede, langt fra havet. Folk gik forbi og lo: "En båd? Her på landet?"','Men Nuh blev ved. Da båden var færdig, kom regnen. Vandet steg og steg. Nuh, de troende og dyrene, to og to, gik om bord.','Båden sejlede på store bølger, men Allah passede på dem. Til sidst stilnede regnen, og båden lagde til på bjerget al-Judi.','Når noget føles svært, kan vi huske Nuh: Han stolede på Allah og blev ved med at gøre det rigtige. Godnat. 🌙']},
+{id:'hud',ic:'🌪️',t:'Hud og det stolte folk',min:3,pr:['Hud'],src:'Koranen 11:50–60, 46:21–25 og 69:6–7',ref:'11:56',
+ p:['Folket \'Ad var store og stærke. De byggede høje bygninger og troede, at ingen kunne slå dem.','Profeten Hud sagde til dem: "Tilbed kun Allah. Det er Ham, der har givet jer alt det, I har." Men de var stolte og ville ikke lytte.','Hud var ikke bange. Han sagde: "Jeg stoler på Allah, min Herre og jeres Herre."','Så sendte Allah en voldsom, kold vind i syv nætter og otte dage. Hud og de troende blev reddet.','Det er godt at være stærk, men det vigtigste er at være taknemmelig over for Den, der gav os styrken. Godnat. 🌙']},
+{id:'salih',ic:'🐪',t:'Salih og kamelhoppen',min:3,pr:['Salih'],src:'Koranen 7:73–79 og 26:141–159',ref:'7:73',
+ p:['Folket Thamud huggede flotte huse ud af bjergene. Profeten Salih kaldte dem til at tilbede Allah.','De sagde: "Vis os et tegn!" Så gav Allah dem et særligt tegn: en kamelhoppe.','Salih sagde: "Lad hende være i fred. Hun skal have sin dag ved vandet, og I skal have jeres."','Men nogle af dem gjorde kamelen fortræd. De brød deres løfte, og straffen kom. Salih og de troende blev reddet.','Vi skal passe godt på dyr og holde vores løfter. Godnat. 🌙']},
+{id:'ibrahim-stjerner',ic:'⭐',t:'Ibrahim leder efter sin Herre',min:3,pr:['Ibrahim'],src:'Koranen 6:75–79',ref:'6:79',
+ p:['En nat kiggede den unge Ibrahim op på himlen. Han så en stjerne lyse og sagde: "Er det min Herre?" Men stjernen forsvandt.','Så kom månen op, stor og smuk. "Er det min Herre?" Men også månen gik ned.','Om morgenen stod solen op, den største af dem alle. Men om aftenen gik den også ned.','Da forstod Ibrahim det: Min Herre er Den, der har skabt stjernerne, månen og solen. Han forsvinder aldrig.','Når vi kigger på himlen i aften, kan vi tænke på Ibrahim og sige: SubhanAllah, hvor er Allah stor. Godnat. 🌙']},
+{id:'ibrahim-ild',ic:'🔥',t:'Ibrahim og ilden',min:4,pr:[],src:'Koranen, sura al-Anbiya 21:51–70',ref:'21:69',
+ p:['Ibrahim var en ung mand, der tænkte meget. Hans folk tilbad statuer af sten og træ. "Hvordan kan en statue hjælpe nogen?" spurgte han.','Ibrahim ville vise dem det. Han slog statuerne i stykker, men lod den største stå. Da folk kom, spurgte han: "Spørg den store. Måske kan den fortælle, hvad der skete?"','Folk blev vrede, fordi de vidste, at statuer ikke kan tale. De byggede et kæmpe bål og kastede Ibrahim i ilden.','Men Allah sagde til ilden: Vær kølig og fredfyldt for Ibrahim. Ilden kunne ikke skade ham. Ibrahim gik ud igen, rolig og tryg.','Ibrahim var modig, fordi han vidste, at Allah er med dem, der holder fast i sandheden. Godnat. 🌙']},
+{id:'lut',ic:'🌄',t:'Lut og gæsterne',min:3,pr:['Lut'],src:'Koranen 11:77–83 og 26:160–175',ref:'26:169',
+ p:['Profeten Lut boede i en by, hvor folk gjorde meget slemme ting og ikke ville stoppe, selvom Lut bad dem om det.','En dag kom der fine gæster til Lut. Det var engle, men Lut vidste det ikke i starten.','Englene sagde: "Vær ikke bange. Tag din familie og gå ud af byen om natten. Kig ikke tilbage."','Lut og de troende kom i sikkerhed, og byen blev straffet. Lut havde bedt: "Min Herre, frels mig og min familie."','Det kræver mod at sige nej til det forkerte, også når alle andre gør det. Godnat. 🌙']},
+{id:'ismail',ic:'🕋',t:'Ismail og Kaba\'en',min:4,pr:['Ismail'],src:'Koranen 14:37, 37:100–107 og 2:127. Zamzam: Bukhari 3364',ref:'2:127',
+ p:['Ibrahim efterlod sin hustru Hajar og deres lille søn Ismail i en tør dal, hvor Makkah ligger i dag. Han bad Allah om at passe på dem.','Hajar løb frem og tilbage mellem to bakker, Safa og Marwa, for at finde vand. Så sprang der vand frem ved Ismails fødder. Det er kilden Zamzam, som stadig findes.','Da Ismail blev større, så Ibrahim i en drøm, at han skulle ofre sin søn. Ismail sagde: "Far, gør det, du er blevet befalet. Du vil finde mig tålmodig." Men Allah stoppede dem og sendte et stort offerdyr i stedet. Det husker vi ved Eid al-Adha.','Senere byggede Ibrahim og Ismail Kaba\'en sammen. Mens de byggede, bad de: "Vor Herre, tag imod det fra os."','Når vi beder i retning af Qibla, vender vi os mod det hus, som en far og hans søn byggede sammen. Godnat. 🌙']},
+{id:'ishaq-yaqub',ic:'👴',t:'Ishaq og Yaqub',min:3,pr:['Ishaq','Yaqub'],src:'Koranen 11:69–73 og 2:132–133',ref:'2:133',
+ p:['Engle kom på besøg hos Ibrahim og hans hustru Sarah. De havde gode nyheder: "I skal have en søn, Ishaq, og efter ham et barnebarn, Yaqub."','Sarah lo af overraskelse. Hun var gammel. Men for Allah er intet umuligt.','Ishaq og Yaqub blev begge profeter. Yaqub fik tolv sønner, og en af dem var Yusuf.','Før Yaqub døde, spurgte han sine sønner: "Hvem vil I tilbede efter mig?" De svarede: "Din Gud og dine fædres Gud, Ibrahim, Ismail og Ishaq. Én Gud."','Det bedste, en familie kan give videre, er troen og de gode vaner. Godnat. 🌙']},
+{id:'yusuf',ic:'🌟',t:'Yusuf og drømmen',min:5,pr:['Yusuf'],src:'Koranen, sura Yusuf 12:4–100',ref:'12:4',
+ p:['En nat drømte drengen Yusuf, at elleve stjerner, solen og månen bøjede sig for ham. Han fortalte det til sin far, profeten Yaqub, som sagde: "Fortæl det ikke til dine brødre."','Brødrene var jaloux på Yusuf. De tog ham med ud og lod ham blive i en brønd. Rejsende fandt ham og tog ham med til Egypten.','I Egypten skete der mange svære ting for Yusuf, men han var altid ærlig og god. Allah gav ham evnen til at forklare drømme, og han blev en af landets vigtigste mænd.','Mange år senere kom brødrene til Egypten for at købe mad. Yusuf genkendte dem. I stedet for at blive vred, tilgav han dem.','Til sidst blev familien samlet igen, og drømmen fra dengang blev sand. Det er smukt at tilgive. Godnat. 🌙']},
+{id:'ayyub',ic:'🌧️',t:'Ayyub – den tålmodige',min:3,pr:['Ayyub'],src:'Koranen 21:83–84 og 38:41–44',ref:'21:83',
+ p:['Profeten Ayyub havde en stor familie, mange dyr og et godt helbred. Han takkede altid Allah.','Så blev han prøvet. Han blev meget syg og mistede meget af det, han havde. I lang tid havde han det svært.','Men Ayyub klagede ikke over Allah. Han bad stille: "Skade har ramt mig, og du er den mest barmhjertige af alle."','Allah sagde: "Stamp med foden." Der sprang en kilde frem med køligt vand. Ayyub vaskede sig og drak, og han blev rask. Allah gav ham sin familie og endnu mere tilbage.','Når noget er svært, må vi gerne sige det til Allah. Han hører os altid. Godnat. 🌙']},
+{id:'shuayb',ic:'⚖️',t:'Shu\'ayb og den ærlige vægt',min:3,pr:['Shu\'ayb'],src:'Koranen 11:84–95',ref:'11:88',
+ p:['I byen Madyan snød købmændene. Når de solgte mel og dadler, vejede de for lidt og tog fuld pris.','Profeten Shu\'ayb sagde: "Giv fuld vægt og fuldt mål. Snyd ikke folk for deres ting."','Folk grinede: "Skal din bøn bestemme, hvordan vi handler?" Shu\'ayb svarede roligt: "Jeg vil kun gøre det gode, så godt jeg kan."','De ville ikke høre, og til sidst kom straffen. Shu\'ayb og de troende blev reddet.','At være ærlig, også når ingen ser det, er noget af det fineste, man kan være. Godnat. 🌙']},
+{id:'musa-kurv',ic:'🧺',t:'Baby Musa i kurven',min:3,pr:['Musa'],src:'Koranen 28:7–13',ref:'28:7',
+ p:['Farao var en grusom konge. Han gjorde ondt mod drengebørn i Bani Israil. Musas mor var bange for sin lille søn.','Allah sagde til hende: "Læg ham i en kurv på floden. Vær ikke bange. Vi giver ham tilbage til dig."','Kurven flød hen til Faraos palads. Faraos hustru så den lille baby og sagde: "Lad os beholde ham. Måske bliver han til glæde for os."','Baby Musa ville ikke drikke mælk fra nogen. Så sagde hans søster: "Jeg kender en, der kan passe ham." Det var hans egen mor. Allah holdt sit løfte.','Allah passer på os, også når vi ikke kan se hvordan. Godnat. 🌙']},
+{id:'musa-farao',ic:'🪄',t:'Musa, Harun og Farao',min:4,pr:['Harun'],src:'Koranen 20:24–36 og 20:56–73',ref:'20:25',
+ p:['Allah sendte Musa til Farao. Musa var lidt nervøs, så han bad: "Min Herre, giv mig mod og gør det let for mig." Han bad også om at få sin bror Harun med som hjælper, og det fik han.','Hos Farao viste Musa et tegn fra Allah: Hans stav blev til en slange. Farao kaldte på sine tryllekunstnere for at slå Musa.','Tryllekunstnerne kastede reb og stave, som så ud til at bevæge sig. Musa kastede sin stav, og den slugte det hele.','Tryllekunstnerne forstod, at det ikke var trylleri. De sagde: "Vi tror på Musas og Haruns Herre."','Når du er nervøs før en prøve, kan du sige Musas dua: Rabbi ishrah li sadri. Godnat. 🌙']},
+{id:'musa-hav',ic:'🌊',t:'Musa og havet',min:4,pr:[],src:'Koranen, sura ash-Shu\'ara 26:52–67',ref:'26:62',
+ p:['Profeten Musa førte sit folk væk fra Faraos uretfærdighed. De gik og gik, til de stod ved havet.','Bag dem kom Farao med sin store hær. Folket blev bange: "Nu fanger de os!"','Men Musa sagde roligt: "Nej. Min Herre er med mig. Han vil vise mig vejen."','Allah sagde til Musa: Slå havet med din stav. Havet delte sig, og der blev en tør vej mellem to vægge af vand. Folket gik trygt over.','Når vi er bange, kan vi sige som Musa: Allah er med mig. Godnat. 🌙']},
+{id:'dawud',ic:'🎵',t:'Dawud og kæmpen Jalut',min:3,pr:['Dawud'],src:'Koranen 2:249–251 og 34:10–11',ref:'34:10',
+ p:['Der var en kæmpe, som hed Jalut. Han var så stærk, at hele hæren var bange for ham.','Men den unge Dawud var ikke bange. Han stolede på Allah, og med Allahs hjælp besejrede han Jalut.','Senere blev Dawud konge og profet. Allah gav ham bogen Zabur og en smuk stemme. Når han lovpriste Allah, lovpriste bjergene og fuglene sammen med ham.','Allah gjorde jernet blødt i hans hænder, så han kunne lave rustninger, der beskyttede folk.','Man behøver ikke være den største for at være modig. Godnat. 🌙']},
+{id:'sulayman',ic:'🐜',t:'Sulayman og den lille myre',min:4,pr:['Sulayman'],src:'Koranen 27:15–44',ref:'27:19',
+ p:['Profeten Sulayman var konge, og Allah lærte ham at forstå dyrenes sprog. Han havde en stor hær af mennesker, jinn og fugle.','En dag marcherede hæren gennem en dal fuld af myrer. En lille myre råbte: "Myrer, gå ind i jeres huller, så Sulayman og hans hær ikke træder på jer uden at vide det!"','Sulayman hørte det og smilede. Han stoppede hæren og bad: "Min Herre, hjælp mig til at være taknemmelig for alt det, du har givet mig."','En anden dag fortalte fuglen Hudhud om en dronning i landet Saba, som tilbad solen. Sulayman skrev et brev til hende, og til sidst troede hun på Allah.','Selv den mindste myre er vigtig. En god leder lytter til alle. Godnat. 🌙']},
+{id:'ilyas',ic:'⛰️',t:'Ilyas og afguden Ba\'l',min:2,pr:['Ilyas'],src:'Koranen 37:123–132',ref:'37:125',
+ p:['Profeten Ilyas levede blandt et folk, der tilbad en afgud, som hed Ba\'l.','Ilyas spurgte dem: "Vil I påkalde Ba\'l og forlade Den bedste af skabere, Allah?"','Mange ville ikke lytte, men Ilyas blev ved med at sige sandheden. Allah kalder ham en af Sine troende tjenere.','Vi skal huske, at kun Allah kan skabe og hjælpe. Godnat. 🌙']},
+{id:'yunus',ic:'🐋',t:'Yunus og den store fisk',min:3,pr:['Yunus'],src:'Koranen, sura al-Anbiya 21:87–88 og as-Saffat 37:139–148',ref:'21:87',
+ p:['Profeten Yunus blev ked af det, fordi hans folk ikke ville lytte. Han gik sin vej og steg om bord på et skib.','Ude på havet blev der storm. Yunus endte i vandet, og en kæmpe fisk slugte ham. Der inde var der mørkt, helt mørkt.','I mørket bad Yunus til Allah: "Der er ingen gud uden dig. Ære være dig. Jeg har gjort forkert."','Allah hørte ham. Fisken lagde Yunus på stranden, og Allah lod en plante vokse og give ham skygge. Yunus fik det godt igen.','Selv i det mørkeste mørke kan vi tale med Allah. Han hører altid. Godnat. 🌙']},
+{id:'zakariya',ic:'👶',t:'Zakariya og Yahya',min:3,pr:['Zakariya','Yahya'],src:'Koranen 3:37–41 og 19:2–15',ref:'3:38',
+ p:['Profeten Zakariya var gammel, og hans hustru havde aldrig fået børn. Han passede på den unge Maryam i templet.','Hver gang han kom ind til Maryam, havde hun frugt og mad. "Hvor kommer det fra?" spurgte han. "Fra Allah," svarede hun.','Da bad Zakariya stille: "Min Herre, giv mig et godt barn fra dig." Englene kom med svaret: "Du skal have en søn, der hedder Yahya."','Som tegn kunne Zakariya ikke tale i tre dage. Yahya blev en klog og god dreng, som var kærlig mod sine forældre, og han blev også profet.','Det er aldrig for sent at bede Allah om noget. Godnat. 🌙']},
+{id:'isa',ic:'🌴',t:'Maryam og Isa',min:4,pr:['Isa'],src:'Koranen 19:16–34 og 3:45–49',ref:'19:30',
+ p:['Maryam var en god og from kvinde. En dag kom en engel og fortalte, at hun skulle få en søn, selvom ingen mand havde rørt hende. "Det er let for Allah," sagde englen.','Da babyen skulle fødes, sad Maryam under et palmetræ. Allah sagde: "Ryst stammen, så falder der friske dadler, og drik af bækken under dig."','Da hun kom hjem med babyen, undrede folk sig. Så talte baby Isa fra vuggen: "Jeg er Allahs tjener. Han har givet mig Bogen og gjort mig til profet."','Med Allahs tilladelse helbredte Isa syge og gjorde mange mirakler. Allah løftede ham op til sig.','Maryam er en af de bedste kvinder, og en hel sura i Koranen bærer hendes navn. Godnat. 🌙']},
+{id:'muhammad',ic:'🌙',t:'Profeten Muhammad ﷺ',min:5,pr:['Muhammad ﷺ'],src:'Koranen 93, 96:1–5, 9:40, 21:107 og 33:40. Hulen Hira: Bukhari 3',ref:'21:107',
+ p:['Muhammad ﷺ blev født i Makkah. Hans far døde, før han blev født, og hans mor døde, da han var lille. Men Allah passede på ham.','Han blev kendt som al-Amin, den pålidelige, fordi han altid talte sandt og holdt, hvad han lovede.','Da han var 40 år, sad han i hulen Hira og tænkte. Så kom englen Jibril og sagde: "Læs!" Det var de første ord fra Koranen.','Mange var imod ham, men han var tålmodig og venlig. Han rejste til Madinah sammen med sin ven Abu Bakr, og de gemte sig i en hule. Allah beskyttede dem.','Han er den sidste profet, og Allah sendte ham som en barmhjertighed for hele verden. Vi siger "sallallahu alayhi wa sallam", når vi nævner ham. Godnat. 🌙']},
+{id:'hulen',ic:'🐕',t:'De unge i hulen',min:4,pr:[],src:'Koranen, sura al-Kahf 18:9–26',ref:'18:10',
+ p:['Der var engang nogle unge mænd, som troede på Allah. Men kongen i deres by ville tvinge dem til at tilbede andre.','De flygtede og gemte sig i en hule. Deres hund lå ved indgangen. De bad: "Vor Herre, giv os barmhjertighed."','Allah lod dem falde i søvn. De sov i 309 år. Solen skinnede forbi hulen, så de var beskyttet.','Da de vågnede, troede de, at de havde sovet en dag. En af dem gik ind til byen med en gammel mønt, og folk blev forbløffede. Nu troede alle i byen på Allah.','Mange læser sura al-Kahf hver fredag. Godnat. 🌙']},
+{id:'luqman',ic:'👨‍👦',t:'Luqmans råd til sin søn',min:3,pr:[],src:'Koranen, sura Luqman 31:12–19',ref:'31:19',
+ p:['Luqman var en klog mand. Allah gav ham visdom, og han gav sin søn gode råd.','"Min søn, sæt intet ved siden af Allah. Vær god mod din mor og far."','"Selv det mindste, som et sennepsfrø i en klippe, ser Allah. Bed din bøn, gør det gode og vær tålmodig."','"Vær ikke stolt over for andre. Gå roligt, og tal med en rolig stemme."','Hvilket af Luqmans råd vil du prøve i morgen? Godnat. 🌙']},
+{id:'elefanten',ic:'🐘',t:'Elefantens år',min:3,pr:[],src:'Koranen, sura al-Fil 105',ref:'105:1',
+ p:['Kort før profeten Muhammad ﷺ blev født, kom en konge ved navn Abraha med en stor hær og en kæmpe elefant. Han ville ødelægge Kaba\'en.','Folk i Makkah kunne ikke kæmpe mod så stor en hær. De gik op i bjergene og bad Allah om at beskytte sit hus.','Da hæren nærmede sig, ville elefanten ikke gå mod Kaba\'en. Så kom der flokke af fugle, som kastede små sten på hæren, og hæren blev slået.','Det år kaldes Elefantens år. Allah beskytter sit hus. Godnat. 🌙']}];
+const PROPHETS=[...new Set(STORIES.flatMap(s=>s.pr))];
+let QCACHE={};
+async function quranSurah(n){if(QCACHE[n])return QCACHE[n];const r=await fetch('nour-quran/'+n+'.json');if(!r.ok)throw 0;QCACHE[n]=await r.json();return QCACHE[n]}
+const pad3=n=>String(n).padStart(3,'0');
+const recUrl=(s,a)=>`https://everyayah.com/data/Alafasy_128kbps/${pad3(s)}${pad3(a)}.mp3`;
+let sFilter='alle';
+function renderStories(){const list=STORIES.map((s,i)=>({s,i})).filter(o=>sFilter==='alle'||(sFilter==='profeter'?o.s.pr.length||['ibrahim-ild','musa-hav'].includes(o.s.id):!o.s.pr.length&&!['ibrahim-ild','musa-hav'].includes(o.s.id)));
+ $('#stories').innerHTML=list.map(({s,i})=>`<button class="card story" data-i="${i}"><span class="ic">${s.ic}</span><span class="len">${s.min} min · læs eller lyt${s.pr.length?' · profet':''}</span><h3>${s.t}</h3><span class="src">Kilde: ${s.src}</span></button>`).join('');
+ $$('.story').forEach(b=>b.onclick=()=>openStory(+b.dataset.i))}
 let dimT;
-function openStory(i){const s=STORIES[i];$('#mbody').innerHTML=`<button class="x" aria-label="Luk">✕</button><span class="tag">Godnathistorie</span><h3>${s.ic} ${s.t}</h3><div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0"><button class="btn b1" id="rd">🔊 Læs højt</button><button class="btn b2" id="nm">🌙 Natlys</button></div><div class="note" id="vinfo" style="margin:-6px 0 10px"></div><div class="st">${s.p.map(p=>`<p>${p}</p>`).join('')}</div><div class="vs"><div class="ar">${s.v.ar}</div><div style="text-align:center;color:var(--mut)">${s.v.da}</div></div><span class="src">Genfortalt. Kilde: ${s.src}</span>`;
- $('#mod').classList.add('on');document.body.style.overflow='hidden';
- $('#mbody .x').onclick=closeMod;
+function openStory(i){const s=STORIES[i],[sn,an]=s.ref.split(':').map(Number);$('#mbody').innerHTML=`<button class="x" aria-label="Luk">✕</button><span class="tag">${s.pr.length?'Profethistorie':'Godnathistorie'}</span><h3>${s.ic} ${s.t}</h3><div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0"><button class="btn b1" id="rd">🔊 Læs højt</button><button class="btn b2" id="nm">🌙 Natlys</button></div><div class="note" id="vinfo" style="margin:-6px 0 10px"></div><div class="st">${s.p.map(p=>`<p>${p}</p>`).join('')}</div><div class="vs" id="svs"><div class="note">Henter verset …</div></div><span class="src">Genfortalt. Kilde: ${s.src}</span><div style="display:flex;gap:8px;margin-top:16px">${i>0?`<button class="btn b2" id="prv">← ${STORIES[i-1].t}</button>`:''}${i<STORIES.length-1?`<button class="btn b2" id="nxt">${STORIES[i+1].t} →</button>`:''}</div>`;
+ $('#mod').classList.add('on');document.body.style.overflow='hidden';$('#mbody').scrollTop=0;
+ $('#mbody .x').onclick=closeMod;if($('#prv'))$('#prv').onclick=()=>{stopAll();openStory(i-1)};if($('#nxt'))$('#nxt').onclick=()=>{stopAll();openStory(i+1)};
+ quranSurah(sn).then(q=>{const v=q[an-1];$('#svs').innerHTML=`<div class="ar">${v.a}</div><div style="text-align:center;color:var(--mut);margin:6px 0;font-size:14px">${v.d} <i>(Saheeh International)</i></div><div style="text-align:center"><button class="btn b2" id="rcv" style="padding:8px 14px;font-size:14px">🎧 Hør verset (recitation) · ${s.ref}</button></div>`;
+  $('#rcv').onclick=e=>{const b=e.currentTarget;stopAll();const tok={stop(){AUD.pause();AUD.onended=null}};CUR=tok;AUD.src=recUrl(sn,an);AUD.onended=()=>{b.textContent='🎧 Hør verset (recitation) · '+s.ref};b.textContent='⏸ Afspiller …';AUD.play().catch(()=>{})}}).catch(()=>{$('#svs').innerHTML=`<div class="note">Koranen ${s.ref}</div>`});
  const vl=voiceLabel('da');$('#vinfo').textContent=vl?('Stemme: '+vl):(HAS_TTS?HOWTO('dansk'):'Din browser kan ikke læse op – prøv Safari, Chrome eller Edge.');
- if(HUM['historie-'+i+'-0']){$('#vinfo').textContent='🎧 Naturlig dansk oplæsning';$('#vinfo').style.color='var(--mint)'}
- if(REC){const rb=document.createElement('button');rb.className='btn b2';rb.textContent='🎙️ Optag historien';rb.onclick=()=>record('historie-'+i,rb);$('#rd').after(rb)}
+ if(HUM['historie-'+s.id+'-0']){$('#vinfo').textContent='🎧 Naturlig dansk oplæsning';$('#vinfo').style.color='var(--mint)'}
  const paras=[...$$('#mbody .st p')];
  $('#rd').onclick=e=>{const b=e.currentTarget;if(CUR){stopAll();b.textContent='🔊 Læs højt';paras.forEach(p=>p.style.color='');return}
-  b.textContent='⏸ Stop';const parts=[s.t+'.',...s.p,s.v.da.replace(/\(.*?\)/,'').trim()];play(parts.map((_,k)=>'historie-'+i+'-'+k),parts,'da-DK',{part:(k,m)=>{paras.forEach((p,j)=>p.style.color=(j!==k-1)?'var(--mut)':'');const cur=paras[k-1];if(cur)cur.scrollIntoView({behavior:'smooth',block:'center'})},end:()=>{b.textContent='🔊 Læs højt';paras.forEach(p=>p.style.color='')},none:()=>{b.textContent='🔊 Læs højt';$('#vinfo').textContent=HOWTO('dansk');$('#vinfo').style.color='var(--rose)'}})};
+  b.textContent='⏸ Stop';const parts=[s.t+'.',...s.p];play(parts.map((_,k)=>'historie-'+s.id+'-'+k),parts,'da-DK',{part:(k,m)=>{paras.forEach((p,j)=>p.style.color=(j!==k-1)?'var(--mut)':'');const cur=paras[k-1];if(cur)cur.scrollIntoView({behavior:'smooth',block:'center'})},end:()=>{b.textContent='🔊 Læs højt';paras.forEach(p=>p.style.color='')},none:()=>{b.textContent='🔊 Læs højt';$('#vinfo').textContent=HOWTO('dansk');$('#vinfo').style.color='var(--rose)'}})};
  $('#nm').onclick=()=>{$('#dim').style.opacity=.55;clearTimeout(dimT)}}
 function closeMod(){$('#mod').classList.remove('on');document.body.style.overflow='';stopAll();$('#dim').style.opacity=0}
 $('#mod').onclick=e=>{if(e.target.id==='mod')closeMod()};addEventListener('keydown',e=>{if(e.key==='Escape')closeMod()});
-$$('.story').forEach(b=>b.onclick=()=>openStory(+b.dataset.i));
+$$('#sfil button').forEach(b=>b.onclick=()=>{$$('#sfil button').forEach(x=>x.classList.toggle('on',x===b));sFilter=b.dataset.f;renderStories()});
+renderStories();
+
 
 /* ---------- duas ---------- */
 const DUAS=[
@@ -432,7 +522,7 @@ function renderDuas(){$('#duas').innerHTML=DUAS.map((d,i)=>`<div class="dua${lea
  $$('.dua').forEach(c=>{c.onclick=e=>{if(e.target.classList.contains('kan'))return;c.classList.toggle('flip')};c.onkeydown=e=>{if(e.key==='Enter')c.classList.toggle('flip')}});
  $$('.ly').forEach(b=>b.onclick=e=>{e.stopPropagation();const i=+b.dataset.i,l=b.dataset.l,d=DUAS[i],id=`dua-${i}-${l}`;
   if(b.classList.contains('rc'))return record(id,b);
-  if(l==='ar'&&/Koranen/.test(d.s)&&!HUM[id]){toast2(b,'Koranvers læses kun med menneskestemme');return}
+  if(l==='ar'&&/Koranen/.test(d.s)){const m=d.s.match(/(\d+):(\d+)/);stopAll();const t0=b.textContent;const tok={stop(){AUD.pause();AUD.onended=null;b.textContent=t0}};CUR=tok;AUD.src=recUrl(+m[1],+m[2]);AUD.playbackRate=1;AUD.onended=()=>{b.textContent=t0;CUR=null};b.textContent='⏸';AUD.play().catch(()=>tok.stop());toast2(b,'Recitation af hele verset '+m[0]+' (Alafasy)',3500);return}
   const t=b.textContent;b.textContent='⏸';play([id],[l==='ar'?d.ar.replace(/—/g,'،'):d.da],l==='ar'?'ar-SA':'da-DK',{end:()=>b.textContent=t,none:()=>{b.textContent=t;toast2(b,HOWTO(l==='ar'?'arabisk':'dansk'),8000)}})});
  $$('.kan').forEach(b=>b.onclick=e=>{e.stopPropagation();const i=+b.dataset.i;learned=learned.includes(i)?learned.filter(x=>x!==i):[...learned,i];LS.set('nour_duas',learned);renderDuas();const c=$(`.dua[data-i="${i}"]`);c&&c.classList.add('flip')})}
 renderDuas();$('#dreset').onclick=()=>{learned=[];LS.set('nour_duas',learned);renderDuas()};
@@ -455,23 +545,113 @@ $('#abc').innerHTML=ABC.map((a,i)=>`<button class="lt" data-i="${i}"><span class
 let game=null,score=0;
 $$('.lt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(REC){record('bogstav-'+i,b);return}say(ANAME[i],'ar-SA','bogstav-'+i);if(!game)return;
  if(i===game){b.classList.add('hit');score++;$('#gSc').textContent=score+' point';setTimeout(()=>{b.classList.remove('hit');nextQ()},600)}else{b.classList.add('miss');setTimeout(()=>b.classList.remove('miss'),500)}});
-function nextQ(){let n;do{n=Math.floor(Math.random()*ABC.length)}while(n===game);game=n;$('#gAsk').innerHTML=`Find <b style="color:var(--gold)">${ABC[n][1]}</b>`;say(ANAME[n],'ar-SA','bogstav-'+n)}
-$('#gBtn').onclick=()=>{score=0;$('#gSc').textContent='0 point';$('#gBtn').textContent='↻ Forfra';nextQ()};
+function nextQ(){let n;do{n=Math.floor(Math.random()*ABC.length)}while(n===game);game=n;$('#gAsk').innerHTML=`Find <b style="color:var(--gold)">${ABC[n][1]}</b>`;$('#gfloat').hidden=false;$('#gAsk2').innerHTML=$('#gAsk').innerHTML;$('#gSc2').textContent=score+' point';say(ANAME[n],'ar-SA','bogstav-'+n)}
+$('#gBtn').onclick=()=>{arTab('bog');setTimeout(()=>$('#abc').scrollIntoView({behavior:'smooth',block:'center'}),50);score=0;$('#gSc').textContent='0 point';$('#gBtn').textContent='↻ Forfra';nextQ()};
+
+/* ---------- Koranen ---------- */
+let QIDX=null,qFilter='kort',QS={rep:1,rate:1,tr:true,da:true,hide:false};
+const qMem=()=>LS.get('nour_qmem',{}),qMemSet=m=>LS.set('nour_qmem',m);
+fetch('nour-quran/index.json').then(r=>r.ok?r.json():null).then(j=>{QIDX=j;renderSurs()}).catch(()=>renderSurs());
+function surOrder(){if(!QIDX)return[];let l=QIDX;if(qFilter==='kort')l=[QIDX[0],...QIDX.filter(s=>s.n>=78).sort((a,b)=>b.n-a.n)];const nz=x=>(x||'').toLowerCase().replace(/[^a-z]/g,'').replace(/ee|ii/g,'i').replace(/aa/g,'a').replace(/oo|ou|uu/g,'u').replace(/^(al|an|as|at|ad|ar|az|ash)/,'');const q=($('#qsearch').value||'').trim().toLowerCase();if(q)l=QIDX.filter(s=>String(s.n)===q||(nz(q)&&nz(s.name).includes(nz(q)))||(s.ar||'').includes(q)||(s.en||'').toLowerCase().includes(q));return l}
+function renderSurs(){if(!QIDX){$('#surs').innerHTML='<p class="note">Koranen bliver indlæst … prøv igen om lidt.</p>';return}
+ const mem=qMem(),last=LS.get('nour_qlast',null);
+ $('#qcont').innerHTML=last&&QIDX[last.s-1]?`<button class="btn b1" id="qgo">▶ Fortsæt: ${QIDX[last.s-1].name} vers ${last.a}</button>`:'';if($('#qgo'))$('#qgo').onclick=()=>openSurah(last.s,last.a);
+ $('#surs').innerHTML=surOrder().map(s=>{const m=Object.keys(mem).filter(k=>k.startsWith(s.n+':')).length;return `<button class="sur" data-n="${s.n}"><span class="sn">${s.n}</span><span class="sm"><b>${s.name}</b><small>${s.v} vers · ${s.r==='Mecca'?'Makkah':'Madinah'}${m?` · ⭐ ${m}/${s.v} udenad`:''}</small></span><span class="ar">${s.ar||''}</span></button>`}).join('')||'<p class="note">Ingen suraer fundet.</p>';
+ $$('.sur').forEach(b=>b.onclick=()=>openSurah(+b.dataset.n))}
+$('#qsearch').addEventListener('input',renderSurs);
+$$('#qkf button').forEach(b=>b.onclick=()=>{$$('#qkf button').forEach(x=>x.classList.toggle('on',x===b));qFilter=b.dataset.f;$('#qsearch').value='';renderSurs()});
+async function openSurah(n,startA){const S=QIDX[n-1];$('#mbody').innerHTML=`<button class="x" aria-label="Luk">✕</button><span class="tag">Sura ${n} · ${S.v} vers</span><h3>${S.name} <span class="ar" style="font-size:30px">${S.ar||''}</span></h3>
+ <div class="qctl"><button class="btn b1" id="qall">▶ Afspil hele suraen</button>
+ <label>Gentag hvert vers <select id="qrep"><option value="1">1 gang</option><option value="3">3 gange</option><option value="5">5 gange</option><option value="10">10 gange</option></select></label>
+ <label>Tempo <select id="qrate"><option value="1">Normal</option><option value="0.8">Langsom</option></select></label></div>
+ <div class="qtg"><label><input type="checkbox" id="qtr" ${QS.tr?'checked':''}> Udtale</label><label><input type="checkbox" id="qda" ${QS.da?'checked':''}> Oversættelse</label><label><input type="checkbox" id="qhide" ${QS.hide?'checked':''}> Udenad-test (skjul arabisk)</label></div>
+ <div id="ayat"><p class="note">Henter suraen …</p></div><p class="note">Arabisk tekst: Tanzil (Quran Simple). Oversættelse: Saheeh International (engelsk). Der findes ingen fri dansk Koran-oversættelse af god kvalitet, så vi viser ikke en dårlig en. Recitation: Mishary Alafasy (everyayah.com). En oversættelse er en forklaring af betydningen. Den er ikke selve Koranen.</p>`;
+ LS.set('nour_qlast',{s:n,a:startA||1});$('#mod').classList.add('on');document.body.style.overflow='hidden';$('#mbody').scrollTop=0;$('#mbody .x').onclick=closeMod;
+ $('#qrep').value=QS.rep;$('#qrate').value=QS.rate;
+ $('#qrep').onchange=e=>QS.rep=+e.target.value;$('#qrate').onchange=e=>{QS.rate=+e.target.value;AUD.playbackRate=QS.rate};
+ const tg=()=>{QS.tr=$('#qtr').checked;QS.da=$('#qda').checked;QS.hide=$('#qhide').checked;$('#ayat').className=(QS.tr?'':'notr ')+(QS.da?'':'noda ')+(QS.hide?'hidear':'')};['qtr','qda','qhide'].forEach(i=>$('#'+i).onchange=tg);tg();
+ let q;try{q=await quranSurah(n)}catch(e){$('#ayat').innerHTML='<p class="note">Kunne ikke hente suraen. Tjek internettet.</p>';return}
+ const mem=qMem();
+ $('#ayat').innerHTML=(n!==1&&n!==9?`<div class="bism ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>`:'')+q.map((v,k)=>`<div class="ayah" id="ay${k+1}" data-a="${k+1}"><div class="ah"><span class="an">${k+1}</span><button class="ly ap" data-a="${k+1}">▶</button><button class="ly am${mem[n+':'+(k+1)]?' on':''}" data-a="${k+1}" title="Kan udenad">⭐</button></div><div class="ar qa">${v.a}</div><div class="qt">${v.t}</div><div class="qd">${v.d}</div></div>`).join('');
+ const mark=a=>{$$('.ayah').forEach(x=>x.classList.toggle('cur',+x.dataset.a===a));const el=$('#ay'+a);if(el)el.scrollIntoView({behavior:'smooth',block:'center'});LS.set('nour_qlast',{s:n,a})};
+ function playFrom(a,single){stopAll();let rep=0;const tok={stopped:false,stop(){this.stopped=true;AUD.pause();AUD.onended=null;$('#qall').textContent='▶ Afspil hele suraen'}};CUR=tok;$('#qall').textContent='⏸ Stop';
+  const go=()=>{if(tok.stopped)return;if(a>q.length){tok.stop();CUR=null;return}mark(a);AUD.src=recUrl(n,a);AUD.playbackRate=QS.rate;AUD.onended=()=>{rep++;if(rep<QS.rep){go();return}rep=0;if(single){tok.stop();CUR=null;return}a++;setTimeout(go,250)};AUD.play().catch(()=>tok.stop())};
+  if(a===1&&!single&&n!==1&&n!==9){AUD.src=recUrl(1,1);AUD.playbackRate=QS.rate;AUD.onended=go;AUD.play().catch(()=>tok.stop())}else go()}
+ $('#qall').onclick=()=>{if(CUR){stopAll();return}playFrom(1)};
+ $$('.ap').forEach(b=>b.onclick=()=>playFrom(+b.dataset.a,true));
+ $$('.ayah .qa').forEach(el=>el.onclick=()=>{if(QS.hide)el.closest('.ayah').classList.toggle('peek')});
+ $$('.am').forEach(b=>b.onclick=()=>{const m=qMem(),k=n+':'+b.dataset.a;if(m[k])delete m[k];else m[k]=1;qMemSet(m);b.classList.toggle('on',!!m[k]);renderSurs()});
+ if(startA)setTimeout(()=>mark(startA),300)}
+
+/* ---------- Arabisk-kursus ---------- */
+const NONJOIN='اأإآدذرزو';
+const ZW='‍';
+const HAR=[['َ','fatha','a'],['ِ','kasra','i'],['ُ','damma','u']];
+const VOWEL_INFO=[{h:'َ',n:'Fatha',d:'En lille streg over bogstavet giver lyden "a".'},{h:'ِ',n:'Kasra',d:'En lille streg under bogstavet giver lyden "i".'},{h:'ُ',n:'Damma',d:'Et lille "og"-tegn over bogstavet giver lyden "u".'},{h:'ْ',n:'Sukun',d:'En lille cirkel betyder, at der ingen vokal er. Bogstavet bliver kort og stille.'},{h:'ّ',n:'Shadda',d:'Et lille "w" betyder, at bogstavet siges to gange (dobbelt).'},{h:'ً',n:'Tanwin',d:'To streger giver en ekstra "n"-lyd: an, in, un.'}];
+const LATIN=['a','b','t','th','j','ḥ','kh','d','dh','r','z','s','sh','ṣ','ḍ','ṭ','ẓ','\'','gh','f','q','k','l','m','n','h','w','y'];
+const WORDS=[
+['Familie','👨‍👩‍👧',[['أُمّ','umm','mor','👩'],['أَب','ab','far','👨'],['أَخ','akh','bror','👦'],['أُخْت','ukht','søster','👧'],['جَدّ','jadd','bedstefar','👴'],['جَدَّة','jadda','bedstemor','👵'],['طِفْل','tifl','barn','🧒'],['عَائِلَة','\'a\'ila','familie','👨‍👩‍👧‍👦']]],
+['Dyr','🐾',[['قِطَّة','qitta','kat','🐱'],['كَلْب','kalb','hund','🐶'],['أَسَد','asad','løve','🦁'],['فِيل','fil','elefant','🐘'],['جَمَل','jamal','kamel','🐫'],['حِصَان','hisan','hest','🐴'],['سَمَكَة','samaka','fisk','🐟'],['طَائِر','ta\'ir','fugl','🐦']]],
+['Mad','🍎',[['مَاء','ma\'','vand','💧'],['خُبْز','khubz','brød','🍞'],['حَلِيب','halib','mælk','🥛'],['تُفَّاحَة','tuffaha','æble','🍎'],['مَوْز','mawz','banan','🍌'],['تَمْر','tamr','dadler','🌴'],['بَيْض','bayd','æg','🥚'],['عَسَل','\'asal','honning','🍯']]],
+['Farver','🎨',[['أَحْمَر','ahmar','rød','🟥'],['أَزْرَق','azraq','blå','🟦'],['أَخْضَر','akhdar','grøn','🟩'],['أَصْفَر','asfar','gul','🟨'],['أَبْيَض','abyad','hvid','⬜'],['أَسْوَد','aswad','sort','⬛']]],
+['Kroppen','🧍',[['رَأْس','ra\'s','hoved','🙂'],['عَيْن','\'ayn','øje','👁️'],['أُذُن','udhun','øre','👂'],['أَنْف','anf','næse','👃'],['فَم','fam','mund','👄'],['يَد','yad','hånd','✋'],['قَدَم','qadam','fod','🦶'],['قَلْب','qalb','hjerte','❤️']]],
+['Omkring mig','🏠',[['بَيْت','bayt','hus','🏠'],['بَاب','bab','dør','🚪'],['كِتَاب','kitab','bog','📖'],['قَلَم','qalam','pen','✏️'],['مَدْرَسَة','madrasa','skole','🏫'],['مَسْجِد','masjid','moské','🕌'],['سَيَّارَة','sayyara','bil','🚗'],['شَمْس','shams','sol','☀️'],['قَمَر','qamar','måne','🌙'],['نَجْمَة','najma','stjerne','⭐']]],
+['Sig det på arabisk','💬',[['شُكْرًا','shukran','tak','🙏'],['نَعَم','na\'am','ja','👍'],['لَا','la','nej','👎'],['صَبَاحُ الْخَيْر','sabah al-khayr','godmorgen','🌅'],['مَسَاءُ الْخَيْر','masa\' al-khayr','godaften','🌆'],['مَعَ السَّلَامَة','ma\'a as-salama','farvel','👋'],['كَيْفَ حَالُك','kayfa haluk','hvordan har du det?','🤔'],['أَنَا بِخَيْر','ana bikhayr','jeg har det godt','😊']]]];
+const NUMS=[['١','وَاحِد','wahid'],['٢','اِثْنَان','ithnan'],['٣','ثَلَاثَة','thalatha'],['٤','أَرْبَعَة','arba\'a'],['٥','خَمْسَة','khamsa'],['٦','سِتَّة','sitta'],['٧','سَبْعَة','sab\'a'],['٨','ثَمَانِيَة','thamaniya'],['٩','تِسْعَة','tis\'a'],['١٠','عَشَرَة','\'ashara']];
+const WALL=WORDS.flatMap((g,gi)=>g[2].map((w,wi)=>({ar:w[0],tr:w[1],da:w[2],em:w[3],id:`ord-${gi}-${wi}`})));
+let LT=0;
+function arTab(t){$$('#atabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$$('.apane').forEach(p=>p.hidden=p.dataset.t!==t);if(t==='skriv')setTimeout(drawGuide,30)}
+$$('#atabs button').forEach(b=>b.onclick=()=>arTab(b.dataset.t));
+/* former */
+$('#forms').innerHTML=ABC.map((a,i)=>{const L=a[0],nj=NONJOIN.includes(L);return `<div class="fm"><div class="fh"><b>${a[1]}</b><button class="ly" data-i="${i}">🔊</button></div><div class="frow"><span><i class="ar">${L}</i><small>alene</small></span><span><i class="ar">${nj?L:L+ZW}</i><small>først</small></span><span><i class="ar">${nj?ZW+L:ZW+L+ZW}</i><small>midt</small></span><span><i class="ar">${ZW+L}</i><small>sidst</small></span></div></div>`}).join('');
+$$('#forms .ly').forEach(b=>b.onclick=()=>say(ANAME[+b.dataset.i],'ar-SA','bogstav-'+b.dataset.i));
+/* vokaler */
+$('#vinfo2').innerHTML=VOWEL_INFO.map(v=>`<div class="card vi"><div class="ar" style="font-size:44px;text-align:center">بـ${v.h}</div><h3>${v.n}</h3><p>${v.d}</p></div>`).join('');
+$('#vsel').innerHTML=ABC.map((a,i)=>`<option value="${i}">${a[0]} · ${a[1]}</option>`).join('');
+function renderSyl(){const i=+$('#vsel').value,L=ABC[i][0];$('#syl').innerHTML=HAR.map((h,k)=>`<button class="lt syl" data-k="${k}"><span class="ar">${L+h[0]}</span><small>${LATIN[i]==='a'?'':LATIN[i]}${h[2]}</small></button>`).join('');$$('.syl').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;say(L+HAR[k][0],'ar-SA',`stavelse-${i}-${k}`)})}
+$('#vsel').onchange=renderSyl;renderSyl();
+/* ord */
+$('#wgrp').innerHTML=WORDS.map((g,gi)=>`<button data-g="${gi}" class="${gi?'':'on'}">${g[1]} ${g[0]}</button>`).join('');
+function renderWords(gi){$('#words').innerHTML=WORDS[gi][2].map((w,wi)=>`<button class="wc" data-id="ord-${gi}-${wi}" data-ar="${w[0]}"><span class="em">${w[3]}</span><span class="ar">${w[0]}</span><small>${w[1]}</small><b>${w[2]}</b></button>`).join('');$$('.wc').forEach(b=>b.onclick=()=>say(b.dataset.ar,'ar-SA',b.dataset.id))}
+$$('#wgrp button').forEach(b=>b.onclick=()=>{$$('#wgrp button').forEach(x=>x.classList.toggle('on',x===b));renderWords(+b.dataset.g)});renderWords(0);
+/* tal */
+$('#nums').innerHTML=NUMS.map((n,i)=>`<button class="wc nm" data-i="${i}"><span class="ar" style="font-size:40px">${n[0]}</span><span class="ar">${n[1]}</span><small>${n[2]}</small><b>${i+1}</b></button>`).join('');
+$$('.nm').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;say(NUMS[i][1],'ar-SA','tal-'+i)});
+/* skriv */
+let SKI=0;const cv=$('#pad'),cx=cv.getContext('2d');let drawing=false;
+function drawGuide(){const r=cv.getBoundingClientRect();if(!r.width)return;cv.width=r.width*devicePixelRatio;cv.height=r.height*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);cx.clearRect(0,0,r.width,r.height);cx.fillStyle='rgba(255,207,107,.18)';cx.font=`${Math.min(r.height*.8,260)}px Amiri, serif`;cx.textAlign='center';cx.textBaseline='middle';cx.direction='rtl';cx.fillText(ABC[SKI][0],r.width/2,r.height/2);$('#skl').textContent=`${ABC[SKI][0]} · ${ABC[SKI][1]} (${SKI+1}/28)`}
+const pt=e=>{const r=cv.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return[t.clientX-r.left,t.clientY-r.top]};
+const sd=e=>{e.preventDefault();drawing=true;const[x,y]=pt(e);cx.beginPath();cx.moveTo(x,y);cx.lineWidth=12;cx.lineCap='round';cx.lineJoin='round';cx.strokeStyle='#7fe3c4'};
+const sm=e=>{if(!drawing)return;e.preventDefault();const[x,y]=pt(e);cx.lineTo(x,y);cx.stroke()};
+const se=()=>{drawing=false};
+cv.addEventListener('pointerdown',sd);cv.addEventListener('pointermove',sm);addEventListener('pointerup',se);cv.style.touchAction='none';
+$('#skc').onclick=drawGuide;$('#skn').onclick=()=>{SKI=(SKI+1)%28;drawGuide()};$('#skp').onclick=()=>{SKI=(SKI+27)%28;drawGuide()};$('#sks').onclick=()=>say(ANAME[SKI],'ar-SA','bogstav-'+SKI);addEventListener('resize',()=>{if(!$('.apane[data-t="skriv"]').hidden)drawGuide()});
+/* ordspil */
+let wq=null,wsc=0,wn=0;
+function wNext(){const pool=[...WALL].sort(()=>Math.random()-.5);wq=pool[0];const opts=[wq,...pool.slice(1,4)].sort(()=>Math.random()-.5);wn++;
+ $('#wgame').innerHTML=`<div class="qq">${wq.em} Hvad hedder <b style="color:var(--gold)">${wq.da}</b> på arabisk?</div><div class="opts wopts">${opts.map(o=>`<button class="opt ar" data-id="${o.id}" data-ar="${o.ar}" style="font-size:26px;text-align:center">${o.ar}</button>`).join('')}</div><div class="qbar"><span>Runde ${wn}</span><span>⭐ ${wsc}</span></div>`;
+ $$('.wopts .opt').forEach(b=>b.onclick=()=>{if($('.wopts .r'))return;say(b.dataset.ar,'ar-SA',b.dataset.id);if(b.dataset.id===wq.id){b.classList.add('r');wsc++;LS.set('nour_wbest',Math.max(wsc,LS.get('nour_wbest',0)))}else{b.classList.add('w');$(`.wopts [data-id="${wq.id}"]`).classList.add('r')}setTimeout(wNext,1300)})}
+$('#wstart').onclick=()=>{wsc=0;wn=0;wNext()};
 
 /* ---------- quiz ---------- */
 const QZ=[
 [{q:'Hvad siger vi, før vi spiser?',o:['Bismillah','Godnat','Hej'],a:0,e:'Vi siger "Bismillah" – i Allahs navn.'},
  {q:'Hvad byggede profeten Nuh?',o:['Et hus','En stor båd','En bro'],a:1,e:'Allah sagde til Nuh, at han skulle bygge en stor båd.'},
  {q:'Hvem slugte profeten Yunus?',o:['En stor fisk','En løve','En fugl'],a:0,e:'En kæmpe fisk slugte Yunus, og han bad til Allah inde i mørket.'},
+ {q:'Hvilket dyr talte til profeten Sulayman?',o:['En myre','En hest','En kat'],a:0,e:'En lille myre advarede de andre myrer, og Sulayman smilede (27:18–19).'},
  {q:'Hvad siger vi, når vi har spist?',o:['Undskyld','Alhamdulillah','Farvel'],a:1,e:'"Alhamdulillah" – al pris tilhører Allah.'},
  {q:'Hvordan hilser muslimer på hinanden?',o:['As-salamu alaykum','Godmorgen','Hallo'],a:0,e:'"As-salamu alaykum" betyder "fred være med jer".'}],
 [{q:'Hvor mange bønner beder man om dagen?',o:['3','5','7'],a:1,e:'Fajr, Dhuhr, Asr, Maghrib og Isha – fem bønner.'},
  {q:'Hvad sagde Allah til ilden, da Ibrahim blev kastet i den?',o:['Bliv større','Vær kølig og fred','Gå ud'],a:1,e:'"Ild, vær kølig og fred for Ibrahim" (21:69).'},
  {q:'Hvor mange bogstaver har det arabiske alfabet?',o:['24','28','32'],a:1,e:'Det arabiske alfabet har 28 bogstaver.'},
  {q:'Hvad drømte Yusuf om?',o:['Elleve stjerner, solen og månen','En stor fisk','Et skib'],a:0,e:'Yusuf drømte om elleve stjerner, solen og månen (12:4).'},
+ {q:'Hvem var det første menneske?',o:['Adam','Nuh','Ibrahim'],a:0,e:'Allah skabte Adam som det første menneske.'},
+ {q:'Hvad hedder vandkilden i Makkah, der sprang frem ved Ismail?',o:['Zamzam','Nilen','Kawthar'],a:0,e:'Kilden Zamzam findes stadig i Makkah.'},
  {q:'I hvilken måned faster muslimer?',o:['Ramadan','Shawwal','Muharram'],a:0,e:'Muslimer faster i måneden Ramadan.'}],
 [{q:'Hvad er den første hadith i Sahih al-Bukhari?',o:['Om smil','Om hensigten','Om vrede'],a:1,e:'"Handlinger bedømmes efter hensigten" (Bukhari 1).'},
  {q:'Ifølge hadith: Hvem er den stærke?',o:['Den der vinder kampe','Den der styrer sig selv i vrede','Den der er rigest'],a:1,e:'Bukhari 6114: den der styrer sig selv, når han er vred.'},
+ {q:'Hvor mange profeter nævnes ved navn i Koranen?',o:['25','12','40'],a:0,e:'25 profeter nævnes ved navn, fra Adam til Muhammad ﷺ.'},
+ {q:'Hvilken sura fortæller om de unge i hulen?',o:['al-Kahf','al-Fil','Yasin'],a:0,e:'Sura al-Kahf (18), som mange læser om fredagen.'},
  {q:'Hvad hedder retningen, man vender sig mod i bøn?',o:['Qibla','Minbar','Mihrab'],a:0,e:'Qibla er retningen mod Kaaba i Makkah.'},
  {q:'Hvilken af disse er IKKE en af islams fem søjler?',o:['Zakat','Hajj','Ramadan-fest'],a:2,e:'De fem søjler: trosbekendelsen, bøn, zakat, faste og hajj.'},
  {q:'Hvad betyder "Hasbunallahu wa ni\'mal-wakil"?',o:['Allah er nok for os','Fred være med jer','Ære være Allah'],a:0,e:'"Allah er nok for os, og Han er den bedste at stole på" (3:173).'}]];

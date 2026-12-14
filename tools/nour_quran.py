@@ -1,4 +1,4 @@
-"""Henter hele Koranen (arabisk, translitteration, dansk) til cases/nour-quran/. Kører i GitHub Actions."""
+"""Henter hele Koranen (arabisk, translitteration, engelsk Saheeh International) til cases/nour-quran/. Kører i GitHub Actions."""
 import json, os, re, urllib.request, time
 B = 'https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1'
 D = 'cases/nour-quran'; os.makedirs(D, exist_ok=True)
@@ -11,7 +11,7 @@ def get(u):
     raise SystemExit('fejl ' + u)
 info = get(B + '/info.json')
 chs = info['chapters']
-ED = {'a': 'ara-quransimple', 't': 'ara-quran-la', 'd': 'dan-vandetaal'}
+ED = {'a': 'ara-quransimple', 't': 'ara-quran-la', 'd': 'eng-ummmuhammad'}
 BIS = 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ'
 def strip_tags(s): return re.sub(r'<[^>]+>', '', s).strip()
 idx = []
