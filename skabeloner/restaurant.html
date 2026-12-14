@@ -156,7 +156,7 @@ $('#dadd').onclick=()=>addCart(D[cur].n,D[cur].p);
 cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});cv.addEventListener('pointerleave',()=>{mx=my=-999});
 let lastY=scrollY,vel=0,mqx=0;
 function onScroll(){const r=stage.getBoundingClientRect(),p=-r.top/innerHeight;const k=Math.max(0,Math.min(D.length-1,Math.floor(p-.25)));
- $('#hint').style.opacity=Math.max(0,1-p*3);$('#info').style.opacity=Math.min(1,Math.max(0,p*3-.3));setDish(k<0?0:k,true)}
+ $('#hint').style.opacity=Math.max(0,1-p*3);const io2=Math.min(1,Math.max(0,p*3-.3));$('#info').style.opacity=io2;$('#big').style.opacity=io2;$('.side').style.opacity=io2;setDish(k<0?0:k,true)}
 addEventListener('scroll',onScroll,{passive:true});setDish(0,false);onScroll();
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let t0=performance.now();
 function tick(now){const t=(now-t0)/1000;vel+=(scrollY-lastY-vel)*.2;lastY=scrollY;
@@ -195,7 +195,7 @@ let bt=null;function rTimes(){const d=new Date($('#bd').value+'T00:00'),isT=d.to
  const ts=['17:00','17:30','18:00','18:30','19:00','19:30','20:00','20:30','21:00'];
  $('#bt').innerHTML=ts.map((t,i)=>{const [h,m]=t.split(':').map(Number),past=isT&&h*60+m<nowm+30,full=((d.getDate()+i*3+(+$('#bp').value))%7)===0;return `<button ${past||full?'disabled':''} class="${bt===t?'on':''}">${t}</button>`}).join('');
  $$('#bt button').forEach(b=>b.onclick=()=>{bt=b.textContent;rTimes()})}
-['bd','bp'].forEach(i=>$('#'+i).onchange=()=>{bt=null;rTimes()});rTimes();
+['bd','bp'].forEach(i=>$('#'+i).onchange=()=>{bt=null;rTimes()});rTimes();if(!$$('#bt button:not([disabled])').length){const t2=new Date(today);t2.setDate(t2.getDate()+1);$('#bd').value=t2.toISOString().slice(0,10);rTimes()}
 $('#bbook').onclick=()=>{if(!bt){$('#bmsg').textContent='Vælg et tidspunkt';return}if(!$('#bn').value.trim()){$('#bmsg').textContent='Skriv dit navn';return}$('#bmsg').textContent=`Demo: bord til ${$('#bp').value} kl. ${bt} er booket. Bekræftelse sendes på SMS.`};
 const HR=[['Mandag','Lukket'],['Tirsdag','16–22'],['Onsdag','16–22'],['Torsdag','16–22'],['Fredag','12–23'],['Lørdag','12–23'],['Søndag','12–21']];const td=(today.getDay()+6)%7;
 $('#hours').innerHTML=HR.map((h,i)=>`<div class="${i===td?'td':''}"><span>${h[0]}</span><span>${h[1]}</span></div>`).join('');

@@ -91,8 +91,8 @@ lf();
 $('#tr').innerHTML=T.map(t=>`<div class="card rv in"><h3>${t[0]}</h3><div class="p">${kr(t[2])}</div><p>${t[1]} · ${t[3]} min</p><button class="btn o" data-t="${t[0]}">Book</button></div>`).join('');
 $$('[data-t]').forEach(b=>b.onclick=()=>{$('#bb').value=b.dataset.t;rb();$('#book').scrollIntoView({behavior:'smooth'})});
 $('#bb').innerHTML=T.map(t=>`<option>${t[0]}</option>`).join('');
-let di=0,ti=null;const d0=new Date();const days=Array.from({length:14},(_,i)=>{const d=new Date(d0);d.setDate(d.getDate()+i);return d}).filter(d=>d.getDay()!==0).slice(0,6);
-function rb(){$('#bd').innerHTML=days.map((d,i)=>`<button class="${i===di?'on':''}" data-i="${i}">${i===0?'I dag':d.toLocaleDateString('da-DK',{weekday:'short',day:'numeric'})}</button>`).join('');$$('#bd button').forEach(b=>b.onclick=()=>{di=+b.dataset.i;ti=null;rb()});
+let di=0,ti=null;const d0=new Date();const days=Array.from({length:14},(_,i)=>{const d=new Date(d0);d.setDate(d.getDate()+i);return d}).filter(d=>d.getDay()!==0&&!(d.toDateString()===d0.toDateString()&&d0.getHours()>=17)).slice(0,6);
+function rb(){$('#bd').innerHTML=days.map((d,i)=>`<button class="${i===di?'on':''}" data-i="${i}">${d.toDateString()===d0.toDateString()?'I dag':d.toLocaleDateString('da-DK',{weekday:'short',day:'numeric'})}</button>`).join('');$$('#bd button').forEach(b=>b.onclick=()=>{di=+b.dataset.i;ti=null;rb()});
  const now=new Date(),isT=days[di].toDateString()===now.toDateString();const ts=['09:00','10:00','11:00','12:30','13:30','14:30','15:30','16:30','17:30'];
  $('#bt').innerHTML=ts.map((t,i)=>{const [h,m]=t.split(':').map(Number),past=isT&&h*60+m<now.getHours()*60+now.getMinutes()+30,full=(days[di].getDate()+i*5+$('#bb').selectedIndex)%6===0;return `<button ${past||full?'disabled':''} class="${ti===t?'on':''}">${t}</button>`}).join('');$$('#bt button').forEach(b=>b.onclick=()=>{ti=b.textContent;rb()})}
 $('#bb').onchange=()=>{ti=null;rb()};rb();
