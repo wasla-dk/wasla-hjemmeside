@@ -16,14 +16,18 @@ async def one(it):
         return
     for a in range(4):
         try:
-            await edge_tts.Communicate(it['text'], VOICE[it['lang']], rate=RATE[it['lang']]).save(f)
-            print('ok', it['id']); return
+            await asyncio.wait_for(edge_tts.Communicate(it['text'], VOICE[it['lang']], rate=RATE[it['lang']]).save(f), 45)
+            print('ok', it['id'], os.path.getsize(f), flush=True); return
         except Exception as e:
-            print('retry', it['id'], e); await asyncio.sleep(3 * (a + 1))
+            print('retry', it['id'], repr(e)[:200], flush=True); await asyncio.sleep(3 * (a + 1))
     raise SystemExit('fejl ' + it['id'])
-async def main():
-    for it in items:
+SEM = asyncio.Semaphore(6)
+async def lim(it):
+    async with SEM:
         await one(it)
+async def main():
+    print('items', len(items), flush=True)
+    await asyncio.gather(*(lim(it) for it in items))
 asyncio.run(main())
 json.dump(new, open(hp, 'w'), indent=0)
 json.dump(sorted(i['id'] for i in items if os.path.exists(f"{D}/{i['id']}.mp3")), open(f'{D}/index.json', 'w'))
