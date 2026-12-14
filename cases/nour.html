@@ -100,7 +100,7 @@ section.s{padding:70px 0}
 /* hadith */
 .hd2 .ar{font-size:22px;margin-bottom:8px}
 .hd2 .q{font-size:17px;font-weight:600;margin-bottom:6px}
-.hd2 .life{margin-top:10px;font-size:14px;color:var(--tx);background:rgba(127,227,196,.1);border-radius:12px;padding:10px 12px}
+.hd2{padding-bottom:22px}.hd2 .life{margin-top:10px;font-size:14px;color:var(--tx);background:rgba(127,227,196,.1);border-radius:12px;padding:10px 12px}
 /* prayer */
 .pt{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
 @media(max-width:860px){.pt{grid-template-columns:1fr}}
@@ -266,7 +266,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 30px;color:var(--mut);fon
 
 <footer><div class="wrap">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px"><div><b style="font-family:Fredoka;font-size:20px;color:var(--tx)">🌙 Nour</b><p style="margin:6px 0 0">Gode historier. Ærlig læring. For børn og familier i Danmark.</p></div><div>Bygget af <a href="https://wasla.dk">Wasla</a></div></div>
-<div class="disc"><b>Vigtigt:</b> Indholdet er et udkast. En imam eller islamlærer skal gennemgå det, før det bruges i undervisning. Historierne er genfortællinger, og kilden står under hver af dem. Hadith står med samling og nummer. Oplæsningen bruger en indtalt menneskestemme, hvor den findes. Ellers bruges telefonens mest naturlige dansk- eller arabisktalende stemme. Koranvers læses kun op med en menneskestemme. Bønnetiderne er beregnet (Muslim World League, Asr efter Shafi'i) og kan afvige et par minutter fra din lokale moskés kalender.</div>
+<div class="disc"><b>Vigtigt:</b> Indholdet er et udkast. En imam eller islamlærer skal gennemgå det, før det bruges i undervisning. Historierne er genfortællinger, og kilden står under hver af dem. Hadith står med samling og nummer. Oplæsningen bruger naturlige AI-stemmer (dansk og arabisk), som er lagt på siden som lydfiler. Koranvers læses kun op med en menneskestemme. Bønnetiderne er beregnet (Muslim World League, Asr efter Shafi'i) og kan afvige et par minutter fra din lokale moskés kalender.</div>
 </div></footer>
 
 <nav class="mnav"><a href="#bon"><span>🕌</span>Bøn</a><a href="#historier"><span>🌙</span>Historier</a><a href="#duaer"><span>🤲</span>Duaer</a><a href="#arabisk"><span>أ</span>Arabisk</a><a href="#quiz"><span>⭐</span>Quiz</a></nav>
@@ -276,7 +276,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 30px;color:var(--mut);fon
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-function toast2(el,m,ms=2600){const t=document.createElement('div');t.className='t2';t.textContent=m;el.closest('.bk,.f,body').appendChild(t);setTimeout(()=>t.remove(),ms)}
+function toast2(el,m,ms=2600){const t=document.createElement('div');t.className='t2';t.textContent=m;el.closest('.bk,.f,.card,body').appendChild(t);setTimeout(()=>t.remove(),ms)}
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 /* ---------- sky ---------- */
@@ -353,21 +353,24 @@ async function human(id){return HUM[id]||null}
 let CUR=null;
 function stopAll(){if(CUR){CUR.stop();CUR=null}}
 /* SKAL kaldes direkte i klik-handleren (iPhone kræver det) – derfor ingen await før speak */
-function play(id,parts,lang,cb={}){stopAll();const tok={stopped:false,stop(){this.stopped=true;if(this.a)this.a.pause();if(HAS_TTS)speechSynthesis.cancel()}};CUR=tok;
- const url=HUM[id];
- if(url){const a=new Audio(url);tok.a=a;cb.part&&cb.part(-1,'menneske');a.onended=()=>{if(CUR===tok)CUR=null;cb.end&&cb.end()};a.play().catch(()=>{});return tok}
+const AUD=new Audio();AUD.preload='auto';
+/* ids: én id pr. tekstdel. Findes alle som lydfiler → naturlig indtalt stemme. Ellers telefonens stemme. Kaldes direkte i klik (iPhone). */
+function play(ids,parts,lang,cb={}){stopAll();if(!Array.isArray(ids))ids=parts.map((_,k)=>parts.length>1?ids+'-'+k:ids);
+ const tok={stopped:false,stop(){this.stopped=true;AUD.pause();AUD.onended=null;if(HAS_TTS)speechSynthesis.cancel()}};CUR=tok;
+ if(ids.every(x=>HUM[x])){let k=0;const nx=()=>{if(tok.stopped)return;if(k>=ids.length){if(CUR===tok)CUR=null;cb.end&&cb.end();return}
+   cb.part&&cb.part(k,'lyd');AUD.src=HUM[ids[k]];AUD.onended=()=>{k++;setTimeout(nx,lang.startsWith('ar')?150:350)};AUD.play().catch(()=>{if(CUR===tok)CUR=null;cb.end&&cb.end()})};nx();return tok}
  if(!HAS_TTS){cb.none&&cb.none();CUR=null;return tok}
  const v=bestVoice(lang.slice(0,2));
- if(!v){cb.none&&cb.none();CUR=null;return tok} /* aldrig engelsk stemme på dansk/arabisk tekst */
+ if(!v){cb.none&&cb.none();CUR=null;return tok}
  if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();
- parts.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t);if(v){u.voice=v;u.lang=v.lang}else u.lang=lang;
-  u.rate=lang.startsWith('ar')?(v&&NAT.test(v.name)?.8:.7):(v&&NAT.test(v.name)?.95:.9);
+ parts.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;
+  u.rate=lang.startsWith('ar')?(NAT.test(v.name)?.8:.7):(NAT.test(v.name)?.95:.9);
   u.onstart=()=>{if(!tok.stopped)cb.part&&cb.part(i,'tts')};
-  if(i===parts.length-1){u.onend=()=>{if(CUR===tok)CUR=null;if(!tok.stopped)cb.end&&cb.end()};u.onerror=e=>{if(CUR===tok)CUR=null;if(!tok.stopped){if(e.error==='not-allowed'||e.error==='synthesis-unavailable'||e.error==='language-unavailable')cb.none?cb.none():cb.end&&cb.end();else cb.end&&cb.end()}}}
+  if(i===parts.length-1){u.onend=()=>{if(CUR===tok)CUR=null;if(!tok.stopped)cb.end&&cb.end()};u.onerror=()=>{if(CUR===tok)CUR=null;if(!tok.stopped)cb.end&&cb.end()}}
   speechSynthesis.speak(u)});
  if(speechSynthesis.paused)speechSynthesis.resume();
  return tok}
-function say(text,lang,id){play(id||('x-'+text),[text],lang)}
+function say(text,lang,id){play([id||('x-'+text)],[text],lang)}
 if(HAS_TTS){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{document.dispatchEvent(new Event('voices'))}}
 /* optage-tilstand: wasla.dk/cases/nour.html?optag */
 const REC=new URLSearchParams(location.search).has('optag');
@@ -399,11 +402,11 @@ function openStory(i){const s=STORIES[i];$('#mbody').innerHTML=`<button class="x
  $('#mod').classList.add('on');document.body.style.overflow='hidden';
  $('#mbody .x').onclick=closeMod;
  const vl=voiceLabel('da');$('#vinfo').textContent=vl?('Stemme: '+vl):(HAS_TTS?HOWTO('dansk'):'Din browser kan ikke læse op – prøv Safari, Chrome eller Edge.');
- if(HUM['historie-'+i])$('#vinfo').textContent='🎙️ Indtalt af et menneske';
+ if(HUM['historie-'+i+'-0']){$('#vinfo').textContent='🎧 Naturlig dansk oplæsning';$('#vinfo').style.color='var(--mint)'}
  if(REC){const rb=document.createElement('button');rb.className='btn b2';rb.textContent='🎙️ Optag historien';rb.onclick=()=>record('historie-'+i,rb);$('#rd').after(rb)}
  const paras=[...$$('#mbody .st p')];
  $('#rd').onclick=e=>{const b=e.currentTarget;if(CUR){stopAll();b.textContent='🔊 Læs højt';paras.forEach(p=>p.style.color='');return}
-  b.textContent='⏸ Stop';play('historie-'+i,[s.t+'.',...s.p,s.v.da.replace(/\(.*?\)/,'')],'da-DK',{part:(k,m)=>{paras.forEach((p,j)=>p.style.color=(m==='tts'&&j!==k-1)?'var(--mut)':'');const cur=paras[k-1];if(cur)cur.scrollIntoView({behavior:'smooth',block:'center'})},end:()=>{b.textContent='🔊 Læs højt';paras.forEach(p=>p.style.color='')},none:()=>{b.textContent='🔊 Læs højt';$('#vinfo').textContent=HOWTO('dansk');$('#vinfo').style.color='var(--rose)'}})};
+  b.textContent='⏸ Stop';const parts=[s.t+'.',...s.p,s.v.da.replace(/\(.*?\)/,'').trim()];play(parts.map((_,k)=>'historie-'+i+'-'+k),parts,'da-DK',{part:(k,m)=>{paras.forEach((p,j)=>p.style.color=(j!==k-1)?'var(--mut)':'');const cur=paras[k-1];if(cur)cur.scrollIntoView({behavior:'smooth',block:'center'})},end:()=>{b.textContent='🔊 Læs højt';paras.forEach(p=>p.style.color='')},none:()=>{b.textContent='🔊 Læs højt';$('#vinfo').textContent=HOWTO('dansk');$('#vinfo').style.color='var(--rose)'}})};
  $('#nm').onclick=()=>{$('#dim').style.opacity=.55;clearTimeout(dimT)}}
 function closeMod(){$('#mod').classList.remove('on');document.body.style.overflow='';stopAll();$('#dim').style.opacity=0}
 $('#mod').onclick=e=>{if(e.target.id==='mod')closeMod()};addEventListener('keydown',e=>{if(e.key==='Escape')closeMod()});
@@ -430,7 +433,7 @@ function renderDuas(){$('#duas').innerHTML=DUAS.map((d,i)=>`<div class="dua${lea
  $$('.ly').forEach(b=>b.onclick=e=>{e.stopPropagation();const i=+b.dataset.i,l=b.dataset.l,d=DUAS[i],id=`dua-${i}-${l}`;
   if(b.classList.contains('rc'))return record(id,b);
   if(l==='ar'&&/Koranen/.test(d.s)&&!HUM[id]){toast2(b,'Koranvers læses kun med menneskestemme');return}
-  const t=b.textContent;b.textContent='⏸';play(id,[l==='ar'?d.ar.replace(/—/g,'،'):d.da],l==='ar'?'ar-SA':'da-DK',{end:()=>b.textContent=t,none:()=>{b.textContent=t;toast2(b,HOWTO(l==='ar'?'arabisk':'dansk'),8000)}})});
+  const t=b.textContent;b.textContent='⏸';play([id],[l==='ar'?d.ar.replace(/—/g,'،'):d.da],l==='ar'?'ar-SA':'da-DK',{end:()=>b.textContent=t,none:()=>{b.textContent=t;toast2(b,HOWTO(l==='ar'?'arabisk':'dansk'),8000)}})});
  $$('.kan').forEach(b=>b.onclick=e=>{e.stopPropagation();const i=+b.dataset.i;learned=learned.includes(i)?learned.filter(x=>x!==i):[...learned,i];LS.set('nour_duas',learned);renderDuas();const c=$(`.dua[data-i="${i}"]`);c&&c.classList.add('flip')})}
 renderDuas();$('#dreset').onclick=()=>{learned=[];LS.set('nour_duas',learned);renderDuas()};
 
@@ -442,7 +445,8 @@ const HAD=[
 {ar:'لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ',q:'"Den stærke er ikke den, der vinder i brydning. Den stærke er den, der styrer sig selv, når han er vred."',s:'Bukhari 6114, Muslim 2609',l:'Bliver du vred over en besked, så vent ti minutter, før du svarer.'},
 {ar:'مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ',q:'"Den, der tror på Allah og den Yderste Dag, skal sige noget godt eller tie."',s:'Bukhari 6018, Muslim 47',l:'Før du skriver en kommentar online: Er den god? Hvis ikke, så lad være.'},
 {ar:'إِنَّ اللَّهَ رَفِيقٌ يُحِبُّ الرِّفْقَ',q:'"Allah er mild og elsker mildhed."',s:'Bukhari 6927, Muslim 2593',l:'Tal roligt til dine søskende, også når de irriterer dig.'}];
-$('#hadiths').innerHTML=HAD.map(h=>`<div class="card hd2"><div class="ar">${h.ar}</div><div class="q">${h.q}</div><div class="life">💡 ${h.l}</div><span class="src">${h.s}</span></div>`).join('');
+$('#hadiths').innerHTML=HAD.map((h,i)=>`<div class="card hd2"><div class="ar">${h.ar}</div><div class="q">${h.q}</div><div class="life">💡 ${h.l}</div><span class="src">${h.s}</span><div class="lyt"><button class="ly hl" data-i="${i}" data-l="ar">🔊 Arabisk</button><button class="ly hl" data-i="${i}" data-l="da">🔊 Dansk</button></div></div>`).join('');
+$$('.ly.hl').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,l=b.dataset.l,t=b.textContent;b.textContent='⏸';play(['hadith-'+i+'-'+l],[l==='ar'?HAD[i].ar:HAD[i].q.replace(/"/g,'')],l==='ar'?'ar-SA':'da-DK',{end:()=>b.textContent=t,none:()=>{b.textContent=t;toast2(b,HOWTO(l==='ar'?'arabisk':'dansk'),8000)}})});
 
 /* ---------- arabic ---------- */
 const ABC=[['ا','alif'],['ب','ba'],['ت','ta'],['ث','tha'],['ج','jim'],['ح','ha'],['خ','kha'],['د','dal'],['ذ','dhal'],['ر','ra'],['ز','zay'],['س','sin'],['ش','shin'],['ص','sad'],['ض','dad'],['ط','ta'],['ظ','za'],['ع','\'ayn'],['غ','ghayn'],['ف','fa'],['ق','qaf'],['ك','kaf'],['ل','lam'],['م','mim'],['ن','nun'],['ه','ha'],['و','waw'],['ي','ya']];
@@ -483,7 +487,7 @@ $$('.age').forEach(b=>b.onclick=()=>{$$('.age').forEach(x=>x.classList.remove('o
  const tabs=$$('#qtabs button');tabs[a-1].click();document.getElementById(ORDER[a][0]).scrollIntoView({behavior:'smooth'})});
 const sa=LS.get('nour_age',null);if(sa){$(`.age[data-age="${sa}"]`).classList.add('on');$$('#qtabs button')[sa-1].click()}
 if(REC)$('#recbar').hidden=false;
-document.addEventListener('voices',()=>{const vi=$('#vinfo');if(vi&&$('#mod').classList.contains('on')){const vl=voiceLabel('da');if(vl){vi.textContent='Stemme: '+vl;vi.style.color=''}}});
+document.addEventListener('voices',()=>{const vi=$('#vinfo');if(vi&&$('#mod').classList.contains('on')&&!/Naturlig/.test(vi.textContent)){const vl=voiceLabel('da');if(vl){vi.textContent='Stemme: '+vl;vi.style.color=''}}});
 </script>
 </body>
 </html>
