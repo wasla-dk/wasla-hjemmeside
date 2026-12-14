@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grønt Lys Køreskole – skabelon fra Wasla</title>
+<meta name="description" content="Skabelon fra Wasla til køreskoler: lyskrydset skifter til grønt, og bilen kører hele vejen til køreprøven, mens du scroller. Pakkeberegner, holdstart, teoriquiz og tilmelding.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0e1512;--asf:#1b2420;--g:#1ed47a;--y:#ffc21a;--r:#ff4040;--bg:#f4f1ea;--mut:#5d6762;--card:#fff}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2,h3,.bg{font-family:"Bricolage Grotesque","DM Sans",sans-serif;letter-spacing:-.02em;line-height:1}
+nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:14px 4vw;transition:background .3s,box-shadow .3s}
+nav.s{background:#f4f1eaee;backdrop-filter:blur(10px);box-shadow:0 1px 0 #0001}
+.lg{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:21px}
+.lg i{display:grid;gap:3px;background:var(--ink);padding:5px 6px;border-radius:8px}.lg i b{width:8px;height:8px;border-radius:50%;background:#333}.lg i b:last-child{background:var(--g);box-shadow:0 0 8px var(--g)}
+.nl{display:flex;gap:24px;font-weight:600;font-size:14px}.nl a{text-decoration:none;opacity:.72}.nl a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:13px 20px;font-weight:700;font-size:15px;text-decoration:none;min-height:46px;background:var(--ink);color:#fff;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn.g{background:var(--g);color:#03140b}.btn.o{background:transparent;border:2px solid currentColor;color:var(--ink)}
+/* hero */
+.hero{height:230vh;position:relative}
+.hpin{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:4vw;padding:80px 6vw 40px;overflow:hidden}
+.hero h1{font-size:clamp(52px,7.4vw,118px);font-weight:800}
+.hero h1 span{display:block;transition:color .4s}
+.hero p{font-size:18px;color:var(--mut);max-width:470px;margin:22px 0 26px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.chips span{background:#fff;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700}
+.light{justify-self:center;position:relative;width:min(230px,34vw,30vh);aspect-ratio:1/2.55;background:linear-gradient(90deg,#141b18,#26302b 45%,#141b18);border-radius:44px;padding:9% 13%;display:grid;grid-template-rows:repeat(3,1fr);gap:7%;box-shadow:0 40px 80px #0004,inset 0 2px 0 #ffffff14}
+.light::after{content:"";position:absolute;left:50%;top:100%;width:14%;height:60vh;background:linear-gradient(90deg,#1d2421,#38423d,#1d2421);transform:translateX(-50%);z-index:-1}
+.lamp{border-radius:50%;aspect-ratio:1;align-self:center;background:#0a0e0c;position:relative;box-shadow:inset 0 6px 14px #000c;transition:background .35s,box-shadow .35s}
+.lamp::before{content:"";position:absolute;inset:-8% -8% 38%;border-radius:50% 50% 0 0;background:#0e1311;z-index:-1}
+.lamp.on.r{background:radial-gradient(circle at 40% 35%,#ffb0b0,var(--r) 45%,#a30f0f);box-shadow:0 0 50px 10px #ff404077}
+.lamp.on.y{background:radial-gradient(circle at 40% 35%,#fff0b0,var(--y) 45%,#b07c00);box-shadow:0 0 50px 10px #ffc21a77}
+.lamp.on.g{background:radial-gradient(circle at 40% 35%,#c4ffe0,var(--g) 45%,#0a8a48);box-shadow:0 0 60px 14px #1ed47a88}
+.lstate{position:absolute;left:50%;bottom:-54px;transform:translateX(-50%);white-space:nowrap;font-weight:800;font-size:13px;letter-spacing:.2em;text-transform:uppercase;background:#fff;border-radius:999px;padding:7px 14px}
+/* road */
+.roadsec{background:var(--asf);color:#eef3f0;position:relative}
+.rhead{padding:110px 6vw 30px;max-width:1180px;margin:0 auto}
+.eye{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--g)}
+h2{font-size:clamp(40px,5.4vw,76px);font-weight:800;margin:10px 0 14px}
+.lead{color:var(--mut);max-width:580px;font-size:17px}.roadsec .lead{color:#a9b6af}
+.road{position:relative;max-width:1180px;margin:0 auto;height:2300px}
+.road svg.rd{position:absolute;inset:0;width:100%;height:100%}
+.car{position:absolute;left:0;top:0;width:66px;height:36px;z-index:3;will-change:transform}
+.stop{position:absolute;width:min(380px,38%);background:#0e1512;border:1px solid #ffffff14;border-radius:22px;padding:22px;z-index:2;opacity:.4;transform:scale(.96);transition:.5s}
+.stop.on{opacity:1;transform:none;border-color:var(--g);box-shadow:0 20px 50px #0006}
+.stop .n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#ffffff12;font-weight:800;margin-bottom:12px;transition:.4s}
+.stop.on .n{background:var(--g);color:#03140b}
+.stop h3{font-size:25px;margin-bottom:8px}.stop p{color:#a9b6af;font-size:15px}
+.stop small{display:block;margin-top:10px;font-weight:700;color:var(--y);font-size:13px}
+.flag{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);text-align:center}
+.flag b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(40px,6vw,80px);color:var(--g)}
+/* sections */
+.sec{padding:110px 0;position:relative;scroll-margin-top:70px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 6vw}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:34px}
+.ty{background:var(--card);border:2px solid transparent;border-radius:20px;padding:20px;text-align:left;transition:.2s}
+.ty:hover{transform:translateY(-3px)}.ty.on{border-color:var(--ink)}
+.ty b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:40px;line-height:1}
+.ty span{font-weight:700}.ty small{display:block;color:var(--mut);font-size:13px;margin-top:4px}
+.calc{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;margin-top:22px;align-items:start}
+.opts{background:var(--card);border-radius:24px;padding:26px;display:grid;gap:22px}
+.opt label{display:flex;justify-content:space-between;font-weight:700;margin-bottom:8px}
+.opt label span{color:var(--mut);font-weight:600}
+input[type=range]{width:100%;accent-color:var(--ink);height:28px}
+.tg{display:flex;gap:10px;flex-wrap:wrap}
+.tg button{border:2px solid #0001;background:#fff;border-radius:12px;padding:10px 14px;font-weight:700;font-size:14px}
+.tg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sum{background:var(--ink);color:#fff;border-radius:24px;padding:26px;position:sticky;top:90px}
+.sum ul{list-style:none;display:grid;gap:9px;margin:16px 0;font-size:15px}
+.sum li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed #ffffff22;padding-bottom:9px}
+.sum .t{font-family:"Bricolage Grotesque",sans-serif;font-size:52px;font-weight:800;line-height:1}
+.sum .m{color:var(--g);font-weight:700;margin:6px 0 16px}
+.note{font-size:12px;color:var(--mut);margin-top:12px}.sum .note{color:#ffffff88}
+/* holdstart */
+.hold{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px}
+.hc{background:var(--card);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:6px}
+.hc .d{font-family:"Bricolage Grotesque",sans-serif;font-size:34px;font-weight:800;line-height:1}
+.hc .bar{height:8px;border-radius:9px;background:#0001;overflow:hidden;margin:10px 0 4px}.hc .bar i{display:block;height:100%;background:var(--g)}
+.hc .bar i.lo{background:var(--y)}.hc .bar i.no{background:var(--r)}
+.hc .btn{margin-top:auto}
+.tag{align-self:flex-start;font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;background:#1ed47a22;color:#0a7a44}
+.tag.w{background:#ffc21a33;color:#7a5a00}
+/* quiz */
+.quiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:34px;align-items:center}
+.qbox{background:var(--asf);color:#fff;border-radius:26px;padding:28px;min-height:420px;display:flex;flex-direction:column}
+.qtop{display:flex;justify-content:space-between;font-weight:700;font-size:13px;color:#a9b6af}
+.qsign{height:120px;display:grid;place-items:center;margin:16px 0}
+.qbox h3{font-size:24px;margin-bottom:16px}
+.ans{display:grid;gap:9px}
+.ans button{text-align:left;border:2px solid #ffffff22;background:#ffffff08;border-radius:14px;padding:12px 14px;font-weight:600;color:#fff;transition:.15s}
+.ans button:hover{border-color:#ffffff66}
+.ans button.ok{border-color:var(--g);background:#1ed47a26}.ans button.no{border-color:var(--r);background:#ff40401f}
+.qwhy{color:#c8d3cd;font-size:14px;margin-top:12px;min-height:44px}
+.qnext{margin-top:auto;align-self:flex-end}
+/* teachers */
+.tea{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px}
+.te{background:var(--card);border-radius:22px;padding:22px;display:flex;gap:16px;align-items:center}
+.av{flex:none;width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:24px;color:#fff}
+.te small{display:block;color:var(--mut);font-size:13px}
+/* booking */
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:34px;align-items:start}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.days button{border:0;background:var(--card);border-radius:12px;padding:10px 0;font-weight:700;font-size:13px;display:grid;gap:2px}
+.days button small{font-weight:500;color:var(--mut);font-size:11px}
+.days button.on{background:var(--ink);color:#fff}.days button.on small{color:#ffffffaa}
+.days button:disabled{opacity:.35;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.slots button{border:2px solid #0001;background:#fff;border-radius:12px;padding:11px 0;font-weight:700}
+.slots button.on{background:var(--g);border-color:var(--g);color:#03140b}.slots button:disabled{text-decoration:line-through;opacity:.4;cursor:not-allowed}
+.form{background:var(--card);border-radius:24px;padding:26px;display:grid;gap:12px}
+.form input,.form select{width:100%;border:2px solid #0001;border-radius:12px;padding:12px;font-size:16px;background:#fff}
+.form input:focus,.form select:focus{outline:none;border-color:var(--g)}
+.err{color:#c62828;font-size:13px;min-height:18px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px}.chk input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--ink)}
+/* faq */
+.faq{margin-top:30px;display:grid;gap:10px}
+details{background:var(--card);border-radius:18px;padding:18px 20px}
+summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}summary::after{content:"+";font-size:22px;line-height:1}
+details[open] summary::after{content:"−"}details p{color:var(--mut);margin-top:10px}
+footer{background:var(--ink);color:#c9d3ce;padding:60px 6vw 110px;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px;padding:0}
+footer b{color:#fff;display:block;margin-bottom:8px}
+.toast{position:fixed;left:50%;top:78px;transform:translate(-50%,-20px);background:var(--ink);color:#fff;font-weight:700;border-radius:999px;padding:10px 18px;z-index:70;opacity:0;transition:.3s;pointer-events:none;font-size:14px;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+.wbar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:30;display:flex;gap:10px;align-items:center;background:#06100c;color:#eef7f2;border-radius:999px;padding:8px 8px 8px 16px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.3);white-space:nowrap}
+.wbar a{background:#0faf6a;color:#03130b;text-decoration:none;border-radius:999px;padding:8px 14px;font-weight:700}
+@media (max-width:980px){.nl{display:none}.types{grid-template-columns:repeat(2,minmax(0,1fr))}.hold,.tea{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:760px){
+ .hpin{grid-template-columns:minmax(0,1fr);align-content:center;padding:74px 6vw 90px;gap:20px;text-align:left}
+ .hero h1{font-size:46px}.hero p{font-size:15px;margin:12px 0 16px}.chips{display:none}
+ .light{order:-1;justify-self:start;width:auto;aspect-ratio:auto;grid-template-rows:none;grid-template-columns:repeat(3,30px);padding:8px 10px;gap:8px;border-radius:999px}.light .lamp{width:30px;height:30px}.lamp::before{display:none}.lstate{display:none}.light::after{display:none}
+ .road{height:2100px}.stop{width:72%;padding:18px}.stop h3{font-size:21px}
+ .calc,.quiz,.book,.hold,.tea{grid-template-columns:minmax(0,1fr)}
+ .sum{position:relative;top:0}
+ .sec{padding:80px 0}.rhead{padding:80px 6vw 20px}
+ footer .wrap{grid-template-columns:1fr}
+ .wbar{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav id="nav">
+ <a class="lg" href="#top"><i><b></b><b></b><b></b></i>Grønt Lys</a>
+ <div class="nl"><a href="#vejen">Vejen</a><a href="#pris">Priser</a><a href="#hold">Holdstart</a><a href="#quiz">Teoriquiz</a><a href="#book">Book</a></div>
+ <a class="btn g" href="#tilmeld" style="min-height:40px;padding:9px 16px">Tilmeld dig</a>
+</nav>
+
+<div class="hero" id="top"><div class="hpin">
+ <div>
+  <h1><span id="h1a">Klar.</span><span id="h1b">Parat.</span><span id="h1c">Kør.</span></h1>
+  <p>Fra første teorilektion til kørekortet i hånden. Fast kørelærer, holdstart hver måned og en plan, du kan se hele vejen.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn g" href="#tilmeld">Find dit hold</a><a class="btn o" href="#pris">Se hvad det koster</a></div>
+  <div class="chips"><span>B · A · BE · Erhverv</span><span>Fast kørelærer</span><span>Betal i rater</span><span>Hold på dansk og engelsk</span></div>
+ </div>
+ <div class="light" id="light"><div class="lamp r"></div><div class="lamp y"></div><div class="lamp g"></div><div class="lstate" id="lst">Rødt · vent</div></div>
+</div></div>
+
+<section class="roadsec" id="vejen">
+ <div class="rhead rv"><div class="eye">Vejen til kørekortet</div><h2>Seks stop. <span style="color:var(--g)">Ét kørekort.</span></h2><p class="lead">Scroll, og følg bilen. Sådan ser forløbet ud fra tilmelding til køreprøve.</p></div>
+ <div class="road" id="road">
+  <svg class="rd" id="rdsvg" preserveAspectRatio="none"><path id="rp" fill="none" stroke="#0b100e" stroke-width="70" stroke-linecap="round"/><path id="rp2" fill="none" stroke="#3a4640" stroke-width="64" stroke-linecap="round"/><path id="rpd" fill="none" stroke="#f4f1ea" stroke-width="4" stroke-dasharray="26 22" opacity=".7"/><path id="rpg" fill="none" stroke="#1ed47a" stroke-width="6" stroke-linecap="round" opacity=".9"/></svg>
+  <svg class="car" id="car" viewBox="0 0 66 36"><rect x="3" y="5" width="60" height="26" rx="10" fill="#1ed47a"/><rect x="34" y="9" width="16" height="18" rx="4" fill="#0e1512" opacity=".85"/><rect x="12" y="9" width="12" height="18" rx="4" fill="#0e1512" opacity=".6"/><rect x="58" y="7" width="5" height="6" rx="2" fill="#fff9d0"/><rect x="58" y="23" width="5" height="6" rx="2" fill="#fff9d0"/><rect x="3" y="8" width="3" height="5" rx="1" fill="#ff4040"/><rect x="3" y="23" width="3" height="5" rx="1" fill="#ff4040"/><rect x="40" y="1" width="12" height="5" rx="2" fill="#0e1512"/><text x="46" y="5" font-size="4.5" fill="#fff" text-anchor="middle" font-family="Arial" font-weight="700">SKOLE</text></svg>
+  <div id="stops"></div>
+  <div class="flag"><b>Bestået.</b><span style="color:#a9b6af">Velkommen på vejen.</span></div>
+ </div>
+</section>
+
+<section class="sec" id="pris"><div class="wrap">
+ <div class="rv"><div class="eye">Pakkeberegner</div><h2>Se prisen, <span style="color:#0a8a48">før du starter.</span></h2><p class="lead">Vælg kørekort og hvor mange ekstra timer du tror, du skal bruge. Prisen og raten opdateres med det samme.</p></div>
+ <div class="types" id="types"></div>
+ <div class="calc">
+  <div class="opts">
+   <div class="opt"><label>Ekstra køretimer <span id="exv">0 timer</span></label><input type="range" id="ex" min="0" max="12" value="2"></div>
+   <div class="opt"><label>Gear</label><div class="tg" id="gear"><button type="button" data-v="0" class="on">Manuel</button><button type="button" data-v="1">Automatgear</button></div></div>
+   <div class="opt"><label>Tilvalg</label><div class="tg" id="add"><button type="button" data-k="fh">Førstehjælp</button><button type="button" data-k="app">Teori-app</button><button type="button" data-k="pv">Prøvekøreprøve</button><button type="button" data-k="lyn">Lynkursus</button></div></div>
+   <div class="opt"><label>Betaling</label><div class="tg" id="pay"><button type="button" data-v="1" class="on">Det hele nu</button><button type="button" data-v="6">6 rater</button><button type="button" data-v="12">12 rater</button></div></div>
+  </div>
+  <div class="sum"><div class="eye">Din pakke</div><ul id="sl"></ul><div class="t" id="st"></div><div class="m" id="sm"></div><a class="btn g" href="#tilmeld" style="width:100%">Tilmeld med denne pakke</a><p class="note">Eksempelpriser i skabelonen. Gebyrer til Færdselsstyrelsen og kommunen er ikke med.</p></div>
+ </div>
+</div></section>
+
+<section class="sec" id="hold" style="background:#ebe6db"><div class="wrap">
+ <div class="rv"><div class="eye">Holdstart</div><h2>Næste hold <span style="color:#0a8a48">kører snart.</span></h2><p class="lead">Se ledige pladser live. Er holdet fuldt, kommer du på venteliste og får besked, så snart der er plads.</p></div>
+ <div class="tg" id="hf" style="margin-top:26px"><button type="button" data-f="all" class="on">Alle</button><button type="button" data-f="dag">Dag</button><button type="button" data-f="aften">Aften</button><button type="button" data-f="lyn">Lynkursus</button><button type="button" data-f="en">English</button></div>
+ <div class="hold" id="hl"></div>
+</div></section>
+
+<section class="sec" id="quiz"><div class="wrap">
+ <div class="quiz">
+  <div class="rv"><div class="eye">Teoriquiz</div><h2>Er du klar <span style="color:#0a8a48">til teorien?</span></h2><p class="lead">Seks hurtige spørgsmål om de regler, alle skal kunne. Du får svaret forklaret med det samme.</p><p class="note" style="margin-top:16px">Til øvelse. Den rigtige teoriprøve tages hos Færdselsstyrelsen.</p></div>
+  <div class="qbox" id="qb"></div>
+ </div>
+</div></section>
+
+<section class="sec" style="background:#ebe6db"><div class="wrap">
+ <div class="rv"><div class="eye">Kørelærerne</div><h2>Én fast lærer <span style="color:#0a8a48">hele vejen.</span></h2><p class="lead">Du får den samme kørelærer fra første til sidste time. Navne og billeder skiftes ud med jeres egne.</p></div>
+ <div class="tea" id="tea"></div>
+</div></section>
+
+<section class="sec" id="book"><div class="wrap">
+ <div class="rv"><div class="eye">Book køretime</div><h2>Book selv, <span style="color:#0a8a48">når det passer.</span></h2><p class="lead">Elever booker deres egne timer. Ingen sms frem og tilbage.</p></div>
+ <div class="book">
+  <div><div class="days" id="days"></div><div class="slots" id="slots"></div></div>
+  <div class="form"><div class="eye">Din tid</div><div id="bsel" style="font-weight:700;font-size:20px">Vælg dag og tid</div><select id="bt"><option>Køretime på vej · 45 min</option><option>Dobbelttime · 90 min</option><option>Prøvekøreprøve · 60 min</option></select><input id="bn" placeholder="Elevnummer eller telefon" inputmode="tel"><button class="btn" type="button" id="bok">Bekræft tid</button><div class="err" id="berr"></div></div>
+ </div>
+</div></section>
+
+<section class="sec" id="tilmeld" style="background:var(--asf);color:#eef3f0"><div class="wrap">
+ <div class="book" style="margin-top:0;align-items:center">
+  <div class="rv"><div class="eye">Tilmelding</div><h2>Giv dig selv <span style="color:var(--g)">grønt lys.</span></h2><p class="lead">Skriv dig op på under et minut. Vi ringer dig op inden for én hverdag og hjælper med lægeerklæring og ansøgning.</p></div>
+  <div class="form" style="color:var(--ink)">
+   <input id="tn" placeholder="Fulde navn" autocomplete="name"><input id="tt" placeholder="Telefon" inputmode="tel" autocomplete="tel"><input id="te" placeholder="E-mail" type="email" autocomplete="email">
+   <select id="th"></select>
+   <label class="chk"><input type="checkbox" id="t17"> Jeg er 17 år og vil køre med ledsager (17-kørekort)</label>
+   <label class="chk"><input type="checkbox" id="tok"> Jeg accepterer, at køreskolen kontakter mig om tilmeldingen</label>
+   <button class="btn g" type="button" id="tsend">Send tilmelding</button><div class="err" id="terr"></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+ <div class="rv"><div class="eye">Spørgsmål</div><h2>Godt at vide</h2></div>
+ <div class="faq">
+  <details><summary>Hvornår må jeg starte?</summary><p>Du kan starte på teorien inden du fylder 17. Med 17-kørekort må du køre med en godkendt ledsager, indtil du fylder 18.</p></details>
+  <details><summary>Hvad skal jeg have klar?</summary><p>Lægeerklæring, ansøgning om kørekort via din kommune og et førstehjælpskursus. Vi hjælper dig igennem det hele ved første møde.</p></details>
+  <details><summary>Hvad sker der, hvis jeg dumper?</summary><p>Så laver vi en plan sammen med din kørelærer, og du booker en ny prøve. Ekstra køretimer kan altid lægges til pakken.</p></details>
+  <details><summary>Kan jeg betale i rater?</summary><p>Ja. Pakken kan deles over 6 eller 12 måneder. Se raten i pakkeberegneren.</p></details>
+  <details><summary>Kører I også med automatgear?</summary><p>Ja. Vælger du automatgear, står det på dit kørekort, at du kun må køre automatgear.</p></details>
+ </div>
+</div></section>
+
+<footer><div class="wrap">
+ <div><b style="font-family:'Bricolage Grotesque',sans-serif;font-size:28px">Grønt Lys</b>Grønt Lys er et eksempel. Skabelonen er lavet af Wasla, og navn, priser, hold og lærere skiftes ud med jeres egne.</div>
+ <div><b>Kontakt</b>Eksempelvej 1<br>2800 Kgs. Lyngby<br>Tlf. 00 00 00 00</div>
+ <div><b>Åbent</b>Man–tor 9–18<br>Fre 9–15<br>Teori: man & ons 17–20</div>
+</div></footer>
+<div class="toast" id="toast"></div>
+<div class="wbar">Skabelon fra Wasla <a href="https://wasla.dk/#kontakt">Få den til din forretning</a></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const kr=n=>Math.round(n).toLocaleString('da-DK')+' kr.';
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)};
+addEventListener('scroll',()=>$('#nav').classList.toggle('s',scrollY>30),{passive:true});
+
+/* traffic light */
+const hero=$('#top'),lamps=$$('.lamp'),H1=[$('#h1a'),$('#h1b'),$('#h1c')],LS=['Rødt · vent','Gult · gør klar','Grønt · kør'],LC=['var(--r)','#d99c00','#0a8a48'];
+function light(){const r=hero.getBoundingClientRect(),p=cl(-r.top/(hero.offsetHeight-innerHeight));const s=p<.33?0:p<.66?1:2;
+ lamps.forEach((l,i)=>l.classList.toggle('on',i===s));H1.forEach((h,i)=>h.style.color=i===s?LC[s]:i<s?'#0e151266':'');$('#lst').textContent=LS[s]}
+
+/* road */
+const STOPS=[['Tilmelding','Du skriver dig op, og vi hjælper med lægeerklæring og ansøgning til kommunen.','Dag 1'],['Teori','Teoriundervisning på hold med en fast underviser. Du øver hjemme med teori-appen.','Uge 1–4'],['Manøvrebane','Bilen lærer du at styre på en lukket bane: vending, parkering og bakning.','Uge 3'],['Køretimer','Ud i rigtig trafik med din faste kørelærer. Byzone, landevej og motorvej.','Uge 3–8'],['Glatbane','Du mærker, hvordan bilen opfører sig på glat føre, og lærer at undgå ulykker.','Uge 7'],['Prøverne','Først teoriprøven, så køreprøven. Vi kører prøvekøreprøve med dig før den rigtige.','Uge 8–10']];
+$('#stops').innerHTML=STOPS.map((s,i)=>`<div class="stop" data-i="${i}"><div class="n">${i+1}</div><h3>${s[0]}</h3><p>${s[1]}</p><small>${s[2]} · eksempel</small></div>`).join('');
+const road=$('#road'),rp=$('#rp');let L=0,PTS=[];
+function buildRoad(){const W=road.clientWidth,Hh=road.clientHeight,m=innerWidth<760;const xl=m?W*.14:W*.22,xr=m?W*.86:W*.78,n=STOPS.length,top=40,bot=Hh-200,step=(bot-top)/n;
+ let d=`M${W/2} ${top}`;PTS=[];for(let i=0;i<n;i++){const y=top+step*(i+.5),x=i%2?xl:xr,py=top+step*i;d+=` C${W/2} ${py+step*.25}, ${x} ${y-step*.35}, ${x} ${y}`;d+=` S${W/2} ${y+step*.5-step*.1}, ${W/2} ${top+step*(i+1)}`;PTS.push([x,y])}
+ d+=` L${W/2} ${Hh-130}`;
+ $('#rdsvg').setAttribute('viewBox',`0 0 ${W} ${Hh}`);['#rp','#rp2','#rpd','#rpg'].forEach(s=>$(s).setAttribute('d',d));L=rp.getTotalLength();$('#rpg').style.strokeDasharray=L;
+ $$('.stop').forEach((el,i)=>{const [x,y]=PTS[i];const left=i%2?x+ (m?-W*.02:60):x-(m?0:60)-el.offsetWidth;const lx=m?(i%2?W*.24:W*.04):left;el.style.left=Math.max(8,Math.min(W-el.offsetWidth-8,lx))+'px';el.style.top=(y-el.offsetHeight/2+(m?70:0))+'px'})}
+function drive(){if(!L)return;const r=road.getBoundingClientRect();const p=cl((innerHeight*.55-r.top)/(r.height-150));const at=p*L;
+ const a=rp.getPointAtLength(at),b=rp.getPointAtLength(Math.min(L,at+2));const ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
+ $('#car').style.transform=`translate(${a.x-33}px,${a.y-18}px) rotate(${ang}deg)`;$('#rpg').style.strokeDashoffset=L-at;
+ $$('.stop').forEach((el,i)=>el.classList.toggle('on',a.y>=PTS[i][1]-30))}
+function frame(){light();drive()}
+addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});addEventListener('resize',()=>{buildRoad();frame()});
+buildRoad();frame();
+
+/* calculator */
+const T=[{k:'B',n:'Almindelig bil',s:'Fra 17 år',base:12900,h:560,inc:['Teori på hold','Manøvrebane','Køretimer på vej','Glatbane','Teoriprøve + køreprøve (forberedelse)']},
+ {k:'A',n:'Motorcykel',s:'A1, A2 og A',base:13900,h:620,inc:['Teori på hold','Manøvrebane MC','Køretimer på vej','Glatbane MC','Lån af udstyr']},
+ {k:'BE',n:'Bil med trailer',s:'Over 750 kg',base:4900,h:640,inc:['Teori','Manøvrer med trailer','Køretimer med trailer']},
+ {k:'C',n:'Lastbil',s:'Erhverv',base:21900,h:780,inc:['Teori','Manøvrebane','Køretimer på vej','Glatbane lastbil']}];
+const ADD={fh:['Førstehjælpskursus',695],app:['Teori-app i 3 mdr.',149],pv:['Ekstra prøvekøreprøve',650],lyn:['Lynkursus-tillæg',1500]};
+let ty=0,gear=0,pay=1;const ad=new Set(['fh']);
+$('#types').innerHTML=T.map((t,i)=>`<button class="ty" type="button" data-i="${i}"><b>${t.k}</b><span>${t.n}</span><small>${t.s} · fra ${kr(t.base)}</small></button>`).join('');
+function rCalc(){const t=T[ty],ex=+$('#ex').value;$('#exv').textContent=ex+(ex===1?' time':' timer');
+ $$('#types .ty').forEach((b,i)=>b.classList.toggle('on',i===ty));$$('#gear button').forEach(b=>b.classList.toggle('on',+b.dataset.v===gear));$$('#pay button').forEach(b=>b.classList.toggle('on',+b.dataset.v===pay));$$('#add button').forEach(b=>b.classList.toggle('on',ad.has(b.dataset.k)));
+ $('#gear').parentElement.style.display=ty===0?'':'none';
+ const L=[[`${t.k}-pakke`,t.base]];if(ex)L.push([`${ex} ekstra ${ex===1?'køretime':'køretimer'}`,ex*t.h]);if(gear&&ty===0)L.push(['Automatgear',800]);ad.forEach(k=>L.push(ADD[k]));
+ const sum=L.reduce((a,b)=>a+b[1],0);$('#sl').innerHTML=L.map(l=>`<li><span>${l[0]}</span><b>${kr(l[1])}</b></li>`).join('')+`<li style="border:0;color:#ffffff99;font-size:13px">Inkl. ${t.inc.join(', ').toLowerCase()}</li>`;
+ $('#st').textContent=kr(sum);$('#sm').textContent=pay>1?`eller ${kr(Math.ceil(sum/pay))}/md. i ${pay} måneder · 0 kr. i oprettelse`:'Betal ved opstart'}
+$('#types').onclick=e=>{const b=e.target.closest('[data-i]');if(b){ty=+b.dataset.i;rCalc()}};
+$('#ex').oninput=rCalc;$('#gear').onclick=e=>{const b=e.target.closest('[data-v]');if(b){gear=+b.dataset.v;rCalc()}};
+$('#pay').onclick=e=>{const b=e.target.closest('[data-v]');if(b){pay=+b.dataset.v;rCalc()}};
+$('#add').onclick=e=>{const b=e.target.closest('[data-k]');if(b){ad.has(b.dataset.k)?ad.delete(b.dataset.k):ad.add(b.dataset.k);rCalc()}};
+rCalc();
+
+/* holdstart */
+const MN=['jan.','feb.','mar.','apr.','maj','jun.','jul.','aug.','sep.','okt.','nov.','dec.'];
+const now=new Date();const D=(add,day)=>{const d=new Date(now.getFullYear(),now.getMonth()+add,day);return d.getDate()+'. '+MN[d.getMonth()]};
+const HOLD=[{d:D(0,now.getDate()+7),t:'Dagshold',k:'dag',tm:'Man & ons 10–13',f:12,c:14,ty:'B'},{d:D(0,now.getDate()+9),t:'Aftenhold',k:'aften',tm:'Man & ons 17–20',f:14,c:14,ty:'B'},{d:D(1,6),t:'Lynkursus',k:'lyn',tm:'Hverdage 9–15 · 2 uger',f:9,c:10,ty:'B'},{d:D(1,12),t:'Evening class',k:'en',tm:'Tue & Thu 17–20 · English',f:5,c:12,ty:'B'},{d:D(1,19),t:'Aftenhold',k:'aften',tm:'Tir & tor 17–20',f:3,c:14,ty:'B'},{d:D(2,4),t:'MC-hold',k:'dag',tm:'Lør 9–14',f:6,c:10,ty:'A'}];
+let hf='all';
+function rHold(){$$('#hf button').forEach(b=>b.classList.toggle('on',b.dataset.f===hf));
+ $('#hl').innerHTML=HOLD.map((h,i)=>({h,i})).filter(o=>hf==='all'||o.h.k===hf).map(({h,i})=>{const l=h.c-h.f,pc=h.f/h.c*100,cls=l===0?'no':l<=2?'lo':'';
+  return `<div class="hc"><span class="tag ${l?'':'w'}">${l?l+(l===1?' ledig plads':' ledige pladser'):'Fuldt · venteliste'}</span><div class="d">${h.d}</div><b>${h.t} · ${h.ty}</b><span style="color:var(--mut);font-size:14px">${h.tm}</span><div class="bar"><i class="${cls}" style="width:${pc}%"></i></div><small style="color:var(--mut)">${h.f} af ${h.c} pladser taget</small><button class="btn ${l?'':'o'}" type="button" data-h="${i}" style="margin-top:12px">${l?'Vælg holdet':'Skriv mig på venteliste'}</button></div>`}).join('')}
+$('#hf').onclick=e=>{const b=e.target.closest('[data-f]');if(b){hf=b.dataset.f;rHold()}};
+$('#hl').onclick=e=>{const b=e.target.closest('[data-h]');if(!b)return;$('#th').value=b.dataset.h;$('#tilmeld').scrollIntoView({behavior:RM?'auto':'smooth'});toast(HOLD[b.dataset.h].c-HOLD[b.dataset.h].f?'Holdet er valgt i tilmeldingen':'Du kommer på venteliste til holdet')};
+$('#th').innerHTML=HOLD.map((h,i)=>`<option value="${i}">${h.d} · ${h.t} (${h.ty})${h.c-h.f?'':' – venteliste'}</option>`).join('');
+rHold();
+
+/* quiz */
+const SG={tri:`<svg viewBox="0 0 100 90" width="110"><path d="M8 6 H92 L50 84Z" fill="#fff" stroke="#e0161b" stroke-width="9" stroke-linejoin="round"/></svg>`,
+ y50:`<svg viewBox="0 0 100 100" width="110"><circle cx="50" cy="50" r="44" fill="#fff" stroke="#e0161b" stroke-width="10"/><text x="50" y="64" text-anchor="middle" font-family="Arial" font-weight="700" font-size="40" fill="#111">50</text></svg>`,
+ by:`<svg viewBox="0 0 120 80" width="140"><rect x="4" y="4" width="112" height="72" rx="6" fill="#fff" stroke="#111" stroke-width="4"/><g fill="#111"><rect x="20" y="36" width="18" height="26"/><path d="M18 38 L29 26 L40 38Z"/><rect x="48" y="28" width="22" height="34"/><path d="M46 30 L59 16 L72 30Z"/><rect x="80" y="40" width="18" height="22"/><path d="M78 42 L89 30 L100 42Z"/></g></svg>`,
+ x:`<svg viewBox="0 0 120 100" width="130"><path d="M20 50 H100 M60 10 V90" stroke="#5d6762" stroke-width="20"/><rect x="18" y="40" width="14" height="22" rx="3" fill="#1ed47a"/><rect x="50" y="68" width="22" height="14" rx="3" fill="#ffc21a"/></svg>`,
+ lys:`<svg viewBox="0 0 120 70" width="140"><rect x="10" y="20" width="100" height="40" rx="14" fill="#1ed47a"/><path d="M96 26 L118 18 M96 40 L120 40 M96 54 L118 62" stroke="#fff9d0" stroke-width="4" stroke-linecap="round"/></svg>`,
+ dk:`<svg viewBox="0 0 100 100" width="110"><circle cx="50" cy="50" r="40" fill="#222"/><circle cx="50" cy="50" r="22" fill="#666"/><path d="M14 36 h72 M10 50 h80 M14 64 h72" stroke="#444" stroke-width="5"/><text x="50" y="57" text-anchor="middle" font-family="Arial" font-weight="700" font-size="18" fill="#fff">? mm</text></svg>`};
+const Q=[{s:'tri',q:'Hvad betyder det her skilt?',a:['Ubetinget vigepligt','Stop forbudt','Fare for modkørende'],c:0,w:'Trekanten med spidsen nedad betyder ubetinget vigepligt: du skal holde tilbage for trafikken på den vej, du kører ind på.'},
+ {s:'by',q:'Hvad er den generelle hastighedsgrænse i byzone?',a:['40 km/t','50 km/t','60 km/t'],c:1,w:'I byzone må du højst køre 50 km/t, medmindre skilte siger noget andet.'},
+ {s:'x',q:'I et kryds uden skilte og signaler: hvem må køre først?',a:['Den der kommer først','Den største bil','Den der kommer fra højre'],c:2,w:'Uden skilte gælder højre vigepligt: du holder tilbage for trafik, der kommer fra højre.'},
+ {s:'y50',q:'Hvad er den generelle grænse uden for byzone på almindelig landevej?',a:['80 km/t','90 km/t','100 km/t'],c:0,w:'Uden for byzone er den generelle grænse 80 km/t. Motorveje og skiltede strækninger har deres egne grænser.'},
+ {s:'lys',q:'Hvornår skal du have nærlys eller kørelys tændt?',a:['Kun om natten','Altid under kørsel','Kun i regnvejr'],c:1,w:'Du skal altid have nærlys eller kørelys tændt, når du kører – også om dagen.'},
+ {s:'dk',q:'Hvor dyb skal mønsteret på sommerdæk mindst være?',a:['1,0 mm','1,6 mm','3,0 mm'],c:1,w:'Mønsterdybden skal mindst være 1,6 mm. Mere er bedre, især i regn.'}];
+let qi=0,sc=0,ans=false;
+function rQ(){if(qi>=Q.length){$('#qb').innerHTML=`<div class="qtop"><span>Færdig</span><span>${sc}/${Q.length}</span></div><div class="qsign" style="height:auto;margin:30px 0 10px"><div class="bg" style="font-size:90px;color:${sc>=5?'var(--g)':sc>=3?'var(--y)':'var(--r)'}">${sc}/${Q.length}</div></div><h3 style="text-align:center">${sc>=5?'Grønt lys. Du er godt på vej.':sc>=3?'Gult lys. Lidt mere øvelse.':'Rødt lys. Teorien venter på dig.'}</h3><div style="display:flex;gap:10px;justify-content:center;margin-top:auto;flex-wrap:wrap"><button class="btn o" type="button" id="qre" style="color:#fff;border-color:#fff">Prøv igen</button><a class="btn g" href="#tilmeld">Start på et hold</a></div>`;$('#qre').onclick=()=>{qi=0;sc=0;rQ()};return}
+ const q=Q[qi];ans=false;$('#qb').innerHTML=`<div class="qtop"><span>Spørgsmål ${qi+1} af ${Q.length}</span><span>${sc} rigtige</span></div><div class="qsign">${SG[q.s]}</div><h3>${q.q}</h3><div class="ans">${q.a.map((a,i)=>`<button type="button" data-a="${i}">${a}</button>`).join('')}</div><div class="qwhy" id="qw"></div><button class="btn g qnext" type="button" id="qn" style="visibility:hidden">${qi===Q.length-1?'Se resultat':'Næste'}</button>`;
+ $('#qb .ans').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||ans)return;ans=true;const k=+b.dataset.a;$$('#qb .ans button').forEach((x,i)=>{if(i===q.c)x.classList.add('ok');else if(i===k)x.classList.add('no')});if(k===q.c)sc++;$('#qw').textContent=(k===q.c?'Rigtigt. ':'Ikke helt. ')+q.w;$('#qn').style.visibility='visible';$('.qtop span:last-child').textContent=sc+' rigtige'};
+ $('#qn').onclick=()=>{qi++;rQ()}}
+rQ();
+
+/* teachers */
+const TE=[['Sara','B og BE · 12 års erfaring','Taler dansk og engelsk','#0a8a48'],['Mikkel','A og B · tidligere MC-instruktør','Specialist i nervøse elever','#2b4c7e'],['Yasmin','B og automatgear','Taler dansk, engelsk og arabisk','#b5541a']];
+$('#tea').innerHTML=TE.map(t=>`<div class="te rv"><div class="av" style="background:${t[3]}">${t[0][0]}</div><div><b style="font-size:18px">${t[0]}</b><small>${t[1]}</small><small>${t[2]}</small></div></div>`).join('');
+
+/* booking */
+const DN=['søn','man','tir','ons','tor','fre','lør'];let bd=-1,bs='';
+const days=[...Array(14)].map((_,i)=>{const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i+1);return d});
+$('#days').innerHTML=days.map((d,i)=>`<button type="button" data-d="${i}" ${d.getDay()===0?'disabled':''}>${DN[d.getDay()]}<small>${d.getDate()}/${d.getMonth()+1}</small></button>`).join('');
+const SL=['07:30','08:20','09:10','10:00','10:50','13:00','13:50','14:40','15:30','16:20','17:10','18:00'];
+function rB(){$$('#days button').forEach(b=>b.classList.toggle('on',+b.dataset.d===bd));
+ if(bd<0){$('#slots').innerHTML='<p style="grid-column:1/-1;color:var(--mut);font-size:14px">Vælg en dag for at se ledige tider.</p>';return}
+ const sat=days[bd].getDay()===6;$('#slots').innerHTML=SL.filter((s,i)=>!sat||i<6).map((s,i)=>`<button type="button" data-s="${s}" ${((bd*7+i*3)%5===0)?'disabled':''} class="${s===bs?'on':''}">${s}</button>`).join('');
+ const d=days[bd];$('#bsel').textContent=bs?`${DN[d.getDay()]}dag ${d.getDate()}/${d.getMonth()+1} kl. ${bs}`:'Vælg et tidspunkt'}
+$('#days').onclick=e=>{const b=e.target.closest('[data-d]');if(b&&!b.disabled){bd=+b.dataset.d;bs='';rB()}};
+$('#slots').onclick=e=>{const b=e.target.closest('[data-s]');if(b&&!b.disabled){bs=b.dataset.s;rB()}};
+$('#bok').onclick=()=>{if(!bs){$('#berr').textContent='Vælg dag og tidspunkt først.';return}if($('#bn').value.trim().length<4){$('#berr').textContent='Skriv dit elevnummer eller telefonnummer.';return}$('#berr').textContent='';toast('Tiden er booket (demo). Du får en sms.')};
+rB();
+
+/* signup */
+$('#tsend').onclick=()=>{const n=$('#tn').value.trim(),t=$('#tt').value.replace(/\D/g,''),m=$('#te').value.trim();
+ if(n.length<2)return $('#terr').textContent='Skriv dit navn.';if(t.length<8)return $('#terr').textContent='Skriv et gyldigt telefonnummer.';if(!/^\S+@\S+\.\S+$/.test(m))return $('#terr').textContent='Skriv en gyldig e-mail.';if(!$('#tok').checked)return $('#terr').textContent='Sæt flueben, så vi må kontakte dig.';
+ $('#terr').textContent='';toast(`Tak, ${n.split(' ')[0]}! Vi ringer dig op inden for én hverdag (demo).`)};
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.rv').forEach(e=>io.observe(e));
+})();
+</script>
+</body>
+</html>
