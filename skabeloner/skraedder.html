@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NÅL – skrædderi · Skabelon fra Wasla</title>
+<meta name="description" content="Skabelon til skrædder og atelier: stoffet bølger, saksen klipper langs kridtstregen, og kunden vælger stof, tager mål og booker prøvning.">
+<link rel="canonical" href="https://wasla.dk/skabeloner/skraedder.html">
+<meta property="og:title" content="NÅL – lavet langsomt, i hånden · Skabelon fra Wasla"><meta property="og:image" content="https://wasla.dk/og-wasla.jpg">
+<meta name="theme-color" content="#f4f0e8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f0e8;--paper:#fbf8f2;--tx:#1d1a16;--mut:#7d7468;--ac:#8a2f22;--line:#ddd5c7}
+*{box-sizing:border-box}html{overflow-x:clip;scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:400;margin:0;line-height:.95}i.s,.it{font-style:italic;color:var(--mut)}button{font:inherit;cursor:pointer}a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+nav{position:fixed;inset:0 0 auto;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,4vw,40px);background:rgba(244,240,232,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font-family:'Cormorant Garamond';font-size:26px;letter-spacing:.42em;text-decoration:none}
+.nl{display:flex;gap:22px;font-size:13px;letter-spacing:.12em;text-transform:uppercase}.nl a{text-decoration:none;color:var(--mut)}@media(max-width:800px){.nl{display:none}}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--tx);border-radius:999px;padding:11px 20px;background:var(--tx);color:var(--paper);font-weight:500;text-decoration:none;font-size:14px}.btn.o{background:transparent;color:var(--tx)}
+.mono{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--mut)}
+/* hero */
+.stage{position:relative;height:460vh}.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:1fr 1.2fr;align-items:center;gap:30px;padding:70px clamp(18px,5vw,70px) 20px}
+@media(max-width:800px){.pin{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding-top:84px;gap:10px;align-content:start}}
+.ht h1{font-size:clamp(52px,8vw,128px);transition:opacity .4s}.ht h1 i{font-style:italic;color:var(--mut)}
+.ht p{color:var(--mut);max-width:360px;font-size:17px}.step{display:flex;gap:8px;margin-top:20px}.step span{width:34px;height:3px;background:var(--line);transition:background .4s}.step span.on{background:var(--ac)}
+.frame{position:relative;width:100%;height:min(72vh,620px);border-radius:6px;overflow:hidden;background:var(--paper);box-shadow:0 40px 80px -40px rgba(60,40,20,.4)}
+@media(max-width:800px){.frame{height:52vh}.ht p{display:none}}
+#cl{position:absolute;inset:0;width:100%;height:100%}
+.tag{position:absolute;left:18px;bottom:16px;background:var(--paper);border-radius:999px;padding:7px 14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;z-index:2}
+section{padding:clamp(80px,10vw,140px) 0}.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:40px}.sh h2{font-size:clamp(46px,7vw,104px)}.sh h2 i{font-style:italic;color:var(--mut)}.sh p{color:var(--mut);max-width:420px;margin:0}
+/* fabrics */
+.fab{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}@media(max-width:900px){.fab{grid-template-columns:1fr}}
+#fc{width:100%;aspect-ratio:4/3;border-radius:6px;background:var(--paper)}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}.sw button{aspect-ratio:1;border-radius:4px;border:2px solid transparent;outline:1px solid var(--line);outline-offset:2px}.sw button.on{outline:2px solid var(--tx)}
+.fi h3{font-size:44px}.fi .row{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0;font-size:14px}
+/* process */
+.proc{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--tx)}@media(max-width:900px){.proc{grid-template-columns:1fr 1fr}}
+.pr{padding:24px 18px 24px 0;border-right:1px solid var(--line)}.pr:last-child{border:0}.pr b{font-family:'Cormorant Garamond';font-size:64px;font-weight:400;line-height:1;color:var(--ac)}.pr h3{font-size:30px;margin:6px 0}.pr p{color:var(--mut);font-size:14px;margin:0}
+/* measure */
+.ms{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}@media(max-width:900px){.ms{grid-template-columns:1fr}}
+.mf{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.ip{width:100%;border:0;border-bottom:1px solid var(--tx);background:transparent;padding:10px 0;font:inherit;font-size:20px;outline:none}.ip:focus{border-color:var(--ac)}
+#fig{width:100%;max-height:520px}
+.pz{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:900px){.pz{grid-template-columns:1fr}}
+.pc{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:26px}.pc h3{font-size:34px}.pc .p{font-family:'Cormorant Garamond';font-size:40px;margin:10px 0}.pc ul{padding-left:18px;color:var(--mut);font-size:14px}
+.bk{display:grid;grid-template-columns:1fr 1fr;gap:30px}@media(max-width:900px){.bk{grid-template-columns:1fr}}
+.days{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 18px}.days button,.slots button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:9px 14px}.days button.on,.slots button.on{background:var(--tx);color:var(--paper);border-color:var(--tx)}.slots{display:flex;gap:8px;flex-wrap:wrap}.slots button:disabled{opacity:.35;text-decoration:line-through}
+footer{padding:40px 0 110px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+.wbar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;display:flex;gap:10px;align-items:center;background:#06100c;color:#eef7f2;border-radius:999px;padding:8px 8px 8px 16px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.3);white-space:nowrap}.wbar a{background:#0faf6a;color:#03130b;border-radius:999px;padding:7px 14px;text-decoration:none;font-weight:600}
+.rv{opacity:0;transform:translateY(26px);transition:.9s}.rv.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<nav><a class="logo" href="#">NÅL</a><div class="nl"><a href="#stof">Stoffer</a><a href="#proces">Proces</a><a href="#maal">Mål</a><a href="#priser">Priser</a></div><a class="btn" href="#book">Book prøvning</a></nav>
+
+<div class="stage" id="stage"><div class="pin">
+ <div class="ht"><div class="mono" id="hk">Skrædderi · siden 1998</div><h1 id="hh">Lavet langsomt.<br><i>I hånden.</i></h1><p id="hp">Et jakkesæt syet til præcis din krop. Fra første samtale til sidste sting.</p><div class="step" id="steps"><span></span><span></span><span></span><span></span></div></div>
+ <div class="frame"><canvas id="cl"></canvas><div class="tag" id="tag">01 · Stoffet</div></div>
+</div></div>
+
+<section id="stof"><div class="wrap">
+ <div class="sh rv"><div><div class="mono">Stofbiblioteket</div><h2>Vælg <i>stoffet.</i></h2></div><p>Over 400 stoffer fra italienske og engelske væverier. Her er otte af vores favoritter.</p></div>
+ <div class="fab"><canvas id="fc" class="rv" width="1200" height="900"></canvas><div class="fi rv"><div class="mono" id="fo">Italien</div><h3 id="fn"></h3><p class="it" id="fd"></p><div class="sw" id="sw"></div><div class="row"><span>Vægt</span><b id="fw"></b></div><div class="row"><span>Bedst til</span><b id="fb"></b></div><div class="row"><span>Jakkesæt i dette stof</span><b id="fp"></b></div></div></div>
+</div></section>
+
+<section id="proces" style="background:var(--paper)"><div class="wrap">
+ <div class="sh rv"><div><div class="mono">Processen</div><h2>Fra første samtale<br><i>til sidste sting.</i></h2></div><p>Et skræddersyet jakkesæt tager 6–8 uger. Du kommer forbi fire gange.</p></div>
+ <div class="proc rv"><div class="pr"><b>01</b><h3>Samtalen</h3><p>Vi taler om, hvad det skal bruges til, og du mærker på stofferne.</p></div><div class="pr"><b>02</b><h3>Målene</h3><p>Vi tager 27 mål og tegner dit eget mønster i hånden.</p></div><div class="pr"><b>03</b><h3>Prøvningen</h3><p>Du prøver jakken, mens den kun er riet sammen. Vi justerer.</p></div><div class="pr"><b>04</b><h3>Sidste sting</h3><p>Knaphuller syes i hånden. Du henter dit jakkesæt.</p></div></div>
+</div></section>
+
+<section id="maal"><div class="wrap">
+ <div class="sh rv"><div><div class="mono">Mål dig selv</div><h2>Fem mål <i>hjemmefra.</i></h2></div><p>Skriv dine mål, så ser du dem på figuren. Vi tager alle 27 mål, når du kommer.</p></div>
+ <div class="ms"><svg id="fig" viewBox="0 0 400 520" class="rv"></svg>
+ <div class="rv"><div class="mf"><div><label>Højde (cm)</label><input class="ip" id="m0" inputmode="numeric" value="182"></div><div><label>Bryst (cm)</label><input class="ip" id="m1" inputmode="numeric" value="100"></div><div><label>Talje (cm)</label><input class="ip" id="m2" inputmode="numeric" value="86"></div><div><label>Skulder (cm)</label><input class="ip" id="m3" inputmode="numeric" value="47"></div><div><label>Ærmelængde (cm)</label><input class="ip" id="m4" inputmode="numeric" value="64"></div><div><label>Pasform</label><select class="ip" id="m5"><option>Slank</option><option selected>Klassisk</option><option>Afslappet</option></select></div></div>
+ <p class="it" id="mr" style="margin-top:22px;font-size:20px"></p></div></div>
+</div></section>
+
+<section id="priser" style="background:var(--paper)"><div class="wrap">
+ <div class="sh rv"><div><div class="mono">Priser</div><h2>Syet til <i>dig.</i></h2></div><p>Priserne er eksempler i skabelonen og rettes til dit atelier.</p></div>
+ <div class="pz"><div class="pc rv"><div class="mono">Made to measure</div><h3>Jakkesæt</h3><div class="p">fra 8.900 kr.</div><ul><li>Dit eget mønster ud fra dine mål</li><li>2 prøvninger</li><li>4 uger</li></ul></div><div class="pc rv" style="background:var(--tx);color:var(--paper)"><div class="mono" style="color:#c9bfae">Fuldt skræddersyet</div><h3>Bespoke</h3><div class="p">fra 18.500 kr.</div><ul style="color:#c9bfae"><li>Mønster tegnet i hånden</li><li>4 prøvninger</li><li>Knaphuller syet i hånden</li><li>6–8 uger</li></ul></div><div class="pc rv"><div class="mono">Atelier</div><h3>Ændringer</h3><div class="p">fra 195 kr.</div><ul><li>Bukser lagt op 195 kr.</li><li>Jakke taget ind 695 kr.</li><li>Ærmer kortet 495 kr.</li></ul></div></div>
+</div></section>
+
+<section id="book"><div class="wrap">
+ <div class="sh rv"><div><div class="mono">Book</div><h2>Kom forbi <i>atelieret.</i></h2></div><p>Første samtale er gratis og tager cirka en time. Vi byder på en kop kaffe.</p></div>
+ <div class="bk"><div class="rv"><label>Dag</label><div class="days" id="bd"></div><label>Tid</label><div class="slots" id="bt"></div></div>
+ <div class="rv"><label>Navn</label><input class="ip" id="bn" autocomplete="name"><div style="height:16px"></div><label>Telefon</label><input class="ip" id="bp" inputmode="tel" autocomplete="tel"><div style="height:16px"></div><label>Hvad drømmer du om?</label><input class="ip" id="bw" placeholder="Fx bryllupsjakkesæt i marts"><button class="btn" id="go" style="margin-top:24px">Book første samtale</button><p id="msg" style="color:var(--ac);min-height:24px"></p></div></div>
+</div></section>
+<footer><div class="wrap">NÅL er en skabelon og et fiktivt skrædderi lavet af Wasla. Priser og stoffer er eksempler. <a href="https://wasla.dk/skabeloner.html">Se alle skabeloner</a></div></footer>
+<div class="wbar">Skabelon fra Wasla <a href="https://wasla.dk/#kontakt">Få den til din forretning</a></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],kr=n=>n.toLocaleString('da-DK')+' kr.';
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});$$('.rv').forEach(el=>io.observe(el));
+const F=[['Navy uld','Italien','Super 120s kamgarn. Klassikeren til forretning og bryllup.',[34,44,72],'260 g','Hele året',12900,'twill'],['Kul flannel','England','Blød og varm. Lige til vinterens middage.',[62,62,66],'340 g','Efterår og vinter',13900,'flannel'],['Kamel cashmere','Italien','Uld og cashmere. Falder blødt og lyser varmt.',[176,138,96],'280 g','Jakke og frakke',17900,'plain'],['Grøn tweed','Skotland','Robust tweed med små nister i flere farver.',[74,88,58],'420 g','Weekend og jagt',14500,'tweed'],['Elfenben hør','Irland','Let og luftig. Bliver smukkere med folderne.',[232,222,200],'230 g','Sommer',11900,'linen'],['Bordeaux velour','Italien','Fløjlsblød. Til fest og smoking.',[110,30,40],'300 g','Fest',15900,'plain'],['Pepita','England','Det klassiske hanefjedsmønster i sort og hvid.',[200,196,188],'300 g','Jakke',13500,'check'],['Nålestribe','Italien','Mørkegrå med fin kridtstribe.',[52,54,60],'270 g','Forretning',13900,'stripe']];
+/* ---------- cloth renderer ---------- */
+function cloth(ctx,W,H,t,col,pat,opts){opts=opts||{};const cols=40,rows=30,cw=W/cols,rh=H/rows;const amp=opts.amp??18,cut=opts.cut??-1,sep=opts.sep||0,chalk=opts.chalk||0;
+ const z=(x,y)=>Math.sin(x*.22+t*1.1)*amp*.6+Math.sin(y*.3-t*.8+x*.08)*amp*.5+Math.sin((x+y)*.12+t*.6)*amp*.4;
+ for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const x=i*cw,y=j*rh;const dz=z(i+1,j)-z(i,j)+z(i,j+1)-z(i,j);let l=1+dz*.05;
+  const side=cut>=0?(y+rh/2<H*.5+Math.sin(x/W*6)*14?-1:1):0;const oy=side*sep;
+  let c=col.slice();if(pat==='stripe'&&i%4===0)c=c.map(v=>v+70);if(pat==='check'){const k=((i>>1)+(j>>1))%2;c=k?[28,28,30]:[226,222,212]}if(pat==='tweed'){const n=Math.sin(i*12.9+j*78.2)*43758.5%1;c=c.map((v,q)=>v+(n*40)-20+(q===0&&n>.8?60:0))}if(pat==='linen'){c=c.map(v=>v+((i+j)%2?6:-6))}if(pat==='flannel'){c=c.map(v=>v+Math.sin(i*3+j*5)*4)}
+  ctx.fillStyle=`rgb(${c.map(v=>Math.max(0,Math.min(255,v*l))|0).join(',')})`;ctx.fillRect(x-.5,y+z(i,j)*.4+oy-.5,cw+1.2,rh+1.2)}
+ if(pat==='twill'||pat==='plain'){ctx.globalAlpha=.06;ctx.strokeStyle='#fff';for(let k=-H;k<W;k+=6){ctx.beginPath();ctx.moveTo(k,0);ctx.lineTo(k+H,H);ctx.stroke()}ctx.globalAlpha=1}
+ if(chalk>0){ctx.strokeStyle=`rgba(255,255,255,${.85})`;ctx.lineWidth=3;ctx.setLineDash([14,9]);ctx.beginPath();for(let x=0;x<=W*chalk;x+=8){const y=H*.5+Math.sin(x/W*6)*14+z(x/cw,rows/2)*.4;x?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();ctx.setLineDash([])}}
+function scissors(ctx,x,y,s,open){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.lineCap='round';
+ [[-1,open],[1,-open]].forEach(([d,a])=>{ctx.save();ctx.rotate(a);ctx.fillStyle='#2a2a2e';ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(120,-6*d);ctx.lineTo(120,0);ctx.lineTo(0,8*d);ctx.closePath();ctx.fill();ctx.fillStyle='#c9c6bf';ctx.beginPath();ctx.moveTo(10,0);ctx.lineTo(115,-3*d);ctx.lineTo(115,0);ctx.fill();ctx.strokeStyle='#1a1a1c';ctx.lineWidth=9;ctx.beginPath();ctx.ellipse(-46,16*d,26,16,0,0,7);ctx.stroke();ctx.beginPath();ctx.moveTo(-22,10*d);ctx.lineTo(0,2*d);ctx.stroke();ctx.restore()});
+ ctx.fillStyle='#b9a07a';ctx.beginPath();ctx.arc(0,0,5,0,7);ctx.fill();ctx.restore()}
+/* hero */
+const hc=$('#cl'),hx=hc.getContext('2d');let HW,HH,D=Math.min(2,devicePixelRatio||1);function sz(){HW=hc.offsetWidth;HH=hc.offsetHeight;hc.width=HW*D;hc.height=HH*D;hx.setTransform(D,0,0,D,0,0)}sz();addEventListener('resize',sz);
+let P=0,tp=0;function onS(){const r=$('#stage').getBoundingClientRect();tp=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)))}addEventListener('scroll',onS,{passive:true});onS();
+const HS=[['Skrædderi · siden 1998','Lavet langsomt.<br><i>I hånden.</i>','Et jakkesæt syet til præcis din krop. Fra første samtale til sidste sting.','01 · Stoffet'],['Kridt og saks','Vælg stoffet,<br><i>før vi klipper.</i>','Kridtet tegner dit mønster. Saksen følger stregen.','02 · Klipningen'],['27 mål','Syet efter<br><i>din krop.</i>','Ingen standardstørrelser. Kun dine mål.','03 · Syningen'],['6–8 uger','Fra første samtale<br><i>til sidste sting.</i>','Du henter et jakkesæt, der kun passer dig.','04 · Færdig']];
+function jacket(ctx,W,H,prog,t){const cx=W/2,top=H*.12,s=Math.min(W,H)/520;ctx.save();ctx.translate(cx,top);ctx.scale(s,s);
+ // hanger
+ ctx.strokeStyle='#8a7a64';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(0,-30);ctx.quadraticCurveTo(14,-48,0,-58);ctx.moveTo(-150,30);ctx.lineTo(0,-30);ctx.lineTo(150,30);ctx.stroke();
+ const body=new Path2D('M-150 30 L-60 0 Q0 60 60 0 L150 30 L170 120 L150 420 L20 440 L0 180 L-20 440 L-150 420 L-170 120 Z');
+ ctx.fillStyle='#18203a';ctx.fill(new Path2D('M-150 30 L-205 75 L-222 400 L-172 408 L-166 125 Z'));ctx.fill(new Path2D('M150 30 L205 75 L222 400 L172 408 L166 125 Z'));const g=ctx.createLinearGradient(-170,0,170,0);g.addColorStop(0,'#1c2440');g.addColorStop(.5,'#2a3660');g.addColorStop(1,'#1a2138');ctx.fillStyle=g;ctx.fill(body);
+ ctx.strokeStyle='rgba(255,255,255,.12)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-60,0);ctx.lineTo(-10,170);ctx.lineTo(-110,60);ctx.moveTo(60,0);ctx.lineTo(10,170);ctx.lineTo(110,60);ctx.stroke();
+ ctx.fillStyle='#e9e2d2';ctx.beginPath();ctx.moveTo(-60,0);ctx.quadraticCurveTo(0,60,60,0);ctx.lineTo(0,170);ctx.closePath();ctx.fill();
+ // stitches appear progressively along seams
+ const seams=[[[-150,30],[-170,120],[-150,420]],[[150,30],[170,120],[150,420]],[[-10,170],[-20,440]],[[10,170],[20,440]],[[-150,420],[-20,440]],[[150,420],[20,440]]];let total=0;seams.forEach(sm=>{for(let k=1;k<sm.length;k++)total+=Math.hypot(sm[k][0]-sm[k-1][0],sm[k][1]-sm[k-1][1])});
+ let budget=total*prog;ctx.strokeStyle='#e8b96a';ctx.lineWidth=2.2;ctx.setLineDash([7,6]);
+ for(const sm of seams){ctx.beginPath();ctx.moveTo(sm[0][0]*.94,sm[0][1]+4);for(let k=1;k<sm.length&&budget>0;k++){const a=sm[k-1],b=sm[k],L=Math.hypot(b[0]-a[0],b[1]-a[1]),f=Math.min(1,budget/L);ctx.lineTo((a[0]+(b[0]-a[0])*f)*.94,a[1]+(b[1]-a[1])*f+4);budget-=L}ctx.stroke()}ctx.setLineDash([]);
+ // needle at end
+ if(prog>0&&prog<1){ctx.strokeStyle='#bfc3c8';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-150+Math.sin(t*6)*4,40+prog*380);ctx.lineTo(-110,10+prog*380);ctx.stroke()}
+ // buttons
+ [[16,250],[16,310]].forEach(([x,y],i)=>{if(prog>.85+i*.05){ctx.fillStyle='#0f1220';ctx.beginPath();ctx.arc(x,y,9,0,7);ctx.fill();ctx.fillStyle='rgba(255,255,255,.3)';ctx.beginPath();ctx.arc(x-2,y-2,3,0,7);ctx.fill()}});
+ ctx.restore()}
+function hero(now){const t=now/1000;P+=(tp-P)*.08;hx.fillStyle='#fbf8f2';hx.fillRect(0,0,HW,HH);
+ const st=P<.22?0:P<.5?1:P<.8?2:3;
+ if(st<=1){const cutp=Math.max(0,Math.min(1,(P-.22)/.26));const chalk=Math.min(1,P/.2);cloth(hx,HW,HH,t,[34,44,72],'twill',{amp:st?10:20,cut:st?1:-1,sep:cutp>.95?(cutp-.95)*400:0,chalk});
+  if(st===1){const x=HW*cutp,y=HH*.5+Math.sin(x/HW*6)*14;hx.save();hx.globalCompositeOperation='source-over';scissors(hx,x-20,y,Math.min(HW,HH)/620,Math.abs(Math.sin(t*7))*.28+.04);hx.restore();
+   hx.strokeStyle='rgba(251,248,242,.9)';hx.lineWidth=3;hx.beginPath();for(let xx=0;xx<x-30;xx+=6){const yy=HH*.5+Math.sin(xx/HW*6)*14;xx?hx.lineTo(xx,yy):hx.moveTo(xx,yy)}hx.stroke()}}
+ else{const sp=Math.max(0,Math.min(1,(P-.5)/.3));const bg=hx.createRadialGradient(HW/2,HH*.45,10,HW/2,HH*.45,HH);bg.addColorStop(0,'#fbf8f2');bg.addColorStop(1,'#e8e0d2');hx.fillStyle=bg;hx.fillRect(0,0,HW,HH);jacket(hx,HW,HH,st===3?1:sp,t)}
+ if($('#hh').dataset.s!=st){$('#hh').dataset.s=st;$('#hk').textContent=HS[st][0];$('#hh').innerHTML=HS[st][1];$('#hp').textContent=HS[st][2];$('#tag').textContent=HS[st][3];$$('#steps span').forEach((s,i)=>s.classList.toggle('on',i<=st))}
+ requestAnimationFrame(hero)}requestAnimationFrame(hero);
+/* fabric library */
+const fc=$('#fc'),fx=fc.getContext('2d');let fi=0;
+$('#sw').innerHTML=F.map((f,i)=>`<button data-i="${i}" aria-label="${f[0]}" style="background:rgb(${f[3].join(',')})"></button>`).join('');
+function rf(){const f=F[fi];$('#fo').textContent=f[1];$('#fn').textContent=f[0];$('#fd').textContent=f[2];$('#fw').textContent=f[4];$('#fb').textContent=f[5];$('#fp').textContent='fra '+kr(f[6]);$$('#sw button').forEach((b,i)=>b.classList.toggle('on',i===fi))}
+$$('#sw button').forEach(b=>b.onclick=()=>{fi=+b.dataset.i;rf()});rf();
+let fon=false;new IntersectionObserver(es=>es.forEach(e=>fon=e.isIntersecting)).observe(fc);
+(function fl(now){if(fon){fx.clearRect(0,0,1200,900);cloth(fx,1200,900,now/1000,F[fi][3],F[fi][7],{amp:22})}requestAnimationFrame(fl)})(0);
+/* measurements figure */
+function fig(){const v=[0,1,2,3,4].map(i=>+$('#m'+i).value||0),fit=$('#m5').value;const [h,b,w,s,a]=v;const ok=h>140&&h<215&&b>70&&b<150&&w>55&&w<150&&s>35&&s<60&&a>50&&a<80;
+ const sx=s/47,bx=b/100,wx=w/86,hy=h/182;const S=(x,y)=>`${200+x}  ${y}`;
+ $('#fig').innerHTML=`<g transform="translate(0,${20+(1-hy)*60}) scale(1,${hy})"><circle cx="200" cy="50" r="30" fill="#e9e2d2" stroke="#1d1a16"/><path d="M${200-60*sx} 100 L${200+60*sx} 100 L${200+48*bx} 220 L${200+40*wx} 290 L${200+44*wx} 470 L200 470 L${200-44*wx} 470 L${200-40*wx} 290 L${200-48*bx} 220 Z" fill="#fbf8f2" stroke="#1d1a16" stroke-width="1.5"/><path d="M${200-60*sx} 100 L${200-80*sx} ${100+190*a/64} M${200+60*sx} 100 L${200+80*sx} ${100+190*a/64}" stroke="#1d1a16" stroke-width="10" stroke-linecap="round"/>
+ <g stroke="#8a2f22" stroke-dasharray="5 5" fill="#8a2f22" font-family="Inter" font-size="13"><line x1="${200-60*sx}" y1="92" x2="${200+60*sx}" y2="92"/><text x="${200+64*sx}" y="88" stroke="none">${s} cm</text><line x1="${200-48*bx}" y1="210" x2="${200+48*bx}" y2="210"/><text x="${200+52*bx}" y="206" stroke="none">${b} cm</text><line x1="${200-40*wx}" y1="285" x2="${200+40*wx}" y2="285"/><text x="${200+44*wx}" y="281" stroke="none">${w} cm</text><line x1="30" y1="20" x2="30" y2="470"/><text x="36" y="250" stroke="none">${h} cm</text></g></g>`;
+ const drop=b-w;$('#mr').textContent=ok?`Bryst minus talje: ${drop} cm. Vi anbefaler et ${drop>=14?'slankt, tætsiddende':drop>=8?'klassisk':'lige, afslappet'} snit${fit!=='Klassisk'?' med '+fit.toLowerCase()+' pasform':''}. Du ligner en størrelse ${Math.round(b/2)} i konfektion – men hos os findes der ingen størrelser.`:'Tjek dine mål – et af tallene ser forkert ud.'}
+for(let i=0;i<6;i++)$('#m'+i).addEventListener('input',fig);$('#m5').onchange=fig;fig();
+/* booking */
+const d0=new Date();const days=Array.from({length:16},(_,i)=>{const d=new Date(d0);d.setDate(d.getDate()+i+1);return d}).filter(d=>d.getDay()>1).slice(0,7);let di=0,ts=null;
+function rb(){$('#bd').innerHTML=days.map((d,i)=>`<button class="${i===di?'on':''}" data-i="${i}">${d.toLocaleDateString('da-DK',{weekday:'short',day:'numeric',month:'short'})}</button>`).join('');$$('#bd button').forEach(b=>b.onclick=()=>{di=+b.dataset.i;ts=null;rb()});
+ $('#bt').innerHTML=['10:00','11:30','13:00','14:30','16:00'].map((t,i)=>`<button ${(days[di].getDate()+i)%4===0?'disabled':''} class="${ts===t?'on':''}">${t}</button>`).join('');$$('#bt button').forEach(b=>b.onclick=()=>{ts=b.textContent;rb()})}rb();
+$('#go').onclick=()=>{if(!ts)return $('#msg').textContent='Vælg et tidspunkt';if(!$('#bn').value.trim()||$('#bp').value.replace(/\D/g,'').length<8)return $('#msg').textContent='Skriv navn og telefonnummer';$('#msg').textContent=`Demo: første samtale ${days[di].toLocaleDateString('da-DK',{weekday:'long',day:'numeric',month:'long'})} kl. ${ts} er booket.`};
+</script>
+</body></html>
