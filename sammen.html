@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SAMMEN – menneske + maskine · Wasla</title>
+<meta name="description" content="Alt, hvad Wasla har bygget, samlet i én levende galakse. Et menneske med idéerne og en AI med tempoet – sammen bygger vi hjemmesider, ingen andre kan følge med.">
+<link rel="canonical" href="https://wasla.dk/sammen.html">
+<meta property="og:title" content="SAMMEN – menneske + maskine · Wasla"><meta property="og:description" content="Alt, hvad vi har bygget, i én levende galakse."><meta property="og:image" content="https://wasla.dk/og-wasla.jpg">
+<meta name="theme-color" content="#04070a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04070a;--tx:#eef6f1;--mut:#8fa39a;--h:#ffb36b;--m:#19e08a;--line:rgba(238,246,241,.12)}
+*{box-sizing:border-box}html{overflow-x:clip;scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 'Space Grotesk',system-ui,sans-serif}
+h1,h2,h3{margin:0;line-height:.92;letter-spacing:-.03em;font-weight:700}.ser{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;letter-spacing:0}
+button{font:inherit;cursor:pointer}a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+nav{position:fixed;inset:0 0 auto;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(16px,4vw,40px)}
+.logo{display:flex;gap:10px;align-items:center;font-weight:700;letter-spacing:.2em;text-decoration:none}.logo i{color:var(--m);font-style:normal;letter-spacing:0;font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:13px 22px;background:var(--m);color:#02130a;font-weight:700;text-decoration:none}.btn.o{background:rgba(4,7,10,.5);color:var(--tx);border:1px solid var(--line);backdrop-filter:blur(8px)}
+.mono{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--mut)}
+.h{color:var(--h)}.m{color:var(--m)}
+/* hero */
+.stage{position:relative;height:420vh}.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#hero{position:absolute;inset:0;width:100%;height:100%}
+.lbl{position:absolute;top:50%;transform:translateY(-50%);z-index:3;max-width:260px;transition:opacity .5s}
+.lbl b{display:block;font-size:clamp(28px,3.4vw,48px);line-height:1}.lbl span{color:var(--mut);font-size:15px}
+.lbl.l{left:clamp(16px,5vw,70px)}.lbl.r{right:clamp(16px,5vw,70px);text-align:right}
+.cap{position:absolute;left:0;right:0;bottom:9vh;text-align:center;z-index:3;padding:0 18px}
+.cap h1{font-size:clamp(34px,5.6vw,84px)}.cap p{color:var(--mut);margin:10px auto 0;max-width:560px}
+@media(max-width:760px){.leg{display:none}.lbl{top:96px;transform:none;max-width:44vw}.lbl b{font-size:24px}.lbl span{font-size:12px}.cap{bottom:96px}}
+/* sections */
+section{padding:clamp(80px,10vw,140px) 0;position:relative}
+.sh{max-width:760px}.sh h2{font-size:clamp(44px,7vw,104px)}.sh p{color:var(--mut);font-size:18px}
+.duo{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:40px}@media(max-width:900px){.duo{grid-template-columns:1fr}}
+.dc{border:1px solid var(--line);border-radius:28px;padding:28px;position:relative;overflow:hidden;background:#070c10}
+.dc:before{content:"";position:absolute;inset:-40% -40% auto auto;width:260px;height:260px;border-radius:50%;filter:blur(60px);opacity:.35}
+.dc.hu:before{background:var(--h)}.dc.ma:before{background:var(--m)}.dc.sa:before{background:linear-gradient(90deg,var(--h),var(--m))}
+.dc h3{font-size:44px;margin:8px 0 14px}.dc ul{list-style:none;padding:0;margin:0}.dc li{padding:10px 0;border-top:1px solid var(--line);display:flex;gap:10px}.dc li:before{content:"→";opacity:.5}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:28px;overflow:hidden;margin-top:40px}@media(max-width:900px){.stats{grid-template-columns:1fr 1fr}}
+.st{background:var(--bg);padding:28px}.st b{display:block;font-size:clamp(40px,5vw,72px);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.st span{color:var(--mut)}
+/* galaxy */
+.gx{position:relative;height:min(86vh,820px);border:1px solid var(--line);border-radius:32px;overflow:hidden;margin-top:34px;background:radial-gradient(60% 60% at 50% 50%,#0b1a14,#04070a 80%);touch-action:pan-y}
+#gal{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.gtools{position:absolute;left:18px;top:18px;right:18px;z-index:3;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.gtools input{flex:1;min-width:160px;max-width:300px;background:rgba(4,7,10,.7);border:1px solid var(--line);border-radius:999px;padding:10px 16px;color:var(--tx);font:inherit}
+.gtools button{border:1px solid var(--line);background:rgba(4,7,10,.7);color:var(--tx);border-radius:999px;padding:9px 14px;font-size:14px}.gtools button.on{background:var(--tx);color:var(--bg)}
+.tip{position:absolute;z-index:4;pointer-events:none;background:#0c1418;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14px;opacity:0;transition:opacity .15s;max-width:240px}.tip b{display:block}.tip small{color:var(--mut)}
+.ghint{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:var(--mut);font-size:13px;z-index:3;pointer-events:none}
+.leg{position:absolute;right:18px;bottom:44px;z-index:3;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:middle}
+/* signature */
+.sig{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;margin-top:34px}@media(max-width:900px){.sig{grid-template-columns:1fr}}
+#sigc{width:100%;aspect-ratio:1;border-radius:28px;border:1px solid var(--line);background:#000}
+.serial{font-size:clamp(30px,4vw,54px);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.tl{border-left:1px solid var(--line);margin:30px 0 0 6px;padding-left:24px}.tl div{position:relative;padding:0 0 22px}.tl div:before{content:"";position:absolute;left:-30px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--m);box-shadow:0 0 12px var(--m)}.tl b{display:block}.tl span{color:var(--mut)}
+.end{text-align:center}.end h2{font-size:clamp(48px,9vw,150px)}
+footer{padding:40px 0 60px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+.rv{opacity:0;transform:translateY(26px);transition:.9s}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav><a class="logo" href="index.html">WASLA <i>وصلة</i></a><a class="btn o" href="#galakse">Se alt, vi har bygget</a></nav>
+
+<div class="stage" id="stage"><div class="pin">
+ <canvas id="hero"></canvas>
+ <div class="lbl l" id="lh"><b class="h">Mennesket</b><span>har idéen, kunden og smagen.</span></div>
+ <div class="lbl r" id="lm"><b class="m">Maskinen</b><span>har tempoet, koden og præcisionen.</span></div>
+ <div class="cap"><div class="mono" id="ck">Scroll</div><h1 id="ch">To streger. <span class="ser">Én idé.</span></h1><p id="cp">Til venstre en hånd, der tegner frit. Til højre en maskine, der tegner præcist.</p></div>
+</div></div>
+
+<section><div class="wrap">
+ <div class="sh rv"><div class="mono">Sådan arbejder vi</div><h2>Ingen af os<br><span class="ser">kan det alene.</span></h2><p>Wasla er bygget af et menneske og en kunstig intelligens, der arbejder side om side hver dag. Ingen erstatter den anden. Sammen går det hurtigere, end nogen af os kunne alene.</p></div>
+ <div class="duo">
+  <div class="dc hu rv"><div class="mono h">Mennesket · Ali</div><h3>Idéen</h3><ul><li>Ser, hvad kunden mangler</li><li>Vælger retning og stil</li><li>Siger nej, når det ikke er godt nok</li><li>Kender branchen indefra</li><li>Står på mål over for kunden</li></ul></div>
+  <div class="dc ma rv"><div class="mono m">Maskinen · AI</div><h3>Tempoet</h3><ul><li>Skriver koden på minutter</li><li>Tester på PC og mobil</li><li>Laver tekster, reels og grafik</li><li>Holder øje med alle detaljer</li><li>Bliver aldrig træt kl. 3 om natten</li></ul></div>
+  <div class="dc sa rv"><div class="mono"><span class="h">Menneske</span> + <span class="m">maskine</span></div><h3>Resultatet</h3><ul><li>Hjemmesider, der lever</li><li>Fra idé til live samme dag</li><li>Ændringer på timer, ikke uger</li><li>En pris, små firmaer kan betale</li><li>Et menneske at ringe til</li></ul></div>
+ </div>
+ <div class="stats rv" id="stats">
+  <div class="st"><b data-n="54">0</b><span>sider bygget</span></div>
+  <div class="st"><b data-n="36">0</b><span>levende skabeloner</span></div>
+  <div class="st"><b data-n="38">0</b><span>reels produceret</span></div>
+  <div class="st"><b data-n="14304">0</b><span>linjer kode</span></div>
+ </div>
+ <p class="mono" style="margin-top:14px">Tal fra wasla.dk's egen kode, siden 12. december 2026</p>
+</div></section>
+
+<section id="galakse" style="padding-top:20px"><div class="wrap">
+ <div class="sh rv"><div class="mono">Galaksen</div><h2>Alt, vi har<br><span class="ser">bygget.</span></h2><p>Hver stjerne er en rigtig side. Træk for at dreje, hold musen over for at se navnet, og klik for at åbne den.</p></div>
+ <div class="gx rv"><canvas id="gal" aria-label="Galakse med alle Waslas sider"></canvas>
+  <div class="gtools"><input id="q" placeholder="Søg: pizza, 3D, køreskole …" aria-label="Søg i siderne"><button data-g="alle" class="on">Alle</button><button data-g="case">Cases</button><button data-g="skab">Skabeloner</button><button data-g="3d">3D</button></div>
+  <div class="tip" id="tip"></div>
+  <div class="leg"><span><i style="background:#ffb36b"></i>Cases og rigtige kunder</span><span><i style="background:#19e08a"></i>Levende skabeloner</span><span><i style="background:#7aa7ff"></i>3D og spil</span></div>
+  <div class="ghint">Træk for at dreje · klik på en stjerne for at åbne</div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="sh rv"><div class="mono">Kun til dig</div><h2>Din side findes<br><span class="ser">kun én gang.</span></h2><p>Mens du læser, tegner menneske og maskine et kunstværk ud fra præcis dit besøg: tidspunktet, din skærm og din mus. Ingen andre får det samme. Gem det, hvis du vil.</p></div>
+ <div class="sig">
+  <canvas id="sigc" width="1080" height="1080"></canvas>
+  <div class="rv"><div class="mono">Signatur nr.</div><div class="serial" id="serial">–</div><p style="color:var(--mut)" id="sigt"></p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn" id="dl">Gem billedet</button><button class="btn o" id="re">Tegn en ny</button></div>
+   <div class="tl"><div><b>12. december</b><span>wasla.dk går i luften</span></div><div><b>13. december</b><span>Cases: Stadion, Bolig og Biograf i 3D</span></div><div><b>14. december</b><span>Nour, FlyKrav og 12 levende skabeloner på én aften</span></div><div><b>I dag</b><span>Denne side. Og vi er ikke færdige.</span></div></div></div>
+ </div>
+</div></section>
+
+<section class="end"><div class="wrap rv">
+ <div class="mono">Kopier koden, hvis du vil</div>
+ <h2>Tempoet<br><span class="ser">kan ikke kopieres.</span></h2>
+ <p style="color:var(--mut);max-width:560px;margin:18px auto 28px;font-size:18px">Andre kan tage et skærmbillede. Når de er færdige med at kopiere, har vi bygget den næste. Lad os bygge din.</p>
+ <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn" href="tel:+4560484470">Ring til Ali · 60 48 44 70</a><a class="btn o" href="index.html#kontakt">Skriv til os</a><a class="btn o" href="skabeloner.html">Se skabelonerne</a></div>
+</div></section>
+<footer><div class="wrap">© Wasla · wasla.dk · Bygget af et menneske og en AI. Hjemmesider, reels og tekster på wasla.dk laves med hjælp fra AI og gennemgås af et menneske.</div></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});$$('.rv').forEach(el=>io.observe(el));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---------- stats count-up ---------- */
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(!e.isIntersecting)return;o.disconnect();$$('#stats b').forEach(b=>{const n=+b.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1600),v=Math.round(n*(1-Math.pow(1-k,3)));b.textContent=v.toLocaleString('da-DK');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}),{threshold:.4}).observe($('#stats'));
+
+/* ---------- hero: human scribble + machine grid -> SAMMEN ---------- */
+const hc=$('#hero'),hx=hc.getContext('2d');let HW,HH,DPR=Math.min(2,devicePixelRatio||1);
+let T=[];const N=innerWidth<760?2200:2600;
+function sizeHero(){HW=hc.offsetWidth;HH=hc.offsetHeight;hc.width=HW*DPR;hc.height=HH*DPR;hx.setTransform(DPR,0,0,DPR,0,0);
+ const mob=HW<760,o=document.createElement('canvas'),w=Math.min(HW*(mob?.92:.86),1100),h=mob?w*.78:w*.26;o.width=w;o.height=h;const c=o.getContext('2d');c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';if(mob){c.font=`700 ${h*.46}px 'Space Grotesk',Arial`;c.fillText('SAM',w/2,h*.27);c.fillText('MEN',w/2,h*.75)}else{c.font=`700 ${h*.92}px 'Space Grotesk',Arial`;c.fillText('SAMMEN',w/2,h*.54)}
+ const d=c.getImageData(0,0,w,h).data,pts=[];for(let i=0;i<N*8&&pts.length<N;i++){const x=Math.random()*w|0,y=Math.random()*h|0;if(d[(y*w+x)*4+3]>128)pts.push([HW/2-w/2+x,HH*.44-h/2+y])}
+ while(pts.length<N)pts.push(pts[Math.random()*pts.length|0]||[HW/2,HH/2]);T=pts}
+const P=Array.from({length:N},(_,i)=>{const hu=i%2===0;return{hu,s:Math.random(),x:0,y:0}});
+function startPos(p,i,t){if(p.hu){/* free scribble on left */const u=p.s*Math.PI*6;const cx=HW*.27,cy=HH*.5,R=Math.min(HW,HH)*.2;return[cx+Math.sin(u*1.3+Math.sin(u*.7)*2)*R*(.6+.4*Math.sin(u*.21)),cy+Math.cos(u*.9+Math.sin(u*1.7))*R*.9+Math.sin(t*.8+u)*4]}
+ /* machine grid on right */const cols=34,k=Math.floor(p.s*cols*cols),gx=k%cols,gy=Math.floor(k/cols);const R=Math.min(HW,HH)*.38;return[HW*.73-R/2+gx/cols*R,HH*.5-R/2+gy/cols*R]}
+let hp=0,htp=0;function onHero(){const r=$('#stage').getBoundingClientRect();htp=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)))}
+addEventListener('scroll',onHero,{passive:true});
+sizeHero();addEventListener('resize',sizeHero);
+(document.fonts&&document.fonts.ready||Promise.resolve()).then(sizeHero);
+P.forEach((p,i)=>{const s=startPos(p,i,0);p.x=s[0];p.y=s[1]});
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const CAPS=[['Scroll','To streger. <span class="ser">Én idé.</span>','Til venstre en hånd, der tegner frit. Til højre en maskine, der tegner præcist.'],['Nu mødes de','Frihed <span class="ser">møder præcision.</span>','Menneskets idé får maskinens tempo.'],['Wasla','Sammen <span class="ser">flækker vi alt.</span>','Ingen af os kunne have bygget det alene.']];
+function hero(now){const t=now/1000;hp+=(htp-hp)*.08;const k=ease(Math.max(0,Math.min(1,(hp-.12)/.6)));
+ hx.fillStyle='rgba(4,7,10,.32)';hx.fillRect(0,0,HW,HH);
+ // grid lines for machine (fade)
+ if(k<.9){hx.strokeStyle=`rgba(25,224,138,${.07*(1-k)})`;hx.lineWidth=1;const R=Math.min(HW,HH)*.38,x0=HW*.73-R/2,y0=HH*.5-R/2;for(let i=0;i<=8;i++){hx.beginPath();hx.moveTo(x0+i*R/8,y0);hx.lineTo(x0+i*R/8,y0+R);hx.moveTo(x0,y0+i*R/8);hx.lineTo(x0+R,y0+i*R/8);hx.stroke()}}
+ for(let i=0;i<N;i++){const p=P[i],s=startPos(p,i,t),g=T[i]||s;
+  // human path wobbles, machine path is straight with snapping
+  let tx,ty;if(p.hu){const w=Math.sin(k*Math.PI)*40*Math.sin(p.s*50+t);tx=s[0]+(g[0]-s[0])*k+w;ty=s[1]+(g[1]-s[1])*k+Math.cos(p.s*40+t)*Math.sin(k*Math.PI)*30}
+  else{const kk=Math.min(1,k*1.15),kx=Math.min(1,kk*1.6),ky=Math.max(0,kk*1.6-.6);tx=s[0]+(g[0]-s[0])*kx;ty=s[1]+(g[1]-s[1])*Math.min(1,ky)}
+  p.x+=(tx-p.x)*.14;p.y+=(ty-p.y)*.14;
+  const a=.55+.45*k;hx.fillStyle=p.hu?`rgba(255,179,107,${a})`:`rgba(25,224,138,${a})`;
+  if(p.hu){hx.beginPath();hx.arc(p.x,p.y,1.25,0,7);hx.fill()}else hx.fillRect(p.x-1,p.y-1,2,2)}
+ // spark where they meet
+ if(k>.95){const g2=hx.createRadialGradient(HW/2,HH*.44,0,HW/2,HH*.44,HW*.4);g2.addColorStop(0,`rgba(255,255,255,${.05+.03*Math.sin(t*3)})`);g2.addColorStop(1,'rgba(255,255,255,0)');hx.fillStyle=g2;hx.fillRect(0,0,HW,HH)}
+ $('#lh').style.opacity=$('#lm').style.opacity=Math.max(0,1-k*1.6);
+ const st=k<.15?0:k<.95?1:2;if($('#ch').dataset.s!=st){$('#ch').dataset.s=st;$('#ck').textContent=CAPS[st][0];$('#ch').innerHTML=CAPS[st][1];$('#cp').textContent=CAPS[st][2]}
+ requestAnimationFrame(hero)}
+requestAnimationFrame(hero);
+
+/* ---------- galaxy ---------- */
+const NODES=[
+['SikkerTrafikant','case','https://sikkertrafikant.dk','Køreskole i Lyngby · 5,0 på Google'],['ParkAI','case','https://parkai.dk','App, der læser p-skilte'],['Nour','case','cases/nour.html','Børneside med historier, Koran og arabisk'],['FlyKrav','case','cases/flykrav.html','Erstatning for flyforsinkelse – helt automatisk'],['Nordic Glow Markings','case','cases/nordic-glow.html','Selvlysende vejmarkering'],
+['Stadion 3D','3d','cases/stadion.html','Vælg sæde i et 3D-stadion'],['Bolig 3D','3d','cases/bolig.html','Gå rundt i et møbleret dukkehus'],['Biograf 3D','3d','cases/bio.html','Vælg sæde i salen'],['Køreprøve-spillet','3d','preview/sikkertrafikant/spil/','Øv køreprøven i 3D'],
+['Restaurant','skab','skabeloner/restaurant.html','Retter af partikler'],['Vaskeri','skab','skabeloner/vaskeri.html','Drejeknap og tromle'],['Dykkerskole','skab','skabeloner/dyk.html','Ned til 40 meter'],['Urmager','skab','skabeloner/ur.html','Fra daggry til midnat'],['Guldsmed','skab','skabeloner/smykker.html','Flydende guld bliver til ring'],['Cykelbutik','skab','skabeloner/cykel.html','Scroll for at cykle'],['Møbler','skab','skabeloner/mobler.html','Tomt rum bliver møbleret'],['Skønhedssalon','skab','skabeloner/skonhed.html','Pudderdåsen åbner sig'],['Sneakers','skab','skabeloner/sneaker.html','Skoen skilles ad'],['Parfume','skab','skabeloner/parfume.html','Én dråbe, seks noter'],['Tøjbutik','skab','skabeloner/mode.html','Tøjet syr sig selv'],['Fodboldklub','skab','skabeloner/fodbold.html','Bolden går i mål'],
+['Pizzeria','skab','skabeloner/pizza.html','Pizzaen bygges, mens du scroller'],['Sauna','skab','skabeloner/sauna.html','Dampen stiger'],['Burgerbar','skab','skabeloner/burger.html','Burgeren stables'],['Bilforhandler','skab','skabeloner/bil.html','Bilen kører ind'],['Kaffebar','skab','skabeloner/kaffe.html','Latte-kunst'],['Konditori','skab','skabeloner/konditori.html','Kagen bygges lag for lag'],['Julecafé','skab','skabeloner/julelatte.html','Julelatte'],['Hi-fi','skab','skabeloner/hifi.html','Pladen drejer'],['Køreskole','skab','skabeloner/koreskole.html','Lyskrydset skifter'],['Sodavand','skab','skabeloner/sodavand.html','Farven flyder'],['Delikatesser','skab','skabeloner/gourmet.html','Glassene svæver'],['Julebutik','skab','skabeloner/jul.html','Sneen falder'],['Kursuscenter','skab','skabeloner/kursus.html','Find kursus og tilmeld'],['Frisør','skab','skabeloner/frisor.html','Book tid hos din frisør'],['Studie','skab','skabeloner/studie.html','Lydstudie og podcast'],
+['Wasla Mad','skab','skabeloner.html#mad','Restaurant og takeaway'],['Wasla VVS','skab','skabeloner.html#vvs','Håndværker med akutvagt'],['Wasla Klinik','skab','skabeloner.html#klinik','Behandling og booking'],['Wasla Auto','skab','skabeloner.html#auto','Autoværksted'],['Wasla Café','skab','skabeloner.html#cafe','Café med menukort'],['Wasla Rengøring','skab','skabeloner.html#rengoring','Pris med det samme'],['Wasla Butik','skab','skabeloner.html#butik','Webshop'],['Wasla Fitness','skab','skabeloner.html#fitness','Hold og medlemskab'],
+['Merch og tryk','case','merch.html','Visitkort, tøj og kopper'],['Alle skabeloner','skab','skabeloner.html','Hele kataloget']];
+const COL={case:[255,179,107],skab:[25,224,138],'3d':[122,167,255]};
+const gc=$('#gal'),gx=gc.getContext('2d');let GW,GH;
+function sizeGal(){GW=gc.offsetWidth;GH=gc.offsetHeight;gc.width=GW*DPR;gc.height=GH*DPR;gx.setTransform(DPR,0,0,DPR,0,0)}sizeGal();addEventListener('resize',sizeGal);
+// distribute on sphere (fibonacci), cluster by group
+const S=NODES.map((n,i)=>{const g=n[1],off={case:0,'3d':2.1,skab:4.2}[g];const y=1-(i+.5)/NODES.length*2,r=Math.sqrt(1-y*y),th=i*2.399963+off*.3;return{n,x:Math.cos(th)*r,y,z:Math.sin(th)*r,tw:Math.random()*6}});
+const dust=Array.from({length:500},()=>[Math.random(),Math.random(),Math.random()*1.2]);
+let ry=0,rx=-.25,vry=.0025,drag=null,hover=-1,filt='alle',q='';
+function vis(n){const okg=filt==='alle'||n[1]===filt;const okq=!q||(n[0]+' '+n[3]).toLowerCase().includes(q);return okg&&okq}
+function proj(s){const cy=Math.cos(ry),sy=Math.sin(ry),cx=Math.cos(rx),sx=Math.sin(rx);let x=s.x*cy+s.z*sy,z=-s.x*sy+s.z*cy,y=s.y*cx-z*sx;z=s.y*sx+z*cx;const R=Math.min(GW,GH)*.38,f=2.6/(2.6+z);return[GW/2+x*R*f,GH/2+y*R*f,z,f]}
+gc.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,ry,rx,moved:0};gc.setPointerCapture(e.pointerId);gc.style.cursor='grabbing'});
+gc.addEventListener('pointermove',e=>{const r=gc.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+ if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.moved=Math.max(drag.moved,Math.abs(dx)+Math.abs(dy));ry=drag.ry+dx*.006;rx=Math.max(-1.2,Math.min(1.2,drag.rx+dy*.006));return}
+ hover=-1;let best=24*24;S.forEach((s,i)=>{if(!vis(s.n))return;const p=proj(s);const d=(p[0]-mx)**2+(p[1]-my)**2;if(d<best&&p[2]<.6){best=d;hover=i}});
+ const tip=$('#tip');if(hover>=0){const n=S[hover].n;tip.innerHTML=`<b>${n[0]}</b><small>${n[3]}</small>`;tip.style.left=Math.min(GW-250,mx+14)+'px';tip.style.top=(my+14)+'px';tip.style.opacity=1;gc.style.cursor='pointer'}else{tip.style.opacity=0;gc.style.cursor='grab'}});
+gc.addEventListener('pointerup',e=>{const was=drag;drag=null;gc.style.cursor='grab';if(was&&was.moved<6){const r=gc.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;let hit=-1,best=28*28;S.forEach((s,i)=>{if(!vis(s.n))return;const p=proj(s);const d=(p[0]-mx)**2+(p[1]-my)**2;if(d<best){best=d;hit=i}});if(hit>=0){const u=S[hit].n[2];u.startsWith('http')?open(u,'_blank','noopener'):location.href=u}}});
+gc.addEventListener('pointerleave',()=>{hover=-1;$('#tip').style.opacity=0});
+$('#q').addEventListener('input',e=>q=e.target.value.trim().toLowerCase());
+$$('.gtools button').forEach(b=>b.onclick=()=>{filt=b.dataset.g;$$('.gtools button').forEach(x=>x.classList.toggle('on',x===b))});
+let galOn=false;new IntersectionObserver(es=>es.forEach(e=>galOn=e.isIntersecting)).observe(gc);
+function gal(now){const t=now/1000;if(galOn){if(!drag)ry+=RM?0:vry;
+ gx.clearRect(0,0,GW,GH);for(const d of dust){gx.fillStyle=`rgba(200,230,215,${.15+.15*Math.sin(t+d[0]*40)})`;gx.fillRect(d[0]*GW,d[1]*GH,d[2],d[2])}
+ const pr=S.map((s,i)=>({s,i,p:proj(s)})).sort((a,b)=>b.p[2]-a.p[2]);
+ // links: each node to hub center + nearest same-group neighbours
+ const hub=[GW/2,GH/2];gx.lineWidth=1;
+ for(const o of pr){if(!vis(o.s.n))continue;const c=COL[o.s.n[1]];gx.strokeStyle=`rgba(${c},${.05+.1*(1-o.p[2])/2})`;gx.beginPath();gx.moveTo(hub[0],hub[1]);gx.lineTo(o.p[0],o.p[1]);gx.stroke()}
+ // hub
+ const hg=gx.createRadialGradient(hub[0],hub[1],0,hub[0],hub[1],60);hg.addColorStop(0,'rgba(255,255,255,.9)');hg.addColorStop(.25,'rgba(25,224,138,.5)');hg.addColorStop(1,'rgba(25,224,138,0)');gx.fillStyle=hg;gx.beginPath();gx.arc(hub[0],hub[1],60,0,7);gx.fill();
+ gx.fillStyle='#04070a';gx.font='700 13px "Space Grotesk"';gx.textAlign='center';gx.fillText('WASLA',hub[0],hub[1]+4);
+ for(const o of pr){const n=o.s.n,v=vis(n),c=COL[n[1]],[x,y,z,f]=o.p;const a=v?(.35+.65*(1-z)/2):.06,r=(hover===o.i?9:4.5)*f*(v?1:.7)+Math.sin(t*2+o.s.tw)*.6;
+  const g=gx.createRadialGradient(x,y,0,x,y,r*4);g.addColorStop(0,`rgba(${c},${a})`);g.addColorStop(1,`rgba(${c},0)`);gx.fillStyle=g;gx.beginPath();gx.arc(x,y,r*4,0,7);gx.fill();
+  gx.fillStyle=`rgba(255,255,255,${a})`;gx.beginPath();gx.arc(x,y,r*.6,0,7);gx.fill();
+  if(v&&(z<-.25||hover===o.i||q)){gx.fillStyle=`rgba(238,246,241,${Math.min(1,a+.1)})`;gx.font=`${hover===o.i?600:500} ${Math.round(12*f)}px "Space Grotesk"`;gx.fillText(n[0],x,y-r*2.2-4)}}
+ }requestAnimationFrame(gal)}requestAnimationFrame(gal);
+
+/* ---------- unique signature ---------- */
+const sc=$('#sigc'),sx=sc.getContext('2d');let mouse=[];addEventListener('pointermove',e=>{if(mouse.length<400)mouse.push([e.clientX/innerWidth,e.clientY/innerHeight])},{passive:true});
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function drawSig(extra){const now=Date.now(),seed=(now^(screen.width*7919)^(screen.height*104729)^(mouse.length*31)^(extra||0)^(crypto.getRandomValues(new Uint32Array(1))[0]))>>>0;const R=mulberry(seed);
+ const W=1080;sx.fillStyle='#04070a';sx.fillRect(0,0,W,W);sx.globalCompositeOperation='lighter';
+ // human strokes: flowing curves seeded by mouse
+ const pts=mouse.length>20?mouse:Array.from({length:60},()=>[R(),R()]);
+ for(let s=0;s<14;s++){let x=W*(.2+R()*.6),y=W*(.2+R()*.6),a=R()*6.28;sx.strokeStyle=`rgba(255,${150+R()*60|0},${80+R()*40|0},.5)`;sx.lineWidth=1.5+R()*3;sx.beginPath();sx.moveTo(x,y);
+  for(let k=0;k<260;k++){const m=pts[(k+s*17)%pts.length];a+=(m[0]-.5)*.35+(R()-.5)*.25;x+=Math.cos(a)*5;y+=Math.sin(a)*5;if(x<40||x>W-40||y<40||y>W-40)a+=Math.PI*.6;sx.lineTo(x,y)}sx.stroke()}
+ // machine: precise grid of circles and lines
+ const n=6+(R()*6|0),cell=W/(n+2);for(let i=1;i<=n;i++)for(let j=1;j<=n;j++){if(R()<.45){const cx=i*cell+cell/2,cy=j*cell+cell/2;sx.strokeStyle=`rgba(25,224,138,${.45+R()*.5})`;sx.lineWidth=2.5;sx.beginPath();if(R()<.5)sx.arc(cx,cy,cell*(.15+R()*.3),0,7);else{sx.rect(cx-cell*.25,cy-cell*.25,cell*.5,cell*.5)}sx.stroke();
+  if(R()<.3){sx.beginPath();sx.moveTo(cx,cy);sx.lineTo(cx+(R()<.5?cell:0),cy+(R()<.5?cell:0));sx.stroke()}}}
+ sx.globalCompositeOperation='source-over';
+ const serial=seed.toString(36).toUpperCase().padStart(7,'0').slice(-7);
+ sx.fillStyle='rgba(238,246,241,.85)';sx.font='700 34px "Space Grotesk"';sx.textAlign='left';sx.fillText('WASLA · SAMMEN',56,W-60);sx.textAlign='right';sx.font='500 28px "Space Grotesk"';sx.fillText('Nr. '+serial,W-56,W-60);
+ sx.fillStyle='rgba(143,163,154,.9)';sx.font='500 22px "Space Grotesk"';sx.textAlign='left';sx.fillText(new Date(now).toLocaleString('da-DK'),56,90);
+ $('#serial').textContent=serial;$('#sigt').textContent=`Tegnet ${new Date(now).toLocaleString('da-DK',{dateStyle:'long',timeStyle:'medium'})} ud fra ${mouse.length>20?'dine musebevægelser':'dit besøg'}. Orange streger er menneskets, grønne er maskinens.`}
+let drawn=false;new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!drawn){drawn=true;drawSig()}}),{threshold:.3}).observe(sc);
+$('#re').onclick=()=>drawSig(Math.random()*1e9|0);
+$('#dl').onclick=()=>{try{const a=document.createElement('a');a.download='wasla-signatur-'+$('#serial').textContent+'.png';a.href=sc.toDataURL('image/png');a.click()}catch(e){}};
+</script>
+</body></html>
