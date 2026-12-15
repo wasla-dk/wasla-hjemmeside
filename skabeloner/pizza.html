@@ -44,6 +44,21 @@ nav.top{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center
 .temp b{font-size:clamp(46px,7vw,96px);color:var(--gold);display:block;line-height:1}.temp small{font-family:Inter;color:var(--mut);font-size:13px;letter-spacing:.15em;text-transform:uppercase}
 .timeline{position:absolute;left:50%;bottom:3vh;transform:translateX(-50%);display:flex;gap:6px;z-index:2}.timeline i{width:28px;height:4px;border-radius:2px;background:rgba(255,255,255,.18)}.timeline i.on{background:var(--red)}
 @media(max-width:700px){.step{bottom:12vh}.temp{bottom:12vh}#pz{top:58%}}
+/* wheel carousel */
+.whl{position:relative;padding:clamp(70px,8vw,110px) 0;background:radial-gradient(60% 80% at 70% 70%,#2a1d15,#0f0d0c 70%);overflow:hidden}
+.wg{display:grid;grid-template-columns:minmax(280px,1fr) 1.5fr;gap:20px;align-items:center;max-width:1300px;margin:0 auto;padding:0 22px}
+@media(max-width:860px){.wg{grid-template-columns:1fr}}
+.wt{position:relative;z-index:2}.wt h2{font-size:clamp(54px,7.5vw,112px);transition:opacity .25s,transform .25s}.wt h2.out{opacity:0;transform:translateY(14px)}
+.wt p{color:var(--mut);max-width:400px;min-height:52px}
+.ing{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 20px}.ing span{font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:rgba(255,255,255,.04)}
+.wact{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.wnav{display:flex;align-items:center;gap:12px;margin-top:22px;color:var(--mut);font-size:14px}.wnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--tx);font-size:18px}.wnav button:hover{background:var(--red);border-color:var(--red)}
+.wcv{position:relative;height:min(78vh,640px);margin-left:-12%}@media(min-width:861px){.wcv{-webkit-mask-image:linear-gradient(90deg,transparent 4%,#000 30%);mask-image:linear-gradient(90deg,transparent 4%,#000 30%)}.hint{left:24%}}@media(max-width:860px){.wcv{height:62vh;margin-left:0}}
+#wh{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}#wh.dr{cursor:grabbing}
+.hint{position:absolute;left:12px;bottom:10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);display:flex;gap:8px;align-items:center}.hint i{font-style:normal;border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.alg{position:absolute;z-index:3;right:clamp(10px,4vw,40px);top:8%;width:min(300px,82%);background:#f6f1ea;color:#1a1410;border-radius:18px;padding:18px 20px;box-shadow:0 30px 60px rgba(0,0,0,.5);transform:scale(.9) translateY(10px);opacity:0;pointer-events:none;transition:.25s}
+.alg.on{transform:none;opacity:1;pointer-events:auto}.alg h3{font-size:30px}.alg dl{margin:10px 0 0;font-size:14px}.alg dt{font-weight:700;margin-top:8px}.alg dd{margin:2px 0 0;color:#5a524c}.alg .x{position:absolute;right:10px;top:10px;width:30px;height:30px;border-radius:50%;border:0;background:#e5ddd2}
+.alg small{display:block;margin-top:10px;color:#8a8078;font-size:12px}
 /* sections */
 section.s{padding:clamp(80px,10vw,130px) 0}
 .sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px;margin-bottom:40px}
@@ -98,7 +113,7 @@ footer{padding:50px 0 110px;border-top:1px solid var(--line);color:var(--mut);fo
 </style>
 </head>
 <body>
-<nav class="top"><a class="logo" href="#">FORNO <span>450°</span></a><div class="nl"><a href="#byg">Byg din pizza</a><a href="#menu">Menu</a><a href="#tilbud">Tilbud</a><a href="#bestil">Levering</a></div><button class="cartb" id="cartBtn">Kurv <i id="cc">0</i></button></nav>
+<nav class="top"><a class="logo" href="#">FORNO <span>450°</span></a><div class="nl"><a href="#ovn">Fra ovnen</a><a href="#byg">Byg din pizza</a><a href="#menu">Menu</a><a href="#tilbud">Tilbud</a><a href="#bestil">Levering</a></div><button class="cartb" id="cartBtn">Kurv <i id="cc">0</i></button></nav>
 
 <div class="stage" id="stage"><div class="pin">
  <div class="oven" id="oven"></div>
@@ -108,6 +123,14 @@ footer{padding:50px 0 110px;border-top:1px solid var(--line);color:var(--mut);fo
  <div class="temp"><b id="tp">20°</b><small id="tl">Rumtemperatur</small></div>
  <div class="timeline" id="tlb"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div></div>
+
+<section class="whl" id="ovn"><div class="wg">
+ <div class="wt"><div class="tag" id="wtag">Stenovn · 01 / 06</div><h2 id="wn">Margherita</h2><p id="wd"></p><div class="ing" id="wi"></div>
+  <div class="wact"><button class="btn" id="wadd">Læg i kurv · 89 kr.</button><button class="btn g" id="walg">Ingredienser og allergener</button></div>
+  <div class="wnav"><button id="wprev" aria-label="Forrige pizza">←</button><span id="wc">01 / 06</span><button id="wnext" aria-label="Næste pizza">→</button></div></div>
+ <div class="wcv"><canvas id="wh" aria-label="Drej brættet for at se næste pizza"></canvas><div class="hint"><i>Træk</i> drej brættet</div>
+  <div class="alg" id="alg" role="dialog" aria-label="Ingredienser og allergener"><button class="x" id="algx" aria-label="Luk">×</button><h3 id="an">Margherita</h3><dl id="ad"></dl><small>Eksempel. Spørg altid personalet ved allergi.</small></div></div>
+</div></section>
 
 <section class="s" id="byg"><div class="wrap">
  <div class="sh rv"><div><div class="tag">Din egen</div><h2>Byg din pizza</h2></div><p>Vælg bund, sauce og fyld. Pizzaen bliver bygget lige foran dig, og prisen følger med.</p></div>
@@ -245,6 +268,38 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clea
 $$('#seg button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;$$('#seg button').forEach(x=>x.classList.toggle('on',x===b));$('#addrBox').hidden=mode!=='lev';$('#pickBox').hidden=mode==='lev';$('#eta').textContent=mode==='lev'?'25 min':'12 min';renderCart()});
 $('#addr').oninput=e=>{const v=e.target.value.replace(/\D/g,'');e.target.value=v;if(v.length<4){$('#addrMsg').textContent='Vi leverer inden for 5 km. Levering 39 kr. Gratis over 300 kr.';return}const n=+v,ok=n>=2800&&n<=2840||n>=2000&&n<=2400;$('#addrMsg').textContent=ok?`Vi leverer til ${v}. Ventetid ca. ${20+(n%7)*2} min.`:`Vi leverer desværre ikke til ${v} endnu – men du kan hente.`;if(ok)$('#eta').textContent=(20+(n%7)*2)+' min'};
 function track(){let k=1;const steps=$$('#trk div');const iv=setInterval(()=>{k++;steps.forEach((s,i)=>s.classList.toggle('on',i<=k));if(k>=3)clearInterval(iv)},1600)}
+/* ---------- wheel carousel ---------- */
+(()=>{const P=MENU.Pizza,ALG={Margherita:['Hvedemel, tomat, fior di latte, basilikum, olivenolie','Gluten, mælk'],Pepperoni:['Hvedemel, tomat, mozzarella, pepperoni','Gluten, mælk'],Diavola:['Hvedemel, tomat, mozzarella, nduja, jalapeño, honning','Gluten, mælk'],Funghi:['Hvedemel, fløde, champignon, timian, parmesan','Gluten, mælk'],Hawaii:['Hvedemel, tomat, mozzarella, skinke, ananas','Gluten, mælk'],'Kylling BBQ':['Hvedemel, BBQ-sauce, kylling, rødløg, koriander','Gluten, mælk, sennep']};
+ const imgs=P.map(m=>{const c=document.createElement('canvas');c.width=c.height=520;drawPizza(c.getContext('2d'),520,{flat:1,sauce:1,cheese:1,tops:m[3],bake:.95,cut:0,saucec:m[0]==='Funghi'?'#f3ecdc':m[0]==='Kylling BBQ'?'#5a1f10':null});return c});
+ const cv=$('#wh'),ctx=cv.getContext('2d');let W=0,H=0,d=1,pos=0,tgt=0,vel=0,drag=null,cur=-1,spin=0,vis=false;
+ const N=P.length,mod=i=>((i%N)+N)%N;
+ // wood board texture
+ const bd=document.createElement('canvas');bd.width=bd.height=640;{const b=bd.getContext('2d'),r=rng(7),g=b.createRadialGradient(300,280,40,320,320,320);g.addColorStop(0,'#8a5a32');g.addColorStop(1,'#5b3619');b.fillStyle=g;b.beginPath();b.arc(320,320,318,0,7);b.fill();b.save();b.clip();for(let i=0;i<90;i++){b.strokeStyle=`rgba(${r()<.5?'40,22,10':'160,110,60'},${.08+r()*.12})`;b.lineWidth=1+r()*3;b.beginPath();const y=r()*640;b.moveTo(0,y);b.bezierCurveTo(200,y+(r()-.5)*40,440,y+(r()-.5)*40,640,y+(r()-.5)*30);b.stroke()}b.restore();b.strokeStyle='rgba(0,0,0,.35)';b.lineWidth=10;b.beginPath();b.arc(320,320,312,0,7);b.stroke()}
+ function size(){const r=cv.getBoundingClientRect();d=Math.min(2,devicePixelRatio||1);W=cv.width=r.width*d;H=cv.height=r.height*d}
+ function geo(){const m=W<620*d;return m?{cx:W*.5,cy:H*1.55,R:H*1.08,s:Math.min(W*.86,H*.62)}:{cx:W*.62,cy:H*1.62,R:H*1.18,s:Math.min(W*.6,H*.74)}}
+ function draw(){ctx.clearRect(0,0,W,H);const g=geo(),step=.62;
+  const list=[];for(let k=-3;k<=3;k++){const i=Math.round(pos)+k,a=-Math.PI/2+(i-pos)*step;list.push({i,a,f:Math.max(0,1-Math.abs(i-pos)*.42)})}
+  list.sort((x,y)=>x.f-y.f).forEach(o=>{if(o.f<=0)return;const x=g.cx+Math.cos(o.a)*g.R,y=g.cy+Math.sin(o.a)*g.R,sc=g.s*(.42+.58*o.f),rot=(o.i-pos)*1.2+spin*(o.f>.9?1:0);
+   ctx.save();ctx.translate(x,y);ctx.globalAlpha=Math.min(1,o.f*1.6);
+   ctx.save();ctx.filter=`blur(${18*d}px)`;ctx.fillStyle='rgba(0,0,0,.55)';ctx.beginPath();ctx.ellipse(sc*.04,sc*.08,sc*.52,sc*.5,0,0,7);ctx.fill();ctx.restore();
+   ctx.rotate(rot*.25);ctx.drawImage(bd,-sc*.56,-sc*.56,sc*1.12,sc*1.12);ctx.rotate(rot);ctx.drawImage(imgs[mod(o.i)],-sc*.5,-sc*.5,sc,sc);ctx.restore()});
+  // steam/glow on current
+  const x=g.cx+Math.cos(-Math.PI/2+(Math.round(pos)-pos)*step)*g.R,y=g.cy-g.R;const gl=ctx.createRadialGradient(x,y,0,x,y,g.s*.7);gl.addColorStop(0,'rgba(255,150,60,.10)');gl.addColorStop(1,'rgba(255,150,60,0)');ctx.fillStyle=gl;ctx.fillRect(0,0,W,H)}
+ function text(){const i=mod(Math.round(pos));if(i===cur)return;cur=i;const m=P[i],h=$('#wn');h.classList.add('out');setTimeout(()=>{h.textContent=m[0];h.classList.remove('out')},180);
+  $('#wd').textContent=m[1]+'. Bagt i stenovn ved 450 grader.';$('#wi').innerHTML=m[1].split(', ').map(t=>`<span>${t}</span>`).join('');
+  const n=String(i+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');$('#wc').textContent=n;$('#wtag').textContent=(m[4]||'Stenovn')+' · '+n;$('#wadd').textContent='Læg i kurv · '+kr(m[2]);
+  $('#an').textContent=m[0];$('#ad').innerHTML=`<dt>Ingredienser</dt><dd>${ALG[m[0]][0]}</dd><dt>Allergener</dt><dd>${ALG[m[0]][1]}</dd>`}
+ function loop(){if(!drag){const f=tgt-pos;vel=vel*.8+f*.06;pos+=vel;if(Math.abs(f)<.001&&Math.abs(vel)<.001){pos=tgt;vel=0}}spin+=.0015;draw();text();if(vis)requestAnimationFrame(loop)}
+ cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,p:pos,t:performance.now(),lx:e.clientX};cv.classList.add('dr');cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;pos=drag.p-dx/(cv.clientWidth*.42);drag.v=(e.clientX-drag.lx);drag.lx=e.clientX});
+ const up=()=>{if(!drag)return;const fl=(drag.v||0)/40;tgt=Math.round(pos-fl);drag=null;cv.classList.remove('dr')};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ $('#wprev').onclick=()=>{tgt=Math.round(tgt)-1};$('#wnext').onclick=()=>{tgt=Math.round(tgt)+1};
+ $('#ovn').addEventListener('keydown',e=>{if(e.key==='ArrowRight')tgt=Math.round(tgt)+1;if(e.key==='ArrowLeft')tgt=Math.round(tgt)-1});
+ $('#wadd').onclick=()=>{const m=P[mod(Math.round(tgt))];addCart(m[0],m[1],m[2])};
+ $('#walg').onclick=()=>$('#alg').classList.toggle('on');$('#algx').onclick=()=>$('#alg').classList.remove('on');
+ size();addEventListener('resize',()=>{size();draw()});text();draw();
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)requestAnimationFrame(loop)}).observe(cv);
+})();
 </script>
 </body>
 </html>

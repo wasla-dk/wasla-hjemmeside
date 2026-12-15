@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ATRIUM Bolig – træd ind før fremvisningen · Skabelon fra Wasla</title>
+<meta name="description" content="Skabelon til ejendomsmægler: Boligen vises som en arkitektmodel, taget løftes, og du går ind i rummene. Interaktiv plantegning, sol hen over dagen og booking af fremvisning.">
+<link rel="canonical" href="https://wasla.dk/skabeloner/husmodel.html">
+<meta property="og:title" content="ATRIUM Bolig – træd ind før fremvisningen · Skabelon fra Wasla">
+<meta property="og:description" content="Fra arkitektmodel til stuen – mens du scroller.">
+<meta property="og:image" content="https://wasla.dk/og-wasla.jpg">
+<meta name="theme-color" content="#ebe6de">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ebe6de;--paper:#f7f4ef;--tx:#1b1d1b;--mut:#6f6d66;--ac:#24453b;--ac2:#c8794a;--line:#d6d0c5}
+*{box-sizing:border-box}html{overflow-x:clip;scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:'Instrument Serif',serif;font-weight:400;margin:0;line-height:.95}h1 i,h2 i{color:var(--ac)}button{font:inherit;cursor:pointer}a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+nav{position:fixed;inset:0 0 auto;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,4vw,40px);background:rgba(235,230,222,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font-family:'Instrument Serif';font-size:28px;letter-spacing:.18em;text-decoration:none}.logo small{font-family:Inter;font-size:11px;letter-spacing:.2em;color:var(--mut);margin-left:6px}
+.nl{display:flex;gap:22px;font-size:14px}.nl a{text-decoration:none;color:var(--mut)}.nl a:hover{color:var(--tx)}@media(max-width:820px){.nl{display:none}nav .btn{padding:9px 14px;font-size:13px}.logo{font-size:22px}}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ac);border-radius:999px;padding:12px 22px;background:var(--ac);color:#fff;font-weight:500;text-decoration:none;font-size:15px}.btn.o{background:transparent;color:var(--ac)}
+.mono{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--mut)}
+/* stage */
+.stage{position:relative;height:560vh}.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#hm{position:absolute;inset:0;width:100%;height:100%}
+.ht{position:absolute;left:clamp(18px,5vw,70px);top:clamp(90px,16vh,150px);z-index:2;max-width:480px;pointer-events:none}
+.ht h1{font-size:clamp(48px,7.2vw,112px);transition:opacity .35s,transform .35s}.ht h1.out{opacity:0;transform:translateY(12px)}
+.ht p{color:var(--mut);font-size:17px;max-width:360px;margin:12px 0 0;transition:opacity .35s}
+.steps{position:absolute;left:clamp(18px,5vw,70px);bottom:9vh;z-index:2;display:flex;gap:8px}.steps i{width:38px;height:3px;background:rgba(0,0,0,.14);transition:background .3s}.steps i.on{background:var(--ac)}
+.facts{position:absolute;right:clamp(18px,5vw,70px);bottom:9vh;z-index:2;text-align:right}.facts b{font-family:'Instrument Serif';font-size:clamp(40px,5vw,70px);font-weight:400;line-height:1;display:block}.facts span{font-size:13px;color:var(--mut)}
+.inside .ht h1,.inside .ht p,.inside .facts{color:#fff}.inside .ht p{color:rgba(255,255,255,.8)}.inside .facts span{color:rgba(255,255,255,.75)}.inside .steps i{background:rgba(255,255,255,.3)}.inside .steps i.on{background:#fff}
+@media(max-width:700px){.ht{top:84px}.ht p{font-size:15px}.facts{bottom:13vh}.steps{bottom:13vh}}
+/* sections */
+section{padding:clamp(80px,10vw,140px) 0}.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:40px}.sh h2{font-size:clamp(46px,7vw,100px)}.sh p{color:var(--mut);max-width:430px;margin:0}
+.kv{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--tx)}@media(max-width:820px){.kv{grid-template-columns:1fr 1fr}}
+.kv div{padding:20px 14px 20px 0;border-bottom:1px solid var(--line)}.kv b{font-family:'Instrument Serif';font-size:clamp(34px,4vw,52px);font-weight:400;display:block;line-height:1}.kv span{font-size:13px;color:var(--mut)}
+/* plan */
+.plan{display:grid;grid-template-columns:1.4fr 1fr;gap:30px;align-items:start}@media(max-width:900px){.plan{grid-template-columns:1fr}}
+.pbox{background:var(--paper);border-radius:8px;padding:18px;border:1px solid var(--line)}
+#pl{width:100%;height:auto;display:block}#pl .rm{fill:#fff;stroke:var(--tx);stroke-width:.08;cursor:pointer;transition:fill .25s}#pl .rm:hover{fill:#f2ede4}#pl .rm.on{fill:#dfe9e4}
+#pl text{font-family:Inter;font-size:.34px;fill:var(--tx);pointer-events:none}#pl text.s{fill:var(--mut);font-size:.28px}
+#pl .fu{fill:#b9ad9a;opacity:0;transition:opacity .3s;pointer-events:none}#pl.f .fu{opacity:1}
+.tg{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.tg button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:14px}.tg button.on{background:var(--tx);color:#fff;border-color:var(--tx)}
+.ri h3{font-size:54px}.ri .m{font-size:15px;color:var(--ac);font-weight:600;margin:6px 0 10px}.ri p{color:var(--mut)}.ri ul{list-style:none;padding:0;margin:16px 0 0;border-top:1px solid var(--line)}.ri li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.ri li span{color:var(--mut)}
+/* sun */
+.sun{display:grid;grid-template-columns:1fr 1.3fr;gap:30px;align-items:center}@media(max-width:900px){.sun{grid-template-columns:1fr}}
+#sc{width:100%;aspect-ratio:4/3;border-radius:8px;background:#dfe3d6;display:block}
+input[type=range]{width:100%;accent-color:var(--ac)}.clock{font-family:'Instrument Serif';font-size:clamp(70px,9vw,120px);line-height:1}.sm{color:var(--mut);min-height:52px}
+.ssn{display:flex;gap:8px;margin:14px 0}.ssn button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;font-size:14px}.ssn button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+/* listings */
+.ls{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:900px){.ls{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden;transition:transform .25s}.card:hover{transform:translateY(-4px)}
+.card canvas{width:100%;aspect-ratio:4/3;display:block;background:linear-gradient(#efebe4,#e3ddd3)}.card .ci{padding:16px 18px}.card h3{font-size:32px}.card p{margin:4px 0 0;color:var(--mut);font-size:14px}.card .pr{display:flex;justify-content:space-between;margin-top:12px;font-weight:600}
+/* booking */
+.bk{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:900px){.bk{grid-template-columns:1fr}}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:24px}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.days button,.times button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:10px 6px;font-size:14px;line-height:1.3}.days button b{display:block;font-size:20px;font-family:'Instrument Serif';font-weight:400}
+.days button.on,.times button.on{background:var(--ac);color:#fff;border-color:var(--ac)}.times{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.times button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.ip{width:100%;border:1px solid var(--line);background:#fff;border-radius:8px;padding:13px 14px;font:inherit;margin-bottom:10px;outline:none}.ip:focus{border-color:var(--ac)}
+.ok{display:none;background:#dfe9e4;border-radius:8px;padding:16px;margin-top:12px}.ok.on{display:block}
+.mgl{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}.av{width:64px;height:64px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-family:'Instrument Serif';font-size:28px}
+.cta{background:var(--ac);color:#fff;border-radius:10px;padding:clamp(30px,5vw,60px);display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center}@media(max-width:820px){.cta{grid-template-columns:1fr}}.cta h2{font-size:clamp(42px,6vw,80px)}.cta p{color:rgba(255,255,255,.8)}.cta .btn{background:#fff;color:var(--ac);border-color:#fff}
+footer{padding:40px 0 110px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+.wbar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;display:flex;gap:10px;align-items:center;background:#06100c;color:#eef7f2;border-radius:999px;padding:8px 8px 8px 16px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.25);white-space:nowrap}.wbar a{background:#0faf6a;color:#03130b;border-radius:999px;padding:7px 14px;text-decoration:none;font-weight:600}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav><a class="logo" href="#">ATRIUM<small>BOLIG</small></a><div class="nl"><a href="#boligen">Boligen</a><a href="#plan">Plantegning</a><a href="#sol">Sol</a><a href="#andre">Andre boliger</a></div><a class="btn" href="#book">Book fremvisning</a></nav>
+
+<div class="stage" id="stage"><div class="pin" id="pin">
+ <canvas id="hm" aria-label="Arkitektmodel af boligen, der åbner sig, mens du scroller"></canvas>
+ <div class="ht"><div class="mono" id="hk">Bøgevej 14 · 2800 Kgs. Lyngby</div><h1 id="hh">Se huset<br><i>som model</i></h1><p id="hp">Scroll – og træd ind, før du kører ud til fremvisning.</p></div>
+ <div class="steps" id="steps"><i class="on"></i><i></i><i></i><i></i></div>
+ <div class="facts"><b>4.295.000 kr.</b><span>142 m² · 5 værelser · energimærke A</span></div>
+</div></div>
+
+<section id="boligen"><div class="wrap">
+ <div class="sh rv"><div><div class="mono">Boligen</div><h2>Lys, ro og <i>plads</i></h2></div><p>Villa fra 2019 med stor stue mod syd, køkken-alrum og have med aftensol. Tæt på skole, S-tog og skov.</p></div>
+ <div class="kv rv"><div><b>142 m²</b><span>Boligareal</span></div><div><b>5</b><span>Værelser</span></div><div><b>612 m²</b><span>Grund</span></div><div><b>2019</b><span>Opført</span></div><div><b>A</b><span>Energimærke</span></div></div>
+</div></section>
+
+<section id="plan" style="background:var(--paper)"><div class="wrap">
+ <div class="sh rv"><div><div class="mono">Plantegning</div><h2>Tryk på <i>et rum</i></h2></div><p>Se mål, lys og detaljer for hvert rum. Slå møblerne til og se, hvordan det kan indrettes.</p></div>
+ <div class="plan rv"><div class="pbox"><svg id="pl" viewBox="-0.5 -0.5 13 9"></svg><div class="tg"><button id="tf">Vis møbler</button><button id="t3">Se rummet i modellen ↑</button></div></div>
+ <div class="ri" id="ri"></div></div>
+</div></section>
+
+<section id="sol"><div class="wrap">
+ <div class="sh rv"><div><div class="mono">Sol og lys</div><h2>Solen hen <i>over dagen</i></h2></div><p>Træk i tiden og se, hvor solen står, og hvor skyggen falder – før du køber.</p></div>
+ <div class="sun rv"><div><div class="clock" id="clk">15:00</div><input type="range" id="hr" min="6" max="21" step=".25" value="15" aria-label="Tidspunkt på dagen"><div class="ssn" id="ssn"><button data-s="v">Vinter</button><button data-s="f">Forår</button><button data-s="s" class="on">Sommer</button></div><p class="sm" id="smsg"></p></div><canvas id="sc" aria-label="Grunden set oppefra med sol og skygge"></canvas></div>
+</div></section>
+
+<section id="andre" style="background:var(--paper)"><div class="wrap">
+ <div class="sh rv"><div><div class="mono">Til salg</div><h2>Andre <i>boliger</i></h2></div><p>Alle boliger vises som model, så du kan sammenligne, før du booker.</p></div>
+ <div class="ls" id="ls"></div>
+</div></section>
+
+<section id="book"><div class="wrap">
+ <div class="sh rv"><div><div class="mono">Fremvisning</div><h2>Book en <i>fremvisning</i></h2></div><p>Vælg dag og tid. Du får en bekræftelse med det samme.</p></div>
+ <div class="bk rv"><div class="panel"><div class="mono" style="margin-bottom:12px">Dag</div><div class="days" id="days"></div><div class="mono" style="margin:18px 0 0">Tid</div><div class="times" id="times"></div></div>
+ <div class="panel"><form id="bf"><input class="ip" id="bn" placeholder="Navn" required autocomplete="name"><input class="ip" id="bt" placeholder="Telefon" required inputmode="tel" autocomplete="tel"><input class="ip" id="be" type="email" placeholder="E-mail" autocomplete="email"><button class="btn" type="submit" style="width:100%;justify-content:center">Book fremvisning</button></form>
+  <div class="ok" id="ok"></div>
+  <div class="mgl"><div class="av">LM</div><div><b>Lea Mortensen</b><br><span style="color:var(--mut);font-size:14px">Ejendomsmægler · viser boligen</span></div></div></div></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="cta rv"><div><div class="mono" style="color:rgba(255,255,255,.7)">Til mæglere</div><h2>Vis jeres boliger <i style="color:#cfe3d9">som model</i></h2><p>Wasla laver jeres salgsboliger som levende modeller med plantegning, sol og booking. Se også vores 3D-case.</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="https://wasla.dk/#kontakt">Få den til jeres forretning</a><a class="btn o" style="color:#fff;border-color:#fff" href="https://wasla.dk/cases/bolig.html">Se 3D-casen</a></div></div></div></section>
+
+<footer><div class="wrap">ATRIUM Bolig er en skabelon og en fiktiv mæglervirksomhed lavet af Wasla. Adresse, pris, mægler og boliger er eksempler. <a href="https://wasla.dk/skabeloner.html">Se alle skabeloner</a></div></footer>
+<div class="wbar">Skabelon fra Wasla <a href="https://wasla.dk/#kontakt">Få den til din forretning</a></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],cl=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,sm=(a,b,v)=>{const t=cl((v-a)/(b-a),0,1);return t*t*(3-2*t)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});$$('.rv').forEach(el=>io.observe(el));
+/* ---------- rooms ---------- */
+const ROOMS=[
+ {id:'stue',n:'Stue og køkken',x:0,y:0,w:7,h:5,m:35,lys:'Syd og vest',d:'Stort alrum med køkkenø, spiseplads og dør ud til terrassen. Aftensol fra vest.',ex:[['Gulv','Egeparket'],['Loftshøjde','2,8 m'],['Ovenlys','2 vinduer']]},
+ {id:'sov',n:'Soveværelse',x:7,y:0,w:5,h:4.5,m:22,lys:'Øst',d:'Morgensol, plads til dobbeltseng og walk-in garderobe.',ex:[['Gulv','Egeparket'],['Garderobe','Walk-in'],['Udgang','Til haven']]},
+ {id:'vaer',n:'Børneværelse',x:0,y:5,w:4,h:3,m:12,lys:'Nord',d:'Roligt værelse med jævnt lys. Plads til seng og skrivebord.',ex:[['Gulv','Egeparket'],['Vindue','Mod have'],['Opbevaring','Indbygget']]},
+ {id:'kontor',n:'Kontor',x:4,y:5,w:3,h:3,m:9,lys:'Nord',d:'Hjemmekontor eller gæsteværelse.',ex:[['Gulv','Egeparket'],['Internet','Fiber'],['Dør','Skydedør']]},
+ {id:'entre',n:'Entré',x:7,y:4.5,w:2.5,h:3.5,m:9,lys:'Nord',d:'Garderobe og bryggers med vaskesøjle.',ex:[['Gulv','Klinker'],['Gulvvarme','Ja'],['Bryggers','Ja']]},
+ {id:'bad',n:'Badeværelse',x:9.5,y:4.5,w:2.5,h:3.5,m:9,lys:'Øst',d:'Bad med walk-in brus, gulvvarme og vindue.',ex:[['Gulv','Klinker'],['Brus','Walk-in'],['Gulvvarme','Ja']]}];
+let selRoom=0;
+/* ---------- 3D model renderer ---------- */
+function shade(hex,f){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;return`rgb(${Math.round(cl(r*f,0,255))},${Math.round(cl(g*f,0,255))},${Math.round(cl(b*f,0,255))})`}
+function box(x,y,z,w,d,h,c,o={}){return{t:'box',x,y,z,w,d,h,c,...o}}
+function makeHouse(W,D,opt={}){const S=[],wh=2.8,t=.18;
+ S.push(box(-3,-3,-.35,W+6,D+6,.35,'#f4f1ea',{base:1}));// model plate
+ S.push(box(-2.6,-2.6,0,W+5.2,D+5.2,.04,'#b9c7a4',{lawn:1}));
+ S.push(box(-.4,D*.55,0,-2.2,1.6,.08,'#d9d3c7'));// path stub
+ S.push(box(W*.15,-2.4,0,W*.45,2.2,.1,'#d7cdbd',{terr:1}));// terrace
+ S.push(box(0,0,0,W,D,.15,'#e9e2d6',{floor:1}));
+ const ext=[[0,0,W,t],[0,D-t,W,t],[0,0,t,D],[W-t,0,t,D]];
+ ext.forEach(e=>S.push(box(e[0],e[1],.15,e[2],e[3],wh,'#f5f2ec',{wall:1})));
+ if(opt.inner!==false){[[7,0,t,5],[0,5-t/2,7,t],[4,5,t,3],[7,4.5-t/2,5,t],[9.5,4.5,t,3.5]].forEach(e=>{if(e[0]<W&&e[1]<D)S.push(box(e[0],e[1],.15,Math.min(e[2],W-e[0]),Math.min(e[3],D-e[1]),wh,'#f8f6f1',{wall:1,inner:1}))})}
+ // windows (glass strips on south & east walls)
+ [[1,-.02,2.2],[4,-.02,2.2],[8,-.02,2.6]].forEach(g=>{if(g[0]+g[2]<W)S.push(box(g[0],g[1],.9,g[2],.08,1.7,'#9fb8c4',{glass:1}))});
+ S.push(box(W+.02,1,1,.08,2.4,1.5,'#9fb8c4',{glass:1}));
+ if(opt.furn!==false){
+  S.push(box(.6,2.9,.15,2.6,.9,.7,'#6d7f78',{furn:1}));S.push(box(.6,3.6,.15,2.6,.25,1.05,'#5f716a',{furn:1}));// sofa
+  S.push(box(1.2,1.6,.15,1.5,.8,.4,'#a07a55',{furn:1}));// coffee table
+  S.push(box(4.4,.5,.15,2.2,.9,.92,'#e4ddd1',{furn:1}));S.push(box(4.4,2.2,.15,1.6,.9,.92,'#2f3a36',{furn:1}));// kitchen
+  S.push(box(4.4,3.6,.15,1.8,.9,.75,'#b8946c',{furn:1}));// dining
+  S.push(box(8.2,.8,.15,2.2,2.6,.55,'#efe9df',{furn:1}));S.push(box(8.2,3.2,.15,2.2,.2,1.1,'#8c7a68',{furn:1}));// bed
+  S.push(box(10.2,5.2,.15,1.4,.8,.55,'#ffffff',{furn:1}));// tub
+  S.push(box(.5,5.6,.15,1.2,2,.45,'#d9cfc0',{furn:1}));S.push(box(4.5,6.9,.15,2,.6,.75,'#9a7b5c',{furn:1}));// bed2 + desk
+ }
+ const trees=opt.trees||[[-1.6,-1.4,1.1],[W+1.4,-1.5,.9],[W+1.6,D+1.2,1.2],[-1.8,D+1.4,.8],[W*.6,D+1.8,.7]];
+ trees.forEach(tr=>S.push({t:'tree',x:tr[0],y:tr[1],r:tr[2]}));
+ return{S,W,D,wh}}
+function renderModel(ctx,Wp,Hp,M,cam,st){/* cam:{ang,scale,cx,cy,ox,oy,elev}  st:{roof,cut,rooms,hi,alpha} */
+ const ca=Math.cos(cam.ang),sa=Math.sin(cam.ang),el=cam.elev||.5,sc=cam.scale;
+ const P=(x,y,z)=>{x-=cam.cx;y-=cam.cy;const rx=x*ca-y*sa,ry=x*sa+y*ca;return[cam.ox+(rx-ry)*.866*sc,cam.oy+(rx+ry)*el*sc-z*sc*Math.sqrt(1-el*el)*1.05,rx+ry]};
+ const faces=[];const L=[.55,.75];// light
+ const add=(pts,col,dep,a,stroke)=>faces.push({pts,col,dep,a,stroke});
+ const cut=st.cut||0;
+ for(const b of M.S){if(b.t==='tree'){const p=P(b.x,b.y,0),top=P(b.x,b.y,b.r*2.6);faces.push({tree:1,p,top,r:b.r*sc,dep:p[2]+.5});continue}
+  let h=b.h;if(b.wall){h=b.inner?h*(1-cut*.68):h*(1-cut*.62);if(cut>.02&&b.glass)h*=1}if(b.glass){if(cut>.3)continue}
+  if(b.furn&&cut<.05)continue;const fa=b.furn?sm(.05,.5,cut):1;
+  const x0=Math.min(b.x,b.x+b.w),x1=Math.max(b.x,b.x+b.w),y0=Math.min(b.y,b.y+b.d),y1=Math.max(b.y,b.y+b.d),z0=b.z,z1=b.z+h;
+  const sides=[[[x0,y0],[x1,y0],[0,-1]],[[x1,y0],[x1,y1],[1,0]],[[x1,y1],[x0,y1],[0,1]],[[x0,y1],[x0,y0],[-1,0]]];
+  for(const s of sides){const n=s[2],rn=n[0]*ca-n[1]*sa+(n[0]*sa+n[1]*ca);if(rn<=0)continue;
+   const q=[P(s[0][0],s[0][1],z0),P(s[1][0],s[1][1],z0),P(s[1][0],s[1][1],z1),P(s[0][0],s[0][1],z1)];
+   const lf=.72+.18*(n[0]*L[0]+n[1]*L[1]);const mx=(s[0][0]+s[1][0])/2,my=(s[0][1]+s[1][1])/2,cp=P(mx,my,(z0+z1)/2);
+   add(q,shade(b.c,lf),cp[2]-.01+(b.base?-50:0)+(b.lawn?-40:0),b.glass?.75*fa:fa)}
+  const tq=[P(x0,y0,z1),P(x1,y0,z1),P(x1,y1,z1),P(x0,y1,z1)],cp=P((x0+x1)/2,(y0+y1)/2,z1);
+  let dep=cp[2];if(b.base)dep=-60;else if(b.lawn)dep=-45;else if(b.floor||b.terr)dep=-30+(b.terr?1:0);else dep+=.02+(b.wall?0:z1*.02);
+  let col=b.c;if(b.floor&&st.rooms){col='#e9e2d6'}
+  add(tq,shade(col,1.04),dep,b.glass?.75*fa:fa,b.wall&&cut>.2)
+ }
+ // room floors overlay
+ if(st.rooms>0){ROOMS.forEach((r,i)=>{if(r.x>=M.W||r.y>=M.D)return;const z=.16,q=[P(r.x,r.y,z),P(r.x+r.w,r.y,z),P(r.x+r.w,r.y+r.h,z),P(r.x,r.y+r.h,z)];faces.push({pts:q,col:i===st.hi?'rgba(36,69,59,.32)':(i%2?'rgba(200,121,74,.10)':'rgba(36,69,59,.08)'),dep:-29,a:st.rooms})})}
+ // roof (gable along x)
+ if(st.roof<1){const lift=ease(st.roof)*6,ra=1-sm(.2,1,st.roof),z1=M.wh+.15+lift,rz=z1+M.D*.32,o=.4;
+  const A=[-o,-o],B=[M.W+o,-o],C=[M.W+o,M.D+o],Dp=[-o,M.D+o];
+  const ridge1=[-o,M.D/2],ridge2=[M.W+o,M.D/2];
+  const roofs=[[[A,B,ridge2,ridge1],[0,-1]],[[ridge1,ridge2,C,Dp],[0,1]]];
+  roofs.forEach(([pp,n])=>{const q=pp.map((p,k)=>P(p[0],p[1],(p===ridge1||p===ridge2)?rz:z1));const rn=n[0]*ca-n[1]*sa+(n[0]*sa+n[1]*ca);faces.push({pts:q,col:shade('#4a4f4c',rn>0?1:.8),dep:200+(rn>0?1:0),a:ra,roof:1})});
+  [[A,Dp,ridge1,[-1,0]],[B,C,ridge2,[1,0]]].forEach(([p1,p2,r,n])=>{const rn=n[0]*ca-n[1]*sa+(n[0]*sa+n[1]*ca);if(rn<=0)return;faces.push({pts:[P(p1[0],p1[1],z1),P(p2[0],p2[1],z1),P(r[0],r[1],rz)],col:'#f1ede6',dep:199,a:ra})})}
+ faces.sort((a,b)=>a.dep-b.dep);
+ // drop shadow under model
+ const s0=P(M.W/2,M.D/2,-.35);ctx.save();ctx.fillStyle='rgba(60,45,30,.18)';ctx.filter=`blur(${Math.max(6,sc*.8)}px)`;ctx.beginPath();ctx.ellipse(s0[0],s0[1]+sc*1.2,sc*(M.W+6)*.62,sc*(M.D+6)*.34,0,0,7);ctx.fill();ctx.restore();
+ for(const f of faces){ctx.globalAlpha=(f.a??1)*(st.alpha??1);if(f.tree){const g=ctx.createRadialGradient(f.top[0]-f.r*.3,f.top[1]-f.r*.4,f.r*.1,f.top[0],f.top[1],f.r*1.2);g.addColorStop(0,'#9cb37f');g.addColorStop(1,'#5f7a4f');ctx.fillStyle='rgba(40,50,30,.18)';ctx.beginPath();ctx.ellipse(f.p[0]+f.r*.4,f.p[1],f.r*1.1,f.r*.5,0,0,7);ctx.fill();ctx.strokeStyle='#7a6450';ctx.lineWidth=Math.max(1,f.r*.12);ctx.beginPath();ctx.moveTo(f.p[0],f.p[1]);ctx.lineTo(f.top[0],f.top[1]);ctx.stroke();ctx.fillStyle=g;ctx.beginPath();ctx.arc(f.top[0],f.top[1],f.r,0,7);ctx.fill();continue}
+  ctx.fillStyle=f.col;ctx.beginPath();f.pts.forEach((p,k)=>k?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill();ctx.strokeStyle='rgba(40,40,35,.16)';ctx.lineWidth=.8;ctx.stroke()}
+ ctx.globalAlpha=1;return P}
+/* ---------- hero ---------- */
+const cv=$('#hm'),ctx=cv.getContext('2d'),HOUSE=makeHouse(12,8);let W=0,H=0,DPR=1,P=0,stepI=-1,raf=0;
+const TXT=[['Se huset<br><i>som model</i>','Scroll – og træd ind, før du kører ud til fremvisning.'],['Løft <i>taget</i>','Se hele grundplanen med det samme. Ingen lange billedgallerier.'],['Gå rundt i <i>rummene</i>','142 m² fordelt på fem værelser. Hvert rum med mål og lys.'],['Stå i <i>stuen</i>','35 m² alrum med aftensol fra vest og dør ud til terrassen.']];
+function size(){const r=cv.getBoundingClientRect();DPR=Math.min(2,devicePixelRatio||1);W=cv.width=r.width*DPR;H=cv.height=r.height*DPR}
+function interior(t,a){/* one-point perspective room, t 0..1 dolly */
+ ctx.save();ctx.globalAlpha=a;const z=1+t*.12,cx=W*(.5-.02*t),cy=H*.52;const bw=W*.44*z,bh=H*.42*z,bx=cx-bw/2,by=cy-bh*.55;
+ // walls
+ const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#cdbfae');sky.addColorStop(1,'#a8927b');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='#efe8de';ctx.fillRect(bx,by,bw,bh);// back wall
+ ctx.fillStyle='#e2d8ca';ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(bx,by);ctx.lineTo(bx,by+bh);ctx.lineTo(0,H);ctx.fill();// left wall
+ ctx.fillStyle='#e7ded2';ctx.beginPath();ctx.moveTo(W,0);ctx.lineTo(bx+bw,by);ctx.lineTo(bx+bw,by+bh);ctx.lineTo(W,H);ctx.fill();// right
+ ctx.fillStyle='#f4efe8';ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(W,0);ctx.lineTo(bx+bw,by);ctx.lineTo(bx,by);ctx.fill();// ceiling
+ // floor planks
+ const fl=ctx.createLinearGradient(0,by+bh,0,H);fl.addColorStop(0,'#b88c5f');fl.addColorStop(1,'#8f6640');ctx.fillStyle=fl;ctx.beginPath();ctx.moveTo(0,H);ctx.lineTo(bx,by+bh);ctx.lineTo(bx+bw,by+bh);ctx.lineTo(W,H);ctx.fill();
+ ctx.strokeStyle='rgba(60,35,15,.18)';ctx.lineWidth=1;for(let i=-10;i<=10;i++){const x0=bx+bw/2+i*bw/14,x1=W/2+i*W/7;ctx.beginPath();ctx.moveTo(x0,by+bh);ctx.lineTo(x1,H);ctx.stroke()}
+ // big window on back wall + light
+ const wx=bx+bw*.08,wy=by+bh*.1,ww=bw*.5,wh2=bh*.62;const g=ctx.createLinearGradient(wx,wy,wx,wy+wh2);g.addColorStop(0,'#f7e3c0');g.addColorStop(1,'#c9d6c0');ctx.fillStyle=g;ctx.fillRect(wx,wy,ww,wh2);
+ ctx.fillStyle='#7f9a72';for(let i=0;i<6;i++){ctx.beginPath();ctx.arc(wx+ww*(.1+i*.17),wy+wh2*(.75+.08*Math.sin(i*2)),ww*.12,0,7);ctx.fill()}
+ ctx.strokeStyle='#3b3a36';ctx.lineWidth=Math.max(2,bw*.008);ctx.strokeRect(wx,wy,ww,wh2);ctx.beginPath();ctx.moveTo(wx+ww/2,wy);ctx.lineTo(wx+ww/2,wy+wh2);ctx.stroke();
+ ctx.globalCompositeOperation='screen';const lp=ctx.createLinearGradient(wx,wy+wh2,wx+ww*.6,H);lp.addColorStop(0,'rgba(255,220,160,.45)');lp.addColorStop(1,'rgba(255,220,160,0)');ctx.fillStyle=lp;ctx.beginPath();ctx.moveTo(wx,wy+wh2);ctx.lineTo(wx+ww,wy+wh2);ctx.lineTo(wx+ww*1.5,H);ctx.lineTo(wx-ww*.3,H);ctx.fill();ctx.globalCompositeOperation='source-over';
+ // sofa (front, parallax)
+ const sp=1+t*.25,sx=W*.5-bw*.62*sp+W*.06,sy=by+bh*.62,sw=bw*.95*sp,shh=bh*.34*sp;
+ ctx.fillStyle='rgba(0,0,0,.18)';ctx.beginPath();ctx.ellipse(sx+sw/2,sy+shh*1.05,sw*.55,shh*.18,0,0,7);ctx.fill();
+ ctx.fillStyle='#5f716a';ctx.fillRect(sx,sy,sw,shh*.55);ctx.fillStyle='#6d7f78';ctx.fillRect(sx-sw*.03,sy+shh*.45,sw*1.06,shh*.5);ctx.fillStyle='#7c8f87';ctx.fillRect(sx+sw*.04,sy+shh*.3,sw*.44,shh*.3);ctx.fillRect(sx+sw*.52,sy+shh*.3,sw*.44,shh*.3);
+ // lamp + plant on right
+ const lx=bx+bw*.84;ctx.strokeStyle='#2c2b28';ctx.lineWidth=Math.max(2,bw*.006);ctx.beginPath();ctx.moveTo(lx,by+bh);ctx.lineTo(lx,by+bh*.25);ctx.stroke();ctx.fillStyle='#f3d9a4';ctx.beginPath();ctx.moveTo(lx-bw*.05,by+bh*.27);ctx.lineTo(lx+bw*.05,by+bh*.27);ctx.lineTo(lx+bw*.03,by+bh*.15);ctx.lineTo(lx-bw*.03,by+bh*.15);ctx.fill();
+ const px=bx+bw*.68,py=by+bh;ctx.fillStyle='#c8794a';ctx.fillRect(px-bw*.035,py-bh*.12,bw*.07,bh*.12);ctx.fillStyle='#4f6b45';for(let i=0;i<7;i++){ctx.beginPath();ctx.ellipse(px+Math.cos(i)*bw*.03,py-bh*.2-i*bh*.025,bw*.018,bh*.08,i*.7-2.1,0,7);ctx.fill()}
+ // rug
+ ctx.fillStyle='rgba(235,225,210,.7)';ctx.beginPath();ctx.ellipse(W*.5,H*.93,W*.34,H*.07,0,0,7);ctx.fill();
+ ctx.restore()}
+function hero(){const st=$('#stage'),r=st.getBoundingClientRect();P=cl(-r.top/(st.offsetHeight-innerHeight),0,1);
+ ctx.clearRect(0,0,W,H);const mob=W<700*DPR;
+ const pRoof=sm(.12,.36,P),pCut=sm(.3,.5,P),pRooms=sm(.42,.55,P)*(1-sm(.82,.9,P)),pIn=sm(.8,.9,P);
+ const base=Math.min(W/(mob?22:36),H/(mob?20:22));const zoom=1+sm(.28,.6,P)*(mob?.3:.25)+Math.pow(sm(.66,.92,P),2)*6;
+ const cam={ang:-.55+P*.9+Math.sin(performance.now()/5000)*.03,scale:base*zoom,cx:6-sm(.6,.9,P)*2.6,cy:4-sm(.6,.9,P)*1.6,ox:W*(mob?.5:.64),oy:H*(mob?.62:.56),elev:.5+sm(.3,.6,P)*.12};
+ let hi=-1;if(pRooms>0)hi=Math.floor(cl((P-.48)/.32,0,.999)*ROOMS.length);
+ if(pIn<1){const Pr=renderModel(ctx,W,H,HOUSE,cam,{roof:pRoof,cut:pCut,rooms:pRooms,hi,alpha:1});
+  if(pRooms>.05){ROOMS.forEach((rm,i)=>{const p=Pr(rm.x+rm.w/2,rm.y+rm.h/2,.2),on=i===hi;ctx.globalAlpha=pRooms*(on?1:.75);ctx.font=`${on?600:500} ${(on?13:11)*DPR}px Inter`;const t=on?`${rm.n} · ${rm.m} m²`:rm.n,w=ctx.measureText(t).width+18*DPR,h=(on?28:22)*DPR;ctx.fillStyle=on?'#24453b':'rgba(255,255,255,.92)';ctx.beginPath();ctx.roundRect(p[0]-w/2,p[1]-h/2,w,h,h/2);ctx.fill();ctx.fillStyle=on?'#fff':'#1b1d1b';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,p[0],p[1]+DPR);ctx.globalAlpha=1})}}
+ if(pIn>0)interior(sm(.88,1,P),pIn);if(pIn>.3){const gr=ctx.createLinearGradient(0,0,W*.6,0);gr.addColorStop(0,`rgba(247,244,239,${.75*pIn})`);gr.addColorStop(1,'rgba(247,244,239,0)');ctx.fillStyle=gr;ctx.fillRect(0,0,W*.6,H*.55)}
+ const s=P<.15?0:P<.4?1:P<.78?2:3;if(s!==stepI){stepI=s;const h=$('#hh');h.classList.add('out');setTimeout(()=>{h.innerHTML=TXT[s][0];$('#hp').textContent=TXT[s][1];h.classList.remove('out')},200);$$('#steps i').forEach((e,i)=>e.classList.toggle('on',i<=s))}}
+function loop(){hero();raf=requestAnimationFrame(loop)}
+size();addEventListener('resize',()=>{size();sun();drawCards()});
+new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!raf)loop()}else{cancelAnimationFrame(raf);raf=0}}).observe($('#stage'));
+/* ---------- plan ---------- */
+const FURN=[[.6,2.9,2.6,1.15],[1.2,1.6,1.5,.8],[4.4,.5,2.2,.9],[4.4,2.2,1.6,.9],[4.4,3.6,1.8,.9],[8.2,.8,2.2,2.8],[10.2,5.2,1.4,.8],[.4,6.3,1.3,1.5],[4.5,6.9,2,.6],[7.3,5,.5,2.6]];
+function plan(){const s=$('#pl');s.innerHTML=ROOMS.map((r,i)=>`<rect class="rm ${i===selRoom?'on':''}" data-i="${i}" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" tabindex="0" role="button" aria-label="${r.n}"/>`).join('')+FURN.map(f=>`<rect class="fu" x="${f[0]}" y="${f[1]}" width="${f[2]}" height="${f[3]}" rx=".1"/>`).join('')+ROOMS.map(r=>`<text x="${r.x+.25}" y="${r.y+.55}">${r.w<3?r.n.replace('Badeværelse','Bad'):r.n}</text><text class="s" x="${r.x+.25}" y="${r.y+.95}">${r.m} m²</text>`).join('')+`<text class="s" x="4.6" y="-.12">↑ SYD · terrasse</text>`;
+ $$('#pl .rm').forEach(el=>{const go=()=>{selRoom=+el.dataset.i;plan();info()};el.onclick=go;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}})}
+function info(){const r=ROOMS[selRoom];$('#ri').innerHTML=`<div class="mono">Rum ${selRoom+1} af ${ROOMS.length}</div><h3>${r.n}</h3><div class="m">${r.m} m² · ${String(r.w).replace('.',',')} × ${String(r.h).replace('.',',')} m · lys fra ${r.lys.toLowerCase()}</div><p>${r.d}</p><ul>${r.ex.map(e=>`<li><span>${e[0]}</span><b>${e[1]}</b></li>`).join('')}</ul>`}
+$('#tf').onclick=e=>{$('#pl').classList.toggle('f');e.target.classList.toggle('on');e.target.textContent=$('#pl').classList.contains('f')?'Skjul møbler':'Vis møbler'};
+$('#t3').onclick=()=>{const st=$('#stage'),y=st.offsetTop+(st.offsetHeight-innerHeight)*(.48+(selRoom+.5)/ROOMS.length*.32);scrollTo({top:y,behavior:'smooth'})};
+plan();info();
+/* ---------- sun ---------- */
+let season='s';const SEAS={v:{rise:8.6,set:15.6,max:12},f:{rise:6.3,set:18.6,max:36},s:{rise:4.5,set:21.9,max:58}};
+function sun(){const c=$('#sc'),r=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);c.width=r.width*d;c.height=r.height*d;const g=c.getContext('2d'),Wc=c.width,Hc=c.height;
+ const h=+$('#hr').value,S=SEAS[season],up=h>S.rise&&h<S.set,f=up?(h-S.rise)/(S.set-S.rise):0,alt=up?Math.sin(f*Math.PI)*S.max:0,az=(90+f*180)*Math.PI/180;
+ const k=Math.min(Wc/22,Hc/17),X=x=>Wc/2+(x-6)*k,Y=y=>Hc/2+(4-y)*k;/* north up, south (y<0, terrace) down */
+ const R=(x0,y0,x1,y1,ox=0,oy=0)=>g.rect(X(Math.min(x0,x1))+ox,Y(Math.max(y0,y1))+oy,Math.abs(x1-x0)*k,Math.abs(y1-y0)*k);
+ g.fillStyle=up?'#cfd9bd':'#55635b';g.fillRect(0,0,Wc,Hc);
+ g.fillStyle=up?'#d7cdbd':'#6b6a62';g.beginPath();R(1.8,-2.4,7.2,-.2);g.fill();
+ const tr=[[-2.4,-1.6,1.1],[14.2,-1.6,.9],[14,9.6,1.2],[-2.4,9.8,.9],[8,10.6,.7]];
+ if(up&&alt>1){const L=Math.min(9,1/Math.tan(alt*Math.PI/180))*2.8,dx=-Math.sin(az)*L*k,dy=Math.cos(az)*L*k;g.fillStyle='rgba(30,40,30,.26)';g.beginPath();
+  for(let i=0;i<=24;i++){const t=i/24;R(0,0,12,8,dx*t,dy*t)}g.fill();
+  tr.forEach(t=>{g.beginPath();for(let i=0;i<=10;i++){const q=i/10;g.ellipse(X(t[0])+dx*q*t[2]*.5,Y(t[1])+dy*q*t[2]*.5,t[2]*k*.9,t[2]*k*.9,0,0,7)}g.fill()})}
+ g.fillStyle='#f5f2ec';g.beginPath();R(0,0,12,8);g.fill();g.strokeStyle='#1b1d1b';g.lineWidth=Math.max(1,k*.08);g.stroke();
+ g.lineWidth=Math.max(1,k*.04);[[7,0,7,5],[0,5,7,5],[4,5,4,8],[7,4.5,12,4.5],[9.5,4.5,9.5,8]].forEach(l=>{g.beginPath();g.moveTo(X(l[0]),Y(l[1]));g.lineTo(X(l[2]),Y(l[3]));g.stroke()});
+ if(up){const dirx=Math.sin(az),diry=-Math.cos(az);/* light patches inside through south/east windows */
+  g.fillStyle=`rgba(255,214,120,${.25+.35*Math.max(0,-diry)})`;if(diry>-.2||true){[[1,3.2],[4,6.2],[8,10.6]].forEach(w=>{if(diry>0)return;const len=Math.min(3,1.2/Math.tan(Math.max(.15,alt*Math.PI/180)));g.beginPath();g.moveTo(X(w[0]),Y(0));g.lineTo(X(w[1]),Y(0));g.lineTo(X(w[1]-dirx*len),Y(len*-diry));g.lineTo(X(w[0]-dirx*len),Y(len*-diry));g.fill()})}
+  if(dirx>.2){const len=Math.min(3,1.2/Math.tan(Math.max(.15,alt*Math.PI/180)));g.beginPath();g.moveTo(X(12),Y(1));g.lineTo(X(12),Y(3.4));g.lineTo(X(12-len*dirx),Y(3.4-len*diry*0));g.lineTo(X(12-len*dirx),Y(1));g.fill()}}
+ g.font=`500 ${10*d}px Inter`;g.fillStyle='#6f6d66';g.textAlign='center';[['Stue',3.5,2.5],['Sov',9.5,2.2],['Bad',10.75,6.2],['Entré',8.25,6.2],['Vær.',2,6.5],['Kontor',5.5,6.5]].forEach(t=>g.fillText(t[0],X(t[1]),Y(t[2])));g.fillText('Terrasse',X(4.5),Y(-1.3));
+ tr.forEach(t=>{g.fillStyle=up?'#6f8c5c':'#3f4c43';g.beginPath();g.arc(X(t[0]),Y(t[1]),t[2]*k,0,7);g.fill()});
+ g.font=`600 ${12*d}px Inter`;g.fillStyle=up?'#1b1d1b':'#e8efe9';g.textAlign='left';g.fillText('N ↑',12*d,22*d);
+ if(up){const RR=Math.min(Wc,Hc)*.44,sx=Wc/2+Math.sin(az)*RR,sy=Hc/2-Math.cos(az)*RR;const gg=g.createRadialGradient(sx,sy,0,sx,sy,34*d);gg.addColorStop(0,'rgba(255,233,168,1)');gg.addColorStop(1,'rgba(255,200,90,0)');g.fillStyle=gg;g.beginPath();g.arc(sx,sy,34*d,0,7);g.fill();g.fillStyle='#ffd36b';g.beginPath();g.arc(sx,sy,9*d,0,7);g.fill()}
+ const hh=Math.floor(h),mm=Math.round((h-hh)*60);$('#clk').textContent=String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0');
+ const deg=az*180/Math.PI,dir=deg<145?'øst':deg<215?'syd':'vest';
+ $('#smsg').textContent=!up?'Solen er nede på dette tidspunkt.':`Solen står i ${dir}, ${Math.round(alt)}° over horisonten. `+(dir==='øst'?'Morgensol i soveværelset.':dir==='syd'?'Fuld sol på terrassen og i stuen.':'Aftensol i stuen og på terrassen.')}
+$('#hr').oninput=sun;$$('#ssn button').forEach(b=>b.onclick=()=>{season=b.dataset.s;$$('#ssn button').forEach(x=>x.classList.toggle('on',x===b));sun()});
+/* ---------- listings ---------- */
+const LS=[['Rækkehus, Virum','4 vær. · 118 m² · energimærke B','3.495.000 kr.',[10,7]],['Villa, Holte','6 vær. · 188 m² · energimærke A','6.950.000 kr.',[14,9]],['Byhus, Lyngby','3 vær. · 96 m² · energimærke C','2.995.000 kr.',[8,7]]];
+$('#ls').innerHTML=LS.map((l,i)=>`<a class="card" href="#book" data-i="${i}" style="text-decoration:none"><canvas></canvas><div class="ci"><h3>${l[0]}</h3><p>${l[1]}</p><div class="pr"><span>${l[2]}</span><span style="color:var(--ac)">Book fremvisning →</span></div></div></a>`).join('');
+function drawCards(){$$('#ls canvas').forEach((c,i)=>{const r=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);c.width=r.width*d;c.height=r.height*d;const g=c.getContext('2d'),[w,dd]=LS[i][3],M=makeHouse(w,dd,{inner:false,furn:false});const hov=c._h||0;
+ renderModel(g,c.width,c.height,M,{ang:-.5+i*.3+hov*.5,scale:Math.min(c.width/(w+14),c.height/(dd+9)),cx:w/2,cy:dd/2,ox:c.width/2,oy:c.height*.56,elev:.5},{roof:hov,cut:0,rooms:0,hi:-1})})}
+$$('#ls .card').forEach(a=>{const c=a.querySelector('canvas');let t=0,raf2=0,dir=0;const anim=()=>{t=cl(t+dir*.06,0,1);c._h=ease(t);drawCards();if((dir>0&&t<1)||(dir<0&&t>0))raf2=requestAnimationFrame(anim)};a.onmouseenter=()=>{dir=1;cancelAnimationFrame(raf2);anim()};a.onmouseleave=()=>{dir=-1;cancelAnimationFrame(raf2);anim()};a.onclick=()=>{$('#bf').dataset.b=LS[+a.dataset.i][0]}});
+drawCards();sun();
+/* ---------- booking ---------- */
+const DN=['søn','man','tir','ons','tor','fre','lør'],MN=['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec'],TIMES=['10:00','11:30','13:00','14:30','16:00','17:30','18:30','19:30'];
+let bd=0,bt=null;const now=new Date(),DAYS=[];for(let i=0;DAYS.length<8;i++){const d=new Date(now);d.setDate(now.getDate()+i);if(i===0&&now.getHours()>=18)continue;DAYS.push(d)}
+function free(d,t){const seed=(d.getDate()*7+TIMES.indexOf(t)*13)%5;if(d.toDateString()===now.toDateString()){const[h,m]=t.split(':').map(Number);if(h*60+m<=now.getHours()*60+now.getMinutes()+60)return false}return seed!==0}
+function days(){$('#days').innerHTML=DAYS.map((d,i)=>`<button type="button" class="${i===bd?'on':''}" data-i="${i}">${i===0&&d.toDateString()===now.toDateString()?'i dag':DN[d.getDay()]}<b>${d.getDate()}</b>${MN[d.getMonth()]}</button>`).join('');$$('#days button').forEach(b=>b.onclick=()=>{bd=+b.dataset.i;bt=null;days()});
+ $('#times').innerHTML=TIMES.map(t=>`<button type="button" ${free(DAYS[bd],t)?'':'disabled'} class="${t===bt?'on':''}">${t}</button>`).join('');$$('#times button').forEach(b=>b.onclick=()=>{bt=b.textContent;days()});
+ if(!bt){const f=TIMES.find(t=>free(DAYS[bd],t));if(f){bt=f;$$('#times button').forEach(b=>b.classList.toggle('on',b.textContent===f))}}}
+days();
+$('#bf').onsubmit=e=>{e.preventDefault();if(!bt){$('#ok').innerHTML='Vælg en anden dag – der er ingen ledige tider.';$('#ok').classList.add('on');return}const d=DAYS[bd],b=$('#bf').dataset.b||'Bøgevej 14';
+ $('#ok').innerHTML=`<b>Tak, ${$('#bn').value.split(' ')[0]}!</b><br>Fremvisning af ${b}: ${DN[d.getDay()]}dag d. ${d.getDate()}. ${MN[d.getMonth()]} kl. ${bt}. Lea ringer til dig på ${$('#bt').value} dagen før. <small style="display:block;color:var(--mut);margin-top:6px">Demo – der bliver ikke sendt noget.</small>`;$('#ok').classList.add('on');$('#bf').reset()};
+</script>
+</body>
+</html>
