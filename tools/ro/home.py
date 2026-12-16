@@ -26,7 +26,7 @@ CASES = [
  ('cases/bolig.html', 'Bolig i 3D', 'Gå rundt i boligen, før I booker fremvisning.', '3D-demo', img(280222, 800)),
  ('cases/flykrav.html', 'FlyKrav', 'Tjek på et minut, om du har krav på erstatning for et forsinket fly.', 'Eget projekt', img(12940608, 800)),
  ('https://parkai.dk', 'ParkAI', 'Tag et billede af p-skiltet, og få at vide, om du må holde der.', 'Eget projekt', img(31538377, 800)),
- ('cases/nour.html', 'Nour', 'Godnathistorier og duaer for børn med lyd.', 'Eget projekt', img(7494466, 800)),
+ ('nour/', 'Nour', 'Godnathistorier og duaer for børn med lyd.', 'Eget projekt', img(7494466, 800)),
  ('cases/nordic-glow.html', 'Nordic Glow', 'Selvlysende vejmarkering til cykelstier og skovstier.', 'Eget projekt', img(30630599, 800)),
 ]
 caserows = ''.join(f'<a class="cc{" wide" if i in (1,2) else ""} fade" href="{u}"{" target=\"_blank\" rel=\"noopener\"" if u.startswith("http") else ""}><div class="cci zoom"><img src="{im}" alt="" loading="lazy" width="800" height="600"></div><div class="cct"><span class="ctag">{E(t)}</span><b>{E(n)}</b><span>{E(d)}</span></div><span class="ca">↗</span></a>' for i, (u, n, d, t, im) in enumerate(CASES))
