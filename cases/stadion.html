@@ -572,13 +572,13 @@ const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-per
   cv.addEventListener('pointerleave',()=>{$('tip').style.display='none'});
   const endT=e=>{touches.delete(e.pointerId);if(touches.size<2)pinch=0};
   cv.addEventListener('pointercancel',endT);
-  cv.addEventListener('wheel',e=>{if(view==='seat'){e.preventDefault();fovZoom(e.deltaY>0?1.08:.93)}},{passive:false});
+  cv.addEventListener('wheel',e=>{if(view==='intro')skipIntro();if(view==='seat'){e.preventDefault();fovZoom(e.deltaY>0?1.08:.93)}},{passive:false});
   function fovZoom(f){camera.fov=Math.max(14,Math.min(80,camera.fov*f));camera.updateProjectionMatrix()}
   function zoom(f){
     if(view==='seat'){fovZoom(f);return}
     if(view==='intro'){anim=null;view='over';controls.enabled=true}
     if(view!=='over')return;
-    controls.autoRotate=false;
+    controls.enabled=true;controls.autoRotate=false;
     const v=camera.position.clone().sub(controls.target);zd=Math.max(controls.minDistance,Math.min(controls.maxDistance,v.length()*f));
   }
   $('zin').onclick=()=>zoom(.7);$('zout').onclick=()=>zoom(1.4);
@@ -662,7 +662,7 @@ const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-per
     skipIntro();if(view==='fly')return;
     for(const c of filt?[filt]:[1,2,3,4]){
       const list=Object.values(secs).filter(x=>x.cat==c).sort((a,b)=>Math.abs(pt(20,(a.k+.5)/NS)[0])-Math.abs(pt(20,(b.k+.5)/NS)[0]));
-      for(const sc of list){const b=bestIn(sc);if(b>=0){$('side').classList.remove('open');$('mapbtn').textContent='Oversigt';if(view==='seat')view='over';select(b,true);return}}
+      for(const sc of list){const b=bestIn(sc);if(b>=0){$('side').classList.remove('open');$('mapbtn').textContent='Oversigt';if(view==='seat')toOver();select(b,true);return}}
     }
     toast('Ingen ledige pladser i den kategori');
   };
@@ -678,7 +678,7 @@ const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-per
     const sc=secs[id],b=bestIn(sc);
     if(b<0){toast(`Sektion ${id} har ikke ${qty} ledige pladser sammen`);return}
     $('side').classList.remove('open');$('mapbtn').textContent='Oversigt';
-    if(view==='seat')view='over';
+    if(view==='seat')toOver();
     select(b,false);openPick(id);
   };
   $('map').addEventListener('click',e=>{const p=e.target.closest('path');if(p)goSec(p.dataset.s)});
