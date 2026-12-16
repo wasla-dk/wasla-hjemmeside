@@ -220,7 +220,7 @@ input,select,textarea,.chips button,.basket .q button,.row .add{background:var(-
 .t-brutal .btn{border-radius:0;border:2px solid var(--tx);font-family:var(--bf);text-transform:uppercase;font-size:14px}
 .t-brutal .btn:hover{background:var(--ac2);color:var(--bg);filter:none}
 .hx-grid{padding:0}
-.hx-grid .wrap{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:auto;border-left:2px solid var(--tx);border-top:0;padding:0;max-width:var(--max);gap:0}
+.hx-grid .wrap{align-items:stretch;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:auto;border-left:2px solid var(--tx);border-top:0;padding:0;max-width:var(--max);gap:0}
 .hx-grid .c{border-right:2px solid var(--tx);border-bottom:2px solid var(--tx);padding:22px}
 .hx-grid .c-h{grid-column:1/4;padding:48px 28px}
 .hx-grid .c-p{grid-column:4;grid-row:1/3;padding:0;position:relative}
@@ -246,3 +246,5 @@ input,select,textarea,.chips button,.basket .q button,.row .add{background:var(-
 .t-brutal .card{border:2px solid var(--tx);border-radius:0;box-shadow:8px 8px 0 var(--ac)}
 .t-brutal input,.t-brutal select,.t-brutal textarea,.t-brutal .chips button{border:2px solid var(--tx);border-radius:0}
 .t-brutal .foot{border-top:2px solid var(--tx)}
+.hx-poster .wrap>*,.hx-play .wrap>*,.hx-dark .txt{min-width:0}
+@media(max-width:600px){.t-poster h1{font-size:clamp(38px,11.5vw,60px);hyphens:auto}.t-playful h1,.t-dark h1,.t-warm h1,.t-luxe h1,.t-editorial h1{font-size:clamp(36px,10.5vw,56px)}}

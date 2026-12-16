@@ -77,7 +77,7 @@ def page(d):
         tk = ''.join(f'<span>{E(a)}</span><span>★</span>' for a, b in d['facts']) * 3
         hero = f'<section class="hero hx-poster"><div class="wrap"><div>{kick}<h1>{h1}</h1>{lead}{btns}</div><div class="pf">{stk}<div class="photo">{I0}</div></div></div></section><div class="ticker" aria-hidden="true"><div>{tk}{tk}</div></div>'
     elif th == 'editorial':
-        ef = ''.join(f'<div><i>{["Første","Anden","Tredje"][i]}</i><b>{E(a)}</b><span>{E(b)}</span></div>' for i, (a, b) in enumerate(d['facts']))
+        ef = ''.join(f'<div><b>{E(a)}</b><span>{E(b)}</span></div>' for i, (a, b) in enumerate(d['facts']))
         hero = f'<section class="hero hx-full"><div class="photo bgp">{I0}</div><div class="wrap">{kick}<h1>{h1}</h1>{lead}{btns}</div></section><div class="edfacts wrap" style="padding:0">{ef}</div>'
     elif th == 'warm':
         sc = f'<span class="script">{E(ex["script"])}</span>' if ex.get('script') else ''
