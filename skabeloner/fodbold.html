@@ -1,112 +1,46 @@
 <!doctype html>
 <html lang="da">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Eksempelby BK – fodboldklub · Skabelon fra Wasla</title>
-<meta name="description" content="Skabelon til fodboldklub: bolden flyver over banen og går i mål, mens du scroller. Kampprogram, hold og træningstider, bliv medlem og klubshop.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eksempelby BK – fodboldklub i Eksempelby · Skabelon fra Wasla</title>
+<meta name="description" content="Vi har 24 hold, 600 medlemmer og frivillige trænere, der elsker at være på banen. Kom til en prøvetræning.">
 <link rel="canonical" href="https://wasla.dk/skabeloner/fodbold.html">
-<meta property="og:title" content="Eksempelby BK – mål på forsiden · Skabelon fra Wasla"><meta property="og:image" content="https://wasla.dk/og-wasla.jpg">
-<meta name="theme-color" content="#0b2a1a">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-:root{--tx:#f3f7f2;--mut:#a7c0b1;--ac:#ffd400;--red:#e0262b;--line:rgba(243,247,242,.16)}
-*{box-sizing:border-box}html{overflow-x:clip;scroll-behavior:smooth}body{margin:0;background:#07170e;color:var(--tx);font:16px/1.55 Inter,system-ui,sans-serif}
-h1,h2,h3{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;margin:0;line-height:.88;letter-spacing:.01em}button{font:inherit;cursor:pointer}a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
-nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,4vw,40px)}
-.logo span{white-space:nowrap}@media(max-width:700px){.logo span{display:none}}.logo{display:flex;align-items:center;gap:10px;font-family:'Bebas Neue';font-size:28px;text-decoration:none}.logo i{width:34px;height:40px;background:var(--red);clip-path:polygon(0 0,100% 0,100% 60%,50% 100%,0 60%);display:grid;place-items:center;font-style:normal;font-size:16px;color:#fff}
-.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:13px 22px;background:var(--ac);color:#111;font-weight:800;text-decoration:none}.btn.o{background:transparent;color:var(--tx);border:1px solid var(--line)}
-.stage{position:relative;height:520vh}.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-#cv{position:absolute;inset:0;width:100%;height:100%}
-.sb{position:absolute;left:50%;top:76px;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:0;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);border-radius:12px;overflow:hidden;font-weight:800}
-.sb span{padding:8px 14px}.sb .s{white-space:nowrap;background:var(--ac);color:#111;font-family:'Bebas Neue';font-size:26px;padding:4px 14px}.sb .m{color:var(--mut);font-weight:600;font-size:13px}
-.goal{position:absolute;inset:0;display:grid;place-items:center;z-index:4;pointer-events:none;font-family:'Bebas Neue';font-size:clamp(120px,26vw,380px);color:var(--ac);text-shadow:0 10px 60px rgba(0,0,0,.6);opacity:0;transform:scale(.6);transition:.5s cubic-bezier(.2,1.5,.4,1)}.goal.on{opacity:1;transform:none}
-.hd{position:absolute;left:clamp(18px,5vw,60px);bottom:12vh;z-index:3}.hd h1{font-size:clamp(56px,9vw,140px)}.hd h1 span{color:var(--ac)}.hd p{color:var(--mut);margin:6px 0 0}
-@media(max-width:700px){.hd{bottom:90px}.sb{top:70px;font-size:12px}.sb span{padding:6px 8px}}
-section{padding:clamp(80px,10vw,130px) 0}.sh h2{font-size:clamp(54px,8vw,120px)}.sh h2 span{color:var(--ac)}.sh p{color:var(--mut);max-width:520px}.mono{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--ac);font-weight:800}
-.fx{display:flex;flex-direction:column;gap:10px;margin-top:26px}.f{display:grid;grid-template-columns:110px 1fr auto;gap:16px;align-items:center;background:#0c2216;border:1px solid var(--line);border-radius:18px;padding:16px 20px}@media(max-width:700px){.f{grid-template-columns:1fr;gap:4px}}
-.f .d{font-family:'Bebas Neue';font-size:26px;line-height:1}.f .d small{display:block;font-family:Inter;font-size:12px;color:var(--mut)}.f b{font-size:18px}.f .h{color:var(--mut);font-size:13px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}.tabs button{border:1px solid var(--line);background:transparent;color:var(--tx);border-radius:999px;padding:9px 16px}.tabs button.on{background:var(--ac);color:#111;border-color:var(--ac)}
-.tbl{width:100%;border-collapse:collapse;margin-top:16px}.tbl td,.tbl th{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left}.tbl th{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
-.mem{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}@media(max-width:900px){.mem{grid-template-columns:1fr}}
-.mc{background:#0c2216;border:1px solid var(--line);border-radius:22px;padding:22px}.mc h3{font-size:36px}.mc .p{font-family:'Bebas Neue';font-size:44px;color:var(--ac)}.mc ul{color:var(--mut);padding-left:18px;font-size:14px}
-.ip{width:100%;border:1px solid var(--line);border-radius:14px;padding:13px;background:transparent;color:var(--tx);font:inherit;color-scheme:dark}label{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin:14px 0 6px}
-.shop{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}@media(max-width:900px){.shop{grid-template-columns:1fr}}.sp{background:#0c2216;border:1px solid var(--line);border-radius:22px;padding:18px;text-align:center}.sp svg{width:60%}
-footer{padding:40px 0 110px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
-.wbar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;display:flex;gap:10px;align-items:center;background:#06100c;color:#eef7f2;border-radius:999px;padding:8px 8px 8px 16px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.3);white-space:nowrap}.wbar a{background:#0faf6a;color:#03130b;border-radius:999px;padding:7px 14px;text-decoration:none;font-weight:600}
-.rv{opacity:0;transform:translateY(26px);transition:.8s}.rv.in{opacity:1;transform:none}
-</style>
+<meta property="og:title" content="Eksempelby BK – Fodbold for alle fra 4 år. Første træning er gratis."><meta property="og:description" content="Vi har 24 hold, 600 medlemmer og frivillige trænere, der elsker at være på banen. Kom til en prøvetræning."><meta property="og:image" content="https://images.pexels.com/photos/33920550/pexels-photo-33920550.jpeg?auto=compress&cs=tinysrgb&w=1200"><meta property="og:url" content="https://wasla.dk/skabeloner/fodbold.html">
+<meta name="theme-color" content="#f6f3ee">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../ro.css">
+<style>:root{--ac:#2f5d3a}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Eksempelby BK", "description": "Vi har 24 hold, 600 medlemmer og frivillige trænere, der elsker at være på banen. Kom til en prøvetræning.", "telephone": "+45 56 65 01 01", "address": "Stadionvej 1, 4600 Køge", "image": "https://images.pexels.com/photos/33920550/pexels-photo-33920550.jpeg?auto=compress&cs=tinysrgb&w=1200"}</script>
 </head>
 <body>
-<nav><a class="logo" href="#"><i>BK</i><span>Eksempelby BK</span></a><a class="btn" href="#medlem">Bliv medlem</a></nav>
-<div class="stage" id="stage"><div class="pin">
- <canvas id="cv"></canvas>
- <div class="sb"><span>EBK</span><span class="s" id="sc">0 – 0</span><span>FCN</span><span class="m" id="min">0'</span></div>
- <div class="goal" id="goal">MÅL!</div>
- <div class="hd"><h1 id="hh">Én klub.<br><span>Hele byen.</span></h1><p id="hp">Scroll og se angrebet.</p></div>
-</div></div>
+<header class="top"><div class="wrap"><a class="brand" href="#">Eksempelby BK</a><nav class="menu" aria-label="Menu"><a href="#priser">Priser</a><a href="#om">Om os</a><a href="#kontakt">Bliv medlem</a></nav><a class="tel" href="tel:+4556650101">56 65 01 01</a></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<div><div class="kick">Fodboldklub · Eksempelby</div><h1>Fodbold for alle fra 4 år. Første træning er gratis.</h1><p class="lead">Vi har 24 hold, 600 medlemmer og frivillige trænere, der elsker at være på banen. Kom til en prøvetræning.</p>
+<div class="act"><a class="btn" href="#kontakt">Bliv medlem</a><a class="link" href="#priser">Se priser</a></div></div>
+<div class="photo"><img src="https://images.pexels.com/photos/33920550/pexels-photo-33920550.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Fodboldklub hos Eksempelby BK" width="1200" height="1500" fetchpriority="high"></div>
+</div><div class="wrap"><div class="facts"><div><b>Første træning</b><span>Gratis</span></div><div><b>24 hold</b><span>Fra 4 år til oldboys</span></div><div><b>Frivillige</b><span>Vi søger altid trænere</span></div></div></div></section>
 
-<section id="kampe"><div class="wrap"><div class="sh rv"><div class="mono">Kampprogram</div><h2>Næste <span>kampe</span></h2></div><div class="fx" id="fx"></div></div></section>
-<section style="background:#0a1e13"><div class="wrap"><div class="sh rv"><div class="mono">Træning</div><h2>Find dit <span>hold</span></h2><p>Alle aldre er velkomne til 2 gratis prøvetræninger.</p></div><div class="tabs" id="tabs"></div><table class="tbl" id="tbl"></table></div></section>
-<section id="medlem"><div class="wrap"><div class="sh rv"><div class="mono">Kontingent</div><h2>Bliv <span>medlem</span></h2><p>Priser er eksempler i skabelonen.</p></div><div class="mem" id="mem"></div>
-<div class="mc rv" style="margin-top:16px"><h3>Indmeldelse</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><label>Spillerens navn</label><input class="ip" id="nm"></div><div><label>Fødselsår</label><select class="ip" id="fy"></select></div></div><label>Forælder / e-mail</label><input class="ip" id="em" type="email"><p style="color:var(--mut);font-size:14px">Hold: <b id="hold" style="color:var(--tx)"></b></p><button class="btn" id="go">Send indmeldelse</button><p id="msg" style="color:var(--ac);min-height:22px;font-weight:600"></p></div></div></section>
-<section style="background:#0a1e13"><div class="wrap"><div class="sh rv"><div class="mono">Klubshop</div><h2>Spil i <span>farverne</span></h2></div><div class="shop" id="shop"></div></div></section>
-<footer><div class="wrap">Eksempelby BK er en skabelon og en fiktiv klub lavet af Wasla. Kampe, hold og priser er eksempler. <a href="https://wasla.dk/skabeloner.html">Se alle skabeloner</a></div></footer>
-<div class="wbar">Skabelon fra Wasla <a href="https://wasla.dk/#kontakt">Få den til din forretning</a></div>
-<script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],kr=n=>n.toLocaleString('da-DK')+' kr.';
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});$$('.rv').forEach(el=>io.observe(el));
-const cv=$('#cv'),c=cv.getContext('2d');let W,H,D=Math.min(2,devicePixelRatio||1);function sz(){W=cv.offsetWidth;H=cv.offsetHeight;cv.width=W*D;cv.height=H*D;c.setTransform(D,0,0,D,0,0)}sz();addEventListener('resize',sz);
-let P=0,tp=0;function onS(){const r=$('#stage').getBoundingClientRect();tp=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)))}addEventListener('scroll',onS,{passive:true});onS();
-// pitch coords: x 0..1 (length), y 0..1 (width). perspective projection
-let camX=.5;function pr(x,y,z){const vy=.36,hy=.98;const py=vy+(hy-vy)*y;const sc=.42+.58*y;const k=W<700?W*2.6:W*1.25;return [W/2+(x-camX)*k*sc,H*py-(z||0)*H*.5*sc,sc]}
-const RED=[[.3,.5],[.45,.3],[.52,.7],[.62,.45],[.7,.22]],BLUE=[[.6,.6],[.72,.4],[.78,.65],[.86,.35],[.94,.5]];
-// ball path: passes then shot
-const PATH=[[.25,.55,0],[.45,.32,0],[.62,.46,0],[.72,.24,0],[.97,.47,.18]];
-const crowd=Array.from({length:240},()=>[Math.random(),Math.random(),Math.random()<.6]);
-function lerp(a,b,t){return a+(b-a)*t}
-function ballAt(p){const n=PATH.length-1,f=Math.min(n-.0001,p*n),i=Math.floor(f),t=f-i;const a=PATH[i],b=PATH[i+1];const arc=i===n-1?Math.sin(t*Math.PI)*.25+t*b[2]:Math.sin(t*Math.PI)*.04;return [lerp(a[0],b[0],t),lerp(a[1],b[1],t),arc,i]}
-let goalShown=false;
-function frame(now){const t=now/1000;P+=(tp-P)*.1;
- {const b0=ballAt(Math.min(1,P/.8));camX+=((W<700?Math.min(.8,Math.max(.25,b0[0])):.5)-camX)*.08}const sky=c.createLinearGradient(0,0,0,H*.4);sky.addColorStop(0,'#03100a');sky.addColorStop(1,'#0a2a18');c.fillStyle=sky;c.fillRect(0,0,W,H);
- // stand + crowd
- c.fillStyle='#0d1f15';c.fillRect(0,H*.16,W,H*.2);for(const k of crowd){c.fillStyle=k[2]?'#e0262b':'#f3f7f2';const jump=P>.82?Math.abs(Math.sin(t*8+k[0]*30))*4:0;c.fillRect(k[0]*W,H*(.18+k[1]*.16)-jump,3,4)}
- // floodlights
- [[.08,.04],[.92,.04]].forEach(([x,y])=>{const g=c.createRadialGradient(x*W,y*H,2,x*W,y*H,H*.5);g.addColorStop(0,'rgba(255,255,230,.55)');g.addColorStop(1,'rgba(255,255,230,0)');c.fillStyle=g;c.fillRect(0,0,W,H)});
- // pitch
- const [a1,b1]=pr(0,0),[a2,b2]=pr(1,0),[a3,b3]=pr(1,1),[a4,b4]=pr(0,1);
- for(let s=0;s<10;s++){const x0=s/10,x1=(s+1)/10;const p=[pr(x0,0),pr(x1,0),pr(x1,1),pr(x0,1)];c.fillStyle=s%2?'#1f7a3c':'#238a44';c.beginPath();p.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.fill()}
- c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=2;c.beginPath();c.moveTo(a1,b1);c.lineTo(a2,b2);c.lineTo(a3,b3);c.lineTo(a4,b4);c.closePath();c.stroke();
- const m0=pr(.5,0),m1=pr(.5,1);c.beginPath();c.moveTo(m0[0],m0[1]);c.lineTo(m1[0],m1[1]);c.stroke();
- c.beginPath();for(let i=0;i<=40;i++){const a=i/40*6.283;const q=pr(.5+Math.cos(a)*.08,.5+Math.sin(a)*.16);i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])}c.stroke();
- [[0,1],[1,-1]].forEach(([x,d])=>{const q=[pr(x,.22),pr(x+d*.15,.22),pr(x+d*.15,.78),pr(x,.78)];c.beginPath();q.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke()});
- // goal right
- const g1=pr(1,.4),g2=pr(1,.6),gt1=pr(1,.4,.12),gt2=pr(1,.6,.12);c.strokeStyle='#fff';c.lineWidth=4;c.beginPath();c.moveTo(g1[0],g1[1]);c.lineTo(gt1[0],gt1[1]);c.lineTo(gt2[0],gt2[1]);c.lineTo(g2[0],g2[1]);c.stroke();
- const bulge=P>.8?Math.min(1,(P-.8)*10)*Math.max(0,1-(P-.8)*3):0;c.strokeStyle='rgba(255,255,255,.3)';c.lineWidth=1;for(let i=0;i<=8;i++){const y=lerp(.4,.6,i/8),q=pr(1,y),qt=pr(1,y,.12);c.beginPath();c.moveTo(q[0],q[1]);c.quadraticCurveTo(q[0]+20+bulge*40,(q[1]+qt[1])/2,qt[0],qt[1]);c.stroke()}
- // players
- const bp=ballAt(Math.min(1,P/.8));
- const pl=(arr,col,team)=>arr.forEach(([x,y],i)=>{let px=x+Math.sin(t*.7+i)*.01,py=y;if(team===0){px+=P*.08}else{px+=(bp[0]-px)*.08;py+=(bp[1]-py)*.08}const [sx,sy,sc]=pr(px,py);const h=34*sc*(W<700?.8:1);c.fillStyle='rgba(0,0,0,.3)';c.beginPath();c.ellipse(sx,sy,h*.4,h*.12,0,0,7);c.fill();c.fillStyle='#1a1a1a';c.fillRect(sx-h*.16,sy-h*.45,h*.12,h*.45);c.fillRect(sx+h*.04,sy-h*.45,h*.12,h*.45);c.fillStyle=col;c.fillRect(sx-h*.24,sy-h*.95,h*.48,h*.52);c.fillStyle='#e2b48c';c.beginPath();c.arc(sx,sy-h*1.1,h*.15,0,7);c.fill()});
- pl(BLUE,'#2b5bd8',1);pl(RED,'#e0262b',0);
- // keeper
- {const ky=.5+(bp[1]-.5)*.6+(P>.75?(.42-.5)*Math.min(1,(P-.75)*8):0);const [sx,sy,sc]=pr(.985,ky);const h=34*sc;c.fillStyle='#ffd400';c.fillRect(sx-h*.24,sy-h*.95,h*.48,h*.52);c.fillStyle='#1a1a1a';c.fillRect(sx-h*.16,sy-h*.45,h*.32,h*.45);c.fillStyle='#e2b48c';c.beginPath();c.arc(sx,sy-h*1.1,h*.15,0,7);c.fill()}
- // ball + trail
- if(P<.95){c.strokeStyle='rgba(255,212,0,.5)';c.lineWidth=3;c.setLineDash([6,8]);c.beginPath();for(let k=0;k<=30;k++){const q=ballAt(Math.min(1,P/.8)*k/30),s=pr(q[0],q[1],q[2]);k?c.lineTo(s[0],s[1]):c.moveTo(s[0],s[1])}c.stroke();c.setLineDash([])}
- const [bx,by,bs]=pr(bp[0],bp[1],bp[2]),sh=pr(bp[0],bp[1],0);c.fillStyle='rgba(0,0,0,.35)';c.beginPath();c.ellipse(sh[0],sh[1],10*bs,3*bs,0,0,7);c.fill();
- c.save();c.translate(bx,by);c.rotate(t*6);const r=9*bs*(W<700?.9:1.2);c.fillStyle='#fff';c.beginPath();c.arc(0,0,r,0,7);c.fill();c.fillStyle='#111';for(let i=0;i<5;i++){const a=i*1.2566;c.beginPath();c.arc(Math.cos(a)*r*.6,Math.sin(a)*r*.6,r*.22,0,7);c.fill()}c.restore();
- const g=P>.8;$('#goal').classList.toggle('on',g&&P<.97);$('#sc').textContent=g?'1 – 0':'0 – 0';$('#min').textContent=Math.round(P*89+1)+"'";
- const st=P<.3?0:P<.8?1:2;const HH=[['Én klub.<br><span>Hele byen.</span>','Scroll og se angrebet.'],['Pasning.<br><span>Pasning.</span>','Fra U5 til seniorer.'],['Kom og<br><span>spil med.</span>','2 gratis prøvetræninger.']];if($('#hh').dataset.s!=st){$('#hh').dataset.s=st;$('#hh').innerHTML=HH[st][0];$('#hp').textContent=HH[st][1]}
- requestAnimationFrame(frame)}requestAnimationFrame(frame);
-/* fixtures */
-const d0=new Date();const FX=[['Eksempelby BK','FC Nabo','Serie 1 · Hjemme'],['Strandby IF','Eksempelby BK','Serie 1 · Ude'],['Eksempelby BK U17','Skovby U17','U17 · Hjemme'],['Eksempelby BK Damer','Havnens BK','Kvinder · Hjemme']];
-$('#fx').innerHTML=FX.map((f,i)=>{const d=new Date(d0);d.setDate(d.getDate()+3+i*4);return `<div class="f rv in"><div class="d">${d.toLocaleDateString('da-DK',{day:'numeric',month:'short'})}<small>${d.toLocaleDateString('da-DK',{weekday:'long'})} kl. ${['13.00','14.00','11.00','15.00'][i]}</small></div><div><b>${f[0]} – ${f[1]}</b><div class="h">${f[2]}</div></div><button class="btn o" data-f="${i}">Tilføj til kalender</button></div>`}).join('');
-$$('[data-f]').forEach(b=>b.onclick=()=>{const f=FX[+b.dataset.f],d=new Date(d0);d.setDate(d.getDate()+3+(+b.dataset.f)*4);const ds=d.toISOString().slice(0,10).replace(/-/g,'');const ics=`BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nDTSTART;VALUE=DATE:${ds}\nSUMMARY:${f[0]} – ${f[1]}\nEND:VEVENT\nEND:VCALENDAR`;const a=document.createElement('a');a.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);a.download='kamp.ics';a.click()});
-const TR={'Børn (U5–U9)':[['U5–U6','Lørdag 10.00–11.00','Bane 3'],['U7','Tirsdag 16.30–17.30','Bane 3'],['U8–U9','Tir + tor 16.30–17.45','Bane 2']],'Ungdom (U10–U17)':[['U10–U11','Man + ons 17.00–18.15','Bane 2'],['U13','Man + ons 17.30–19.00','Bane 1'],['U15–U17','Tir + tor 18.00–19.30','Bane 1']],'Senior':[['Serie 1','Tir + tor 19.00–20.30','Stadion'],['Damer','Man + ons 19.00–20.30','Bane 1'],['Oldboys 35+','Onsdag 19.00–20.15','Bane 2']]};
-let tk=Object.keys(TR)[0];function rt(){$('#tabs').innerHTML=Object.keys(TR).map(k=>`<button class="${k===tk?'on':''}">${k}</button>`).join('');$$('#tabs button').forEach(b=>b.onclick=()=>{tk=b.textContent;rt()});$('#tbl').innerHTML='<tr><th>Hold</th><th>Træning</th><th>Sted</th></tr>'+TR[tk].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}rt();
-$('#mem').innerHTML=[['Børn',595,['U5–U12','Inkl. træningssæt','Halvårligt']],['Ungdom',795,['U13–U17','Inkl. træningssæt','Halvårligt']],['Senior',1095,['Fra 18 år','Adgang til styrkerum','Halvårligt']]].map(m=>`<div class="mc rv in"><h3>${m[0]}</h3><div class="p">${kr(m[1])}</div><ul>${m[2].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
-const y=new Date().getFullYear();$('#fy').innerHTML=Array.from({length:60},(_,i)=>`<option>${y-4-i}</option>`).join('');$('#fy').value=y-10;
-const hold=()=>{const a=y-+$('#fy').value;$('#hold').textContent=a<=17?'U'+Math.max(5,a+1):a>=35?'Senior eller Oldboys 35+':'Senior'};$('#fy').onchange=hold;hold();
-$('#go').onclick=()=>{if(!$('#nm').value.trim()||!/\S+@\S+\.\S+/.test($('#em').value))return $('#msg').textContent='Udfyld navn og e-mail';$('#msg').textContent=`Demo: ${$('#nm').value} er meldt ind på ${$('#hold').textContent}. Velkommen i klubben!`};
-const jers=(a,b)=>`<svg viewBox="0 0 200 200"><path d="M60 30 L80 20 Q100 34 120 20 L140 30 L180 60 L160 90 L145 80 L145 180 L55 180 L55 80 L40 90 L20 60Z" fill="${a}"/><path d="M80 20 Q100 34 120 20" fill="none" stroke="${b}" stroke-width="6"/><text x="100" y="120" text-anchor="middle" font-family="Bebas Neue" font-size="56" fill="${b}">10</text></svg>`;
-$('#shop').innerHTML=[['Hjemmebanetrøje','#e0262b','#fff',449],['Udebanetrøje','#f3f7f2','#e0262b',449],['Træningstrøje','#111','#ffd400',299]].map(s=>`<div class="sp rv in">${jers(s[1],s[2])}<h3 style="font-size:30px">${s[0]}</h3><p style="color:var(--ac);font-weight:800">${kr(s[3])}</p><button class="btn o" onclick="this.textContent='Lagt i kurven ✓'">Køb</button></div>`).join('');
-</script>
-</body></html>
+<section class="sec" id="priser"><div class="wrap">
+<div class="head fade"><h2>Priser</h2><p>Priserne er inkl. moms.</p></div>
+<div class="list fade"><div class="grp">Kontingent pr. halvår</div><div class="row" data-n="Børn 4–8 år" data-p="450"><b>Børn 4–8 år</b><span class="p">450 kr.</span><span class="d">Én træning om ugen</span></div><div class="row" data-n="Ungdom 9–18 år" data-p="950"><b>Ungdom 9–18 år</b><span class="p">950 kr.</span><span class="d">To træninger og kampe</span></div><div class="row" data-n="Senior" data-p="1250"><b>Senior</b><span class="p">1.250 kr.</span><span class="d">Herre, dame og oldboys</span></div></div>
+</div></section>
+
+<section class="sec" style="padding-top:0;border:0"><div class="wrap fade"><div class="pair"><div class="photo"><img src="https://images.pexels.com/photos/35571154/pexels-photo-35571154.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="" loading="lazy" width="1400" height="933"></div><div class="photo"><img src="https://images.pexels.com/photos/14705681/pexels-photo-14705681.jpeg?auto=compress&cs=tinysrgb&w=900" alt="" loading="lazy" width="900" height="1125"></div></div><p class="cap">Vores ungdomsafdeling træner på kunstgræs hele vinteren.</p></div></section>
+
+<section class="sec" id="om"><div class="wrap about fade">
+<div><h2 style="margin-bottom:22px">Om os</h2><p class="note">Klubben drives af frivillige. Hvis du har en time om ugen, så har vi en opgave til dig, og en kop kaffe i klubhuset.</p><p class="sig">– Bestyrelsen</p></div>
+<div class="info"><h3 style="margin-bottom:14px">Åbningstider</h3><dl><dt>Træning</dt><dd>Man–tor 16–21</dd><dt>Kampe</dt><dd>Weekender</dd></dl><h3 style="margin:28px 0 10px">Find os</h3><p class="mut">Stadionvej 1, 4600 Køge<br><a href="tel:+4556650101">56 65 01 01</a></p></div>
+</div></section>
+
+<section class="sec" id="kontakt"><div class="wrap action fade"><div><h2>Bliv medlem</h2><p class="mut mt">Skriv et par linjer, så ringer vi dig op inden for én hverdag.</p><p class="mut">Eller ring direkte på <a href="tel:+4556650101">56 65 01 01</a>.</p></div>
+<div class="card"><form id="contactform"><label for="cname">Navn</label><input id="cname" required autocomplete="name"><label for="cphone">Telefon</label><input id="cphone" type="tel" required autocomplete="tel"><label for="cmsg">Hvilket hold og hvilken alder?</label><textarea id="cmsg" rows="4"></textarea><button class="btn mt" type="submit" style="width:100%">Send</button></form><div class="done" id="cdone" role="status"></div></div></div></section>
+</main>
+<footer class="foot"><div class="wrap"><div><b>Eksempelby BK</b><span class="mut">Fodboldklub<br>Stadionvej 1, 4600 Køge</span></div><div><b>Kontakt</b><a href="tel:+4556650101">56 65 01 01</a></div><div><b>Åbent</b><span class="mut">Træning Man–tor 16–21</span></div>
+<p class="fine">Eksempelby BK er en fiktiv virksomhed og en skabelon lavet af Wasla. Navne, priser og tider er eksempler. Fotos fra Pexels. <a href="https://wasla.dk/skabeloner.html">Se alle skabeloner</a></p></div></footer>
+
+<a class="wtag" href="https://wasla.dk/#kontakt"><b>Eksempel fra Wasla</b> <span>· få din egen side →</span></a>
+<script>window.D={"open": [16, 21]}</script>
+<script src="../ro.js" defer></script>
+</body>
+</html>

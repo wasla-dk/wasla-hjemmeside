@@ -1,321 +1,46 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="da">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wasla Frisør – skabelon til frisør og barbershop</title>
-<meta name="description" content="Skabelon fra Wasla til frisører og barbershops: online booking hos din egen frisør, walk-in kø, prisliste og gavekort.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#0c0b09;--bg2:#15130f;--ln:#2a261e;--ink:#f3ece0;--mut:#a59a88;--gold:#c9a35b;--gold2:#e6c88a;--red:#b8322a}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
-a{color:inherit}
-.serif{font-family:"DM Serif Display",Georgia,serif;font-weight:400}
-nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;transition:background .3s,padding .3s}
-nav.s{background:#0c0b09f2;padding:12px 5vw;border-bottom:1px solid var(--ln)}
-.lg{font-family:"DM Serif Display",serif;font-size:26px;letter-spacing:.02em}
-.lg small{display:block;font:600 9px Inter;letter-spacing:.4em;color:var(--gold);margin-top:-4px}
-nav .r{display:flex;gap:26px;align-items:center;font-size:14px}
-nav .r a{text-decoration:none;color:var(--mut)}nav .r a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--gold);border-radius:2px;padding:14px 24px;background:var(--gold);color:#140f06;font:600 13px Inter;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:background .2s,color .2s}
-.btn:hover{background:var(--gold2)}
-.btn.o{background:transparent;color:var(--gold)}
-.btn.o:hover{background:var(--gold);color:#140f06}
-.btn:disabled{opacity:.35;cursor:default}
-nav .r a.btn{color:#140f06;padding:11px 18px}
-/* hero */
-.hero{min-height:100svh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:5vw;padding:120px 5vw 70px;position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(50% 60% at 75% 50%,#c9a35b1f,transparent 70%)}
-.eyebrow{font:600 12px Inter;letter-spacing:.38em;color:var(--gold);text-transform:uppercase}
-.hero h1{font-size:clamp(52px,7.6vw,124px);line-height:.95;margin:20px 0 24px}
-.hero h1 em{color:var(--gold);font-style:italic}
-.hero p{color:var(--mut);font-size:18px;max-width:30em;margin-bottom:32px}
-.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
-.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
-.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ln);background:#15130fcc;padding:9px 14px;font-size:13px;border-radius:999px}
-.dot{width:8px;height:8px;border-radius:50%;background:#4ccb7a;box-shadow:0 0 0 0 #4ccb7a;animation:pl 1.8s infinite}
-.dot.cl{background:var(--red);animation:none}
-@keyframes pl{70%{box-shadow:0 0 0 8px #4ccb7a00}}
-/* chair scene */
-.scene{position:relative;height:min(78vh,640px);display:grid;place-items:center}
-.mirror{position:absolute;width:74%;height:88%;border-radius:200px 200px 6px 6px;border:2px solid var(--gold);background:linear-gradient(160deg,#1d1a14,#0e0d0a 60%);box-shadow:inset 0 0 80px #000,0 30px 80px #000a;overflow:hidden}
-.mirror:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff12 45%,transparent 52%);animation:sh 6s ease-in-out infinite}
-@keyframes sh{0%,100%{transform:translateX(-30%)}50%{transform:translateX(30%)}}
-.bulbs{position:absolute;inset:-14px;border-radius:214px 214px 14px 14px;pointer-events:none}
-.bulbs i{position:absolute;width:12px;height:12px;border-radius:50%;background:#ffe9b8;box-shadow:0 0 14px 4px #ffd27a88;animation:fl 3s infinite alternate}
-@keyframes fl{to{opacity:.65}}
-.pole{position:absolute;right:2%;top:12%;width:34px;height:58%;border-radius:17px;overflow:hidden;border:3px solid var(--gold);box-shadow:0 0 30px #0008}
-.pole div{position:absolute;inset:-100% 0 0;background:repeating-linear-gradient(-45deg,#f3ece0 0 14px,var(--red) 14px 28px,#f3ece0 28px 42px,#23407a 42px 56px);animation:pole 2.6s linear infinite}
-@keyframes pole{to{transform:translateY(79px)}}
-.pole:before,.pole:after{content:"";position:absolute;left:-6px;right:-6px;height:14px;background:var(--gold);z-index:2;border-radius:4px}
-.pole:before{top:-3px}.pole:after{bottom:-3px}
-.sil{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:62%}
-.scis{position:absolute;left:4%;top:30%;width:90px;animation:snip 1.6s ease-in-out infinite;transform-origin:30% 60%}
-@keyframes snip{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(6deg) translateY(-6px)}}
-/* sections */
-section{padding:120px 5vw;border-top:1px solid var(--ln)}
-.sh{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:50px;flex-wrap:wrap}
-h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(40px,5.4vw,78px);line-height:1}
-h2 em{color:var(--gold);font-style:italic}
-.lead{color:var(--mut);max-width:30em}
-/* walk-in */
-.walk{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ln)}
-.walk>div{padding:30px;border-right:1px solid var(--ln)}
-.walk>div:last-child{border-right:0}
-.walk b{display:block;font-family:"DM Serif Display";font-size:56px;line-height:1;color:var(--gold)}
-.walk span{color:var(--mut);font-size:14px}
-.q{display:flex;gap:6px;margin-top:14px}
-.q i{width:22px;height:22px;border-radius:50%;border:1px solid var(--gold)}
-.q i.f{background:var(--gold)}
-/* booking */
-.bk{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start}.bk>div{min-width:0}
-.steps{display:flex;gap:0;margin-bottom:30px;border:1px solid var(--ln)}
-.steps div{flex:1;padding:14px 16px;font-size:13px;color:var(--mut);border-right:1px solid var(--ln);letter-spacing:.06em}
-.steps div:last-child{border-right:0}
-.steps div b{display:block;font-family:"DM Serif Display";font-size:22px;color:var(--ink);font-weight:400}
-.steps div.on{background:var(--bg2);color:var(--gold)}
-.pane{display:none}.pane.on{display:block;animation:fi .4s}
-@keyframes fi{from{opacity:0;transform:translateY(10px)}}
-.tabs{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
-.tabs button{border:1px solid var(--ln);background:transparent;color:var(--mut);padding:10px 18px;border-radius:999px;font:500 14px Inter;cursor:pointer}
-.tabs button.on{border-color:var(--gold);color:var(--gold)}
-.svc{display:grid;gap:8px}
-.si{display:grid;grid-template-columns:1fr auto auto;gap:20px;align-items:center;padding:18px 20px;border:1px solid var(--ln);background:var(--bg2);cursor:pointer;transition:border-color .2s}
-.si:hover{border-color:#4a4233}
-.si.on{border-color:var(--gold);background:#c9a35b12}
-.si b{font-weight:600}.si p{color:var(--mut);font-size:13px}
-.si .t{color:var(--mut);font-size:13px;white-space:nowrap}
-.si .p{font-family:"DM Serif Display";font-size:24px;color:var(--gold2);white-space:nowrap}
-.team{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.tm{border:1px solid var(--ln);background:var(--bg2);padding:20px 16px;text-align:center;cursor:pointer;transition:border-color .2s}
-.tm.on{border-color:var(--gold);background:#c9a35b12}
-.av{width:84px;height:84px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font-family:"DM Serif Display";font-size:32px;color:#140f06}
-.tm b{display:block}.tm span{color:var(--mut);font-size:13px}
-.tm em{display:block;font-style:normal;font-size:12px;color:#4ccb7a;margin-top:8px}
-.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px}
-.day{flex:0 0 74px;border:1px solid var(--ln);background:var(--bg2);padding:12px 6px;text-align:center;cursor:pointer;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.1em}
-.day b{display:block;font-family:"DM Serif Display";font-size:26px;color:var(--ink);font-weight:400;letter-spacing:0}
-.day.on{border-color:var(--gold)}.day.on b{color:var(--gold)}
-.day.x{opacity:.3;cursor:default}
-.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}
-.slots button{border:1px solid var(--ln);background:var(--bg2);color:var(--ink);padding:12px 0;font:500 15px Inter;cursor:pointer}
-.slots button.on{background:var(--gold);color:#140f06;border-color:var(--gold)}
-.slots button:disabled{opacity:.25;cursor:default;text-decoration:line-through}
-.fm input{width:100%;background:var(--bg2);border:1px solid var(--ln);color:var(--ink);padding:14px 16px;font:15px Inter;margin-bottom:10px}
-.fm input:focus{outline:none;border-color:var(--gold)}
-.sum{border:1px solid var(--gold);background:var(--bg2);padding:26px;position:sticky;top:96px}
-.sum h3{font-family:"DM Serif Display";font-weight:400;font-size:28px;margin-bottom:14px}
-.sum .l{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--ln);font-size:14px}
-.sum .l span{color:var(--mut)}
-.sum .tot{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 20px}
-.sum .tot b{font-family:"DM Serif Display";font-size:36px;color:var(--gold2);font-weight:400}
-.nav2{display:flex;justify-content:space-between;margin-top:26px;gap:10px}
-.done{text-align:center;padding:30px 10px}
-.done .ck{width:74px;height:74px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;margin:0 auto 18px;font-size:30px;color:var(--gold)}
-.small{font-size:13px;color:var(--mut)}
-/* priser */
-.pl{display:grid;grid-template-columns:1fr 1fr;gap:0 60px}
-.pr{display:flex;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid var(--ln)}
-.pr b{font-weight:500;white-space:nowrap}
-.pr i{flex:1;border-bottom:1px dotted #4a4233;transform:translateY(-4px)}
-.pr span{font-family:"DM Serif Display";font-size:22px;color:var(--gold2);white-space:nowrap}
-.pr small{display:block;color:var(--mut);font-size:12px}
-/* gavekort */
-.gk{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-.card{aspect-ratio:1.6;border-radius:14px;padding:30px;position:relative;overflow:hidden;background:linear-gradient(135deg,#1e1a12,#0c0b09);border:1px solid var(--gold);box-shadow:0 40px 80px #000c;transform:perspective(900px) rotateY(-12deg) rotateX(6deg);transition:transform .5s}
-.card:hover{transform:perspective(900px) rotateY(0) rotateX(0)}
-.card:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent 0 22px,#c9a35b0a 22px 23px)}
-.card .lg{position:relative}
-.card .amt{position:absolute;right:30px;bottom:26px;font-family:"DM Serif Display";font-size:54px;color:var(--gold2)}
-.card .to{position:absolute;left:30px;bottom:30px;font-size:13px;color:var(--mut);letter-spacing:.12em;text-transform:uppercase}
-.card .to b{display:block;color:var(--ink);font:400 24px "DM Serif Display";letter-spacing:0;text-transform:none}
-.amts{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
-.amts button{border:1px solid var(--ln);background:transparent;color:var(--ink);padding:12px 18px;font:500 15px Inter;cursor:pointer}
-.amts button.on{border-color:var(--gold);color:var(--gold)}
-/* info */
-.info{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--ln);border:1px solid var(--ln)}
-.info>div{background:var(--bg);padding:34px}
-.info h3{font:600 12px Inter;letter-spacing:.3em;color:var(--gold);margin-bottom:16px;text-transform:uppercase}
-.hrs div{display:flex;justify-content:space-between;padding:6px 0;font-size:15px}
-.hrs div.td{color:var(--gold2)}
-footer{padding:50px 5vw 120px;color:var(--mut);font-size:13px;border-top:1px solid var(--ln);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.mob{display:none}
-.wbar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:30;display:flex;gap:10px;align-items:center;background:#06100c;color:#eef7f2;border-radius:999px;padding:8px 8px 8px 16px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.5);white-space:nowrap;border:1px solid #ffffff14}
-.wbar a{background:#0faf6a;color:#03130b;text-decoration:none;border-radius:999px;padding:8px 14px;font-weight:700}
-.rv{opacity:0;transform:translateY(26px);transition:opacity .9s,transform .9s}.rv.in{opacity:1;transform:none}
-@media(max-width:980px){
- nav .r a:not(.btn){display:none}
- .hero{grid-template-columns:1fr;padding-top:100px}
- .scene{height:420px;order:-1;margin-top:10px}
- .walk{grid-template-columns:1fr 1fr}.walk>div:nth-child(2){border-right:0}.walk>div:nth-child(-n+2){border-bottom:1px solid var(--ln)}
- .bk{grid-template-columns:1fr}.sum{position:static}
- .team{grid-template-columns:1fr 1fr}
- .pl,.gk,.info{grid-template-columns:1fr}
- .si{grid-template-columns:1fr auto;gap:4px 14px}.si .t{grid-column:1}.si .p{grid-row:1/3;grid-column:2}
- .steps div{padding:10px;font-size:11px}.steps div b{font-size:18px}
- .mob{display:flex;position:fixed;left:12px;right:12px;bottom:66px;z-index:29;background:var(--gold);color:#140f06;justify-content:center;padding:15px;font:700 13px Inter;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-radius:2px}
- section{padding:90px 5vw}
-}
-@media(max-width:520px){.walk b{font-size:42px}.walk>div{padding:20px}.wbar{font-size:12px}.card{padding:20px}.card .amt{font-size:38px;right:20px}.card .to{left:20px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
-</style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salon Klip – frisør og barber i Valby · Skabelon fra Wasla</title>
+<meta name="description" content="Vi er fire frisører, der har klippet i Valby siden 2014. Book online, eller kig forbi, hvis der er en ledig stol.">
 <link rel="canonical" href="https://wasla.dk/skabeloner/frisor.html">
-<meta property="og:title" content="Wasla Frisør – skabelon til frisør og barbershop">
-<meta property="og:description" content="Skabelon fra Wasla til frisører og barbershops: online booking hos din egen frisør, walk-in kø, prisliste og gavekort.">
-<meta property="og:url" content="https://wasla.dk/skabeloner/frisor.html">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://wasla.dk/og-wasla.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta property="og:locale" content="da_DK">
+<meta property="og:title" content="Salon Klip – Klip, skæg og farve. Book selv på 30 sekunder."><meta property="og:description" content="Vi er fire frisører, der har klippet i Valby siden 2014. Book online, eller kig forbi, hvis der er en ledig stol."><meta property="og:image" content="https://images.pexels.com/photos/9992820/pexels-photo-9992820.jpeg?auto=compress&cs=tinysrgb&w=1200"><meta property="og:url" content="https://wasla.dk/skabeloner/frisor.html">
+<meta name="theme-color" content="#f6f3ee">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../ro.css">
+<style>:root{--ac:#3b4a5a}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Salon Klip", "description": "Vi er fire frisører, der har klippet i Valby siden 2014. Book online, eller kig forbi, hvis der er en ledig stol.", "telephone": "+45 36 16 61 61", "address": "Valby Langgade 61, 2500 Valby", "image": "https://images.pexels.com/photos/9992820/pexels-photo-9992820.jpeg?auto=compress&cs=tinysrgb&w=1200"}</script>
 </head>
 <body>
-<nav id="nav"><div class="lg">Saks &amp; Co.<small>BARBER · FRISØR</small></div><div class="r"><a href="#ko">Walk-in</a><a href="#priser">Priser</a><a href="#gavekort">Gavekort</a><a href="#find">Find os</a><a class="btn" href="#book">Book tid</a></div></nav>
+<header class="top"><div class="wrap"><a class="brand" href="#">Salon Klip</a><nav class="menu" aria-label="Menu"><a href="#priser">Priser</a><a href="#om">Om os</a><a href="#book">Book tid</a></nav><a class="tel" href="tel:+4536166161">36 16 61 61</a></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<div><div class="kick">Frisør og barber · Valby</div><h1>Klip, skæg og farve. Book selv på 30 sekunder.</h1><p class="lead">Vi er fire frisører, der har klippet i Valby siden 2014. Book online, eller kig forbi, hvis der er en ledig stol.</p>
+<div class="act"><a class="btn" href="#book">Book tid</a><a class="link" href="#priser">Se priser</a></div></div>
+<div class="photo"><img src="https://images.pexels.com/photos/9992820/pexels-photo-9992820.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Frisør og barber hos Salon Klip" width="1200" height="1500" fetchpriority="high"></div>
+</div><div class="wrap"><div class="facts"><div><b>Book online</b><span>Døgnet rundt</span></div><div><b>Walk-in</b><span>Når der er plads</span></div><div><b>Gavekort</b><span>Fra 200 kr.</span></div></div></div></section>
 
-<header class="hero">
- <div class="rv">
-  <div class="eyebrow">Barber &amp; frisør siden 2014</div>
-  <h1 class="serif">Skarpt snit.<br><em>Rolig hånd.</em></h1>
-  <p>Fade, klassisk klip og skægtrim hos frisører, der tager sig tid. Vælg din egen frisør, se ledige tider og book på 30 sekunder.</p>
-  <div class="cta"><a class="btn" href="#book">Book tid</a><a class="btn o" href="#ko">Se ventetid nu</a></div>
-  <div class="chips"><span class="chip"><span class="dot" id="od"></span><span id="ot">Åbent i dag</span></span><span class="chip">Næste ledige: <b id="nx" style="color:var(--gold2)">i dag 14:30</b></span></div>
- </div>
- <div class="scene rv" aria-hidden="true">
-  <div class="mirror"></div>
-  <div class="bulbs" id="bulbs" style="width:74%;height:88%;left:13%;top:6%;inset:auto"></div>
-  <svg class="sil" viewBox="0 0 400 420"><defs><linearGradient id="hg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2a2419"/><stop offset="1" stop-color="#0c0b09"/></linearGradient></defs>
-   <path d="M60 420 C70 330 130 300 200 300 C270 300 330 330 340 420Z" fill="#1a1712" stroke="#c9a35b55"/>
-   <path d="M168 300 L168 262 L232 262 L232 300 Q200 316 168 300Z" fill="#14120e"/>
-   <ellipse cx="200" cy="190" rx="74" ry="92" fill="url(#hg)" stroke="#c9a35b40"/>
-   <path d="M126 170 C126 100 170 82 204 82 C250 82 280 108 276 168 C268 140 250 128 232 126 C214 138 170 140 150 132 C138 142 130 156 126 170Z" fill="#c9a35b" opacity=".9"/>
-   <path d="M128 176 C130 196 132 214 138 226" stroke="#c9a35b" stroke-width="3" fill="none" opacity=".5"/>
-   <path d="M272 176 C270 196 268 214 262 226" stroke="#c9a35b" stroke-width="3" fill="none" opacity=".5"/>
-  </svg>
-  <svg class="scis" viewBox="0 0 100 100"><g fill="none" stroke="#e6c88a" stroke-width="5"><circle cx="22" cy="70" r="13"/><circle cx="44" cy="82" r="13"/><path d="M32 62 L92 12"/><path d="M52 72 L90 20"/></g><circle cx="58" cy="44" r="3.5" fill="#c9a35b"/></svg>
-  <div class="pole"><div></div></div>
- </div>
-</header>
+<section class="sec" id="priser"><div class="wrap">
+<div class="head fade"><h2>Priser</h2><p>Priserne er inkl. moms.</p></div>
+<div class="list fade"><div class="grp">Herre</div><div class="row" data-n="Herreklip" data-p="325"><b>Herreklip</b><span class="p">325 kr.</span><span class="d">Inkl. vask</span></div><div class="row" data-n="Skægtrim" data-p="175"><b>Skægtrim</b><span class="p">175 kr.</span><span class="d">Med varmt håndklæde</span></div><div class="row" data-n="Klip og skæg" data-p="450"><b>Klip og skæg</b><span class="p">450 kr.</span><span class="d">Den samlede pakke</span></div><div class="grp">Dame</div><div class="row" data-n="Dameklip" data-p="495"><b>Dameklip</b><span class="p">495 kr.</span><span class="d">Kort til mellemlangt hår</span></div><div class="row" data-n="Farve" data-p="1195"><b>Farve</b><span class="p">1.195 kr.</span><span class="d">Hel farve inkl. klip</span></div><div class="row" data-n="Børneklip" data-p="225"><b>Børneklip</b><span class="p">225 kr.</span><span class="d">Under 12 år</span></div></div>
+</div></section>
 
-<section id="ko">
- <div class="sh rv"><h2 class="serif">Walk-in? <em>Se køen live.</em></h2><p class="lead">Kig forbi uden tid, eller tjek ventetiden herfra, før du går hjemmefra.</p></div>
- <div class="walk rv">
-  <div><b id="wq">2</b><span>venter lige nu</span><div class="q" id="wqd"></div></div>
-  <div><b id="wt">25</b><span>min. ca. ventetid</span></div>
-  <div><b id="wf">3</b><span>frisører på arbejde</span></div>
-  <div><b>6</b><span>stole i salonen</span></div>
- </div>
-</section>
+<section class="sec" style="padding-top:0;border:0"><div class="wrap fade"><div class="pair"><div class="photo"><img src="https://images.pexels.com/photos/4625632/pexels-photo-4625632.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="" loading="lazy" width="1400" height="933"></div><div class="photo"><img src="https://images.pexels.com/photos/7697319/pexels-photo-7697319.jpeg?auto=compress&cs=tinysrgb&w=900" alt="" loading="lazy" width="900" height="1125"></div></div><p class="cap">Vi bruger kun produkter uden parfume til følsom hovedbund.</p></div></section>
 
-<section id="book">
- <div class="sh rv"><h2 class="serif">Book din <em>tid.</em></h2><p class="lead">Fire trin. Du får en SMS-påmindelse dagen før, og du kan flytte tiden selv.</p></div>
- <div class="bk">
-  <div class="rv">
-   <div class="steps" id="steps"><div class="on"><b>01</b>Behandling</div><div><b>02</b>Frisør</div><div><b>03</b>Tid</div><div><b>04</b>Dig</div></div>
-   <div class="pane on" data-p="0"><div class="tabs" id="cats"></div><div class="svc" id="svc"></div></div>
-   <div class="pane" data-p="1"><div class="team" id="team"></div></div>
-   <div class="pane" data-p="2"><div class="days" id="days"></div><div class="slots" id="slots"></div></div>
-   <div class="pane" data-p="3"><form class="fm" id="fm"><input required placeholder="Fulde navn" autocomplete="name"><input required type="tel" placeholder="Mobilnummer" autocomplete="tel"><input type="email" placeholder="E-mail (valgfri)" autocomplete="email"><p class="small">Afbud senest 4 timer før. Ellers er det gratis at flytte tiden.</p></form></div>
-   <div class="pane" data-p="4"><div class="done"><div class="ck">✓</div><h3 class="serif" style="font-size:34px;font-weight:400">Du er booket.</h3><p class="small" id="dn" style="margin-top:8px"></p></div></div>
-   <div class="nav2" id="nav2"><button class="btn o" id="back" type="button">Tilbage</button><button class="btn" id="next" type="button" disabled>Vælg behandling</button></div>
-  </div>
-  <aside class="sum rv"><h3>Din booking</h3><div class="l"><span>Behandling</span><b id="s1">–</b></div><div class="l"><span>Frisør</span><b id="s2">–</b></div><div class="l"><span>Tid</span><b id="s3">–</b></div><div class="l"><span>Varighed</span><b id="s4">–</b></div><div class="tot"><span class="small">Betales i salonen</span><b id="s5">0 kr.</b></div><p class="small">MobilePay, kort eller kontant. Gavekort kan bruges.</p></aside>
- </div>
-</section>
+<section class="sec" id="om"><div class="wrap about fade">
+<div><h2 style="margin-bottom:22px">Om os</h2><p class="note">Vi taler hellere om din dag end om produkter. Det er derfor, de fleste af vores kunder har været her i mange år.</p><p class="sig">– Yasmin, ejer</p></div>
+<div class="info"><h3 style="margin-bottom:14px">Åbningstider</h3><dl><dt>Man–fre</dt><dd>9–18</dd><dt>Lørdag</dt><dd>9–15</dd><dt>Søndag</dt><dd>Lukket</dd></dl><h3 style="margin:28px 0 10px">Find os</h3><p class="mut">Valby Langgade 61, 2500 Valby<br><a href="tel:+4536166161">36 16 61 61</a></p></div>
+</div></section>
 
-<section id="priser">
- <div class="sh rv"><h2 class="serif">Prisliste</h2><p class="lead">Faste priser. Prisen for dame afhænger af hårets længde, så du ved, hvad du betaler, før du sætter dig.</p></div>
- <div class="pl rv" id="pl"></div>
-</section>
+<section class="sec" id="book"><div class="wrap action fade"><div><h2>Book tid</h2><p class="mut mt">Vælg dag og tid. Du får en sms med bekræftelsen, og du kan altid flytte tiden.</p><p class="mut">Hellere ringe? <a href="tel:+4536166161">36 16 61 61</a></p></div>
+<div class="card"><form id="bookform"><label for="bserv">Hvad vil du booke?</label><select id="bserv"><option>Herreklip</option><option>Klip og skæg</option><option>Dameklip</option><option>Farve</option><option>Børneklip</option></select><label>Dag</label><div class="chips" id="bdays"></div><label>Tid</label><div class="chips" id="btimes"></div><label for="bname">Navn</label><input id="bname" required autocomplete="name"><label for="bphone">Telefon</label><input id="bphone" type="tel" required autocomplete="tel"><button class="btn mt" type="submit" style="width:100%">Book tid</button></form><div class="done" id="bdone" role="status"></div></div></div></section>
+</main>
+<footer class="foot"><div class="wrap"><div><b>Salon Klip</b><span class="mut">Frisør og barber<br>Valby Langgade 61, 2500 Valby</span></div><div><b>Kontakt</b><a href="tel:+4536166161">36 16 61 61</a></div><div><b>Åbent</b><span class="mut">Man–fre 9–18</span></div>
+<p class="fine">Salon Klip er en fiktiv virksomhed og en skabelon lavet af Wasla. Navne, priser og tider er eksempler. Fotos fra Pexels. <a href="https://wasla.dk/skabeloner.html">Se alle skabeloner</a></p></div></footer>
 
-<section id="gavekort">
- <div class="gk">
-  <div class="rv"><div class="eyebrow">Gavekort</div><h2 class="serif" style="margin:16px 0">Giv et <em>frisk snit.</em></h2><p class="lead">Vælg beløb og skriv navnet. Gavekortet sendes som PDF med det samme og gælder i 3 år.</p>
-   <div class="amts" id="amts"></div>
-   <form class="fm" id="gf" onsubmit="return false"><input id="gn" placeholder="Til (navn)" maxlength="22"></form>
-   <button class="btn" id="gb" type="button">Køb gavekort · 500 kr.</button><p class="small" id="gok" style="margin-top:12px"></p></div>
-  <div class="rv"><div class="card"><div class="lg">Saks &amp; Co.<small>GAVEKORT</small></div><div class="to">Til<b id="cn">Dig</b></div><div class="amt" id="ca">500,-</div></div></div>
- </div>
-</section>
-
-<section id="find">
- <div class="info rv">
-  <div><h3>Åbningstider</h3><div class="hrs" id="hrs"></div></div>
-  <div><h3>Find os</h3><p>Eksempelgade 12<br>2800 Kongens Lyngby</p><p class="small" style="margin-top:12px">2 min. fra stationen · gratis parkering i 1 time</p><p style="margin-top:18px"><a class="btn o" href="#find">Rutevejledning</a></p></div>
-  <div><h3>Kontakt</h3><p>+45 00 00 00 00<br>hej@saksogco.dk</p><p class="small" style="margin-top:12px">Vi taler dansk, engelsk og arabisk.</p><p style="margin-top:18px"><a class="btn" href="#book">Book tid</a></p></div>
- </div>
-</section>
-
-<footer><div><div class="lg">Saks &amp; Co.<small>BARBER · FRISØR</small></div></div><div>Saks &amp; Co. er et eksempel. Skabelonen er lavet af Wasla, og navn, priser og tider skiftes ud med dine.</div></footer>
-<a class="mob" href="#book">Book tid</a>
-<div class="wbar">Skabelon fra Wasla <a href="https://wasla.dk/#kontakt">Få den til din salon</a></div>
-
-<script>
-(function(){
-const $=id=>document.getElementById(id);
-const kr=n=>n.toLocaleString('da-DK')+' kr.';
-addEventListener('scroll',()=>$('nav').classList.toggle('s',scrollY>40),{passive:true});
-// pærer rundt om spejlet
-(function(){const b=$('bulbs');let h='';for(let i=0;i<14;i++){const a=Math.PI*(i/13);const x=50-Math.cos(a)*50,y=Math.max(0,22-Math.sin(a)*22);h+=`<i style="left:calc(${x}% - 6px);top:calc(${y}% - 6px);animation-delay:${i*.2}s"></i>`}for(let i=0;i<5;i++){h+=`<i style="left:-6px;top:calc(${30+i*15}% - 6px)"></i><i style="right:-6px;top:calc(${30+i*15}% - 6px)"></i>`}b.innerHTML=h})();
-// data
-const CAT={Herre:[['Herreklip','Klip, vask og styling',30,349],['Skin fade','Fade helt ned til huden',45,399],['Klip + skæg','Klip og skæg trimmet og formet',60,499],['Maskinklip','Én længde hele vejen rundt',20,229]],
- Dame:[['Klip, kort hår','Til og med ørerne',45,495],['Klip, mellemlangt','Til skuldrene',60,595],['Klip, langt hår','Længere end skuldrene',75,695],['Farve + klip','Hel farve, kort til mellem',120,1295]],
- Skæg:[['Skægtrim','Trim og konturer',20,199],['Varm håndklæde-barbering','Klassisk barbering med kniv',40,349],['Skægfarve','Dækker grå hår',30,299]],
- Børn:[['Børneklip under 12 år','Klip og styling',30,249],['Teen-fade 12–17 år','Fade og styling',40,329]]};
-const TEAM=[['Omar','Fade og skæg','#c9a35b',[0,1]],['Sara','Dameklip og farve','#d9b6a3',[1]],['Karim','Klassisk og børn','#a3b8c9',[0,1]],['Første ledige','Hurtigste tid','#3a3428',[0,1]]];
-let cat='Herre',sv=null,tm=null,day=null,slot=null,step=0;
-// walk-in
-(function(){const h=new Date().getHours(),W=[null,[10,19],[10,19],[10,19],[10,20],[9,20],[9,16]][new Date().getDay()];if(!W||h<W[0]||h>=W[1]){$('wq').textContent='–';$('wt').textContent='–';$('wf').textContent='0';$('wqd').innerHTML='<span style="font-size:13px;color:var(--mut)">Lukket nu. Køen åbner, når vi åbner.</span>';return}let q=h<10?0:h<13?2:h<17?3:1;$('wq').textContent=q;$('wt').textContent=q*12||'0';$('wqd').innerHTML=[0,1,2,3,4].map(i=>`<i class="${i<q?'f':''}"></i>`).join('');
- setInterval(()=>{q=Math.max(0,Math.min(5,q+(Math.random()<.5?-1:1)));$('wq').textContent=q;$('wt').textContent=q*12;$('wqd').innerHTML=[0,1,2,3,4].map(i=>`<i class="${i<q?'f':''}"></i>`).join('')},9000)})();
-// åbningstider
-const HRS=[['Søndag',null],['Mandag',[10,19]],['Tirsdag',[10,19]],['Onsdag',[10,19]],['Torsdag',[10,20]],['Fredag',[9,20]],['Lørdag',[9,16]]];
-const now=new Date(),wd=now.getDay(),hh=now.getHours()+now.getMinutes()/60;
-$('hrs').innerHTML=[1,2,3,4,5,6,0].map(i=>`<div class="${i===wd?'td':''}"><span>${HRS[i][0]}</span><span>${HRS[i][1]?HRS[i][1][0]+'–'+HRS[i][1][1]:'Lukket'}</span></div>`).join('');
-const o=HRS[wd][1],isO=o&&hh>=o[0]&&hh<o[1];$('od').classList.toggle('cl',!isO);$('ot').textContent=isO?`Åbent nu · til ${o[1]}`:(o&&hh<o[0]?`Åbner i dag kl. ${o[0]}`:'Lukket nu');
-// dage
-const DN=['søn','man','tir','ons','tor','fre','lør'],MN=['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec'];
-const DAYS=[...Array(14)].map((_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i);return d});
-function slotsFor(d){const h=HRS[d.getDay()][1];if(!h)return[];const out=[];for(let t=h[0];t<h[1]-.5;t+=.5){out.push(t)}return out}
-function taken(d,t){const seed=(d.getDate()*7+Math.round(t*2)*13+(tm||0)*5)%9;return seed<3||(d.toDateString()===now.toDateString()&&t<=hh+.5)}
-const fmt=t=>String(Math.floor(t)).padStart(2,'0')+':'+(t%1?'30':'00');
-// next free
-(function(){for(const d of DAYS){for(const t of slotsFor(d)){if(!taken(d,t)){$('nx').textContent=(d.toDateString()===now.toDateString()?'i dag':DN[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1))+' '+fmt(t);return}}}})();
-// render
-function rCats(){$('cats').innerHTML=Object.keys(CAT).map(c=>`<button type="button" class="${c===cat?'on':''}" data-c="${c}">${c}</button>`).join('');
- $('svc').innerHTML=CAT[cat].map((s,i)=>`<div class="si ${sv&&sv[0]===s[0]?'on':''}" data-s="${i}" role="button" tabindex="0"><div><b>${s[0]}</b><p>${s[1]}</p></div><span class="t">${s[2]} min</span><span class="p">${s[3].toLocaleString('da-DK')} kr</span></div>`).join('')}
-function rTeam(){$('team').innerHTML=TEAM.map((t,i)=>`<div class="tm ${tm===i?'on':''}" data-t="${i}" role="button" tabindex="0"><div class="av" style="background:${t[2]};${i===3?'color:var(--gold)':''}">${i===3?'✦':t[0][0]}</div><b>${t[0]}</b><span>${t[1]}</span><em>${i===3?'Hurtigst':'Ledig i dag'}</em></div>`).join('')}
-function rDays(){$('days').innerHTML=DAYS.map((d,i)=>{const x=!slotsFor(d).length;return `<div class="day ${x?'x':''} ${day===i?'on':''}" data-d="${x?'':i}">${i===0?'i dag':DN[d.getDay()]}<b>${d.getDate()}</b>${MN[d.getMonth()]}</div>`}).join('');
- if(day===null){$('slots').innerHTML='<p class="small">Vælg en dag.</p>';return}
- const d=DAYS[day],S=slotsFor(d);$('slots').innerHTML=S.map(t=>`<button type="button" ${taken(d,t)?'disabled':''} class="${slot===t?'on':''}" data-t2="${t}">${fmt(t)}</button>`).join('')||'<p class="small">Lukket denne dag.</p>'}
-function sum(){$('s1').textContent=sv?sv[0]:'–';$('s2').textContent=tm!==null?TEAM[tm][0]:'–';
- $('s3').textContent=day!==null&&slot!==null?`${DN[DAYS[day].getDay()]} ${DAYS[day].getDate()}. ${MN[DAYS[day].getMonth()]} kl. ${fmt(slot)}`:'–';$('s4').textContent=sv?sv[2]+' min':'–';$('s5').textContent=sv?kr(sv[3]):'0 kr.';
- const ok=[!!sv,tm!==null,slot!==null,true][step];const lbl=['Vælg behandling','Vælg frisør','Vælg tid','Bekræft booking'][step];
- const n=$('next');n.disabled=!ok;n.textContent=ok?(step===3?'Bekræft booking':'Næste'):lbl;$('back').style.visibility=step>0&&step<4?'visible':'hidden';$('nav2').style.display=step===4?'none':'flex'}
-function go(s){step=s;document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',+p.dataset.p===s));
- [...$('steps').children].forEach((c,i)=>c.classList.toggle('on',i===Math.min(s,3)));if(s===2)rDays();sum()}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-c],[data-s],[data-t],[data-d],[data-t2]');if(!t)return;const d=t.dataset;
- if(d.c){cat=d.c;rCats()}
- if(d.s!==undefined){sv=CAT[cat][+d.s];rCats();sum()}
- if(d.t!==undefined){tm=+d.t;slot=null;rTeam();sum()}
- if(d.d!==undefined&&d.d!==''){day=+d.d;slot=null;rDays();sum()}
- if(d.t2!==undefined&&!t.disabled){slot=+d.t2;rDays();sum()}});
-document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.si,.tm')){e.preventDefault();e.target.click()}});
-$('next').onclick=()=>{if(step===3){const f=$('fm');if(!f.reportValidity())return;$('dn').textContent=`${sv[0]} hos ${TEAM[tm][0]}, ${$('s3').textContent}. Bekræftelse er sendt på SMS (demo).`;go(4);return}go(step+1)};
-$('back').onclick=()=>go(Math.max(0,step-1));
-rCats();rTeam();go(0);
-// prisliste
-$('pl').innerHTML=Object.entries(CAT).map(([c,l])=>`<div><h3 class="eyebrow" style="margin:26px 0 6px">${c}</h3>${l.map(s=>`<div class="pr"><b>${s[0]}<small>${s[2]} min · ${s[1]}</small></b><i></i><span>${s[3].toLocaleString('da-DK')} kr</span></div>`).join('')}</div>`).join('');
-// gavekort
-const A=[300,500,800,1000];let amt=500;
-function rA(){$('amts').innerHTML=A.map(a=>`<button type="button" class="${a===amt?'on':''}" data-a="${a}">${a.toLocaleString('da-DK')} kr.</button>`).join('');$('ca').textContent=amt.toLocaleString('da-DK')+',-';$('gb').textContent=`Køb gavekort · ${amt.toLocaleString('da-DK')} kr.`}
-$('amts').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){amt=+b.dataset.a;rA()}});
-$('gn').oninput=e=>$('cn').textContent=e.target.value.trim()||'Dig';
-$('gb').onclick=()=>{$('gok').textContent=`Demo: her betales gavekortet på ${amt} kr. med MobilePay eller kort, og PDF'en sendes med det samme.`};rA();
-// reveal
-const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-})();
-</script>
+<a class="wtag" href="https://wasla.dk/#kontakt"><b>Eksempel fra Wasla</b> <span>· få din egen side →</span></a>
+<script>window.D={"open": [9, 18], "closed": [0], "step": 30}</script>
+<script src="../ro.js" defer></script>
 </body>
 </html>

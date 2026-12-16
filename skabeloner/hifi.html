@@ -1,282 +1,47 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="da">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wasla Hi-Fi &amp; Vinyl – scroll-skabelon</title>
-<meta name="description" content="Skabelon fra Wasla til hi-fi- og pladebutikker: en stor vinylplade drejer, mens du scroller, og produkterne kører rundt på den. Pladekatalog, byg dit anlæg og book lytterummet.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#0b0f15;--bg2:#10161e;--card:#151c26;--ink:#eaf2f6;--mut:#8fa0ad;--cy:#5fd3e6;--or:#ff9a3d;--line:#ffffff14}
-html{scroll-behavior:smooth;overflow-x:clip}
-body{background:var(--bg);color:var(--ink);font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
-a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
-.sf{font-family:"DM Serif Display",Georgia,serif;font-weight:400}
-nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:16px 4vw;background:linear-gradient(#0b0f15ee,#0b0f1500)}
-.lg{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2em;text-decoration:none;font-size:15px}
-.lg i{width:26px;height:26px;border-radius:50%;background:repeating-radial-gradient(circle,#222 0 2px,#111 2px 4px);border:1px solid var(--cy);position:relative}
-.lg i:after{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--or)}
-.nl{display:flex;gap:24px;font-size:14px}.nl a{text-decoration:none;opacity:.75}.nl a:hover{opacity:1;color:var(--cy)}
-.cb{border:1px solid #ffffff30;background:#ffffff0a;border-radius:999px;padding:9px 16px;font-size:13px;font-weight:700}
-.cb b{color:var(--or)}
-/* stage */
-.stage{height:620vh;position:relative}
-.pin{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(60% 70% at 15% 50%,#13202b,#0b0f15 70%)}
-.rec{position:absolute;left:var(--cx);top:var(--cy0);width:var(--d);height:var(--d);transform:translate(-50%,-50%)}
-.disc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#0b0d10 0 14%,transparent 14.2%),repeating-radial-gradient(circle,#151a21 0 1.5px,#0d1116 1.5px 3.5px);box-shadow:0 0 0 2px #5fd3e655,0 0 80px #5fd3e633,inset 0 0 120px #000}
-.disc:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 30deg,#ffffff12 45deg,transparent 60deg 200deg,#ffffff0d 215deg,transparent 230deg)}
-.lbl{position:absolute;left:50%;top:50%;width:26%;height:26%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#0b0d10 0 7%,var(--or) 7.5% 60%,#d9781f 61% 100%);display:grid;place-items:center;font-size:clamp(9px,1vw,13px);font-weight:700;letter-spacing:.2em;color:#1a0d02;text-align:center;line-height:1.3}
-.orb{position:absolute;inset:0}
-.pr{position:absolute;left:50%;top:50%;width:var(--ps);height:var(--ps);margin:calc(var(--ps)/-2) 0 0 calc(var(--ps)/-2);transition:filter .3s,opacity .3s;cursor:pointer;filter:brightness(.55) saturate(.6)}
-.pr.on{filter:none;z-index:2}
-.pr svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 18px 20px #000a)}
-.arm{position:absolute;left:var(--cx);top:var(--cy0);width:calc(var(--d)*.58);height:4px;transform-origin:0 50%;background:linear-gradient(90deg,transparent,#5fd3e6);opacity:.25;pointer-events:none}
-.info{position:absolute;right:6vw;top:50%;transform:translateY(-50%);width:min(420px,38vw);z-index:3}
-.info .idx{font-size:12px;letter-spacing:.3em;color:var(--cy)}
-.info h1,.info h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(46px,5.4vw,84px);line-height:.95;margin:10px 0 4px;font-style:italic}
-.info .k{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
-.info p{color:var(--mut);margin:14px 0;font-size:15px;max-width:360px}
-.specs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
-.specs span{font-size:12px;border:1px solid #5fd3e644;color:#bfeff7;border-radius:999px;padding:4px 10px}
-.buy{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.buy b{font-size:26px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--or);color:#1a0d02;border:0;border-radius:999px;padding:13px 22px;font-weight:700;font-size:14px;text-decoration:none;min-height:46px}
-.btn:hover{filter:brightness(1.08)}
-.btn.g{background:transparent;border:1px solid #ffffff40;color:var(--ink)}
-.fade{transition:opacity .3s,transform .3s}
-.dots{position:absolute;right:6vw;bottom:34px;display:flex;align-items:center;gap:10px;z-index:3}
-.dots button{width:34px;height:34px;border-radius:50%;border:1px solid #ffffff30;background:#ffffff08;font-size:14px}
-.dots span{width:8px;height:8px;border-radius:50%;background:#ffffff30}.dots span.on{background:var(--cy);box-shadow:0 0 10px var(--cy)}
-.hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-size:11px;letter-spacing:.4em;color:var(--mut);z-index:3}
-/* sections */
-section{position:relative;scroll-margin-top:70px;overflow-x:clip}
-.wrap{max-width:1180px;margin:0 auto;padding:0 5vw}
-.sec{padding:110px 0}
-.eye{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--cy)}
-h2.h{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(38px,5vw,66px);line-height:1;margin:10px 0 12px}
-h2.h em{color:var(--or)}
-.lead{color:var(--mut);max-width:580px}
-.genres{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 20px}
-.chip{border:1px solid #ffffff25;background:transparent;border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px}
-.chip.on{background:var(--cy);color:#04212a;border-color:var(--cy)}
-.lps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.lp{display:flex;flex-direction:column;gap:8px}
-.cv{aspect-ratio:1;border-radius:6px;position:relative;overflow:visible;cursor:pointer}
-.cv .art{position:absolute;inset:0;border-radius:6px;z-index:2;box-shadow:0 14px 30px #0009;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;font-weight:700;overflow:hidden}
-.cv .art b{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:22px;line-height:1;position:relative}
-.cv .art small{font-size:11px;letter-spacing:.15em;text-transform:uppercase;position:relative;opacity:.85}
-.cv .vin{position:absolute;inset:4%;border-radius:50%;background:radial-gradient(circle,var(--or) 0 14%,#0b0d10 14.5% 16%,transparent 16.5%),repeating-radial-gradient(circle,#151a21 0 1.5px,#0d1116 1.5px 3.5px);z-index:1;transition:transform .5s cubic-bezier(.3,.7,.2,1)}
-.cv:hover .vin,.cv.out .vin{transform:translateX(34%) rotate(90deg)}
-.lp h3{font-size:16px;line-height:1.2}
-.lp .m{font-size:13px;color:var(--mut)}
-.lp .r{display:flex;justify-content:space-between;align-items:center}
-.lp .r b{font-size:17px}
-.add{background:var(--or);color:#1a0d02;border:0;border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px}
-.tag{position:absolute;top:10px;left:10px;z-index:3;font-size:10px;letter-spacing:.15em;font-weight:700;background:#0b0f15d9;color:var(--cy);border-radius:4px;padding:3px 7px}
-/* bundle */
-.bundle{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;margin-top:30px;align-items:start}
-.grp{margin-bottom:18px}
-.grp h4{font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
-.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid #ffffff22;background:var(--card);border-radius:12px;padding:14px 16px;margin-bottom:8px}
-.opt small{display:block;color:var(--mut);font-size:13px}
-.opt.on{border-color:var(--cy);box-shadow:0 0 0 1px var(--cy) inset}
-.sum{position:sticky;top:90px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
-.sum .ln{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed #ffffff1c;font-size:14px}
-.sum .tot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px}
-.sum .tot b{font-size:34px;line-height:1}
-.sum .tot s{color:var(--mut);font-size:15px}
-.save{display:inline-block;margin-top:8px;background:#5fd3e622;color:var(--cy);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700}
-/* listen room */
-.room{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;margin-top:30px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
-.days{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
-.day,.slot{border:1px solid #ffffff22;background:transparent;border-radius:10px;padding:10px 2px;text-align:center;font-weight:700}
-.day small{display:block;font-size:11px;color:var(--mut);font-weight:500;text-transform:uppercase}
-.day.on,.slot.on{background:var(--cy);color:#04212a;border-color:var(--cy)}.day.on small{color:#04212a}
-.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
-.slot:disabled{opacity:.3;cursor:not-allowed}
-label.l{display:block;font-size:13px;color:var(--mut);margin:14px 0 6px}
-input.f,select.f{width:100%;background:#0e141b;border:1px solid #ffffff22;border-radius:10px;color:var(--ink);padding:12px;font:inherit;font-size:15px}
-input.f:focus,select.f:focus{outline:none;border-color:var(--cy)}
-.err{color:#ff8a80;font-size:13px;min-height:18px;margin-top:6px}
-.ok{display:none;margin-top:12px;border:1px solid #5fd3e666;background:#5fd3e614;border-radius:12px;padding:14px;font-weight:700}
-footer{border-top:1px solid var(--line);padding:40px 5vw 110px;color:var(--mut);font-size:13px;text-align:center}
-/* drawer */
-.shade{position:fixed;inset:0;background:#000a;z-index:60;opacity:0;pointer-events:none;transition:opacity .3s}.shade.on{opacity:1;pointer-events:auto}
-.drw{position:fixed;top:0;right:0;bottom:0;width:min(420px,94vw);background:#10161e;border-left:1px solid var(--line);z-index:61;transform:translateX(105%);visibility:hidden;transition:transform .35s,visibility .35s;display:flex;flex-direction:column;padding:22px}
-.drw.on{transform:none;visibility:visible}
-.drw h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:30px;display:flex;justify-content:space-between;align-items:center}
-.drw h3 button{background:none;border:0;font-size:28px}
-.lines{flex:1;overflow:auto;margin:14px 0}
-.cl{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
-.cl .q{display:flex;align-items:center;gap:8px}.cl .q button{width:26px;height:26px;border-radius:50%;border:1px solid #ffffff33;background:none}
-.ship{font-size:13px;color:var(--mut)}.ship i{display:block;height:4px;border-radius:2px;background:#ffffff18;margin-top:6px;overflow:hidden}.ship i b{display:block;height:100%;background:var(--cy)}
-.tt{display:flex;justify-content:space-between;font-size:20px;font-weight:700;margin:12px 0}
-.toast{position:fixed;left:50%;top:76px;transform:translate(-50%,-20px);background:var(--cy);color:#04212a;font-weight:700;border-radius:999px;padding:10px 18px;z-index:70;opacity:0;transition:.3s;pointer-events:none;font-size:14px;max-width:90vw;text-align:center}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-.rv{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
-.wbar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:30;display:flex;gap:10px;align-items:center;background:#06100c;color:#eef7f2;border-radius:999px;padding:8px 8px 8px 16px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.3);white-space:nowrap}
-.wbar a{background:#0faf6a;color:#03130b;text-decoration:none;border-radius:999px;padding:8px 14px;font-weight:700}
-@media (max-width:980px){.nl{display:none}.lps{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:760px){
- .info{left:6vw;right:6vw;top:84px;transform:none;width:auto}
- .info h1,.info h2{font-size:clamp(38px,11vw,52px)}
- .info p{display:none}
- .specs{margin-bottom:10px}
- .dots{right:auto;left:50%;transform:translateX(-50%);bottom:72px}
- .hint{display:none}
- .lps{grid-template-columns:repeat(2,minmax(0,1fr))}
- .bundle,.room{grid-template-columns:minmax(0,1fr)}
- .sum{position:relative;top:0}
- .days{grid-template-columns:repeat(3,minmax(0,1fr))}
- .sec{padding:80px 0}
- .wbar{font-size:12px}
-}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
-</style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Falk Hi-Fi – hi-fi og plader i Aarhus C · Skabelon fra Wasla</title>
+<meta name="description" content="Vi sælger nyt og brugt hi-fi og har et lytterum, hvor du kan høre anlægget, før du køber.">
 <link rel="canonical" href="https://wasla.dk/skabeloner/hifi.html">
-<meta property="og:title" content="Wasla Hi-Fi &amp; Vinyl – scroll-skabelon">
-<meta property="og:description" content="Skabelon fra Wasla til hi-fi- og pladebutikker: en stor vinylplade drejer, mens du scroller, og produkterne kører rundt på den. Pladekatalog, byg dit anlæg og book lytterummet.">
-<meta property="og:url" content="https://wasla.dk/skabeloner/hifi.html">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://wasla.dk/og-wasla.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta property="og:locale" content="da_DK">
+<meta property="og:title" content="Falk Hi-Fi – Pladespillere, højttalere og 3.000 plader."><meta property="og:description" content="Vi sælger nyt og brugt hi-fi og har et lytterum, hvor du kan høre anlægget, før du køber."><meta property="og:image" content="https://images.pexels.com/photos/8533553/pexels-photo-8533553.jpeg?auto=compress&cs=tinysrgb&w=1200"><meta property="og:url" content="https://wasla.dk/skabeloner/hifi.html">
+<meta name="theme-color" content="#f6f3ee">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../ro.css">
+<style>:root{--ac:#3b3330}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Falk Hi-Fi", "description": "Vi sælger nyt og brugt hi-fi og har et lytterum, hvor du kan høre anlægget, før du køber.", "telephone": "+45 86 19 54 54", "address": "Mejlgade 54, 8000 Aarhus C", "image": "https://images.pexels.com/photos/8533553/pexels-photo-8533553.jpeg?auto=compress&cs=tinysrgb&w=1200"}</script>
 </head>
 <body>
-<nav>
- <a class="lg" href="#top"><i></i>RILLE HI-FI</a>
- <div class="nl"><a href="#plader">Plader</a><a href="#anlaeg">Byg dit anlæg</a><a href="#lytterum">Lytterummet</a></div>
- <button class="cb" id="cb" type="button">Kurv · <b id="cn">0</b></button>
-</nav>
+<header class="top"><div class="wrap"><a class="brand" href="#">Falk Hi-Fi</a><nav class="menu" aria-label="Menu"><a href="#priser">Udvalg</a><a href="#om">Om os</a><a href="#bestil">Se pladerne</a></nav><a class="tel" href="tel:+4586195454">86 19 54 54</a></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<div><div class="kick">Hi-fi og plader · Aarhus C</div><h1>Pladespillere, højttalere og 3.000 plader.</h1><p class="lead">Vi sælger nyt og brugt hi-fi og har et lytterum, hvor du kan høre anlægget, før du køber.</p>
+<div class="act"><a class="btn" href="#bestil">Se pladerne</a><a class="link" href="#priser">Se udvalg</a></div></div>
+<div class="photo"><img src="https://images.pexels.com/photos/8533553/pexels-photo-8533553.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Hi-fi og plader hos Falk Hi-Fi" width="1200" height="1500" fetchpriority="high"></div>
+</div><div class="wrap"><div class="facts"><div><b>Lytterum</b><span>Book en time</span></div><div><b>Brugt hi-fi</b><span>Med 1 års garanti</span></div><div><b>Køb og salg</b><span>Vi køber samlinger</span></div></div></div></section>
 
-<div class="stage" id="top">
- <div class="pin" id="pin">
-  <div class="rec" id="rec"><div class="disc" id="disc"><div class="lbl">RILLE<br>33⅓</div></div><div class="orb" id="orb"></div></div>
-  <div class="info"><div class="fade" id="inf"><div class="idx" id="idx">01 / 06</div><h1 id="nm">Falk T-1</h1><div class="k" id="kd">Pladespiller</div><p id="ds"></p><div class="specs" id="sp"></div></div>
-   <div class="buy"><b id="pc">18.995 kr.</b><button class="btn" type="button" id="badd">Læg i kurv</button><a class="btn g" href="#lytterum">Hør den i lytterummet</a></div></div>
-  <div class="dots" id="dots"><button type="button" id="pv" aria-label="Forrige">←</button><span></span><span></span><span></span><span></span><span></span><span></span><button type="button" id="nx" aria-label="Næste">→</button></div>
-  <div class="hint" id="hint">SCROLL FOR AT DREJE</div>
- </div>
-</div>
-
-<section class="sec" id="plader"><div class="wrap">
- <div class="rv"><div class="eye">Plader</div><h2 class="h">Nyt i <em>bakkerne.</em></h2><p class="lead">Nye udgivelser og genoptryk hver fredag. Hold musen over et cover, så glider pladen ud.</p></div>
- <div class="genres" id="gen"></div>
- <div class="lps" id="lps"></div>
+<section class="sec" id="priser"><div class="wrap">
+<div class="head fade"><h2>Udvalg</h2><p>Priserne er inkl. moms.</p></div>
+<div class="list fade"><div class="grp">Plader</div><div class="row" data-n="Jazz-klassiker, brugt" data-p="149"><b>Jazz-klassiker, brugt</b><span class="p">149 kr.</span><span class="d">Renset og testet</span><button class="add" type="button">Tilføj</button></div><div class="row" data-n="Ny vinyl" data-p="249"><b>Ny vinyl</b><span class="p">249 kr.</span><span class="d">Udvalgte nyheder</span><button class="add" type="button">Tilføj</button></div><div class="row" data-n="Grab bag" data-p="199"><b>Grab bag</b><span class="p">199 kr.</span><span class="d">5 overraskelser</span><button class="add" type="button">Tilføj</button></div><div class="grp">Udstyr</div><div class="row" data-n="Pladespiller, brugt" data-p="2495"><b>Pladespiller, brugt</b><span class="p">2.495 kr.</span><span class="d">Gennemgået med ny nål</span><button class="add" type="button">Tilføj</button></div><div class="row" data-n="Højttalere, par" data-p="3995"><b>Højttalere, par</b><span class="p">3.995 kr.</span><span class="d">Danske, fra 80erne</span><button class="add" type="button">Tilføj</button></div></div>
 </div></section>
 
-<section class="sec" id="anlaeg" style="background:var(--bg2)"><div class="wrap">
- <div class="rv"><div class="eye">Byg dit anlæg</div><h2 class="h">Tre valg. <em>Et komplet anlæg.</em></h2><p class="lead">Vælg pladespiller, forstærker og højttalere. Køber du alle tre, sparer du 10 %, og vi sætter det op hjemme hos dig.</p></div>
- <div class="bundle"><div id="bopts"></div>
-  <div class="sum"><div class="eye">Dit anlæg</div><div id="blines" style="margin-top:10px"></div><div class="tot"><div><s id="bfull"></s><br><b id="btot"></b></div><button class="btn" type="button" id="bbuy">Læg anlægget i kurv</button></div><span class="save" id="bsave"></span></div>
- </div>
+<section class="sec" style="padding-top:0;border:0"><div class="wrap fade"><div class="pair"><div class="photo"><img src="https://images.pexels.com/photos/6131930/pexels-photo-6131930.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="" loading="lazy" width="1400" height="933"></div><div class="photo"><img src="https://images.pexels.com/photos/31267559/pexels-photo-31267559.jpeg?auto=compress&cs=tinysrgb&w=900" alt="" loading="lazy" width="900" height="1125"></div></div><p class="cap">Brugte plader renses i maskine, før de kommer i kassen.</p></div></section>
+
+<section class="sec" id="om"><div class="wrap about fade">
+<div><h2 style="margin-bottom:22px">Om os</h2><p class="note">Butikken startede som en kasse plader i min stue. Nu har vi fyldt en kælder, men vi lytter stadig til alt, før det kommer på hylden.</p><p class="sig">– Thomas, pladesamler</p></div>
+<div class="info"><h3 style="margin-bottom:14px">Åbningstider</h3><dl><dt>Tir–fre</dt><dd>11–18</dd><dt>Lørdag</dt><dd>10–16</dd></dl><h3 style="margin:28px 0 10px">Find os</h3><p class="mut">Mejlgade 54, 8000 Aarhus C<br><a href="tel:+4586195454">86 19 54 54</a></p></div>
 </div></section>
 
-<section class="sec" id="lytterum"><div class="wrap">
- <div class="rv"><div class="eye">Lytterummet</div><h2 class="h">Hør før du <em>køber.</em></h2><p class="lead">Book en time i vores lytterum. Tag dine egne plader med, så sætter vi dem på det anlæg, du er nysgerrig på. Gratis, 45 minutter.</p></div>
- <div class="room">
-  <div class="panel"><label class="l" style="margin-top:0">Dag</label><div class="days" id="days"></div><label class="l">Tid</label><div class="slots" id="slots"></div></div>
-  <div class="panel"><label class="l" style="margin-top:0" for="ln">Navn</label><input class="f" id="ln" autocomplete="name"><label class="l" for="lp">Telefon</label><input class="f" id="lp" inputmode="tel" autocomplete="tel"><label class="l" for="lw">Hvad vil du høre?</label><select class="f" id="lw"></select><div class="err" id="le"></div><button class="btn" type="button" id="lgo" style="width:100%">Book lytterummet</button><div class="ok" id="lok"></div></div>
- </div>
-</div></section>
-
-<footer>Rille Hi-Fi er et eksempel. Skabelonen er lavet af Wasla, og produkter, plader og priser skiftes ud med jeres egne.</footer>
-<div class="shade" id="sh"></div>
-<aside class="drw" id="drw" aria-label="Kurv"><h3>Kurv <button id="cx" aria-label="Luk">×</button></h3><div class="lines" id="lines"></div><div class="ship" id="ship"></div><div class="tt"><span>I alt</span><span id="tot">0 kr.</span></div><button class="btn" id="pay" type="button">Til betaling (demo)</button><div class="ok" id="pok"></div></aside>
-<div class="toast" id="toast"></div>
-<div class="wbar">Skabelon fra Wasla <a href="https://wasla.dk/#kontakt">Få den til din forretning</a></div>
-
-<script>
-(function(){
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
-const kr=n=>n.toLocaleString('da-DK')+' kr.';
-const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)};
-
-/* product art */
-const ART={
- tt:`<svg viewBox="0 0 200 200"><rect x="14" y="50" width="172" height="120" rx="10" fill="#d9dde2"/><rect x="14" y="160" width="172" height="12" rx="4" fill="#9aa3ad"/><rect x="20" y="56" width="160" height="104" rx="6" fill="#eef1f4"/><circle cx="90" cy="108" r="46" fill="#111"/><circle cx="90" cy="108" r="40" fill="none" stroke="#222" stroke-width="6"/><circle cx="90" cy="108" r="13" fill="#ff9a3d"/><circle cx="90" cy="108" r="3" fill="#111"/><circle cx="160" cy="72" r="8" fill="#9aa3ad"/><path d="M160 72 L148 140 L128 150" stroke="#555" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="150" y="146" width="22" height="6" rx="3" fill="#5fd3e6"/></svg>`,
- hp:`<svg viewBox="0 0 200 200"><path d="M48 118 C40 50 160 50 152 118" stroke="#e8ecf0" stroke-width="12" fill="none" stroke-linecap="round"/><rect x="32" y="104" width="38" height="60" rx="18" fill="#e8ecf0"/><rect x="130" y="104" width="38" height="60" rx="18" fill="#e8ecf0"/><rect x="40" y="114" width="22" height="40" rx="11" fill="#b9c2cb"/><rect x="138" y="114" width="22" height="40" rx="11" fill="#b9c2cb"/><circle cx="51" cy="134" r="5" fill="#ff9a3d"/></svg>`,
- amp:`<svg viewBox="0 0 200 200"><rect x="16" y="70" width="168" height="74" rx="6" fill="#1c232c" stroke="#3a4552"/><circle cx="56" cy="107" r="22" fill="#2b3440" stroke="#5fd3e6" stroke-width="2"/><path d="M56 107 L66 92" stroke="#eaf2f6" stroke-width="3"/><circle cx="144" cy="107" r="22" fill="#2b3440" stroke="#5fd3e6" stroke-width="2"/><path d="M144 107 L134 92" stroke="#eaf2f6" stroke-width="3"/><rect x="84" y="92" width="32" height="20" rx="3" fill="#0b0f15"/><path d="M88 106 Q94 96 100 104 T112 100" stroke="#ff9a3d" stroke-width="2" fill="none"/><rect x="24" y="144" width="14" height="6" fill="#111"/><rect x="162" y="144" width="14" height="6" fill="#111"/></svg>`,
- sp:`<svg viewBox="0 0 200 200"><rect x="30" y="30" width="62" height="146" rx="6" fill="#6b4a2f"/><circle cx="61" cy="70" r="14" fill="#151a21" stroke="#c9a26d" stroke-width="2"/><circle cx="61" cy="126" r="24" fill="#151a21" stroke="#c9a26d" stroke-width="2"/><circle cx="61" cy="126" r="8" fill="#2b3440"/><rect x="108" y="30" width="62" height="146" rx="6" fill="#6b4a2f"/><circle cx="139" cy="70" r="14" fill="#151a21" stroke="#c9a26d" stroke-width="2"/><circle cx="139" cy="126" r="24" fill="#151a21" stroke="#c9a26d" stroke-width="2"/><circle cx="139" cy="126" r="8" fill="#2b3440"/></svg>`,
- cas:`<svg viewBox="0 0 200 200"><rect x="22" y="56" width="156" height="98" rx="8" fill="#e8ecf0"/><rect x="40" y="70" width="120" height="58" rx="5" fill="#ff9a3d"/><rect x="58" y="84" width="84" height="30" rx="4" fill="#1c232c"/><circle cx="78" cy="99" r="9" fill="#e8ecf0"/><circle cx="122" cy="99" r="9" fill="#e8ecf0"/><path d="M60 140 L72 128 H128 L140 140Z" fill="#b9c2cb"/></svg>`,
- lp:`<svg viewBox="0 0 200 200"><circle cx="116" cy="100" r="70" fill="#111"/><circle cx="116" cy="100" r="62" fill="none" stroke="#222" stroke-width="10"/><circle cx="116" cy="100" r="20" fill="#5fd3e6"/><rect x="24" y="30" width="140" height="140" rx="4" fill="#1d3a4a"/><circle cx="94" cy="88" r="38" fill="#ff9a3d" opacity=".9"/><rect x="24" y="130" width="140" height="40" fill="#0b0f15" opacity=".5"/><text x="36" y="156" font-family="DM Serif Display,Georgia,serif" font-size="20" fill="#eaf2f6" font-style="italic">Nattog</text></svg>`
-};
-const P=[
- {id:'falk',n:'Falk T-1',k:'Pladespiller',a:'tt',d:'Remtrukket, med akrylplatte og håndjusteret pickup. Klar til at spille ud af kassen.',s:['33⅓ / 45 o/m','MM-pickup','Indbygget RIAA'],p:18995},
- {id:'ugle',n:'Ugle H-2',k:'Hovedtelefoner',a:'hp',d:'Åbne, planarmagnetiske hovedtelefoner. Lette nok til en hel plade.',s:['Planarmagnetisk','32 Ω','340 g'],p:4995},
- {id:'orn',n:'Ørn A-3',k:'Forstærker',a:'amp',d:'Rørforvarmning og 2 × 60 W i klasse A/B. Varm, men aldrig mudret.',s:['2 × 60 W','Phono MM/MC','Bluetooth aptX'],p:21995},
- {id:'hog',n:'Høg S-4',k:'Højttalere · par',a:'sp',d:'Gulvhøjttalere i massiv valnød. Bygget i Danmark.',s:['3-vejs','88 dB','Valnød'],p:29995},
- {id:'spurv',n:'Spurv C-5',k:'Kassettedæk',a:'cas',d:'Kassetten er tilbage. Optag dine plader til bilen.',s:['Dolby B/C','3 hoveder','Auto-reverse'],p:6995},
- {id:'nattog',n:'Nattog',k:'Vinyl · LP',a:'lp',d:'Månedens plade. Fiktivt dansk jazzalbum, 180 g vinyl, nummereret.',s:['180 g','Gatefold','Nummereret'],p:299}
-];
-const ALL={};P.forEach(x=>ALL[x.id]={n:x.n,p:x.p});
-
-/* record geometry */
-const rec=$('#rec'),orb=$('#orb');let MOB,D,R,ACT;
-function geo(){MOB=innerWidth<760;const w=innerWidth,h=innerHeight;
- if(MOB){D=Math.min(w*1.5,h*.95);rec.style.setProperty('--cx','50%');rec.style.setProperty('--cy0',(h+D*.08)+'px');ACT=-90}
- else{D=Math.min(w*.95,h*1.5);rec.style.setProperty('--cx',(w*.06)+'px');rec.style.setProperty('--cy0','50%');ACT=0}
- rec.style.setProperty('--d',D+'px');R=D*.36;rec.style.setProperty('--ps',(MOB?Math.min(130,D*.2):Math.min(210,D*.2))+'px');}
-geo();
-orb.innerHTML=P.map((x,i)=>`<div class="pr" data-i="${i}">${ART[x.a]}</div>`).join('');
-const prs=$$('.pr');let rot=0,cur=-1,auto=0;
-function place(){prs.forEach((el,i)=>{const a=(ACT+i*60+rot)*Math.PI/180;el.style.transform=`translate(${Math.cos(a)*R}px,${Math.sin(a)*R}px) scale(${el.classList.contains('on')?1.15:.85})`});$('#disc').style.transform=`rotate(${rot+auto}deg)`}
-const stage=$('#top'),tot=()=>stage.offsetHeight-innerHeight;
-function hero(){const r=stage.getBoundingClientRect(),p=RM?0:cl(-r.top/tot());const f=p*(P.length-1);rot=-f*60;const i=Math.round(f);
- if(i!==cur){cur=i;prs.forEach((el,k)=>el.classList.toggle('on',k===i));const x=P[i],inf=$('#inf');inf.style.opacity=0;inf.style.transform='translateY(8px)';
-  setTimeout(()=>{$('#idx').textContent=`0${i+1} / 0${P.length}`;$('#nm').textContent=x.n;$('#kd').textContent=x.k;$('#ds').textContent=x.d;$('#sp').innerHTML=x.s.map(s=>`<span>${s}</span>`).join('');$('#pc').textContent=kr(x.p);inf.style.opacity=1;inf.style.transform='none'},140);
-  $$('#dots span').forEach((s,k)=>s.classList.toggle('on',k===i))}
- place();$('#hint').style.opacity=1-cl(p/.05)}
-let tk=0;addEventListener('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(()=>{hero();tk=0})}},{passive:true});addEventListener('resize',()=>{geo();hero()});hero();
-if(!RM){(function spin(){auto+=.06;$('#disc').style.transform=`rotate(${rot+auto}deg)`;requestAnimationFrame(spin)})()}
-const goI=i=>{i=cl(i,0,P.length-1);scrollTo({top:stage.offsetTop+i/(P.length-1)*tot()+1,behavior:RM?'auto':'smooth'})};
-$('#pv').onclick=()=>goI(cur-1);$('#nx').onclick=()=>goI(cur+1);orb.addEventListener('click',e=>{const el=e.target.closest('.pr');if(el)goI(+el.dataset.i)});
-$('#badd').onclick=()=>add(P[cur].id);
-
-/* LPs */
-const LP=[{n:'Nattog',a:'Kvartet Nord',g:'Jazz',p:299,c:['#1d3a4a','#ff9a3d'],t:'Månedens plade'},{n:'Saltvand',a:'Havn',g:'Dansk',p:249,c:['#0e6e7a','#f2e6c9']},{n:'Neonregn',a:'Glas',g:'Elektronisk',p:279,c:['#2b0f4a','#ff3d9a'],t:'Ny'},{n:'Stille Uge',a:'Ellen Holm',g:'Dansk',p:229,c:['#e9dcc7','#7a3b2a']},{n:'Kobberhjerte',a:'Ravn',g:'Rock',p:259,c:['#7a3b1c','#111'],t:'Genoptryk'},{n:'Blå Time',a:'Trio Syd',g:'Jazz',p:289,c:['#123a7a','#9fd3ff']},{n:'Puls 120',a:'Okta',g:'Elektronisk',p:249,c:['#111','#5fd3e6']},{n:'Grus og Guld',a:'Landevej',g:'Rock',p:239,c:['#c9a26d','#2b1a12'],t:'Ny'}];
-LP.forEach((x,i)=>ALL['lp'+i]={n:x.n+' – '+x.a+' (LP)',p:x.p});
-let G='Alle';const GS=['Alle','Jazz','Rock','Elektronisk','Dansk'];
-function rLp(){$('#gen').innerHTML=GS.map(g=>`<button class="chip ${g===G?'on':''}" type="button" data-g="${g}">${g}</button>`).join('');
- $('#lps').innerHTML=LP.map((x,i)=>({...x,i})).filter(x=>G==='Alle'||x.g===G).map(x=>`<div class="lp"><div class="cv" tabindex="0">${x.t?`<span class="tag">${x.t}</span>`:''}<div class="vin"></div><div class="art" style="background:radial-gradient(70% 60% at 30% 30%,${x.c[1]}cc,transparent 60%),linear-gradient(135deg,${x.c[0]},#0b0f15);color:#fff"><small>${x.a}</small><b>${x.n}</b></div></div><h3>${x.n}</h3><div class="m">${x.a} · ${x.g}</div><div class="r"><b>${kr(x.p)}</b><button class="add" type="button" data-add="lp${x.i}">Læg i kurv</button></div></div>`).join('')}
-$('#gen').onclick=e=>{const b=e.target.closest('[data-g]');if(b){G=b.dataset.g;rLp()}};
-$('#lps').addEventListener('click',e=>{const c=e.target.closest('.cv');if(c)c.classList.toggle('out')});rLp();
-
-/* bundle */
-const B=[['Pladespiller',[['Falk T-1','Akrylplatte, MM-pickup',18995],['Falk T-0','Begynder, auto-stop',7995]]],['Forstærker',[['Ørn A-3','2 × 60 W, phono MM/MC',21995],['Ørn A-1','2 × 40 W, Bluetooth',9995]]],['Højttalere',[['Høg S-4','Gulvhøjttalere, valnød',29995],['Høg S-2','Reolhøjttalere, eg',11995]]]];
-const bs=[1,1,1];
-function rB(){$('#bopts').innerHTML=B.map(([h,o],g)=>`<div class="grp"><h4>${h}</h4>${o.map(([n,d,p],i)=>`<button class="opt ${bs[g]===i?'on':''}" type="button" data-g="${g}" data-i="${i}"><span><b>${n}</b><small>${d}</small></span><b>${kr(p)}</b></button>`).join('')}</div>`).join('');
- const L=B.map(([h,o],g)=>o[bs[g]]),full=L.reduce((a,x)=>a+x[2],0),tot=Math.round(full*.9/5)*5;
- $('#blines').innerHTML=L.map(x=>`<div class="ln"><span>${x[0]}</span><span>${kr(x[2])}</span></div>`).join('')+'<div class="ln"><span>Opsætning hjemme hos dig</span><span>0 kr.</span></div>';
- $('#bfull').textContent=kr(full);$('#btot').textContent=kr(tot);$('#bsave').textContent=`Du sparer ${kr(full-tot)}`;ALL.bundle={n:'Anlæg: '+L.map(x=>x[0]).join(' + '),p:tot}}
-$('#bopts').onclick=e=>{const b=e.target.closest('[data-g]');if(b){bs[+b.dataset.g]=+b.dataset.i;rB()}};$('#bbuy').onclick=()=>{add('bundle');op()};rB();
-
-/* cart */
-let cart=[];const FREE=500;
-function add(k){const x=ALL[k],key=k==='bundle'?'b'+Date.now():k;const f=cart.find(c=>c.k===key);if(f)f.q++;else cart.push({k:key,n:x.n,p:x.p,q:1});rC();toast(x.n+' er lagt i kurven')}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b)add(b.dataset.add)});
-function rC(){const n=cart.reduce((a,c)=>a+c.q,0),t=cart.reduce((a,c)=>a+c.q*c.p,0);$('#cn').textContent=n;$('#tot').textContent=kr(t);
- $('#lines').innerHTML=cart.length?cart.map((c,i)=>`<div class="cl"><div>${c.n}<div style="color:var(--mut)">${kr(c.p)}</div></div><div class="q"><button type="button" data-q="${i}" data-d="-1" aria-label="Færre">−</button>${c.q}<button type="button" data-q="${i}" data-d="1" aria-label="Flere">+</button></div></div>`).join(''):'<p style="color:var(--mut);text-align:center;margin-top:40px">Kurven er tom.</p>';
- $('#ship').innerHTML=(t>=FREE?'Fri fragt ✓ · 30 dages returret':`Køb for ${kr(FREE-t)} mere for fri fragt`)+`<i><b style="width:${cl(t/FREE)*100}%"></b></i>`;$('#pay').style.opacity=cart.length?1:.5}
-$('#lines').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const c=cart[+b.dataset.q];c.q+=+b.dataset.d;if(c.q<1)cart.splice(+b.dataset.q,1);rC()};
-const op=()=>{$('#drw').classList.add('on');$('#sh').classList.add('on');$('#pok').style.display='none'},clo=()=>{$('#drw').classList.remove('on');$('#sh').classList.remove('on')};
-$('#cb').onclick=op;$('#cx').onclick=clo;$('#sh').onclick=clo;addEventListener('keydown',e=>{if(e.key==='Escape')clo()});
-$('#pay').onclick=()=>{if(!cart.length)return;const o=$('#pok');o.textContent='Tak! Ordren er modtaget (demo).';o.style.display='block';cart=[];rC()};rC();
-
-/* listening room */
-$('#lw').innerHTML=['Pladespillere','Forstærkere','Højttalere','Hovedtelefoner','Et helt anlæg'].map(x=>`<option>${x}</option>`).join('');
-let dy=null,sl=null;const DN=['søn','man','tir','ons','tor','fre','lør'],days=[];{const d=new Date();d.setHours(12,0,0,0);while(days.length<6){d.setDate(d.getDate()+1);if(d.getDay()!==0)days.push(new Date(d))}}
-function rD(){$('#days').innerHTML=days.map((d,i)=>`<button type="button" class="day ${dy===i?'on':''}" data-d="${i}"><small>${DN[d.getDay()]}</small>${d.getDate()}/${d.getMonth()+1}</button>`).join('');
- $('#slots').innerHTML=dy===null?'<p style="grid-column:1/-1;color:var(--mut);font-size:14px">Vælg en dag.</p>':['10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00'].map((t,i)=>`<button type="button" class="slot ${sl===t?'on':''}" data-s="${t}" ${(days[dy].getDate()+i)%3===0||(days[dy].getDay()===6&&i>4)?'disabled':''}>${t}</button>`).join('')}
-$('#days').onclick=e=>{const b=e.target.closest('[data-d]');if(b){dy=+b.dataset.d;sl=null;rD()}};$('#slots').onclick=e=>{const b=e.target.closest('[data-s]');if(b&&!b.disabled){sl=b.dataset.s;rD()}};
-$('#lgo').onclick=()=>{const er=$('#le');er.textContent='';if(dy===null||!sl){er.textContent='Vælg dag og tid.';return}if($('#ln').value.trim().length<2){er.textContent='Skriv dit navn.';return}if($('#lp').value.replace(/\D/g,'').length<8){er.textContent='Skriv et telefonnummer med 8 cifre.';return}
- const o=$('#lok');o.textContent=`Lytterummet er booket (demo): ${DN[days[dy].getDay()]} ${days[dy].getDate()}/${days[dy].getMonth()+1} kl. ${sl}, ${$('#lw').value.toLowerCase()}. Tag gerne dine egne plader med.`;o.style.display='block'};rD();
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.rv').forEach(e=>io.observe(e));
-})();
-</script>
+<section class="sec" id="bestil"><div class="wrap action fade"><div><h2>Din kurv</h2><p class="mut mt">Læg varerne i kurven, og skriv, hvor de skal sendes hen. Levering 59 kr., gratis over 500 kr..</p><p class="mut">Spørgsmål? Ring på <a href="tel:+4586195454">86 19 54 54</a>.</p></div>
+<div class="card"><ul class="basket" id="basket"></ul><div class="total" id="total"></div>
+<form id="orderform"><label for="oname">Navn</label><input id="oname" required autocomplete="name"><label for="ophone">Telefon</label><input id="ophone" type="tel" required autocomplete="tel"><label for="oaddr">Leveringsadresse</label><input id="oaddr" required autocomplete="street-address"><button class="btn mt" type="submit" style="width:100%">Gå til betaling</button></form><div class="done" id="odone" role="status"></div></div></div></section>
+</main>
+<footer class="foot"><div class="wrap"><div><b>Falk Hi-Fi</b><span class="mut">Hi-fi og plader<br>Mejlgade 54, 8000 Aarhus C</span></div><div><b>Kontakt</b><a href="tel:+4586195454">86 19 54 54</a></div><div><b>Åbent</b><span class="mut">Tir–fre 11–18</span></div>
+<p class="fine">Falk Hi-Fi er en fiktiv virksomhed og en skabelon lavet af Wasla. Navne, priser og tider er eksempler. Fotos fra Pexels. <a href="https://wasla.dk/skabeloner.html">Se alle skabeloner</a></p></div></footer>
+<div class="minibar" id="minibar"><a class="btn" href="#bestil">Kurv · <span id="minicount"></span></a></div>
+<a class="wtag" href="https://wasla.dk/#kontakt"><b>Eksempel fra Wasla</b> <span>· få din egen side →</span></a>
+<script>window.D={"open": [11, 18], "fee": 59, "freeFrom": 500}</script>
+<script src="../ro.js" defer></script>
 </body>
 </html>

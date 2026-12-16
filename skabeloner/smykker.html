@@ -1,112 +1,46 @@
 <!doctype html>
 <html lang="da">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AURUM – guldsmed · Skabelon fra Wasla</title>
-<meta name="description" content="Skabelon til guldsmed: flydende guld hældes i formen og bliver til en ring, mens du scroller. Design din egen ring, størrelsesguide og booking.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aurum – guldsmed i Aarhus C · Skabelon fra Wasla</title>
+<meta name="description" content="Vi tegner ringen sammen med jer, støber den i genbrugsguld og graverer den, inden I henter den.">
 <link rel="canonical" href="https://wasla.dk/skabeloner/smykker.html">
-<meta property="og:title" content="AURUM – fra flydende guld til for evigt · Skabelon fra Wasla"><meta property="og:image" content="https://wasla.dk/og-wasla.jpg">
-<meta name="theme-color" content="#0a0806">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{--tx:#f6efe2;--mut:#b5a991;--g:#e7c06a;--line:rgba(246,239,226,.14)}
-*{box-sizing:border-box}html{overflow-x:clip;scroll-behavior:smooth}body{margin:0;background:#0a0806;color:var(--tx);font:16px/1.6 Inter,system-ui,sans-serif}
-h1,h2,h3{font-family:'Bodoni Moda',serif;font-weight:500;margin:0;line-height:.95}button{font:inherit;cursor:pointer}a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
-nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,4vw,40px)}
-.logo{font-family:'Bodoni Moda';font-size:26px;letter-spacing:.45em;text-decoration:none}
-.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--g);border-radius:999px;padding:12px 22px;background:var(--g);color:#1a1205;font-weight:600;text-decoration:none}.btn.o{background:transparent;color:var(--tx);border-color:var(--line)}
-.stage{position:relative;height:560vh}.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(50% 50% at 50% 55%,#231a10,#0a0806 75%)}
-#cv{position:absolute;inset:0;width:100%;height:100%}
-.ttl{position:absolute;left:0;right:0;top:12vh;text-align:center;z-index:3;pointer-events:none}
-.ttl .k{font-size:12px;letter-spacing:.4em;text-transform:uppercase;color:var(--g)}
-.ttl h1{font-size:clamp(44px,8vw,120px);margin-top:10px;transition:opacity .4s}.ttl h1 i{color:var(--g)}
-.temp{position:absolute;left:clamp(18px,5vw,60px);bottom:12vh;z-index:3}.temp b{display:block;font-family:'Bodoni Moda';font-size:clamp(40px,5vw,72px);font-variant-numeric:tabular-nums}.temp small{letter-spacing:.3em;text-transform:uppercase;font-size:11px;color:var(--mut)}
-.stp{position:absolute;right:clamp(18px,5vw,60px);bottom:12vh;z-index:3;text-align:right;display:flex;flex-direction:column;gap:6px}.stp span{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--mut);transition:color .3s}.stp span.on{color:var(--tx)}.stp span.on:before{content:"— ";color:var(--g)}
-@media(max-width:700px){.stp{display:none}.temp{bottom:90px}.ttl{top:90px}}
-section{padding:clamp(80px,10vw,130px) 0}.sh h2{font-size:clamp(44px,6vw,86px)}.sh h2 i{color:var(--g)}.sh p{color:var(--mut);max-width:520px}.mono{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--g)}
-.cfg{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;margin-top:30px}@media(max-width:900px){.cfg{grid-template-columns:1fr}}
-.prev{aspect-ratio:1;border-radius:30px;background:radial-gradient(circle at 50% 45%,#2a2016,#0f0b07 70%);display:grid;place-items:center;border:1px solid var(--line)}
-.prev svg{width:78%}
-.opt h3{font-size:20px;font-family:Inter;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin:20px 0 10px}
-.ch{display:flex;flex-wrap:wrap;gap:8px}.ch button{border:1px solid var(--line);background:transparent;color:var(--tx);border-radius:999px;padding:9px 16px;display:flex;align-items:center;gap:8px}.ch button.on{border-color:var(--g);background:rgba(231,192,106,.12)}.ch i{width:16px;height:16px;border-radius:50%;display:inline-block}
-.ip{width:100%;border:1px solid var(--line);border-radius:14px;padding:13px;background:transparent;color:var(--tx);font:inherit;color-scheme:dark}
-.price{display:flex;justify-content:space-between;align-items:baseline;margin:24px 0 14px;border-top:1px solid var(--line);padding-top:18px}.price b{font-family:'Bodoni Moda';font-size:40px}
-.coll{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}@media(max-width:900px){.coll{grid-template-columns:1fr 1fr}}
-.pc{border:1px solid var(--line);border-radius:22px;padding:18px;text-align:center}.pc svg{width:80%;margin:auto;display:block}.pc h3{font-size:22px;margin-top:8px}.pc p{color:var(--g);margin:4px 0 0}
-.sz{border:1px solid var(--line);border-radius:22px;padding:22px;margin-top:20px}.sz input[type=range]{width:100%;accent-color:var(--g)}
-footer{padding:40px 0 110px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
-.wbar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;display:flex;gap:10px;align-items:center;background:#06100c;color:#eef7f2;border-radius:999px;padding:8px 8px 8px 16px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.3);white-space:nowrap}.wbar a{background:#0faf6a;color:#03130b;border-radius:999px;padding:7px 14px;text-decoration:none;font-weight:600}
-.rv{opacity:0;transform:translateY(26px);transition:.8s}.rv.in{opacity:1;transform:none}
-</style>
+<meta property="og:title" content="Aurum – Vielsesringe og smykker, vi laver i hånden."><meta property="og:description" content="Vi tegner ringen sammen med jer, støber den i genbrugsguld og graverer den, inden I henter den."><meta property="og:image" content="https://images.pexels.com/photos/6262837/pexels-photo-6262837.jpeg?auto=compress&cs=tinysrgb&w=1200"><meta property="og:url" content="https://wasla.dk/skabeloner/smykker.html">
+<meta name="theme-color" content="#f6f3ee">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../ro.css">
+<style>:root{--ac:#8a6d2f}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Aurum", "description": "Vi tegner ringen sammen med jer, støber den i genbrugsguld og graverer den, inden I henter den.", "telephone": "+45 86 13 06 06", "address": "Badstuegade 6, 8000 Aarhus C", "image": "https://images.pexels.com/photos/6262837/pexels-photo-6262837.jpeg?auto=compress&cs=tinysrgb&w=1200"}</script>
 </head>
 <body>
-<nav><a class="logo" href="#">AURUM</a><a class="btn o" href="#design">Design din ring</a></nav>
-<div class="stage" id="stage"><div class="pin">
- <canvas id="cv"></canvas>
- <div class="ttl"><div class="k" id="tk">Guldsmed siden 1987</div><h1 id="th">Fra flydende guld<br><i>til for evigt.</i></h1></div>
- <div class="temp"><small id="tl">Temperatur</small><b id="tv">1.064 °C</b></div>
- <div class="stp" id="stp"><span>Smelt</span><span>Hæld</span><span>Køl</span><span>Poler</span><span>Sæt stenen</span></div>
-</div></div>
+<header class="top"><div class="wrap"><a class="brand" href="#">Aurum</a><nav class="menu" aria-label="Menu"><a href="#priser">Priser</a><a href="#om">Om os</a><a href="#book">Book en snak</a></nav><a class="tel" href="tel:+4586130606">86 13 06 06</a></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<div><div class="kick">Guldsmed · Aarhus C</div><h1>Vielsesringe og smykker, vi laver i hånden.</h1><p class="lead">Vi tegner ringen sammen med jer, støber den i genbrugsguld og graverer den, inden I henter den.</p>
+<div class="act"><a class="btn" href="#book">Book en snak</a><a class="link" href="#priser">Se priser</a></div></div>
+<div class="photo"><img src="https://images.pexels.com/photos/6262837/pexels-photo-6262837.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Guldsmed hos Aurum" width="1200" height="1500" fetchpriority="high"></div>
+</div><div class="wrap"><div class="facts"><div><b>Genbrugsguld</b><span>14 og 18 karat</span></div><div><b>Klar på 3 uger</b><span>Vielsesringe</span></div><div><b>Gravering</b><span>Med i prisen</span></div></div></div></section>
 
-<section id="design"><div class="wrap"><div class="sh rv"><div class="mono">Design selv</div><h2>Din ring. <i>Dit valg.</i></h2><p>Vælg metal, sten og bredde – og se ringen ændre sig. Vi laver den i hånden på værkstedet.</p></div>
-<div class="cfg"><div class="prev rv"><svg viewBox="-110 -110 220 220" id="rg"></svg></div>
-<div class="opt rv"><h3>Metal</h3><div class="ch" id="mt"></div><h3>Sten</h3><div class="ch" id="st"></div><h3>Bredde</h3><div class="ch" id="bd"></div><h3>Gravering</h3><input class="ip" id="gr" maxlength="24" placeholder="Fx 14.02.2027"><div class="price"><span>Pris</span><b id="pr"></b></div><button class="btn" id="go" style="width:100%;justify-content:center">Book tid hos guldsmeden</button><p id="msg" style="color:var(--g);min-height:22px"></p></div></div>
-<div class="sz rv"><b>Find din størrelse</b><p style="color:var(--mut);margin:4px 0 12px">Mål omkredsen af fingeren med en snor.</p><input type="range" id="om" min="44" max="70" value="54"><p>Omkreds <b id="omv"></b> mm → Dansk størrelse <b id="omz" style="color:var(--g)"></b></p></div></div></section>
+<section class="sec" id="priser"><div class="wrap">
+<div class="head fade"><h2>Priser</h2><p>Priserne er inkl. moms.</p></div>
+<div class="list fade"><div class="grp">Ringe</div><div class="row" data-n="Vielsesring" data-p="4800"><b>Vielsesring</b><span class="p">4.800 kr.</span><span class="d">14 kt., 4 mm, pr. stk.</span></div><div class="row" data-n="Forlovelsesring" data-p="9500"><b>Forlovelsesring</b><span class="p">9.500 kr.</span><span class="d">Med lab-diamant 0,3 ct</span></div><div class="row" data-n="Ring af jeres eget guld" data-p="2200"><b>Ring af jeres eget guld</b><span class="p">2.200 kr.</span><span class="d">Vi smelter om</span></div><div class="grp">Service</div><div class="row" data-n="Ændring af størrelse" data-p="450"><b>Ændring af størrelse</b><span class="p">450 kr.</span><span class="d">Op eller ned</span></div><div class="row" data-n="Rens og polering" data-p="150"><b>Rens og polering</b><span class="p">150 kr.</span><span class="d">Mens du venter</span></div></div>
+</div></section>
 
-<section style="background:#110d09"><div class="wrap"><div class="sh rv"><div class="mono">Kollektion</div><h2>Klar i butikken</h2></div><div class="coll" id="coll"></div></div></section>
-<footer><div class="wrap">AURUM er en skabelon og en fiktiv guldsmed lavet af Wasla. Priser er eksempler. <a href="https://wasla.dk/skabeloner.html">Se alle skabeloner</a></div></footer>
-<div class="wbar">Skabelon fra Wasla <a href="https://wasla.dk/#kontakt">Få den til din forretning</a></div>
-<script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],kr=n=>n.toLocaleString('da-DK')+' kr.';
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});$$('.rv').forEach(el=>io.observe(el));
-const cv=$('#cv'),c=cv.getContext('2d');let W,H,D=Math.min(2,devicePixelRatio||1);function sz(){W=cv.offsetWidth;H=cv.offsetHeight;cv.width=W*D;cv.height=H*D;c.setTransform(D,0,0,D,0,0)}sz();addEventListener('resize',sz);
-let P=0,tp=0;function onS(){const r=$('#stage').getBoundingClientRect();tp=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)))}addEventListener('scroll',onS,{passive:true});onS();
-const sparks=Array.from({length:90},()=>({a:Math.random()*6.28,v:1+Math.random()*3,l:Math.random()}));
-const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,cl=(x,a,b)=>Math.max(0,Math.min(1,(x-a)/(b-a)));
-function heat(t){/*1 hot->0 cold*/const r=255,g=Math.round(120+135*(1-t)*.0+ (1-t)*80),b=Math.round(30+(1-t)*60);return t}
-function goldGrad(x,y,r,hot){const g=c.createLinearGradient(x-r,y-r,x+r,y+r);if(hot>.05){g.addColorStop(0,`rgb(255,${200+40*hot|0},${120*hot|0})`);g.addColorStop(.5,`rgb(255,${140+60*(1-hot)|0},${40})`);g.addColorStop(1,`rgb(${200+55*hot|0},${90+40*hot|0},20)`)}else{g.addColorStop(0,'#fff3c4');g.addColorStop(.3,'#e7c06a');g.addColorStop(.55,'#a57a2a');g.addColorStop(.8,'#f5d98a');g.addColorStop(1,'#8a6420')}return g}
-function frame(now){const t=now/1000;P+=(tp-P)*.08;c.clearRect(0,0,W,H);
- const cx=W/2,cy=H*(W<700?.56:.62),R=Math.min(W,H)*.2;
- const pour=cl(P,.08,.38),cool=cl(P,.38,.6),pol=cl(P,.6,.78),gem=cl(P,.78,.95);
- // crucible
- const cru=1-cl(P,.3,.42);if(cru>0){c.save();c.globalAlpha=cru;const tilt=ease(pour)*1.1;c.translate(cx-R*1.2,cy-R*2.1+(1-cru)*-60);c.rotate(tilt);c.fillStyle='#3a3530';c.beginPath();c.moveTo(-50,-40);c.lineTo(50,-40);c.lineTo(36,40);c.lineTo(-36,40);c.closePath();c.fill();c.fillStyle='#ff8a2a';c.shadowColor='#ff7a1a';c.shadowBlur=40;c.beginPath();c.ellipse(0,-40,48,10,0,0,7);c.fill();c.restore()}
- // stream
- if(pour>0&&pour<1){const sx=cx-R*1.2+60,sy=cy-R*2.1;c.save();c.strokeStyle='#ffb347';c.shadowColor='#ff8a2a';c.shadowBlur=30;c.lineWidth=7+Math.sin(t*20)*1.5;c.lineCap='round';c.beginPath();c.moveTo(sx,sy);c.quadraticCurveTo(sx+40,sy+R*.6,cx,cy-R*.9);c.stroke();c.restore()}
- // mold ring outline
- c.save();c.strokeStyle='rgba(246,239,226,.12)';c.lineWidth=R*.32;c.beginPath();c.arc(cx,cy,R,0,7);c.stroke();c.restore();
- // filled gold ring (fills around)
- const fill=ease(pour),hot=1-cool;if(fill>0){c.save();c.lineCap='round';c.lineWidth=R*.28;c.strokeStyle=goldGrad(cx,cy,R,hot);if(hot>.05){c.shadowColor='#ff8a2a';c.shadowBlur=50*hot}c.beginPath();c.arc(cx,cy,R,-Math.PI/2,-Math.PI/2+fill*6.2832);c.stroke();
-  // polish shine
-  if(pol>0){c.globalCompositeOperation='lighter';const a=-Math.PI/2+pol*6.28*1.2;c.strokeStyle=`rgba(255,250,220,${.55*Math.sin(pol*Math.PI)})`;c.lineWidth=R*.12;c.beginPath();c.arc(cx,cy,R,a-.25,a+.25);c.stroke()}
-  c.restore();
-  if(cool>0){c.save();c.strokeStyle=`rgba(255,255,255,${.35*cool})`;c.lineWidth=2;c.beginPath();c.arc(cx,cy,R-R*.1,-2.6,-1.4);c.stroke();c.restore()}}
- // steam when cooling
- if(cool>0&&cool<1){c.save();for(let i=0;i<14;i++){const x=cx-R+i*R/7,y=cy-R*.4-((t*40+i*37)%120);c.fillStyle=`rgba(230,230,230,${.12*Math.sin(cool*Math.PI)})`;c.beginPath();c.arc(x+Math.sin(t+i)*10,y,18,0,7);c.fill()}c.restore()}
- // sparks while pouring
- if(pour>0&&pour<1){c.save();c.globalCompositeOperation='lighter';for(const s of sparks){s.l+=.02;if(s.l>1){s.l=0;s.a=Math.random()*6.28}const d=s.l*s.v*60;c.fillStyle=`rgba(255,200,90,${1-s.l})`;c.fillRect(cx+Math.cos(s.a)*d,cy-R*.9+Math.sin(s.a)*d-s.l*30,2,2)}c.restore()}
- // gem
- if(gem>0){const gy=cy-R-R*.16,drop=(1-ease(gem))*-H*.4;c.save();c.translate(cx,gy+drop);const s=R*.22;c.fillStyle='#e8f6ff';c.shadowColor='#bfe8ff';c.shadowBlur=30*gem;c.beginPath();c.moveTo(-s,0);c.lineTo(-s*.6,-s*.6);c.lineTo(s*.6,-s*.6);c.lineTo(s,0);c.lineTo(0,s*1.1);c.closePath();c.fill();c.shadowBlur=0;c.strokeStyle='rgba(120,170,210,.7)';c.lineWidth=1.2;c.beginPath();c.moveTo(-s,0);c.lineTo(s,0);c.moveTo(-s*.6,-s*.6);c.lineTo(-s*.2,0);c.lineTo(0,s*1.1);c.lineTo(s*.2,0);c.lineTo(s*.6,-s*.6);c.stroke();
-  c.fillStyle='#c9a24f';c.fillRect(-s*.9,s*.1,4,s*.35);c.fillRect(s*.9-4,s*.1,4,s*.35);
-  if(gem>.9){c.globalCompositeOperation='lighter';const tw=Math.sin(t*4)*.5+.5;c.strokeStyle=`rgba(255,255,255,${tw})`;c.lineWidth=2;c.beginPath();c.moveTo(-s*.5,-s*1.2);c.lineTo(-s*.5,-s*.6);c.moveTo(-s*.8,-s*.9);c.lineTo(-s*.2,-s*.9);c.stroke()}c.restore()}
- const temp=Math.round(1064*(1-ease(cool))+20*ease(cool));$('#tv').textContent=temp.toLocaleString('da-DK')+' °C';
- const st=P<.08?0:P<.38?1:P<.6?2:P<.78?3:4;$$('#stp span').forEach((s,i)=>s.classList.toggle('on',i===st));
- const TT=[['Guldsmed siden 1987','Fra flydende guld<br><i>til for evigt.</i>'],['1.064 grader','Guldet <i>hældes.</i>'],['Langsomt','Det <i>køler af.</i>'],['I hånden','Poleret <i>til spejl.</i>'],['Til sidst','Stenen <i>sættes.</i>']];
- if($('#th').dataset.s!=st){$('#th').dataset.s=st;$('#tk').textContent=TT[st][0];$('#th').innerHTML=TT[st][1]}
- requestAnimationFrame(frame)}
-requestAnimationFrame(frame);
-/* configurator */
-const MT=[['18 kt. guld','#e7c06a','#8a6420',6900],['Rosaguld','#f0b49a','#9a5a45',6900],['Hvidguld','#eef0f2','#8a9099',7400],['Sølv','#dfe3e6','#7a8086',1495]];
-const ST=[['Ingen','',0],['Diamant 0,10 ct','#eaf7ff',4900],['Diamant 0,25 ct','#eaf7ff',11900],['Safir','#2f5bd8',3900],['Smaragd','#2ea86a',4500]];
-const BD=[['2 mm',0],['3 mm',800],['4 mm',1600]];let m=0,s=1,b=1;
-function ringSVG(mi,si,bi,id){const [n,a,z]=MT[mi],w=[10,14,18][bi];let h=`<defs><linearGradient id="g${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="${a}"/><stop offset=".55" stop-color="${z}"/><stop offset=".8" stop-color="${a}"/><stop offset="1" stop-color="${z}"/></linearGradient></defs><ellipse cx="0" cy="0" rx="70" ry="74" fill="none" stroke="url(#g${id})" stroke-width="${w}"/><ellipse cx="0" cy="0" rx="70" ry="74" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="60 400" transform="rotate(-120)"/>`;
- if(ST[si][1]){const sc=si===2?1.25:1;h+=`<g transform="translate(0,-86) scale(${sc})"><rect x="-14" y="2" width="4" height="10" fill="${a}"/><rect x="10" y="2" width="4" height="10" fill="${a}"/><path d="M-16 0 L-10 -10 L10 -10 L16 0 L0 18Z" fill="${ST[si][1]}" stroke="#fff" stroke-opacity=".6"/><path d="M-16 0 H16 M-10 -10 L-4 0 L0 18 L4 0 L10 -10" stroke="#fff" stroke-opacity=".5" fill="none"/></g>`}return h}
-function opt(id,arr,cur,fn,sw){$(id).innerHTML=arr.map((x,i)=>`<button class="${i===cur?'on':''}" data-i="${i}">${sw&&x[1]?`<i style="background:${x[1]}"></i>`:''}${x[0]}</button>`).join('');$$(id+' button').forEach(e=>e.onclick=()=>fn(+e.dataset.i))}
-function r(){opt('#mt',MT,m,i=>{m=i;r()},1);opt('#st',ST,s,i=>{s=i;r()},1);opt('#bd',BD,b,i=>{b=i;r()});$('#rg').innerHTML=ringSVG(m,s,b,'c')+($('#gr').value?`<text y="4" text-anchor="middle" font-family="Bodoni Moda" font-style="italic" font-size="13" fill="#b5a991">${$('#gr').value.replace(/[<&]/g,'')}</text>`:'');$('#pr').textContent=kr(MT[m][3]+ST[s][2]+BD[b][1]+($('#gr').value?395:0))}
-$('#gr').oninput=r;r();
-$('#go').onclick=()=>{$('#msg').textContent=`Demo: tid booket til ${MT[m][0].toLowerCase()} med ${ST[s][0].toLowerCase()}. Vi ringer dig op.`};
-const om=()=>{const v=+$('#om').value;$('#omv').textContent=v;$('#omz').textContent=v};$('#om').oninput=om;om();
-const C=[['Solitaire',0,1,1,9950],['Rosa bånd',1,0,2,7650],['Safir',2,3,1,11300],['Sølvring',3,0,0,1495]];
-$('#coll').innerHTML=C.map((x,i)=>`<div class="pc rv in"><svg viewBox="-110 -110 220 220">${ringSVG(x[1],x[2],x[3],'p'+i)}</svg><h3>${x[0]}</h3><p>${kr(x[4])}</p></div>`).join('');
-</script>
-</body></html>
+<section class="sec" style="padding-top:0;border:0"><div class="wrap fade"><div class="pair"><div class="photo"><img src="https://images.pexels.com/photos/6263060/pexels-photo-6263060.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="" loading="lazy" width="1400" height="933"></div><div class="photo"><img src="https://images.pexels.com/photos/7167017/pexels-photo-7167017.jpeg?auto=compress&cs=tinysrgb&w=900" alt="" loading="lazy" width="900" height="1125"></div></div><p class="cap">Alt guld i værkstedet er genbrugsguld.</p></div></section>
+
+<section class="sec" id="om"><div class="wrap about fade">
+<div><h2 style="margin-bottom:22px">Om os</h2><p class="note">De fleste ringe, vi laver, er til nogen, der skal giftes. Det er stadig den bedste del af jobbet at høre historien bag.</p><p class="sig">– Sofie, guldsmed</p></div>
+<div class="info"><h3 style="margin-bottom:14px">Åbningstider</h3><dl><dt>Tir–fre</dt><dd>11–17.30</dd><dt>Lørdag</dt><dd>10–14</dd></dl><h3 style="margin:28px 0 10px">Find os</h3><p class="mut">Badstuegade 6, 8000 Aarhus C<br><a href="tel:+4586130606">86 13 06 06</a></p></div>
+</div></section>
+
+<section class="sec" id="book"><div class="wrap action fade"><div><h2>Book en snak</h2><p class="mut mt">Vælg dag og tid. Du får en sms med bekræftelsen, og du kan altid flytte tiden.</p><p class="mut">Hellere ringe? <a href="tel:+4586130606">86 13 06 06</a></p></div>
+<div class="card"><form id="bookform"><label for="bserv">Hvad vil du booke?</label><select id="bserv"><option>Snak om vielsesringe</option><option>Snak om forlovelsesring</option><option>Omsmeltning af guld</option></select><label>Dag</label><div class="chips" id="bdays"></div><label>Tid</label><div class="chips" id="btimes"></div><label for="bname">Navn</label><input id="bname" required autocomplete="name"><label for="bphone">Telefon</label><input id="bphone" type="tel" required autocomplete="tel"><button class="btn mt" type="submit" style="width:100%">Book en snak</button></form><div class="done" id="bdone" role="status"></div></div></div></section>
+</main>
+<footer class="foot"><div class="wrap"><div><b>Aurum</b><span class="mut">Guldsmed<br>Badstuegade 6, 8000 Aarhus C</span></div><div><b>Kontakt</b><a href="tel:+4586130606">86 13 06 06</a></div><div><b>Åbent</b><span class="mut">Tir–fre 11–17.30</span></div>
+<p class="fine">Aurum er en fiktiv virksomhed og en skabelon lavet af Wasla. Navne, priser og tider er eksempler. Fotos fra Pexels. <a href="https://wasla.dk/skabeloner.html">Se alle skabeloner</a></p></div></footer>
+
+<a class="wtag" href="https://wasla.dk/#kontakt"><b>Eksempel fra Wasla</b> <span>· få din egen side →</span></a>
+<script>window.D={"open": [11, 17], "closed": [0, 1]}</script>
+<script src="../ro.js" defer></script>
+</body>
+</html>

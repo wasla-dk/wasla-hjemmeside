@@ -1,125 +1,46 @@
 <!doctype html>
 <html lang="da">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DYBDE – dykkerskole · Skabelon fra Wasla</title>
-<meta name="description" content="Skabelon til dykkerskole: scroll ned under vandet fra overfladen til 40 meter med fisk, lysstråler og dybdemåler. Kurser, ture og booking.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dybde – dykkerskole i Helsingør · Skabelon fra Wasla</title>
+<meta name="description" content="Vi starter i svømmehallen og slutter i havet. Efter to weekender har du dit internationale dykkercertifikat.">
 <link rel="canonical" href="https://wasla.dk/skabeloner/dyk.html">
-<meta property="og:title" content="DYBDE – dyk ned i siden · Skabelon fra Wasla"><meta property="og:image" content="https://wasla.dk/og-wasla.jpg">
-<meta name="theme-color" content="#02131f">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{--tx:#e8f7ff;--mut:#9cc3d6;--ac:#3ff0d8;--line:rgba(232,247,255,.15)}
-*{box-sizing:border-box}html{overflow-x:clip;scroll-behavior:smooth}body{margin:0;background:#010a12;color:var(--tx);font:16px/1.6 Inter,system-ui,sans-serif}
-h1,h2,h3{font-family:Syne,sans-serif;margin:0;line-height:.92;letter-spacing:-.02em}button{font:inherit;cursor:pointer}a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
-nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,4vw,40px)}
-.logo{font-family:Syne;font-weight:800;font-size:24px;letter-spacing:.12em;text-decoration:none}
-.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 22px;background:var(--ac);color:#012;font-weight:600;text-decoration:none}.btn.o{background:rgba(1,10,18,.4);color:var(--tx);border:1px solid var(--line);backdrop-filter:blur(8px)}
-.stage{position:relative;height:620vh}
-.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-#sea{position:absolute;inset:0;width:100%;height:100%}
-.gauge{position:absolute;right:clamp(14px,4vw,50px);top:50%;transform:translateY(-50%);z-index:3;text-align:right}
-.gauge b{display:block;font-family:Syne;font-size:clamp(40px,6vw,88px);line-height:1;font-variant-numeric:tabular-nums}
-.gauge small{letter-spacing:.3em;text-transform:uppercase;color:var(--mut);font-size:11px}
-.bar{position:absolute;right:0;top:-34vh;height:68vh;width:2px;background:var(--line);margin-right:-14px}.bar i{position:absolute;left:-3px;width:8px;height:8px;border-radius:50%;background:var(--ac);box-shadow:0 0 14px var(--ac)}
-.cap{position:absolute;left:clamp(18px,6vw,90px);bottom:12vh;z-index:3;max-width:min(520px,80vw);transition:opacity .5s}
-.cap .k{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--ac)}
-.cap h2{font-size:clamp(34px,5vw,76px);margin:10px 0}.cap p{color:var(--mut);font-size:17px;margin:0}
-section{padding:clamp(80px,10vw,130px) 0;background:#010a12}
-.sh h2{font-size:clamp(42px,6vw,80px)}.sh p{color:var(--mut);max-width:520px}.mono{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--ac)}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}@media(max-width:960px){.cards{grid-template-columns:1fr 1fr}}@media(max-width:560px){.cards{grid-template-columns:1fr}}
-.cd{border:1px solid var(--line);border-radius:24px;padding:22px;background:linear-gradient(180deg,rgba(63,240,216,.06),transparent);display:flex;flex-direction:column;gap:8px}
-.cd h3{font-size:24px}.cd .d{color:var(--ac);font-weight:600}.cd ul{margin:0;padding-left:18px;color:var(--mut);font-size:14px;flex:1}.cd .p{font-family:Syne;font-size:32px}
-.cal{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;margin-top:30px}@media(max-width:880px){.cal{grid-template-columns:1fr}}
-.pan{border:1px solid var(--line);border-radius:24px;padding:24px;background:#03141f}
-.dt{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.dt button{text-align:left;border:1px solid var(--line);border-radius:16px;background:transparent;color:var(--tx);padding:12px}.dt button.on{border-color:var(--ac);background:rgba(63,240,216,.1)}.dt button:disabled{opacity:.35}
-.dt small{display:block;color:var(--mut)}
-label{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin:14px 0 6px}.ip{width:100%;border:1px solid var(--line);border-radius:14px;padding:13px;background:transparent;color:var(--tx);font:inherit;color-scheme:dark}
-.q{display:flex;gap:8px;flex-wrap:wrap}.q button{border:1px solid var(--line);background:transparent;color:var(--tx);border-radius:999px;padding:9px 16px}.q button.on{background:var(--ac);color:#012}
-.faq details{border-bottom:1px solid var(--line);padding:16px 0}.faq summary{cursor:pointer;font-weight:600}.faq p{color:var(--mut)}
-footer{padding:40px 0 110px;color:var(--mut);font-size:14px;border-top:1px solid var(--line);background:#010a12}
-.wbar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;display:flex;gap:10px;align-items:center;background:#06100c;color:#eef7f2;border-radius:999px;padding:8px 8px 8px 16px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.3);white-space:nowrap}.wbar a{background:#0faf6a;color:#03130b;border-radius:999px;padding:7px 14px;text-decoration:none;font-weight:600}
-.rv{opacity:0;transform:translateY(26px);transition:.8s}.rv.in{opacity:1;transform:none}
-@media(max-width:700px){.gauge{top:90px;transform:none}.bar{display:none}.cap{bottom:16vh}}
-</style>
+<meta property="og:title" content="Dybde – Lær at dykke i Øresund. Små hold, erfarne instruktører."><meta property="og:description" content="Vi starter i svømmehallen og slutter i havet. Efter to weekender har du dit internationale dykkercertifikat."><meta property="og:image" content="https://images.pexels.com/photos/11481753/pexels-photo-11481753.jpeg?auto=compress&cs=tinysrgb&w=1200"><meta property="og:url" content="https://wasla.dk/skabeloner/dyk.html">
+<meta name="theme-color" content="#f6f3ee">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../ro.css">
+<style>:root{--ac:#2c4f6b}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Dybde", "description": "Vi starter i svømmehallen og slutter i havet. Efter to weekender har du dit internationale dykkercertifikat.", "telephone": "+45 49 26 02 02", "address": "Havnevej 2, 3000 Helsingør", "image": "https://images.pexels.com/photos/11481753/pexels-photo-11481753.jpeg?auto=compress&cs=tinysrgb&w=1200"}</script>
 </head>
 <body>
-<nav><a class="logo" href="#">DYBDE</a><a class="btn o" href="#book">Book kursus</a></nav>
-<div class="stage" id="stage"><div class="pin">
- <canvas id="sea"></canvas>
- <div class="gauge"><small>Dybde</small><b id="dep">0,0 m</b><small id="tmp">Vand 17 °C</small><div class="bar"><i id="dot"></i></div></div>
- <div class="cap" id="cap"><div class="k" id="ck"></div><h2 id="ch"></h2><p id="cp"></p></div>
-</div></div>
+<header class="top"><div class="wrap"><a class="brand" href="#">Dybde</a><nav class="menu" aria-label="Menu"><a href="#priser">Priser</a><a href="#om">Om os</a><a href="#book">Book kursus</a></nav><a class="tel" href="tel:+4549260202">49 26 02 02</a></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<div><div class="kick">Dykkerskole · Helsingør</div><h1>Lær at dykke i Øresund. Små hold, erfarne instruktører.</h1><p class="lead">Vi starter i svømmehallen og slutter i havet. Efter to weekender har du dit internationale dykkercertifikat.</p>
+<div class="act"><a class="btn" href="#book">Book kursus</a><a class="link" href="#priser">Se priser</a></div></div>
+<div class="photo"><img src="https://images.pexels.com/photos/11481753/pexels-photo-11481753.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Dykkerskole hos Dybde" width="1200" height="1500" fetchpriority="high"></div>
+</div><div class="wrap"><div class="facts"><div><b>Maks. 4 elever</b><span>Pr. instruktør</span></div><div><b>Udstyr</b><span>Med i prisen</span></div><div><b>Bådture</b><span>Hver weekend maj–sep.</span></div></div></div></section>
 
-<section id="kurser"><div class="wrap"><div class="sh rv"><div class="mono">Kurser</div><h2>Fra første vejrtrækning<br>til 40 meter.</h2><p>Alle kurser med certificering, fuldt udstyr og små hold. Priser er eksempler i skabelonen.</p></div>
-<div class="cards" id="cards"></div></div></section>
+<section class="sec" id="priser"><div class="wrap">
+<div class="head fade"><h2>Priser</h2><p>Priserne er inkl. moms.</p></div>
+<div class="list fade"><div class="grp">Kurser</div><div class="row" data-n="Prøvedyk" data-p="450"><b>Prøvedyk</b><span class="p">450 kr.</span><span class="d">2 timer i svømmehal</span></div><div class="row" data-n="Open Water" data-p="4995"><b>Open Water</b><span class="p">4.995 kr.</span><span class="d">2 weekender, inkl. bevis</span></div><div class="row" data-n="Advanced" data-p="3995"><b>Advanced</b><span class="p">3.995 kr.</span><span class="d">5 dyk på 2 dage</span></div><div class="grp">Ture</div><div class="row" data-n="Bådtur, 2 dyk" data-p="695"><b>Bådtur, 2 dyk</b><span class="p">695 kr.</span><span class="d">Inkl. luft og bly</span></div><div class="row" data-n="Leje af udstyr" data-p="395"><b>Leje af udstyr</b><span class="p">395 kr.</span><span class="d">Pr. dag</span></div></div>
+</div></section>
 
-<section id="book" style="background:#02101a"><div class="wrap"><div class="sh rv"><div class="mono">Booking</div><h2>Find din dato</h2></div>
-<div class="cal"><div class="pan rv"><div class="q" id="kq"></div><label>Ledige hold</label><div class="dt" id="dt"></div></div>
-<div class="pan rv"><label>Navn</label><input class="ip" id="nm" autocomplete="name"><label>E-mail</label><input class="ip" id="em" type="email" autocomplete="email"><label>Skostørrelse (til finner)</label><select class="ip" id="sk"></select><div style="display:flex;justify-content:space-between;margin-top:18px;font-weight:600;font-size:20px"><span>I alt</span><span id="tot">–</span></div><button class="btn" id="go" style="margin-top:14px;width:100%;justify-content:center">Book pladsen</button><p id="msg" style="color:var(--ac);min-height:22px"></p></div></div></div></section>
+<section class="sec" style="padding-top:0;border:0"><div class="wrap fade"><div class="pair"><div class="photo"><img src="https://images.pexels.com/photos/3046582/pexels-photo-3046582.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="" loading="lazy" width="1400" height="933"></div><div class="photo"><img src="https://images.pexels.com/photos/10519046/pexels-photo-10519046.jpeg?auto=compress&cs=tinysrgb&w=900" alt="" loading="lazy" width="900" height="1125"></div></div><p class="cap">Vores bådture går til vrag og stenrev i Nordsjælland.</p></div></section>
 
-<section><div class="wrap faq"><div class="sh rv"><div class="mono">Spørgsmål</div><h2>Før du hopper i</h2></div>
-<details class="rv"><summary>Skal jeg kunne svømme godt?</summary><p>Du skal kunne svømme 200 meter og holde dig flydende i 10 minutter. Resten lærer vi dig.</p></details>
-<details class="rv"><summary>Hvor gammel skal man være?</summary><p>Fra 10 år på juniorkurset. Under 18 år kræver forældres underskrift.</p></details>
-<details class="rv"><summary>Skal jeg have helbredserklæring?</summary><p>Ja, du udfylder en kort helbredserklæring før kurset. Svarer du ja til et punkt, skal en læge godkende dig.</p></details>
-<details class="rv"><summary>Er udstyr med i prisen?</summary><p>Ja, alt udstyr er med. Du skal kun selv have badetøj og håndklæde.</p></details></div></section>
-<footer><div class="wrap">DYBDE er en skabelon og en fiktiv dykkerskole lavet af Wasla. Kurser og priser er eksempler. <a href="https://wasla.dk/skabeloner.html">Se alle skabeloner</a></div></footer>
-<div class="wbar">Skabelon fra Wasla <a href="https://wasla.dk/#kontakt">Få den til din forretning</a></div>
-<script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],kr=n=>n.toLocaleString('da-DK')+' kr.';
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});$$('.rv').forEach(el=>io.observe(el));
-const MAX=40;
-const CAPS=[[0,'Overfladen','Tag en dyb indånding.','Scroll ned – vi tager dig med under vandet.'],[3,'0–5 meter','Lyset danser.','Her lærer du at trække vejret under vand i poolen og på lavt vand.'],[12,'5–18 meter','Stimen omkring dig.','Open Water-kurset tager dig ned til 18 meter.'],[22,'18–30 meter','Vraget venter.','Advanced-kurset åbner for vragdyk og natdyk.'],[33,'30–40 meter','Stilheden.','Kun for de erfarne. Dybdedyk med specialkursus.']];
-const cv=$('#sea'),c=cv.getContext('2d');let W,H,DPR=Math.min(2,devicePixelRatio||1);
-function sz(){W=cv.offsetWidth;H=cv.offsetHeight;cv.width=W*DPR;cv.height=H*DPR;c.setTransform(DPR,0,0,DPR,0,0)}sz();addEventListener('resize',sz);
-const rnd=Math.random;
-const fish=Array.from({length:70},(_,i)=>({d:2+rnd()*36,x:rnd(),y:rnd(),s:.4+rnd()*.9,v:(.0006+rnd()*.0012)*(rnd()<.5?-1:1),h:[40,190,10,320,55][i%5],ph:rnd()*9}));
-const school=Array.from({length:60},()=>({ox:rnd()*160-80,oy:rnd()*70-35,ph:rnd()*6}));
-const bub=Array.from({length:50},()=>({x:rnd(),y:rnd(),r:1+rnd()*4,s:.5+rnd()}));
-const snow=Array.from({length:120},()=>({x:rnd(),y:rnd(),r:.5+rnd()*1.5}));
-const jelly=Array.from({length:5},(_,i)=>({x:.15+i*.18,d:26+i*3,ph:i}));
-let dep=0,tdep=0;
-function lerp(a,b,t){return a+(b-a)*t}
-function col(d){const t=Math.min(1,d/MAX);return [lerp(40,2,t),lerp(160,14,t),lerp(200,32,t)]}
-function onS(){const r=$('#stage').getBoundingClientRect(),p=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)));tdep=p*MAX;
- let ci=0;CAPS.forEach((x,i)=>{if(tdep>=x[0]-.01)ci=i});const x=CAPS[ci];$('#ck').textContent=x[1];$('#ch').textContent=x[2];$('#cp').textContent=x[3]}
-addEventListener('scroll',onS,{passive:true});onS();
-function fishDraw(x,y,s,hue,dir,t,dark){c.save();c.translate(x,y);c.scale(dir*s,s);const w=Math.sin(t*8)*.25;c.fillStyle=`hsla(${hue},70%,${dark?30:58}%,.95)`;c.beginPath();c.ellipse(0,0,22,10,0,0,7);c.fill();c.beginPath();c.moveTo(-18,0);c.lineTo(-34,-10+w*10);c.lineTo(-34,10+w*10);c.closePath();c.fill();c.fillStyle='#fff';c.beginPath();c.arc(12,-2,2.6,0,7);c.fill();c.fillStyle='#012';c.beginPath();c.arc(12.6,-2,1.3,0,7);c.fill();c.restore()}
-function frame(now){const t=now/1000;dep+=(tdep-dep)*.08;
- const [r,g,b]=col(dep),[r2,g2,b2]=col(dep+12);const gr=c.createLinearGradient(0,0,0,H);gr.addColorStop(0,`rgb(${r|0},${g|0},${b|0})`);gr.addColorStop(1,`rgb(${r2|0},${g2|0},${b2|0})`);c.fillStyle=gr;c.fillRect(0,0,W,H);
- // surface
- const sy=H*.28-dep/MAX*H*3.2;if(sy>-60){c.fillStyle='#bfe9ff';c.beginPath();c.moveTo(0,0);c.lineTo(W,0);for(let x=W;x>=0;x-=8)c.lineTo(x,sy+Math.sin(x/40+t*1.6)*8+Math.sin(x/13-t)*3);c.closePath();c.fill();
-  c.fillStyle='rgba(255,255,255,.6)';for(let x=0;x<W;x+=60){c.fillRect(x+Math.sin(t+x)*10,sy+4+Math.sin(x/40+t*1.6)*8,24,2)}}
- // rays
- const ra=Math.max(0,1-dep/22);if(ra>0){c.save();c.globalCompositeOperation='lighter';for(let i=0;i<7;i++){const x=W*(.1+i*.14)+Math.sin(t*.4+i)*40;const g2=c.createLinearGradient(0,Math.max(0,sy),0,H);g2.addColorStop(0,`rgba(180,240,255,${.16*ra})`);g2.addColorStop(1,'rgba(180,240,255,0)');c.fillStyle=g2;c.beginPath();c.moveTo(x-20,Math.max(0,sy));c.lineTo(x+20,Math.max(0,sy));c.lineTo(x+140,H);c.lineTo(x-60,H);c.fill()}c.restore()}
- // marine snow
- c.fillStyle=`rgba(220,240,255,${.25+dep/MAX*.35})`;for(const s of snow){s.y-=.0004;if(s.y<0)s.y=1;c.beginPath();c.arc(s.x*W,((s.y+dep*.02)%1)*H,s.r,0,7);c.fill()}
- // fish in depth band
- for(const f of fish){const dy=(f.d-dep)/8;if(Math.abs(dy)>1.3)continue;f.x+=f.v;if(f.x>1.1)f.x=-.1;if(f.x<-.1)f.x=1.1;const y=H*(.5+dy*.45)+Math.sin(t+f.ph)*12;fishDraw(f.x*W,y,f.s*(1.2-Math.abs(dy)*.4)*(W<700?.8:1),f.h,Math.sign(f.v),t+f.ph,dep>28)}
- // school around 12m
- const sd=(12-dep)/8;if(Math.abs(sd)<1.4){const cx=W*.55+Math.sin(t*.3)*W*.2,cy=H*(.45+sd*.45);for(const s of school){const x=cx+s.ox*(W<700?1:1.6)+Math.sin(t*1.5+s.ph)*10,y=cy+s.oy+Math.cos(t*1.2+s.ph)*6;c.fillStyle='rgba(200,225,240,.85)';c.beginPath();c.ellipse(x,y,7,2.6,0,0,7);c.fill()}}
- // wreck ~25m
- const wd=(26-dep)/8;if(Math.abs(wd)<1.5){const y=H*(.62+wd*.45);c.save();c.translate(W*.5,y);c.rotate(-.08);c.fillStyle='rgba(10,30,40,.95)';c.beginPath();c.moveTo(-W*.35,0);c.lineTo(W*.3,0);c.lineTo(W*.38,-60);c.lineTo(-W*.3,-60);c.closePath();c.fill();c.fillRect(-W*.1,-130,W*.12,70);c.fillRect(W*.05,-200,10,140);c.strokeStyle='rgba(63,240,216,.15)';c.strokeRect(-W*.08,-120,30,24);c.restore()}
- // jellyfish deep
- for(const j of jelly){const dd=(j.d-dep)/8;if(Math.abs(dd)>1.3)continue;const x=W*j.x+Math.sin(t*.5+j.ph)*30,y=H*(.5+dd*.45)+Math.sin(t+j.ph)*20,p=1+Math.sin(t*2+j.ph)*.12;c.save();c.globalCompositeOperation='lighter';const g3=c.createRadialGradient(x,y,2,x,y,40);g3.addColorStop(0,'rgba(120,255,230,.7)');g3.addColorStop(1,'rgba(120,255,230,0)');c.fillStyle=g3;c.beginPath();c.ellipse(x,y,30*p,22/p,0,Math.PI,0);c.fill();c.strokeStyle='rgba(120,255,230,.4)';for(let k=-2;k<=2;k++){c.beginPath();c.moveTo(x+k*8,y);for(let s=0;s<50;s+=5)c.lineTo(x+k*8+Math.sin(t*2+s/8+k)*5,y+s);c.stroke()}c.restore()}
- // seabed
- const bd=(40-dep)/8;if(bd<1.6){const y=H*(.8+bd*.45);c.fillStyle='#0a1a20';c.beginPath();c.moveTo(0,H);for(let x=0;x<=W;x+=20)c.lineTo(x,y+Math.sin(x/60)*14);c.lineTo(W,H);c.fill()}
- // diver bubbles
- c.strokeStyle='rgba(230,250,255,.6)';for(const b of bub){b.y-=.003*b.s;if(b.y<0){b.y=1;b.x=.45+rnd()*.1}c.beginPath();c.arc(b.x*W+Math.sin(t*3+b.r)*4,b.y*H,b.r,0,7);c.stroke()}
- // vignette darkening
- const vd=dep/MAX;const vg=c.createRadialGradient(W/2,H/2,H*.2,W/2,H/2,H*.9);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,`rgba(0,0,0,${.2+vd*.6})`);c.fillStyle=vg;c.fillRect(0,0,W,H);
- $('#dep').textContent=dep.toFixed(1).replace('.',',')+' m';$('#tmp').textContent='Vand '+Math.round(17-dep*.22)+' °C';$('#dot').style.top=(dep/MAX*100)+'%';
- requestAnimationFrame(frame)}
-requestAnimationFrame(frame);
-const K=[{n:'Prøvedyk',d:'3 timer · pool',p:495,f:['Første vejrtrækning under vand','Fuldt udstyr','Fra 10 år']},{n:'Open Water',d:'4 dage · til 18 m',p:4295,f:['Teori, pool og 4 åbent vand-dyk','Livslang certificering','Inkl. bog og logbog']},{n:'Advanced',d:'2 dage · til 30 m',p:3195,f:['5 eventyrdyk','Navigation og dybdedyk','Vrag eller natdyk']},{n:'Dykkertur',d:'1 dag · med båd',p:895,f:['2 dyk med guide','Frokost om bord','Kræver certificering']}];
-$('#cards').innerHTML=K.map((k,i)=>`<div class="cd rv in"><div class="d">${k.d}</div><h3>${k.n}</h3><ul>${k.f.map(x=>`<li>${x}</li>`).join('')}</ul><div class="p">${kr(k.p)}</div><button class="btn" data-k="${i}">Vælg</button></div>`).join('');
-let sk=1,sd=null;$('#kq').innerHTML=K.map((k,i)=>`<button data-i="${i}">${k.n}</button>`).join('');
-function rk(){$$('#kq button').forEach((b,i)=>b.classList.toggle('on',i===sk));const d0=new Date();
- $('#dt').innerHTML=Array.from({length:8},(_,i)=>{const d=new Date(d0);d.setDate(d.getDate()+5+i*(sk===0?2:6));const left=(d.getDate()*7+sk*3)%7;return `<button ${left===0?'disabled':''} class="${sd===i?'on':''}" data-i="${i}"><b>${d.toLocaleDateString('da-DK',{weekday:'short',day:'numeric',month:'short'})}</b><small>${left===0?'Udsolgt':left+' pladser tilbage'}</small></button>`}).join('');
- $$('#dt button').forEach(b=>b.onclick=()=>{sd=+b.dataset.i;rk()});$('#tot').textContent=kr(K[sk].p)}
-$$('#kq button').forEach(b=>b.onclick=()=>{sk=+b.dataset.i;sd=null;rk()});$$('[data-k]').forEach(b=>b.onclick=()=>{sk=+b.dataset.k;sd=null;rk();$('#book').scrollIntoView({behavior:'smooth'})});rk();
-$('#sk').innerHTML=Array.from({length:14},(_,i)=>`<option>${34+i}</option>`).join('');$('#sk').value='42';
-$('#go').onclick=()=>{if(sd===null)return $('#msg').textContent='Vælg en dato';if(!$('#nm').value.trim()||!/\S+@\S+\.\S+/.test($('#em').value))return $('#msg').textContent='Udfyld navn og e-mail';$('#msg').textContent=`Demo: ${K[sk].n} er booket. Bekræftelse sendes til ${$('#em').value}.`};
-</script>
-</body></html>
+<section class="sec" id="om"><div class="wrap about fade">
+<div><h2 style="margin-bottom:22px">Om os</h2><p class="note">Jeg har dykket i Øresund i 20 år og bliver stadig overrasket. Sigtbarheden er bedre end sit rygte, og der er masser af liv.</p><p class="sig">– Jesper, instruktør</p></div>
+<div class="info"><h3 style="margin-bottom:14px">Åbningstider</h3><dl><dt>Man–fre</dt><dd>10–18</dd><dt>Weekend</dt><dd>8–16</dd></dl><h3 style="margin:28px 0 10px">Find os</h3><p class="mut">Havnevej 2, 3000 Helsingør<br><a href="tel:+4549260202">49 26 02 02</a></p></div>
+</div></section>
+
+<section class="sec" id="book"><div class="wrap action fade"><div><h2>Book kursus</h2><p class="mut mt">Vælg dag og tid. Du får en sms med bekræftelsen, og du kan altid flytte tiden.</p><p class="mut">Hellere ringe? <a href="tel:+4549260202">49 26 02 02</a></p></div>
+<div class="card"><form id="bookform"><label for="bserv">Hvad vil du booke?</label><select id="bserv"><option>Prøvedyk</option><option>Open Water</option><option>Advanced</option><option>Bådtur</option></select><label>Dag</label><div class="chips" id="bdays"></div><label>Tid</label><div class="chips" id="btimes"></div><label for="bname">Navn</label><input id="bname" required autocomplete="name"><label for="bphone">Telefon</label><input id="bphone" type="tel" required autocomplete="tel"><button class="btn mt" type="submit" style="width:100%">Book kursus</button></form><div class="done" id="bdone" role="status"></div></div></div></section>
+</main>
+<footer class="foot"><div class="wrap"><div><b>Dybde</b><span class="mut">Dykkerskole<br>Havnevej 2, 3000 Helsingør</span></div><div><b>Kontakt</b><a href="tel:+4549260202">49 26 02 02</a></div><div><b>Åbent</b><span class="mut">Man–fre 10–18</span></div>
+<p class="fine">Dybde er en fiktiv virksomhed og en skabelon lavet af Wasla. Navne, priser og tider er eksempler. Fotos fra Pexels. <a href="https://wasla.dk/skabeloner.html">Se alle skabeloner</a></p></div></footer>
+
+<a class="wtag" href="https://wasla.dk/#kontakt"><b>Eksempel fra Wasla</b> <span>· få din egen side →</span></a>
+<script>window.D={"open": [9, 17]}</script>
+<script src="../ro.js" defer></script>
+</body>
+</html>

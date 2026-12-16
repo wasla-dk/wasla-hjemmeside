@@ -1,164 +1,47 @@
 <!doctype html>
 <html lang="da">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>LUNA Taquería · Skabelon fra Wasla</title>
-<meta name="description" content="Skabelon til tacobar og streetfood: tacoen bygges lag for lag, mens du scroller – tortilla, kød, salsa og lime. Byg din egen taco, menukort og bestilling.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luna Taquería – tacobar i Vesterbro, København · Skabelon fra Wasla</title>
+<meta name="description" content="Små, varme tortillas med langtidsbraiseret kød, frisk salsa og lime. Tre stykker er et måltid, fem er en god aften.">
 <link rel="canonical" href="https://wasla.dk/skabeloner/taco.html">
-<meta property="og:title" content="LUNA – byg din taco ved at scrolle · Skabelon fra Wasla"><meta property="og:image" content="https://wasla.dk/og-wasla.jpg">
-<meta name="theme-color" content="#1a0f0a">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#1a0f0a;--tx:#fff4e2;--mut:#d3b89a;--y:#ffc93c;--r:#ff4f2e;--g:#3ecf6e;--line:rgba(255,244,226,.14)}
-*{box-sizing:border-box}html{overflow-x:clip;scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 Rubik,system-ui,sans-serif}
-h1,h2,h3{font-family:'Rubik Mono One',Impact,sans-serif;font-weight:400;margin:0;line-height:.92;text-transform:uppercase}button{font:inherit;cursor:pointer}a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
-nav{position:fixed;inset:0 0 auto;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,4vw,40px)}
-.logo{font-family:'Rubik Mono One';font-size:22px;text-decoration:none}.logo span{color:var(--y)}
-.cb{border:0;background:var(--y);color:#1a0f0a;border-radius:999px;padding:10px 18px;font-weight:800}
-.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:14px 22px;background:var(--r);color:#fff;font-weight:800;text-decoration:none}.btn.y{background:var(--y);color:#1a0f0a}.btn.o{background:transparent;color:var(--tx);border:2px solid var(--line)}
-.stage{position:relative;height:560vh}.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(60% 55% at 50% 60%,#3a1d10,#1a0f0a 75%)}
-#tc{position:absolute;inset:0;width:100%;height:100%}
-.ht{position:absolute;left:0;right:0;top:12vh;text-align:center;z-index:3;padding:0 16px}
-.ht h1{font-size:clamp(34px,7vw,104px)}.ht h1 span{color:var(--y)}.ht p{color:var(--mut);margin:12px 0 0}
-.lay{position:absolute;left:clamp(16px,5vw,60px);top:50%;transform:translateY(-30%);z-index:3;display:flex;flex-direction:column;gap:8px}
-.lay div{display:flex;align-items:center;gap:10px;opacity:.25;transition:.35s;font-weight:600}.lay div.on{opacity:1}.lay i{width:12px;height:12px;border-radius:50%}
-.pr{position:absolute;right:clamp(16px,5vw,60px);top:50%;transform:translateY(-30%);z-index:3;text-align:right}.pr b{display:block;font-family:'Rubik Mono One';font-size:clamp(34px,4.5vw,64px);color:var(--y)}.pr span{color:var(--mut);font-size:13px;letter-spacing:.2em;text-transform:uppercase}
-@media(max-width:760px){.lay{display:none}.pr{top:auto;bottom:92px;transform:none}.ht{top:84px}}
-section{padding:clamp(80px,10vw,130px) 0}.sh h2{font-size:clamp(38px,6vw,84px)}.sh h2 span{color:var(--y)}.sh p{color:var(--mut);max-width:520px}.mono{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--y);font-weight:800}
-.bld{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:start;margin-top:30px}@media(max-width:900px){.bld{grid-template-columns:1fr}}
-.bv{background:#24150d;border-radius:30px;border:1px solid var(--line);position:sticky;top:80px}@media(max-width:900px){.bv{position:relative;top:0}}
-#bc{width:100%;aspect-ratio:4/3;display:block}
-.grp{margin-bottom:18px}.grp h3{font-size:16px;margin-bottom:8px;color:var(--mut)}
-.ch{display:flex;flex-wrap:wrap;gap:8px}.ch button{border:2px solid var(--line);background:transparent;color:var(--tx);border-radius:999px;padding:9px 14px;font-weight:600}.ch button.on{background:var(--tx);color:#1a0f0a;border-color:var(--tx)}.ch small{opacity:.7;margin-left:4px}
-.tot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.tot b{font-family:'Rubik Mono One';font-size:32px;color:var(--y)}
-.qty{display:flex;align-items:center;gap:10px}.qty button{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--tx);font-weight:800}
-.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}@media(max-width:900px){.menu{grid-template-columns:1fr}}
-.mi{background:#24150d;border:1px solid var(--line);border-radius:24px;padding:18px;display:flex;flex-direction:column}.mi canvas{width:100%;aspect-ratio:4/3}.mi h3{font-size:20px;margin:6px 0}.mi p{color:var(--mut);font-size:14px;margin:0 0 12px;flex:1}.mi .r{display:flex;justify-content:space-between;align-items:center}.mi .r b{font-size:22px}
-.deal{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;background:var(--y);color:#1a0f0a;border-radius:30px;padding:clamp(24px,4vw,48px)}@media(max-width:700px){.deal{grid-template-columns:1fr}}.deal h2{font-size:clamp(34px,5vw,70px)}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);z-index:60;background:#24150d;transform:translateX(105%);transition:transform .35s;display:flex;flex-direction:column;padding:22px;border-left:1px solid var(--line)}.drawer.on{transform:none}
-.ci{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}.shade{position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.5);display:none}.shade.on{display:block}
-.ip{width:100%;border:2px solid var(--line);border-radius:14px;padding:12px;background:transparent;color:var(--tx);font:inherit}
-.toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%) translateY(140px);background:var(--g);color:#06210f;font-weight:800;padding:12px 20px;border-radius:999px;transition:transform .3s;z-index:70}.toast.on{transform:translateX(-50%)}
-footer{padding:40px 0 110px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
-.wbar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;display:flex;gap:10px;align-items:center;background:#06100c;color:#eef7f2;border-radius:999px;padding:8px 8px 8px 16px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.3);white-space:nowrap}.wbar a{background:#0faf6a;color:#03130b;border-radius:999px;padding:7px 14px;text-decoration:none;font-weight:600}
-.rv{opacity:0;transform:translateY(26px);transition:.8s}.rv.in{opacity:1;transform:none}
-</style>
+<meta property="og:title" content="Luna Taquería – Tacos med majstortillas, vi presser selv."><meta property="og:description" content="Små, varme tortillas med langtidsbraiseret kød, frisk salsa og lime. Tre stykker er et måltid, fem er en god aften."><meta property="og:image" content="https://images.pexels.com/photos/8448169/pexels-photo-8448169.jpeg?auto=compress&cs=tinysrgb&w=1200"><meta property="og:url" content="https://wasla.dk/skabeloner/taco.html">
+<meta name="theme-color" content="#f6f3ee">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../ro.css">
+<style>:root{--ac:#b24a2f}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Luna Taquería", "description": "Små, varme tortillas med langtidsbraiseret kød, frisk salsa og lime. Tre stykker er et måltid, fem er en god aften.", "telephone": "+45 33 21 08 55", "address": "Istedgade 88, 1650 København V", "image": "https://images.pexels.com/photos/8448169/pexels-photo-8448169.jpeg?auto=compress&cs=tinysrgb&w=1200"}</script>
 </head>
 <body>
-<nav><a class="logo" href="#">LU<span>NA</span></a><button class="cb" id="cartB">Kurv · <span id="cc">0</span></button></nav>
-<div class="stage" id="stage"><div class="pin">
- <canvas id="tc"></canvas>
- <div class="ht"><h1 id="hh">Scroll.<br><span>Byg din taco.</span></h1><p id="hp">Hvert scroll lægger et nyt lag på.</p></div>
- <div class="lay" id="lay"></div>
- <div class="pr"><span>Din taco</span><b id="hpz">0 kr.</b></div>
-</div></div>
+<header class="top"><div class="wrap"><a class="brand" href="#">Luna Taquería</a><nav class="menu" aria-label="Menu"><a href="#priser">Menu</a><a href="#om">Om os</a><a href="#bestil">Bestil tacos</a></nav><a class="tel" href="tel:+4533210855">33 21 08 55</a></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<div><div class="kick">Tacobar · Vesterbro, København</div><h1>Tacos med majstortillas, vi presser selv.</h1><p class="lead">Små, varme tortillas med langtidsbraiseret kød, frisk salsa og lime. Tre stykker er et måltid, fem er en god aften.</p>
+<div class="act"><a class="btn" href="#bestil">Bestil tacos</a><a class="link" href="#priser">Se menu</a></div></div>
+<div class="photo"><img src="https://images.pexels.com/photos/8448169/pexels-photo-8448169.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Tacobar hos Luna Taquería" width="1200" height="1500" fetchpriority="high"></div>
+</div><div class="wrap"><div class="facts"><div><b>3 for 99 kr.</b><span>Bland selv</span></div><div><b>Glutenfri</b><span>Alle tortillas</span></div><div><b>Åbent sent</b><span>Til 23 fredag og lørdag</span></div></div></div></section>
 
-<section id="byg"><div class="wrap">
- <div class="sh rv"><div class="mono">Byg din egen</div><h2>Din taco.<br><span>Dine regler.</span></h2><p>Vælg tortilla, fyld og toppings. Prisen og tacoen ændrer sig, mens du vælger.</p></div>
- <div class="bld"><div class="bv rv"><canvas id="bc" width="800" height="600"></canvas></div><div class="rv" id="opts"></div></div>
+<section class="sec" id="priser"><div class="wrap">
+<div class="head fade"><h2>Menu</h2><p>Priserne er inkl. moms.</p></div>
+<div class="list fade"><div class="grp">Tacos</div><div class="row" data-n="Al pastor" data-p="38"><b>Al pastor</b><span class="p">38 kr.</span><span class="d">Svin, ananas, løg og koriander</span><button class="add" type="button">Tilføj</button></div><div class="row" data-n="Carnitas" data-p="38"><b>Carnitas</b><span class="p">38 kr.</span><span class="d">Langtidsstegt svin og salsa verde</span><button class="add" type="button">Tilføj</button></div><div class="row" data-n="Pollo" data-p="36"><b>Pollo</b><span class="p">36 kr.</span><span class="d">Kylling i chipotle</span><button class="add" type="button">Tilføj</button></div><div class="row" data-n="Hongos" data-p="34"><b>Hongos</b><span class="p">34 kr.</span><span class="d">Svampe, bønner og cotija</span><button class="add" type="button">Tilføj</button></div><div class="grp">Andet</div><div class="row" data-n="Guacamole og chips" data-p="65"><b>Guacamole og chips</b><span class="p">65 kr.</span><span class="d">Lavet på bestilling</span><button class="add" type="button">Tilføj</button></div><div class="row" data-n="Horchata" data-p="35"><b>Horchata</b><span class="p">35 kr.</span><span class="d">Ris, kanel og vanilje</span><button class="add" type="button">Tilføj</button></div></div>
 </div></section>
 
-<section style="background:#24150d"><div class="wrap">
- <div class="sh rv"><div class="mono">Menukort</div><h2>Husets <span>favoritter</span></h2><p>Priserne er eksempler i skabelonen.</p></div>
- <div class="menu" id="menu"></div>
+<section class="sec" style="padding-top:0;border:0"><div class="wrap fade"><div class="pair"><div class="photo"><img src="https://images.pexels.com/photos/15434309/pexels-photo-15434309.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="" loading="lazy" width="1400" height="933"></div><div class="photo"><img src="https://images.pexels.com/photos/29349424/pexels-photo-29349424.jpeg?auto=compress&cs=tinysrgb&w=900" alt="" loading="lazy" width="900" height="1125"></div></div><p class="cap">Majsen kommer fra Oaxaca og males her hver dag.</p></div></section>
+
+<section class="sec" id="om"><div class="wrap about fade">
+<div><h2 style="margin-bottom:22px">Om os</h2><p class="note">Vi startede med en vogn på Kødbyen og flyttede ind på Istedgade i 2022. Salsaen er stadig den samme.</p><p class="sig">– Ana, kok</p></div>
+<div class="info"><h3 style="margin-bottom:14px">Åbningstider</h3><dl><dt>Man–tor</dt><dd>12–22</dd><dt>Fre–lør</dt><dd>12–23</dd><dt>Søndag</dt><dd>12–21</dd></dl><h3 style="margin:28px 0 10px">Find os</h3><p class="mut">Istedgade 88, 1650 København V<br><a href="tel:+4533210855">33 21 08 55</a></p></div>
 </div></section>
 
-<section><div class="wrap"><div class="deal rv"><div><div class="mono" style="color:#1a0f0a">Hver tirsdag</div><h2>Taco-tirsdag:<br>3 tacos 99 kr.</h2></div><button class="btn" id="deal">Tilføj tilbuddet</button></div></div></section>
-<footer><div class="wrap">LUNA er en skabelon og en fiktiv taquería lavet af Wasla. Menu og priser er eksempler. <a href="https://wasla.dk/skabeloner.html">Se alle skabeloner</a></div></footer>
-<div class="shade" id="sh"></div>
-<aside class="drawer" id="dr"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="font-size:26px">Kurv</h3><button class="btn o" id="cx" style="padding:8px 14px">Luk</button></div><div id="cl" style="flex:1;overflow:auto"></div><div style="display:flex;justify-content:space-between;font-weight:800;font-size:20px;margin:14px 0"><span>I alt</span><span id="ct">0 kr.</span></div><div style="display:flex;gap:8px;margin-bottom:10px"><button class="btn o" id="pu" style="flex:1;justify-content:center;padding:10px">Afhent</button><button class="btn o" id="de" style="flex:1;justify-content:center;padding:10px">Levering</button></div><input class="ip" id="pc" placeholder="Postnummer" inputmode="numeric" style="display:none;margin-bottom:10px"><button class="btn y" id="pay" style="justify-content:center">Bestil</button><p id="pm" style="color:var(--y);text-align:center;min-height:22px"></p></aside>
-<div class="toast" id="toast"></div>
-<div class="wbar">Skabelon fra Wasla <a href="https://wasla.dk/#kontakt">Få den til din forretning</a></div>
-<script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],kr=n=>n.toLocaleString('da-DK')+' kr.';
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});$$('.rv').forEach(el=>io.observe(el));
-/* ---------- taco renderer (side view, U-shell) ---------- */
-function rnd(s){return()=>(s=(s*16807)%2147483647)/2147483647}
-const TORT={majs:['#f2c14e','#d99a2b'],hvede:['#f3dfb6','#d9b67e'],bla:['#5a5a8a','#363665']};
-const FILL={okse:{c:['#6b3a22','#8a4d2c','#4f2a18'],n:'Oksekød',p:25},kylling:{c:['#d9a066','#c48a52','#e8b97c'],n:'Kylling',p:20},svamp:{c:['#8a6a4a','#6a5038','#a8875f'],n:'Svampe (vegansk)',p:18},fisk:{c:['#f2e6cf','#e0c9a0','#f8efdd'],n:'Sprød fisk',p:28}};
-const TOP={salat:{c:'#5cc84a',n:'Salat',p:0,sh:'leaf'},tomat:{c:'#e8402a',n:'Tomat',p:5,sh:'cube'},ost:{c:'#ffd257',n:'Ost',p:8,sh:'shred'},log:{c:'#e9d6f0',n:'Rødløg',p:4,sh:'ring'},avo:{c:'#9bd65a',n:'Guacamole',p:12,sh:'blob'},jala:{c:'#3e9a3a',n:'Jalapeño',p:5,sh:'ring2'},kor:{c:'#2f8f3a',n:'Koriander',p:0,sh:'herb'},creme:{c:'#fbf6ea',n:'Creme fraiche',p:6,sh:'drizzle'},salsa:{c:'#c8281a',n:'Salsa roja',p:0,sh:'drizzle'}};
-function drawTaco(ctx,W,H,o,t){/* o:{tort,fill,tops:[...],prog:{shell,fill,top:[0..1 each]},lime} */
- const s=Math.min(W*(W<760?.98:.78),H*.95)/560,cx=W/2,cy=H*.6;ctx.save();ctx.translate(cx,cy);ctx.scale(s,s);
- // plate shadow
- ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(0,150,260,26,0,0,7);ctx.fill();
- const sh=o.prog.shell;if(sh<=0){ctx.restore();return}
- const tc=TORT[o.tort];const fold=sh; // 0 flat ->1 folded
- // back half of shell
- const R=200,open=Math.PI*(0.15+0.85*fold);
- ctx.save();ctx.scale(1,.9);
- const back=ctx.createLinearGradient(0,-R,0,R);back.addColorStop(0,tc[1]);back.addColorStop(1,tc[0]);ctx.fillStyle=back;
- ctx.beginPath();ctx.ellipse(0,0,R,R*fold+20*(1-fold),0,Math.PI,Math.PI*2);ctx.lineTo(R,0);ctx.ellipse(0,0,R,R*.98,0,0,Math.PI);ctx.closePath();
- ctx.restore();
- // shell as U: draw outer U
- const U=(r,y0)=>{ctx.beginPath();ctx.moveTo(-r,y0-r*.55*fold);ctx.bezierCurveTo(-r,y0+r*.9,r,y0+r*.9,r,y0-r*.55*fold);};
- ctx.fillStyle=tc[1];U(R,-20);ctx.lineTo(R*.88,-20-R*.5*fold);ctx.bezierCurveTo(R*.88,R*.62-20,-R*.88,R*.62-20,-R*.88,-20-R*.5*fold);ctx.closePath();ctx.fill();
- // filling (inside U)
- const fp=o.prog.fill;if(fp>0&&o.fill){const r=rnd(7),f=FILL[o.fill];for(let i=0;i<220*fp;i++){const a=r()*Math.PI,d=r()*R*.82,x=Math.cos(a)*d*.95,y=-10-Math.sin(a)*d*.25+ (1-fp)*-200*(1-i/220)+R*.25-40;ctx.fillStyle=f.c[i%3];ctx.beginPath();ctx.ellipse(x,y+Math.max(0,(i/220-fp))*-300,10+r()*12,7+r()*7,r()*3,0,7);ctx.fill()}}
- // toppings
- (o.tops||[]).forEach((k,ti)=>{const p=o.prog.top[ti]||0;if(p<=0)return;const T=TOP[k],r=rnd(31+ti*17),base=-40-ti*12,drop=(1-p)*-150;ctx.save();ctx.translate(0,drop);ctx.globalAlpha=Math.min(1,p*1.5);
-  if(T.sh==='drizzle'){ctx.strokeStyle=T.c;ctx.lineWidth=9;ctx.lineCap='round';ctx.beginPath();for(let x=-R*.75;x<=R*.75;x+=8){const y=base-6+Math.sin(x/22+ti)*14;x===-R*.75?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.stroke()}
-  else for(let i=0;i<(T.sh==='herb'?26:T.sh==='leaf'?34:22);i++){const x=(r()-.5)*R*1.6,y=base-r()*28,rot=r()*6;ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.fillStyle=T.c;
-   if(T.sh==='leaf'){ctx.beginPath();ctx.ellipse(0,0,22,10,0,0,7);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.moveTo(-18,0);ctx.lineTo(18,0);ctx.stroke()}
-   else if(T.sh==='cube'){ctx.fillRect(-8,-8,16,16);ctx.fillStyle='rgba(255,255,255,.25)';ctx.fillRect(-6,-6,6,4)}
-   else if(T.sh==='shred'){ctx.fillRect(-14,-2.5,28,5)}
-   else if(T.sh==='ring'){ctx.strokeStyle=T.c;ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,0,10,0,4);ctx.stroke()}
-   else if(T.sh==='ring2'){ctx.fillStyle=T.c;ctx.beginPath();ctx.arc(0,0,9,0,7);ctx.fill();ctx.fillStyle='#e8f5c8';ctx.beginPath();ctx.arc(0,0,4,0,7);ctx.fill()}
-   else if(T.sh==='blob'){ctx.beginPath();ctx.ellipse(0,0,18,12,0,0,7);ctx.fill()}
-   else if(T.sh==='herb'){ctx.beginPath();for(let k=0;k<3;k++){ctx.ellipse(Math.cos(k*2.1)*5,Math.sin(k*2.1)*5,6,4,k,0,7)}ctx.fill()}
-   ctx.restore()}
-  ctx.restore()});
- // front lip of shell
- const front=ctx.createLinearGradient(0,-R*.4,0,R*.7);front.addColorStop(0,tc[0]);front.addColorStop(1,tc[1]);ctx.fillStyle=front;
- ctx.beginPath();ctx.moveTo(-R,-20-R*.55*fold);ctx.bezierCurveTo(-R,-20+R*.9,R,-20+R*.9,R,-20-R*.55*fold);ctx.bezierCurveTo(R*.6,R*.1,-R*.6,R*.1,-R,-20-R*.55*fold);ctx.fill();
- // toast spots
- const rs=rnd(5);ctx.fillStyle='rgba(120,60,10,.28)';for(let i=0;i<30;i++){const a=rs()*Math.PI,d=R*(.7+rs()*.25);ctx.beginPath();ctx.ellipse(Math.cos(a)*d*.95,-20+Math.sin(a)*d*.62,5+rs()*7,3+rs()*4,rs()*3,0,7);ctx.fill()}
- // lime
- if(o.lime>0){ctx.save();ctx.translate(R*1.05,90-(1-o.lime)*80);ctx.rotate(-.4);ctx.fillStyle='#5aa832';ctx.beginPath();ctx.arc(0,0,44,Math.PI,0);ctx.fill();ctx.fillStyle='#c8e88a';ctx.beginPath();ctx.arc(0,0,36,Math.PI,0);ctx.fill();ctx.strokeStyle='#eaf7c8';ctx.lineWidth=2;for(let k=1;k<6;k++){ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(Math.PI+k*Math.PI/6)*34,Math.sin(Math.PI+k*Math.PI/6)*34);ctx.stroke()}
-  if(o.lime>.6){ctx.fillStyle='rgba(220,250,170,.8)';for(let k=0;k<6;k++){const y=((t*120+k*30)%120);ctx.beginPath();ctx.arc(-40-k*4,-10+y*.6,3,0,7);ctx.fill()}}ctx.restore()}
- ctx.restore()}
-/* ---------- hero ---------- */
-const hc=$('#tc'),hx=hc.getContext('2d');let HW,HH,D=Math.min(2,devicePixelRatio||1);function sz(){HW=hc.offsetWidth;HH=hc.offsetHeight;hc.width=HW*D;hc.height=HH*D;hx.setTransform(D,0,0,D,0,0)}sz();addEventListener('resize',sz);
-const HTOPS=['salat','tomat','ost','log','avo','salsa','kor'];
-const STEPS=[['Tortilla',TORT.majs[0],10],['Oksekød',FILL.okse.c[1],25],...HTOPS.map(k=>[TOP[k].n,TOP[k].c,TOP[k].p]),['Lime','#9bd65a',0]];
-$('#lay').innerHTML=STEPS.map(s=>`<div><i style="background:${s[1]}"></i>${s[0]}</div>`).join('');
-let P=0,tp=0;function onS(){const r=$('#stage').getBoundingClientRect();tp=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)))}addEventListener('scroll',onS,{passive:true});onS();
-const cl=(x,a,b)=>Math.max(0,Math.min(1,(x-a)/(b-a)));
-const HT=[['Scroll.<br><span>Byg din taco.</span>','Hvert scroll lægger et nyt lag på.'],['Først <span>tortillaen.</span>','Majs, bagt frisk hver morgen.'],['Så <span>fyldet.</span>','Okse, braiseret i 6 timer.'],['Og alt det <span>gode.</span>','Frisk salat, salsa og guacamole.'],['Klar.<br><span>Bid.</span>','Bestil, og den er klar om 10 minutter.']];
-function hero(now){const t=now/1000;P+=(tp-P)*.1;hx.clearRect(0,0,HW,HH);
- const n=STEPS.length,seg=.9/n,pr=i=>cl(P,.04+i*seg,.04+(i+1)*seg);
- drawTaco(hx,HW,HH*(HW<760?1:1.08),{tort:'majs',fill:'okse',tops:HTOPS,prog:{shell:Math.max(.02,pr(0)),fill:pr(1),top:HTOPS.map((_,i)=>pr(i+2))},lime:pr(n-1)},t);
- const done=Math.floor(P/seg+.0001);$$('#lay div').forEach((d,i)=>d.classList.toggle('on',pr(i)>.5));
- const price=STEPS.reduce((a,s,i)=>a+(pr(i)>.5?s[2]:0),0)+(pr(0)>.5?20:0);$('#hpz').textContent=kr(price);
- const st=P<.04?0:pr(1)<.5?1:pr(n-2)<.5?(pr(2)<.5?2:3):4;if($('#hh').dataset.s!=st){$('#hh').dataset.s=st;$('#hh').innerHTML=HT[st][0];$('#hp').textContent=HT[st][1]}
- requestAnimationFrame(hero)}requestAnimationFrame(hero);
-/* ---------- builder ---------- */
-const B={tort:'majs',fill:'okse',tops:['salat','tomat','salsa'],q:2};const TP={majs:30,hvede:30,bla:35};
-function opt(){const g=(title,html)=>`<div class="grp"><h3>${title}</h3><div class="ch">${html}</div></div>`;
- $('#opts').innerHTML=g('Tortilla',Object.keys(TORT).map(k=>`<button data-t="${k}" class="${B.tort===k?'on':''}">${{majs:'Majs',hvede:'Hvede',bla:'Blå majs'}[k]}<small>${TP[k]} kr.</small></button>`).join(''))
- +g('Fyld',Object.keys(FILL).map(k=>`<button data-f="${k}" class="${B.fill===k?'on':''}">${FILL[k].n}<small>+${FILL[k].p}</small></button>`).join(''))
- +g('Toppings',Object.keys(TOP).map(k=>`<button data-p="${k}" class="${B.tops.includes(k)?'on':''}">${TOP[k].n}<small>${TOP[k].p?'+'+TOP[k].p:'gratis'}</small></button>`).join(''))
- +`<div class="tot"><div class="qty"><button id="qm" aria-label="Færre">−</button><b style="font-size:20px;font-family:Rubik;color:var(--tx)" id="qv">${B.q}</b><button id="qp" aria-label="Flere">+</button></div><b id="bp"></b><button class="btn" id="badd">Læg i kurv</button></div>`;
- $$('[data-t]').forEach(b=>b.onclick=()=>{B.tort=b.dataset.t;opt()});$$('[data-f]').forEach(b=>b.onclick=()=>{B.fill=b.dataset.f;opt()});
- $$('[data-p]').forEach(b=>b.onclick=()=>{const k=b.dataset.p;B.tops=B.tops.includes(k)?B.tops.filter(x=>x!==k):[...B.tops,k];opt()});
- $('#qm').onclick=()=>{B.q=Math.max(1,B.q-1);opt()};$('#qp').onclick=()=>{B.q=Math.min(12,B.q+1);opt()};
- $('#bp').textContent=kr(unit()*B.q);$('#badd').onclick=()=>{add(`Din taco (${FILL[B.fill].n.toLowerCase()})`,unit(),B.q)}}
-const unit=()=>TP[B.tort]+FILL[B.fill].p+B.tops.reduce((a,k)=>a+TOP[k].p,0);
-opt();
-const bc=$('#bc'),bx=bc.getContext('2d');let bon=false;new IntersectionObserver(es=>es.forEach(e=>bon=e.isIntersecting)).observe(bc);
-(function bl(now){if(bon){bx.clearRect(0,0,800,600);drawTaco(bx,800,600,{tort:B.tort,fill:B.fill,tops:B.tops,prog:{shell:1,fill:1,top:B.tops.map(()=>1)},lime:1},now/1000)}requestAnimationFrame(bl)})(0);
-/* ---------- menu ---------- */
-const M=[['Al pastor','Svinekød med ananas, løg og koriander',59,{tort:'majs',fill:'okse',tops:['log','kor','salsa']}],['Baja fisk','Sprød fisk, kål og limecreme',65,{tort:'hvede',fill:'fisk',tops:['salat','creme','kor']}],['Verde','Svampe, guacamole og jalapeño · vegansk',55,{tort:'bla',fill:'svamp',tops:['avo','jala','kor']}],['Pollo','Kylling, ost og salsa roja',55,{tort:'majs',fill:'kylling',tops:['ost','tomat','salsa']}],['Den store','Okse, alt det gode og ekstra ost',75,{tort:'hvede',fill:'okse',tops:['salat','tomat','ost','avo','creme']}],['Nachos','Chips, ost, salsa og guacamole',69,{tort:'majs',fill:'',tops:['ost','salsa','avo','jala']}]];
-$('#menu').innerHTML=M.map((m,i)=>`<div class="mi rv in"><canvas width="480" height="360" data-m="${i}"></canvas><h3>${m[0]}</h3><p>${m[1]}</p><div class="r"><b>${kr(m[2])}</b><button class="btn y" style="padding:10px 16px" data-a="${i}">Tilføj</button></div></div>`).join('');
-$$('[data-m]').forEach(c=>{const m=M[+c.dataset.m][3];drawTaco(c.getContext('2d'),480,360,{tort:m.tort,fill:m.fill,tops:m.tops,prog:{shell:1,fill:m.fill?1:0,top:m.tops.map(()=>1)},lime:1},0)});
-$$('[data-a]').forEach(b=>b.onclick=()=>{const m=M[+b.dataset.a];add(m[0],m[2],1)});
-$('#deal').onclick=()=>add('Taco-tirsdag (3 tacos)',99,1);
-/* ---------- cart ---------- */
-let cart=[],mode='pu';function add(n,p,q){const e=cart.find(c=>c.n===n&&c.p===p);e?e.q+=q:cart.push({n,p,q});rc();toast(`${q} × ${n} i kurven`)}
-function rc(){$('#cc').textContent=cart.reduce((a,c)=>a+c.q,0);$('#cl').innerHTML=cart.length?cart.map((c,i)=>`<div class="ci"><span>${c.q} × ${c.n}</span><span>${kr(c.p*c.q)} <button data-r="${i}" style="border:0;background:none;color:var(--mut)" aria-label="Fjern">✕</button></span></div>`).join(''):'<p style="color:var(--mut)">Kurven er tom.</p>';const fee=mode==='de'&&cart.length?39:0;$('#ct').textContent=kr(cart.reduce((a,c)=>a+c.p*c.q,0)+fee)+(fee?' (inkl. levering)':'');$$('[data-r]').forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.r,1);rc()})}rc();
-const op=()=>{$('#dr').classList.add('on');$('#sh').classList.add('on')},cx=()=>{$('#dr').classList.remove('on');$('#sh').classList.remove('on')};$('#cartB').onclick=op;$('#cx').onclick=cx;$('#sh').onclick=cx;
-const setM=m=>{mode=m;$('#pu').classList.toggle('y',m==='pu');$('#de').classList.toggle('y',m==='de');$('#pc').style.display=m==='de'?'block':'none';rc()};$('#pu').onclick=()=>setM('pu');$('#de').onclick=()=>setM('de');setM('pu');
-$('#pay').onclick=()=>{if(!cart.length)return $('#pm').textContent='Kurven er tom';if(mode==='de'&&!/^\d{4}$/.test($('#pc').value))return $('#pm').textContent='Skriv et gyldigt postnummer';$('#pm').textContent=mode==='de'?'Demo: din mad er på vej – ca. 30 min.':'Demo: klar til afhentning om 10 min.'};
-function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1800)}
-</script>
-</body></html>
+<section class="sec" id="bestil"><div class="wrap action fade"><div><h2>Bestil</h2><p class="mut mt">Læg det i kurven, vælg tidspunkt, og betal, når du henter. Hent selv i butikken.</p><p class="mut">Spørgsmål? Ring på <a href="tel:+4533210855">33 21 08 55</a>.</p></div>
+<div class="card"><ul class="basket" id="basket"></ul><div class="total" id="total"></div>
+<form id="orderform"><label for="oname">Navn</label><input id="oname" required autocomplete="name"><label for="ophone">Telefon</label><input id="ophone" type="tel" required autocomplete="tel"><label for="otime">Hvornår?</label><select id="otime"></select><button class="btn mt" type="submit" style="width:100%">Send bestilling</button></form><div class="done" id="odone" role="status"></div></div></div></section>
+</main>
+<footer class="foot"><div class="wrap"><div><b>Luna Taquería</b><span class="mut">Tacobar<br>Istedgade 88, 1650 København V</span></div><div><b>Kontakt</b><a href="tel:+4533210855">33 21 08 55</a></div><div><b>Åbent</b><span class="mut">Man–tor 12–22</span></div>
+<p class="fine">Luna Taquería er en fiktiv virksomhed og en skabelon lavet af Wasla. Navne, priser og tider er eksempler. Fotos fra Pexels. <a href="https://wasla.dk/skabeloner.html">Se alle skabeloner</a></p></div></footer>
+<div class="minibar" id="minibar"><a class="btn" href="#bestil">Kurv · <span id="minicount"></span></a></div>
+<a class="wtag" href="https://wasla.dk/#kontakt"><b>Eksempel fra Wasla</b> <span>· få din egen side →</span></a>
+<script>window.D={"open": [12, 22]}</script>
+<script src="../ro.js" defer></script>
+</body>
+</html>

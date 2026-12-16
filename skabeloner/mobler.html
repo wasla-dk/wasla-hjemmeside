@@ -1,89 +1,47 @@
 <!doctype html>
 <html lang="da">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>RUM – møbler og indretning · Skabelon fra Wasla</title>
-<meta name="description" content="Skabelon til møbelbutik: et tomt rum bliver møbleret, mens du scroller. Skift stil, se prisen på hele rummet og køb det hele med ét klik.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rum – møbler og indretning i Vejle · Skabelon fra Wasla</title>
+<meta name="description" content="Borde, sofaer og reoler, der er lavet til at holde og kan repareres. Kom forbi showroomet, eller bestil hjem.">
 <link rel="canonical" href="https://wasla.dk/skabeloner/mobler.html">
-<meta property="og:title" content="RUM – tomt rum, fuldt hjem · Skabelon fra Wasla"><meta property="og:image" content="https://wasla.dk/og-wasla.jpg">
-<meta name="theme-color" content="#efe9df">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#efe9df;--tx:#2a241d;--mut:#7c7265;--ac:#b5562f;--line:#d8cfc1}
-*{box-sizing:border-box}html{overflow-x:clip;scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Inter,system-ui,sans-serif}
-h1,h2,h3{font-family:Fraunces,serif;font-weight:400;margin:0;line-height:.95;letter-spacing:-.02em}button{font:inherit;cursor:pointer}a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
-nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(16px,4vw,40px)}
-.logo{font-family:Fraunces;font-size:28px;font-weight:600;text-decoration:none;letter-spacing:.1em}
-.cartb{border:1px solid var(--line);background:rgba(239,233,223,.8);backdrop-filter:blur(8px);border-radius:999px;padding:9px 16px;font-weight:600}
-.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:13px 22px;background:var(--tx);color:#fff;font-weight:600;text-decoration:none}.btn.a{background:var(--ac)}
-.stage{position:relative;height:600vh}.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:1fr 1.5fr;align-items:center;gap:20px;padding:0 clamp(18px,5vw,60px)}
-@media(max-width:800px){.pin{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding-top:80px;align-items:start}}
-.txt h1{font-size:clamp(46px,7vw,110px)}.txt h1 i{color:var(--ac)}
-.txt p{color:var(--mut);font-size:18px;max-width:380px}
-.list{margin-top:16px;display:flex;flex-direction:column;gap:6px;font-size:15px}.list div{display:flex;justify-content:space-between;max-width:360px;opacity:.25;transition:opacity .4s}.list div.on{opacity:1}
-.sum{margin-top:14px;font-family:Fraunces;font-size:30px}
-#room{width:100%;max-height:82vh}
-@media(max-width:800px){.list{display:none}.txt p{display:none}#room{max-height:58vh}.txt h1{font-size:44px}}
-.it{transition:transform .9s cubic-bezier(.2,1.4,.4,1),opacity .5s;opacity:0}
-.it.on{opacity:1;transform:none!important}
-.styles{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.styles button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px}.styles button.on{background:var(--tx);color:#fff}
-section{padding:clamp(80px,10vw,130px) 0}.sh h2{font-size:clamp(44px,6vw,86px)}.sh h2 i{color:var(--ac)}.sh p{color:var(--mut);max-width:520px}.mono{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--ac);font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}
-.pc{background:#fff;border-radius:24px;padding:16px;border:1px solid var(--line)}.pc .im{aspect-ratio:1;border-radius:16px;background:var(--bg);display:grid;place-items:center}.pc .im svg{width:80%}.pc h3{font-size:22px;margin:10px 0 2px}.pc span{color:var(--mut);font-size:14px}.pc .r{display:flex;justify-content:space-between;align-items:center;margin-top:10px}.pc .r button{border:0;background:var(--tx);color:#fff;border-radius:999px;width:36px;height:36px;font-size:18px}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);z-index:60;background:#fff;transform:translateX(105%);transition:transform .35s;display:flex;flex-direction:column;padding:22px}.drawer.on{transform:none}
-.ci{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}.shade{position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.35);display:none}.shade.on{display:block}
-footer{padding:40px 0 110px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
-.wbar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;display:flex;gap:10px;align-items:center;background:#06100c;color:#eef7f2;border-radius:999px;padding:8px 8px 8px 16px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.3);white-space:nowrap}.wbar a{background:#0faf6a;color:#03130b;border-radius:999px;padding:7px 14px;text-decoration:none;font-weight:600}
-.rv{opacity:0;transform:translateY(26px);transition:.8s}.rv.in{opacity:1;transform:none}
-</style>
+<meta property="og:title" content="Rum – Møbler i massivt træ fra danske snedkere."><meta property="og:description" content="Borde, sofaer og reoler, der er lavet til at holde og kan repareres. Kom forbi showroomet, eller bestil hjem."><meta property="og:image" content="https://images.pexels.com/photos/4857757/pexels-photo-4857757.jpeg?auto=compress&cs=tinysrgb&w=1200"><meta property="og:url" content="https://wasla.dk/skabeloner/mobler.html">
+<meta name="theme-color" content="#f6f3ee">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../ro.css">
+<style>:root{--ac:#6b5a44}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Rum", "description": "Borde, sofaer og reoler, der er lavet til at holde og kan repareres. Kom forbi showroomet, eller bestil hjem.", "telephone": "+45 75 82 40 40", "address": "Søndergade 40, 7100 Vejle", "image": "https://images.pexels.com/photos/4857757/pexels-photo-4857757.jpeg?auto=compress&cs=tinysrgb&w=1200"}</script>
 </head>
 <body>
-<nav><a class="logo" href="#">RUM</a><button class="cartb" id="cb">Kurv <b id="cc">0</b></button></nav>
-<div class="stage" id="stage"><div class="pin">
- <div class="txt"><h1 id="h">Tomt rum.<br><i>Scroll.</i></h1><p>Se stuen blive møbleret, møbel for møbel. Alt kan købes – samlet eller hver for sig.</p>
-  <div class="list" id="list"></div><div class="sum">Hele rummet: <b id="sum">0 kr.</b></div>
-  <div class="styles" id="sty"></div><button class="btn a" id="buyall" style="margin-top:14px">Læg hele rummet i kurven</button></div>
- <svg id="room" viewBox="0 0 800 640"></svg>
-</div></div>
+<header class="top"><div class="wrap"><a class="brand" href="#">Rum</a><nav class="menu" aria-label="Menu"><a href="#priser">Udvalg</a><a href="#om">Om os</a><a href="#bestil">Se møblerne</a></nav><a class="tel" href="tel:+4575824040">75 82 40 40</a></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<div><div class="kick">Møbler og indretning · Vejle</div><h1>Møbler i massivt træ fra danske snedkere.</h1><p class="lead">Borde, sofaer og reoler, der er lavet til at holde og kan repareres. Kom forbi showroomet, eller bestil hjem.</p>
+<div class="act"><a class="btn" href="#bestil">Se møblerne</a><a class="link" href="#priser">Se udvalg</a></div></div>
+<div class="photo"><img src="https://images.pexels.com/photos/4857757/pexels-photo-4857757.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Møbler og indretning hos Rum" width="1200" height="1500" fetchpriority="high"></div>
+</div><div class="wrap"><div class="facts"><div><b>Massivt træ</b><span>Ingen spånplade</span></div><div><b>Levering</b><span>Inden for 4 uger</span></div><div><b>Hjemmebesøg</b><span>Gratis rådgivning</span></div></div></div></section>
 
-<section id="shop" style="background:#fff"><div class="wrap"><div class="sh rv"><div class="mono">Alle møbler</div><h2>Køb dem <i>én ad gangen.</i></h2><p>Produkter og priser er eksempler i skabelonen.</p></div><div class="grid" id="grid"></div></div></section>
-<section><div class="wrap"><div class="sh rv"><div class="mono">Gratis</div><h2>Indretnings&shy;rådgivning</h2><p>Send et billede af dit rum, så foreslår vores indretningsarkitekt tre løsninger. Gratis ved køb over 10.000 kr.</p><a class="btn a" href="#" id="adv" style="margin-top:16px">Book rådgivning</a><p id="am" style="color:var(--ac)"></p></div></div></section>
-<footer><div class="wrap">RUM er en skabelon og en fiktiv møbelbutik lavet af Wasla. Produkter og priser er eksempler. <a href="https://wasla.dk/skabeloner.html">Se alle skabeloner</a></div></footer>
-<div class="shade" id="sh"></div><aside class="drawer" id="dr"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="font-size:36px">Kurv</h3><button class="cartb" id="cx">Luk</button></div><div id="cl" style="flex:1;overflow:auto"></div><div style="display:flex;justify-content:space-between;font-weight:600;font-size:20px;margin:14px 0"><span>I alt</span><span id="ct"></span></div><button class="btn a" id="pay" style="justify-content:center">Gå til betaling</button><p id="pm" style="color:var(--ac);text-align:center"></p></aside>
-<div class="wbar">Skabelon fra Wasla <a href="https://wasla.dk/#kontakt">Få den til din forretning</a></div>
-<script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],kr=n=>n.toLocaleString('da-DK')+' kr.';
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});$$('.rv').forEach(el=>io.observe(el));
-const STY={Nordisk:{wall:'#f1ece3',wall2:'#e5ded2',floor:'#d9c4a2',sofa:'#c9c2b5',rug:'#e8e1d3',acc:'#b5562f',wood:'#c9a27a'},Varm:{wall:'#ead8c4',wall2:'#dcc5ad',floor:'#b98b5e',sofa:'#b5562f',rug:'#e9d2b4',acc:'#6b7a4a',wood:'#8a5a34'},Mørk:{wall:'#3b3a36',wall2:'#2f2e2b',floor:'#6b5440',sofa:'#2e4a44',rug:'#8a7a66',acc:'#d9a04a',wood:'#4a3426'}};
-let sty='Nordisk';
-const IT=[
-{n:'Gulvtæppe Dune',p:2495,dy:-40,d:s=>`<path d="M230 470 L470 400 L640 470 L400 545Z" fill="${s.rug}"/><path d="M260 470 L470 410 L610 470 L400 532Z" fill="none" stroke="${s.acc}" stroke-opacity=".35" stroke-width="3"/>`},
-{n:'Sofa Bølge 3-pers.',p:12995,dy:-260,d:s=>`<path d="M180 400 L410 335 L560 380 L330 448Z" fill="${s.sofa}" /><path d="M180 400 L180 350 L410 285 L410 335Z" fill="${s.sofa}" filter="url(#dk)"/><path d="M330 448 L330 410 L560 345 L560 380Z" fill="${s.sofa}" filter="url(#dk2)"/><path d="M180 350 L410 285 L430 292 L200 357Z" fill="#fff" opacity=".18"/><path d="M210 395 L300 370 L330 382 L240 408Z" fill="#fff" opacity=".12"/><path d="M330 362 L410 340 L440 350 L360 372Z" fill="#fff" opacity=".12"/>`},
-{n:'Sofabord Ø',p:3495,dy:-200,d:s=>`<ellipse cx="420" cy="460" rx="80" ry="32" fill="${s.wood}"/><path d="M340 460 L340 474 A80 32 0 0 0 500 474 L500 460" fill="${s.wood}" filter="url(#dk)"/><rect x="405" y="474" width="8" height="30" fill="${s.wood}" filter="url(#dk)"/><circle cx="400" cy="452" r="10" fill="${s.acc}"/><rect x="430" y="448" width="30" height="8" rx="2" fill="#fff" opacity=".7"/>`},
-{n:'Gulvlampe Bue',p:2195,dy:-300,d:s=>`<rect x="140" y="430" width="44" height="10" rx="5" fill="#222"/><path d="M162 430 Q166 240 262 232" fill="none" stroke="#222" stroke-width="5"/><path d="M232 236 Q262 202 292 236Z" fill="${s.acc}"/><ellipse cx="262" cy="238" rx="30" ry="6" fill="#ffe8b0" opacity=".9"/><path d="M242 242 L190 350 L340 350 L282 242Z" fill="#ffe8b0" opacity=".12"/>`},
-{n:'Plante Monstera',p:695,dy:-280,d:s=>`<g transform="translate(490,10)"><path d="M118 468 L170 468 L162 520 L126 520Z" fill="${s.acc}"/>${[[-40,-60],[-10,-100],[30,-70],[-55,-20],[40,-20],[5,-130]].map(([x,y],i)=>`<ellipse cx="${144+x}" cy="${460+y}" rx="28" ry="16" transform="rotate(${-40+i*20} ${144+x} ${460+y})" fill="#4f7a45"/>`).join('')}<path d="M144 468 L144 360" stroke="#3d5f36" stroke-width="3"/></g>`},
-{n:'Reol Linje',p:4495,dy:-320,d:s=>`<g transform="translate(62,8)"><path d="M540 150 L640 180 L640 400 L540 370Z" fill="${s.wood}" filter="url(#dk)"/>${[200,250,300,350].map(y=>`<path d="M540 ${y-10} L640 ${y+20} L640 ${y+26} L540 ${y-4}Z" fill="${s.wood}"/>`).join('')}<rect x="555" y="160" width="10" height="34" fill="${s.acc}" transform="skewY(17)" /><rect x="570" y="160" width="8" height="30" fill="#e8e1d3" transform="skewY(17)"/><circle cx="610" cy="270" r="12" fill="#e8e1d3"/><rect x="560" y="300" width="30" height="24" fill="${s.acc}" opacity=".6" transform="skewY(17)"/></g>`},
-{n:'Plakat Sol',p:595,dy:-120,d:s=>`<path d="M290 150 L380 126 L380 216 L290 240Z" fill="#fff"/><path d="M300 157 L370 138 L370 208 L300 228Z" fill="${s.rug}"/><circle cx="335" cy="183" r="22" fill="${s.acc}"/>`},
-{n:'Puder (2 stk.)',p:449,dy:-160,d:s=>`<path d="M220 360 L260 348 L268 380 L228 392Z" fill="${s.acc}"/><path d="M450 300 L490 290 L498 322 L458 332Z" fill="#e8e1d3"/>`}];
-function scene(){const s=STY[sty];return `<defs><filter id="dk"><feColorMatrix type="matrix" values=".82 0 0 0 0 0 .82 0 0 0 0 0 .82 0 0 0 0 0 1 0"/></filter><filter id="dk2"><feColorMatrix type="matrix" values=".7 0 0 0 0 0 .7 0 0 0 0 0 .7 0 0 0 0 0 1 0"/></filter></defs>
-<path d="M100 120 L400 40 L400 340 L100 420Z" fill="${s.wall}"/><path d="M400 40 L720 130 L720 430 L400 340Z" fill="${s.wall2}"/><path d="M100 420 L400 340 L720 430 L420 530Z" fill="${s.floor}"/>${Array.from({length:9},(_,i)=>`<path d="M${100+i*35} ${420-i*9.3} L${420+i*33.3} ${530-i*11.1}" stroke="#000" stroke-opacity=".05"/>`).join('')}
-<path d="M450 120 L560 150 L560 300 L450 270Z" fill="#cfe3ee"/><path d="M450 120 L560 150 L560 300 L450 270Z" fill="none" stroke="#fff" stroke-width="6"/><path d="M505 135 L505 285" stroke="#fff" stroke-width="4"/>
-${IT.map((it,i)=>`<g class="it" data-i="${i}" style="transform:translateY(${it.dy}px)">${it.d(s)}</g>`).join('')}`}
-let shown=-1;function render(){$('#room').innerHTML=scene();upd(true)}
-function upd(force){const r=$('#stage').getBoundingClientRect(),p=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)));const n=Math.floor(p*(IT.length+.6));if(n===shown&&!force)return;shown=n;
- $$('.it').forEach((g,i)=>g.classList.toggle('on',i<n));$$('#list div').forEach((d,i)=>d.classList.toggle('on',i<n));
- $('#sum').textContent=kr(IT.slice(0,n).reduce((a,x)=>a+x.p,0));$('#h').innerHTML=n===0?'Tomt rum.<br><i>Scroll.</i>':n<IT.length?`${n} af ${IT.length}<br><i>møbler.</i>`:'Fuldt<br><i>hjem.</i>'}
-$('#list').innerHTML=IT.map(x=>`<div><span>${x.n}</span><b>${kr(x.p)}</b></div>`).join('');
-$('#sty').innerHTML=Object.keys(STY).map(k=>`<button class="${k===sty?'on':''}">${k}</button>`).join('');$$('#sty button').forEach(b=>b.onclick=()=>{sty=b.textContent;$$('#sty button').forEach(x=>x.classList.toggle('on',x===b));render()});
-addEventListener('scroll',()=>upd(),{passive:true});render();
-$('#grid').innerHTML=IT.map((x,i)=>{const s=STY.Nordisk;return `<div class="pc rv in"><div class="im"><svg viewBox="80 60 660 500">${x.d(s)}</svg></div><h3>${x.n}</h3><span>Levering 3–5 dage</span><div class="r"><b>${kr(x.p)}</b><button data-i="${i}" aria-label="Læg ${x.n} i kurven">+</button></div></div>`}).join('');
-let cart=[];function add(i){const e=cart.find(c=>c.i===i);e?e.q++:cart.push({i,q:1});rc()}
-function rc(){$('#cc').textContent=cart.reduce((a,c)=>a+c.q,0);$('#cl').innerHTML=cart.length?cart.map(c=>`<div class="ci"><span>${c.q} × ${IT[c.i].n}</span><b>${kr(IT[c.i].p*c.q)}</b></div>`).join(''):'<p style="color:var(--mut)">Kurven er tom.</p>';$('#ct').textContent=kr(cart.reduce((a,c)=>a+IT[c.i].p*c.q,0))}rc();
-$$('#grid button').forEach(b=>b.onclick=()=>{add(+b.dataset.i);b.textContent='✓';setTimeout(()=>b.textContent='+',900)});
-$('#buyall').onclick=()=>{IT.forEach((_,i)=>add(i));op()};
-const op=()=>{$('#dr').classList.add('on');$('#sh').classList.add('on')},cl=()=>{$('#dr').classList.remove('on');$('#sh').classList.remove('on')};$('#cb').onclick=op;$('#cx').onclick=cl;$('#sh').onclick=cl;
-$('#pay').onclick=()=>{$('#pm').textContent=cart.length?'Demo: her kommer betaling med MobilePay og kort.':'Kurven er tom.'};
-$('#adv').onclick=e=>{e.preventDefault();$('#am').textContent='Demo: forespørgsel sendt. Vi kontakter dig inden for 24 timer.'};
-</script>
-</body></html>
+<section class="sec" id="priser"><div class="wrap">
+<div class="head fade"><h2>Udvalg</h2><p>Priserne er inkl. moms.</p></div>
+<div class="list fade"><div class="grp">Udvalgte møbler</div><div class="row" data-n="Spisebord i eg" data-p="12900"><b>Spisebord i eg</b><span class="p">12.900 kr.</span><span class="d">200 × 95 cm</span><button class="add" type="button">Tilføj</button></div><div class="row" data-n="Sofa, 3 pers." data-p="14900"><b>Sofa, 3 pers.</b><span class="p">14.900 kr.</span><span class="d">Uldstof, aftageligt betræk</span><button class="add" type="button">Tilføj</button></div><div class="row" data-n="Reol i ask" data-p="5900"><b>Reol i ask</b><span class="p">5.900 kr.</span><span class="d">180 × 90 cm</span><button class="add" type="button">Tilføj</button></div><div class="row" data-n="Sofabord" data-p="3900"><b>Sofabord</b><span class="p">3.900 kr.</span><span class="d">Eg, Ø 80 cm</span><button class="add" type="button">Tilføj</button></div></div>
+</div></section>
+
+<section class="sec" style="padding-top:0;border:0"><div class="wrap fade"><div class="pair"><div class="photo"><img src="https://images.pexels.com/photos/9565782/pexels-photo-9565782.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="" loading="lazy" width="1400" height="933"></div><div class="photo"><img src="https://images.pexels.com/photos/3705529/pexels-photo-3705529.jpeg?auto=compress&cs=tinysrgb&w=900" alt="" loading="lazy" width="900" height="1125"></div></div><p class="cap">Alle borde laves i eg eller ask fra danske skove.</p></div></section>
+
+<section class="sec" id="om"><div class="wrap about fade">
+<div><h2 style="margin-bottom:22px">Om os</h2><p class="note">Vi har selv været trætte af møbler, der går i stykker efter tre år. Derfor sælger vi kun det, vi selv har derhjemme.</p><p class="sig">– Anne og Bo</p></div>
+<div class="info"><h3 style="margin-bottom:14px">Åbningstider</h3><dl><dt>Man–fre</dt><dd>10–17.30</dd><dt>Lørdag</dt><dd>10–15</dd></dl><h3 style="margin:28px 0 10px">Find os</h3><p class="mut">Søndergade 40, 7100 Vejle<br><a href="tel:+4575824040">75 82 40 40</a></p></div>
+</div></section>
+
+<section class="sec" id="bestil"><div class="wrap action fade"><div><h2>Din kurv</h2><p class="mut mt">Læg varerne i kurven, og skriv, hvor de skal sendes hen. Levering 495 kr., gratis over 10.000 kr..</p><p class="mut">Spørgsmål? Ring på <a href="tel:+4575824040">75 82 40 40</a>.</p></div>
+<div class="card"><ul class="basket" id="basket"></ul><div class="total" id="total"></div>
+<form id="orderform"><label for="oname">Navn</label><input id="oname" required autocomplete="name"><label for="ophone">Telefon</label><input id="ophone" type="tel" required autocomplete="tel"><label for="oaddr">Leveringsadresse</label><input id="oaddr" required autocomplete="street-address"><button class="btn mt" type="submit" style="width:100%">Gå til betaling</button></form><div class="done" id="odone" role="status"></div></div></div></section>
+</main>
+<footer class="foot"><div class="wrap"><div><b>Rum</b><span class="mut">Møbler og indretning<br>Søndergade 40, 7100 Vejle</span></div><div><b>Kontakt</b><a href="tel:+4575824040">75 82 40 40</a></div><div><b>Åbent</b><span class="mut">Man–fre 10–17.30</span></div>
+<p class="fine">Rum er en fiktiv virksomhed og en skabelon lavet af Wasla. Navne, priser og tider er eksempler. Fotos fra Pexels. <a href="https://wasla.dk/skabeloner.html">Se alle skabeloner</a></p></div></footer>
+<div class="minibar" id="minibar"><a class="btn" href="#bestil">Kurv · <span id="minicount"></span></a></div>
+<a class="wtag" href="https://wasla.dk/#kontakt"><b>Eksempel fra Wasla</b> <span>· få din egen side →</span></a>
+<script>window.D={"open": [10, 17], "fee": 495, "freeFrom": 10000}</script>
+<script src="../ro.js" defer></script>
+</body>
+</html>
