@@ -104,12 +104,13 @@ def page(d):
 <meta name="theme-color" content="{st[3]}">
 {fontlink([st[1],st[2]]+(['Caveat'] if 'script' in ex else []))}
 <link rel="stylesheet" href="../ro.css?v=3">
-<link rel="stylesheet" href="../th.css?v=3">
+<link rel="stylesheet" href="../th.css?v=4">
+<link rel="stylesheet" href="../fx.css?v=1">
 <style>{vars_}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body class="t-{st[0]}{' up' if ex.get('upper') else ''}">
-<header class="top"><div class="wrap"><a class="brand" href="#">{E(d['name'])}</a><nav class="menu" aria-label="Menu"><a href="#priser">{sec_title}</a><a href="#om">Om os</a><a href="#{act_id}">{E(d['cta'])}</a></nav><a class="tel" href="tel:+45{tel}">{E(d['phone'])}</a></div></header>
+<div class="prog" aria-hidden="true"></div><header class="top"><div class="wrap"><a class="brand" href="#">{E(d['name'])}</a><nav class="menu" aria-label="Menu"><a href="#priser">{sec_title}</a><a href="#om">Om os</a><a href="#{act_id}">{E(d['cta'])}</a></nav><a class="tel" href="tel:+45{tel}">{E(d['phone'])}</a></div></header>
 <main>
 {hero}
 
@@ -118,7 +119,13 @@ def page(d):
 <div class="list fade">{''.join(rows)}</div>
 </div></section>
 
-<section class="sec" style="padding-top:0;border:0"><div class="wrap fade"><div class="pair"{pairstyle}>{pair}</div><p class="cap">{E(d['cap'])}</p></div></section>
+<section class="sec bsec" style="padding-top:0;border:0"><div class="wrap"><div class="bento">
+<div class="bt bt-a photo zoom"><img src="{img(ph[1],1400)}" alt="" loading="lazy" width="1400" height="933"></div>
+<div class="bt bt-q"><span class="qm">“</span><p>{E(d['note'])}</p><b>– {E(d['owner'])}</b></div>
+<div class="bt bt-s"><b class="cnt">{E(d['facts'][0][0])}</b><span>{E(d['facts'][0][1])}</span></div>
+<div class="bt bt-c photo zoom"><img src="{img(p2 or ph[0],900)}" alt="" loading="lazy" width="900" height="1125"></div>
+<div class="bt bt-t"><span>{E(d['cap'])}</span><a class="btn" href="#{act_id}">{E(d['cta'])} →</a></div>
+</div></div></section>
 
 <section class="sec" id="om"><div class="wrap about fade">
 <div><h2 style="margin-bottom:22px" data-n="{n2}">Om os</h2><p class="note">{E(d['note'])}</p><p class="sig">– {E(d['owner'])}</p></div>
@@ -128,11 +135,12 @@ def page(d):
 <section class="sec" id="{act_id}"><div class="wrap action fade">{action}</div></section>
 </main>
 <footer class="foot"><div class="wrap"><div><b>{E(d['name'])}</b><span class="mut">{E(d['kind'])}<br>{E(d['addr'])}</span></div><div><b>Kontakt</b><a href="tel:+45{tel}">{E(d['phone'])}</a></div><div><b>Åbent</b><span class="mut">{E(d['hours'][0][0])} {E(d['hours'][0][1])}</span></div>
-<p class="fine">{E(d['name'])} er en fiktiv virksomhed og en skabelon lavet af Wasla. Navne, priser og tider er eksempler. Fotos fra Pexels. <a href="https://wasla.dk/skabeloner.html">Se alle skabeloner</a></p></div></footer>
+<div class="mega" aria-hidden="true">{E(d['name'])}</div><p class="fine">{E(d['name'])} er en fiktiv virksomhed og en skabelon lavet af Wasla. Navne, priser og tider er eksempler. Fotos fra Pexels. <a href="https://wasla.dk/skabeloner.html">Se alle skabeloner</a></p></div></footer>
 {mini}
 <a class="wtag" href="https://wasla.dk/#kontakt"><b>Eksempel fra Wasla</b> <span>· få din egen side →</span></a>
 <script>window.D={json.dumps(data)}</script>
 <script src="../ro.js" defer></script>
+<script src="../fx.js?v=1" defer></script>
 </body>
 </html>
 '''

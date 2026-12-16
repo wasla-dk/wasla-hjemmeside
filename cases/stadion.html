@@ -61,7 +61,7 @@ a,button,.btn{box-shadow:none!important}
 <div id="wm"></div>
 <div id="top" class="glass">
   <svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><circle cx="12" cy="17" r="8" fill="none" stroke="#ff5a3c" stroke-width="3.4"/><circle cx="22" cy="17" r="8" fill="none" stroke="#f4f5f7" stroke-width="3.4"/></svg>
-  <b>WASLA</b><span>وصلة</span><i>3D billetsalg</i>
+  <b>WASLA</b><i>3D billetsalg</i>
 </div>
 <button id="mapbtn" class="glass" type="button">Oversigt</button>
 <div id="zoom" class="glass"><button id="zin" type="button" aria-label="Zoom ind">+</button><button id="zout" type="button" aria-label="Zoom ud">−</button></div>
@@ -485,7 +485,7 @@ const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-per
   /* LED boards (Wasla) */
   const lc=document.createElement('canvas');lc.width=1024;lc.height=64;const lg=lc.getContext('2d');
   lg.fillStyle='#06080c';lg.fillRect(0,0,1024,64);lg.font='800 38px Arial';lg.textBaseline='middle';
-  ['WASLA','وصلة','WASLA.DK','3D BILLETSALG'].forEach((w,i)=>{lg.fillStyle=i%2?'#ff5a3c':'#ffffff';lg.fillText(w,24+i*256,34)});
+  ['WASLA','WASLA.DK','3D BILLETSALG'].forEach((w,i)=>{lg.fillStyle=i%2?'#ff5a3c':'#ffffff';lg.fillText(w,24+i*256,34)});
   const ltex=new THREE.CanvasTexture(lc);ltex.encoding=THREE.sRGBEncoding;ltex.wrapS=THREE.RepeatWrapping;
   const boards=[];
   [[0,-38.6,0,110],[0,38.6,Math.PI,110],[58.6,0,-Math.PI/2,74],[-58.6,0,Math.PI/2,74]].forEach(([x,z,ry,len])=>{

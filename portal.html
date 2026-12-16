@@ -171,7 +171,7 @@ const typing=v=>{const e=$('#typing');if(e)e.textContent=v?'Wasla AI skriver …
 
 /* ---------- LOGIN ---------- */
 function loginView(mode='ind'){
- root.innerHTML=`<div class="login"><div class="lbox"><div class="logo"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M5 16 C 11 2, 23 2, 29 16" fill="none" stroke="#0faf6a" stroke-width="3" stroke-linecap="round"/><circle cx="5" cy="16" r="4.5" fill="#fff"/><circle cx="29" cy="16" r="4.5" fill="#0faf6a"/></svg>WASLA <small lang="ar">وصلة</small></div>
+ root.innerHTML=`<div class="login"><div class="lbox"><div class="logo"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M5 16 C 11 2, 23 2, 29 16" fill="none" stroke="#0faf6a" stroke-width="3" stroke-linecap="round"/><circle cx="5" cy="16" r="4.5" fill="#fff"/><circle cx="29" cy="16" r="4.5" fill="#0faf6a"/></svg>WASLA</div>
  <h1>Kundeportal</h1><p>Chat med Wasla, se jeres opgaver og send bilag.</p>
  ${LIVE?`<div class="tabs"><button class="${mode=='ind'?'on':''}" data-m="ind">Log ind</button><button class="${mode=='ny'?'on':''}" data-m="ny">Opret bruger</button></div>
  <form id="lf">${mode=='ny'?'<label for="ln">Navn</label><input id="ln" required autocomplete="name">':''}<label for="le">E-mail</label><input id="le" type="email" required autocomplete="email"><label for="lp">Adgangskode</label><input id="lp" type="password" required minlength="8" autocomplete="${mode=='ny'?'new-password':'current-password'}"><div class="err" id="lerr" role="alert"></div><button class="btn g" style="width:100%">${mode=='ny'?'Opret bruger':'Log ind'}</button></form>`
