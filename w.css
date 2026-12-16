@@ -14,7 +14,7 @@ em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:40
 @media(prefers-reduced-motion:reduce){.fade{opacity:1;transform:none}}
 
 /* Header */
-.top{position:fixed;inset:0 0 auto 0;z-index:50;color:var(--cream);transition:background .35s,color .35s,box-shadow .35s}
+.top{position:fixed;inset:0 0 auto 0;z-index:50;color:var(--cream);transition:transform .45s cubic-bezier(.2,.75,.15,1),background .35s,color .35s,box-shadow .35s}
 .top .wrap{display:flex;align-items:center;gap:28px;height:72px}
 .top.sc{background:rgba(14,19,17,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.02em;text-decoration:none}

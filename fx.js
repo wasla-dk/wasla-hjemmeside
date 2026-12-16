@@ -16,12 +16,15 @@ if(h&&!still){
   requestAnimationFrame(function(){setTimeout(function(){h.classList.add('k-in')},80)});
 }
 if(still)return;
+function splitEl(el){Array.prototype.slice.call(el.childNodes).forEach(function(n){if(n.nodeType===3){var f=d.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;if(/^\s+$/.test(t)){f.appendChild(d.createTextNode(t));return}var o=d.createElement('span');o.className='kw';var i=d.createElement('span');i.textContent=t;o.appendChild(i);f.appendChild(o)});n.parentNode.replaceChild(f,n)}else if(n.nodeType===1)splitEl(n)})}
+requestAnimationFrame(function(){setTimeout(function(){B.classList.add('loaded')},60)});
 
 /* Afsløring ved scroll */
 B.classList.add('js-r');
 $$('.list').forEach(function(l){$$('.row',l).forEach(function(r,i){r.style.setProperty('--i',Math.min(i,10))})});
-var targets=$$('.zoom, .list, .mega');
-if('IntersectionObserver' in w){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.querySelector('.cnt'))count(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+$$('.sec h2').forEach(function(h2){splitEl(h2);$$('.kw>span',h2).forEach(function(s,i){s.style.transitionDelay=(i*45)+'ms'})});
+var targets=$$('.zoom, .list, .mega, .sec h2');
+if('IntersectionObserver' in w){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.tagName==='H2')e.target.classList.add('k-in');if(e.target.querySelector('.cnt'))count(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
   targets.forEach(function(t){io.observe(t)});
   var s=d.querySelector('.bt-s');if(s)io.observe(s)}
 else targets.forEach(function(t){t.classList.add('in')});
@@ -38,10 +41,11 @@ function fit(){if(!mega)return;var box=mega.clientWidth;mega.style.fontSize='100
 fit();w.addEventListener('resize',fit);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(fit);
 
 /* Scroll: bar, header, parallakse */
-var prog=d.querySelector('.prog'),top=d.querySelector('.top'),hi=d.querySelector('.hero .photo img'),tick=false;
+var ly=0,stk=d.querySelector('.hero .sticker'),prog=d.querySelector('.prog'),top=d.querySelector('.top'),hi=d.querySelector('.hero .photo img'),tick=false;
 function onScroll(){tick=false;var y=w.scrollY,H=d.documentElement.scrollHeight-w.innerHeight;
   if(prog)prog.style.setProperty('--p',H>0?y/H:0);
-  if(top)top.classList.toggle('sc',y>20);
+  if(top){top.classList.toggle('sc',y>20);if(!B.classList.contains('home'))top.classList.toggle('hide',y>ly&&y>300);ly=y}
+  if(stk)stk.style.transform='rotate('+(-12+y*.15)+'deg)';
   if(hi&&y<w.innerHeight*1.2)hi.style.transform='translateY('+(y*.12)+'px) scale(1.08)'}
 w.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
 

@@ -45,8 +45,8 @@ out = f'''<!doctype html>
 <meta name="theme-color" content="#0e1311">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 {fonts}
-<link rel="stylesheet" href="fx.css?v=2">
-<link rel="stylesheet" href="w.css?v=2">
+<link rel="stylesheet" href="fx.css?v=3">
+<link rel="stylesheet" href="w.css?v=3">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"ProfessionalService","name":"Wasla","url":"https://wasla.dk/","logo":"https://wasla.dk/some/profilbillede.png","image":"https://wasla.dk/og-wasla.jpg","telephone":"+45 60 48 44 70","founder":{{"@type":"Person","name":"Ali"}},"areaServed":"DK","knowsLanguage":["da","ar","en","ku","tr"],"description":"Wasla hjælper små virksomheder med hjemmeside, Google, sociale medier, bogføring og CVR.","priceRange":"$$"}}</script>
 </head>
 <body>
@@ -171,9 +171,9 @@ try{{await fetch('https://docs.google.com/forms/d/e/1FAIpQLScw_bkQncbWB_L1-tOPuC
 var ok=document.getElementById('ok');ok.innerHTML='Tak! Jeg ringer dig op inden for én hverdag. Vil du have svar hurtigere, så <a href="https://wa.me/4560484470?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">send beskeden på WhatsApp</a>.';ok.classList.add('on');e.target.reset()}});
 </script>
 <script src="ro.js" defer></script>
-<script src="w.js?v=2" defer></script>
+<script src="w.js?v=3" defer></script>
 <script src="wchat.js" defer></script>
-<script src="fx.js?v=2" defer></script>
+<script src="fx.js?v=3" defer></script>
 </body>
 </html>
 '''

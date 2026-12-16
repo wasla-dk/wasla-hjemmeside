@@ -65,3 +65,22 @@ body:after{content:"";position:fixed;inset:-50%;z-index:55;pointer-events:none;o
 @media(pointer:fine){.cur{display:block}}
 
 @media(prefers-reduced-motion:reduce){.js-k .kw>span,.js-r .zoom,.js-r .list .row,.js-r .mega{transform:none!important;clip-path:none!important;opacity:1!important;translate:none!important;transition:none!important}.cur{display:none!important}}
+
+/* v3: intro, overskrifter, header, hover */
+.js-r .hero .photo{clip-path:inset(0 0 100% 0);transition:clip-path 1.3s cubic-bezier(.77,0,.18,1) .15s}
+.js-r .hero .photo img{scale:1.25;transition:scale 2s cubic-bezier(.2,.75,.15,1) .15s}
+.js-r.loaded .hero .photo{clip-path:inset(0 0 0 0)}
+.js-r.loaded .hero .photo img{scale:1}
+.js-r .hx-full .bgp{clip-path:none}
+.js-r .sec h2 .kw>span{transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.75,.15,1)}
+.js-r .sec h2.k-in .kw>span{transform:none}
+.top{transition:transform .45s cubic-bezier(.2,.75,.15,1),box-shadow .3s,background .3s}
+.top.hide{transform:translateY(-100%)}
+.link{background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;text-decoration:none!important;transition:background-size .4s;padding-bottom:2px}
+.link:hover{background-size:100% 1.5px}
+.row{transition:background .35s,padding .35s}
+.row:hover{background:color-mix(in srgb,var(--ac) 7%,transparent)}
+.t-poster .row:hover,.t-brutal .row:hover{background:var(--ac);color:var(--ac-tx)}
+.t-poster .row:hover .p,.t-brutal .row:hover .d,.t-poster .row:hover .d{color:inherit}
+.sticker{will-change:transform}
+@media(prefers-reduced-motion:reduce){.js-r .hero .photo,.js-r .hero .photo img,.js-r .sec h2 .kw>span{clip-path:none!important;scale:1!important;transform:none!important}}

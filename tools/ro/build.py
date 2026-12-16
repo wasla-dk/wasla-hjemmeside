@@ -105,7 +105,7 @@ def page(d):
 {fontlink([st[1],st[2]]+(['Caveat'] if 'script' in ex else []))}
 <link rel="stylesheet" href="../ro.css?v=3">
 <link rel="stylesheet" href="../th.css?v=4">
-<link rel="stylesheet" href="../fx.css?v=2">
+<link rel="stylesheet" href="../fx.css?v=3">
 <style>{vars_}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
@@ -140,7 +140,7 @@ def page(d):
 <a class="wtag" href="https://wasla.dk/#kontakt"><b>Eksempel fra Wasla</b> <span>· få din egen side →</span></a>
 <script>window.D={json.dumps(data)}</script>
 <script src="../ro.js" defer></script>
-<script src="../fx.js?v=2" defer></script>
+<script src="../fx.js?v=3" defer></script>
 </body>
 </html>
 '''
