@@ -22,7 +22,7 @@ input,select,textarea,.chips button,.basket .q button,.row .add{background:var(-
 
 /* ========== POSTER: store versaler, flade farver, ticker ========== */
 .t-poster h1,.t-poster h2{text-transform:uppercase;font-weight:400;letter-spacing:0;line-height:.92}
-.t-poster h1{font-size:clamp(50px,7.2vw,112px);hyphens:manual}
+.t-poster h1{font-size:calc(var(--h1k,1)*clamp(50px,7.2vw,112px));hyphens:manual}
 .t-poster h2{font-size:clamp(44px,6vw,84px)}
 .t-poster h3{font-weight:400;text-transform:uppercase;font-size:24px}
 .t-poster .brand{font-size:28px;text-transform:uppercase;font-weight:400}
@@ -247,4 +247,4 @@ input,select,textarea,.chips button,.basket .q button,.row .add{background:var(-
 .t-brutal input,.t-brutal select,.t-brutal textarea,.t-brutal .chips button{border:2px solid var(--tx);border-radius:0}
 .t-brutal .foot{border-top:2px solid var(--tx)}
 .hx-poster .wrap>*,.hx-play .wrap>*,.hx-dark .txt{min-width:0}
-@media(max-width:600px){.t-poster h1{font-size:clamp(38px,11.5vw,60px);hyphens:auto}.t-playful h1,.t-dark h1,.t-warm h1,.t-luxe h1,.t-editorial h1{font-size:clamp(36px,10.5vw,56px)}}
+@media(max-width:600px){.t-poster h1{font-size:calc(var(--h1k,1)*clamp(36px,11vw,60px));hyphens:auto}.t-playful h1,.t-dark h1,.t-warm h1,.t-luxe h1,.t-editorial h1{font-size:clamp(36px,10.5vw,56px)}}

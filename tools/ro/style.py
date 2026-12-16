@@ -5,7 +5,7 @@ S = {
  'restaurant': ('editorial', 'Playfair Display', 'Work Sans', '#f3ebe0', '#2b1a12', '#9c3d1c', '#fff', '#d9a441', {}),
  'pizza':      ('poster', 'Anton', 'Work Sans', '#f4e9d8', '#1c1a17', '#d2321f', '#fff', '#2e6b3a', {'sticker': '450°'}),
  'burger':     ('poster', 'Bebas Neue', 'Archivo', '#ffd23f', '#111111', '#111111', '#ffd23f', '#e63b2e', {'sticker': 'Smash!'}),
- 'taco':       ('poster', 'Bowlby One', 'Rubik', '#1f5c4a', '#fbe9d2', '#ff7aa8', '#1b1b1b', '#ffc93c', {'sticker': '3 for 99'}),
+ 'taco':       ('poster', 'Bowlby One', 'Rubik', '#1f5c4a', '#fbe9d2', '#ff7aa8', '#1b1b1b', '#ffc93c', {'sticker': '3 for 99', 'h1k': .74}),
  'konditori':  ('warm', 'Fraunces', 'Nunito Sans', '#fbeef0', '#4a2a2a', '#c2566f', '#fff', '#7a4a35', {'script': 'Bagt i nat'}),
  'kaffe':      ('warm', 'DM Serif Display', 'DM Sans', '#efe6da', '#2a1d16', '#6b3f26', '#fff', '#c48a52', {'script': 'Ristet i går'}),
  'julelatte':  ('playful', 'Bricolage Grotesque', 'Bricolage Grotesque', '#b3261e', '#fff6ea', '#fff6ea', '#b3261e', '#f5c542', {'sticker': 'Kun i dec.'}),

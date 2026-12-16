@@ -61,7 +61,7 @@ def page(d):
     dark = sum(int(st[3][i:i+2],16) for i in (1,3,5)) < 300
     card = f"color-mix(in srgb,#fff 7%,{st[3]})" if dark else f"color-mix(in srgb,#fff 60%,{st[3]})"
     vars_ = (f":root{{--bg:{st[3]};--tx:{st[4]};--ac:{st[5]};--ac-tx:{st[6]};--ac2:{st[7]};--hf:'{st[1]}';--bf:'{st[2]}';"
-             f"--mut:color-mix(in srgb,{st[4]} 66%,{st[3]});--line:color-mix(in srgb,{st[4]} 18%,{st[3]});--card:{card};--field:{card}}}")
+             f"--mut:color-mix(in srgb,{st[4]} 66%,{st[3]});--line:color-mix(in srgb,{st[4]} 18%,{st[3]});--card:{card};--field:{card}" + (f";--h1k:{ex['h1k']}" if ex.get("h1k") else "") + "}")
     n1, n2 = ('I', 'II') if th == 'editorial' else ('01', '02')
     alt = f"{E(d['kind'])} hos {E(d['name'])}"
     btns = f'<div class="act"><a class="btn" href="#{act_id}">{E(d["cta"])}</a><a class="link" href="#priser">Se {sec_title.lower()}</a></div>'
@@ -103,8 +103,8 @@ def page(d):
 <meta property="og:title" content="{E(d['name'])} – {E(d['h1'])}"><meta property="og:description" content="{E(desc)}"><meta property="og:image" content="{img(ph[0],1200)}"><meta property="og:url" content="{url}">
 <meta name="theme-color" content="{st[3]}">
 {fontlink([st[1],st[2]]+(['Caveat'] if 'script' in ex else []))}
-<link rel="stylesheet" href="../ro.css">
-<link rel="stylesheet" href="../th.css">
+<link rel="stylesheet" href="../ro.css?v=3">
+<link rel="stylesheet" href="../th.css?v=3">
 <style>{vars_}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
