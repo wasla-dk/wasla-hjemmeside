@@ -36,7 +36,7 @@ h1,h2,p{margin:0}
 #load{position:fixed;inset:0;z-index:20;background:#05070b;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;color:var(--mute);font-weight:700;transition:opacity .8s}
 #load.gone{opacity:0;pointer-events:none}
 #load svg{animation:pulse 1.4s ease-in-out infinite}@keyframes pulse{50%{transform:scale(.88);opacity:.6}}
-#wm{position:fixed;inset:0;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='190'%3E%3Ctext x='30' y='115' transform='rotate(-18 160 95)' font-family='Arial' font-weight='800' font-size='30' fill='white'%3EWASLA %C2%B7 %D9%88%D8%B5%D9%84%D8%A9%3C/text%3E%3C/svg%3E")}
+#wm{position:fixed;inset:0;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='190'%3E%3Ctext x='30' y='115' transform='rotate(-18 160 95)' font-family='Arial' font-weight='800' font-size='30' fill='white'%3EWASLA%3C/text%3E%3C/svg%3E")}
 #top{position:fixed;left:16px;top:14px;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 10px;border-radius:14px}
 #top b{font-size:18px;font-weight:800;letter-spacing:.04em}
 #top span{font-family:'Noto Kufi Arabic',sans-serif;font-size:13px;color:var(--mute)}
@@ -436,7 +436,7 @@ const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-per
       }else{
         const mates=P.filter(p=>p.team===o.team&&p!==o&&!p.gk);
         const fwd=mates.filter(p=>(p.g.position.x-o.g.position.x)*T.dir>-6);
-        const m=(fwd.length&&Math.random()<.8?fwd:mates)[Math.floor(Math.random()*(fwd.length&&Math.random()<.8?fwd:mates).length)];
+        const pool=fwd.length&&Math.random()<.8?fwd:mates,m=pool[Math.floor(Math.random()*pool.length)];if(!m){B.hold=.5;return}
         tmp.set(m.g.position.x-o.g.position.x,m.g.position.z-o.g.position.z);const d=tmp.length();
         tmp.setLength(Math.min(26,8+d*.9));B.v.copy(tmp);B.vy=d>22?5+Math.random()*2:0;
       }
@@ -722,7 +722,7 @@ const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-per
   renderer.setAnimationLoop(now=>{
     if(hq){hover(hq);hq=null}
     boards.forEach(t=>t.offset.x=(now*.00004)%1);
-    live(now);
+    try{live(now)}catch(err){}
     if(mark.visible){pin.position.y=7+Math.sin(now*.003)*.45;const s=1+.35*((now*.0012)%1);halo.scale.setScalar(s);halo.material.opacity=1-((now*.0012)%1)}
     if(anim)anim(now);
     else if(view==='seat'){const t=base.t+yaw,p=base.p+pit;look.set(eye.x+Math.sin(t)*Math.cos(p),eye.y+Math.sin(p),eye.z+Math.cos(t)*Math.cos(p));camera.lookAt(look)}
