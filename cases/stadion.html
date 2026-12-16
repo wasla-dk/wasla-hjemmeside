@@ -172,7 +172,7 @@ h1,h2,p{margin:0}
 #pick .pf span{font-size:14px}
 #pick .pf div{display:flex;gap:8px}
 #pick .pf button{min-height:46px;padding:0 16px;border-radius:12px;font-weight:800}
-#pView{border:1px solid rgba(255,255,255,.25)}
+#pView{border:0;background:#ff5a3c;color:#fff;font-weight:700}
 #pDone{background:#fff;color:#0b0d12}
 @media (max-width:860px){.pb{width:28px;height:30px}.prow{gap:3px}#pick .pf div{width:100%}#pick .pf button{flex:1}}
 #pickbtn{border:1px solid rgba(255,255,255,.25)}
@@ -195,7 +195,7 @@ h1,h2,p{margin:0}
   <div class="box glass">
     <div class="ph"><div><h2 id="pT">Vælg sæde</h2><p id="pS"></p></div><button class="x" id="pX" type="button" aria-label="Luk">✕</button></div>
     <div id="pgw"><div id="pgi"></div></div>
-    <div class="pf"><span id="pI">Tryk på en ledig plads</span><div><button id="pView" type="button">Se udsigt herfra</button><button id="pDone" type="button">Færdig</button></div></div>
+    <div class="pf"><span id="pI">Tryk på en ledig plads</span><div><button id="pView" type="button">Se live i 3D</button><button id="pDone" type="button">Færdig</button></div></div>
   </div>
 </div>
 <div id="bar" class="glass">
@@ -212,7 +212,7 @@ h1,h2,p{margin:0}
   <div class="acts">
     <button id="choose" type="button">Vælg plads</button>
     <button id="pickbtn" type="button" disabled>Skift plads</button>
-    <button id="vbtn" type="button" disabled>Se udsigt</button>
+    <button id="vbtn" type="button" disabled>Se i 3D</button>
     <button id="buy" type="button" disabled>Køb billet</button>
   </div>
 </div>
@@ -642,7 +642,7 @@ const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-per
     const s=seats[sel],h=new THREE.Vector3(s.x,0,s.z).setLength(OD);h.y=PORT?200:95;
     camera.fov=innerWidth<700?58:42;camera.updateProjectionMatrix();
     fly(h,new THREE.Vector3(0,0,0),1800,15,()=>{view='over';controls.enabled=true;mark.visible=true});
-    $('vbtn').textContent='Se udsigt';
+    $('vbtn').textContent='Se i 3D';
   }
   $('vbtn').onclick=()=>view==='seat'?toOver():view==='over'&&toSeat();
   addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('pick').hidden){$('pick').hidden=true;return}toOver()}});
