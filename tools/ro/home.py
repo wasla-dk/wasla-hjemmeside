@@ -20,7 +20,7 @@ fonts = fontlink(sorted({S[i][1] for i in S} | {'Instrument Serif'}))
 fonts = fonts.replace('family=Instrument+Serif', 'family=Instrument+Serif:ital@0;1')
 
 CASES = [
- ('https://sikkertrafikant.dk', 'SikkerTrafikant', 'Køreskole i Lyngby. 5,0 på Google med 103 anmeldelser.', 'Rigtig kunde', img(9518018, 800)),
+ ('https://sikkertrafikant.dk', 'SikkerTrafikant', 'Køreskole i Lyngby. 5,0 på Google med 106 anmeldelser.', 'Rigtig kunde', img(9518018, 800)),
  ('cases/bio.html', 'Biograf i 3D', 'Vælg sæde og se lærredet fra netop den plads, før du køber.', '3D-demo', img(7991126, 800)),
  ('cases/stadion.html', 'Stadion', 'Drej arenaen og se banen fra jeres plads.', '3D-demo', img(33920550, 800)),
  ('cases/bolig.html', 'Bolig i 3D', 'Gå rundt i boligen, før I booker fremvisning.', '3D-demo', img(280222, 800)),
@@ -68,7 +68,7 @@ out = f'''<!doctype html>
 <h1>Vi forbinder jeres virksomhed med <em>kunderne</em>.</h1>
 <p class="lead">I passer det, I er bedst til. Vi klarer hjemmeside, Google og sociale medier, så kunderne finder jer og vælger jer.</p>
 <div class="act"><a class="btn" href="#kontakt">Book en gratis snak</a><a class="btn ghost" href="skabeloner.html">Se 32 eksempler</a><a class="btn ghost" href="#cases">Se cases</a></div>
-<div class="proof"><b>5,0 ★</b><span>103 anmeldelser på Google for vores egen køreskole · vi taler dansk, engelsk, arabisk og kurdisk</span></div>
+<div class="proof"><b>5,0 ★</b><span>106 anmeldelser på Google for vores egen køreskole · vi taler dansk, engelsk, arabisk og kurdisk</span></div>
 </div>
 <div class="netwrap" aria-hidden="true"><canvas id="net"></canvas></div>
 
@@ -162,7 +162,7 @@ out = f'''<!doctype html>
 <div class="fade"><p class="kick">Om Ali</p><blockquote>“Jeg har selv startet virksomhed i Danmark. Jeg ved, hvor svært det er at blive fundet, når man har travlt med <em>det, man er god til</em>.”</blockquote><p class="sig">Ali · grundlægger af Wasla og kørelærer hos SikkerTrafikant i Lyngby</p></div>
 <div class="nums fade">
 <div><b class="cnt">32</b><span>skabeloner i hver sin stil</span></div>
-<div><b class="cnt">103</b><span>anmeldelser på Google, 5,0 i snit</span></div>
+<div><b class="cnt">106</b><span>anmeldelser på Google, 5,0 i snit</span></div>
 <div><b class="cnt">14</b><span>dage til en færdig hjemmeside</span></div>
 <div><b class="cnt">5</b><span>sprog: dansk, engelsk, arabisk, kurdisk og tyrkisk</span></div>
 </div>
