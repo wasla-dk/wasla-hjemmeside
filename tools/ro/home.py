@@ -43,10 +43,10 @@ out = f'''<!doctype html>
 <meta property="og:description" content="Hjemmeside, Google, sociale medier, bogføring og CVR. Du taler med Ali hele vejen.">
 <meta property="og:url" content="https://wasla.dk/"><meta property="og:type" content="website"><meta property="og:image" content="https://wasla.dk/og-wasla.jpg"><meta property="og:locale" content="da_DK"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0e1311">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 {fonts}
 <link rel="stylesheet" href="fx.css?v=4">
-<link rel="stylesheet" href="w.css?v=8">
+<link rel="stylesheet" href="w.css?v=9">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"ProfessionalService","name":"Wasla","url":"https://wasla.dk/","logo":"https://wasla.dk/some/profilbillede.png","image":"https://wasla.dk/og-wasla.jpg","telephone":"+45 60 48 44 70","founder":{{"@type":"Person","name":"Ali"}},"areaServed":"DK","knowsLanguage":["da","ar","en","ku","tr"],"description":"Wasla hjælper små virksomheder med hjemmeside, Google, sociale medier, bogføring og CVR.","priceRange":"$$"}}</script>
 </head>
 <body>
@@ -55,7 +55,7 @@ out = f'''<!doctype html>
 <div class="prog" aria-hidden="true"></div>
 <header class="top"><div class="wrap">
 <a class="logo" href="#" aria-label="Wasla forside"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M5 16 C 11 2, 23 2, 29 16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="5" cy="16" r="4.5" fill="currentColor"/><circle cx="29" cy="16" r="4.5" fill="var(--mint)"/></svg>Wasla</a>
-<nav class="menu" aria-label="Menu"><a href="#arbejde"><i>01.</i>Eksempler</a><a href="#cases"><i>02.</i>Cases</a><a href="#ydelser"><i>03.</i>Ydelser</a><a href="#priser"><i>04.</i>Priser</a><a href="#om"><i>05.</i>Om Ali</a></nav>
+<nav class="menu" aria-label="Menu"><a href="#arbejde">Eksempler</a><a href="#cases">Cases</a><a href="#ydelser">Ydelser</a><a href="#priser">Priser</a><a href="#om">Om Ali</a></nav>
 <a class="pill" href="#kontakt">Book en snak</a>
 </div></header>
 <main>
@@ -65,13 +65,13 @@ out = f'''<!doctype html>
 <div class="wrap hgrid">
 <div class="htxt">
 <p class="eyebrow"><span class="dot"></span>Wasla er arabisk og betyder <em>forbindelse</em></p>
-<h1><b>Vi forbinder</b> <span>jeres virksomhed</span> <b>med kunderne.</b></h1>
+<h1>Vi forbinder jeres virksomhed med <em>kunderne</em>.</h1>
 <p class="lead">I passer det, I er bedst til. Vi klarer hjemmeside, Google og sociale medier, så kunderne finder jer og vælger jer.</p>
 <div class="act"><a class="btn" href="#kontakt">Book en gratis snak</a><a class="btn ghost" href="skabeloner.html">Se 32 eksempler</a><a class="btn ghost" href="#cases">Se cases</a></div>
 <ul class="trust"><li>Gratis første snak</li><li>Fast pris, før vi går i gang</li><li>Svar inden for én hverdag</li></ul>
 </div>
 <div class="netwrap" aria-hidden="true"><canvas id="net"></canvas></div>
-<div class="avail"><span>Lyngby · Hele Danmark</span><b>Tager nye kunder <i></i></b></div>
+
 </div>
 <div class="marq" aria-hidden="true"><div>{marq}{marq}</div></div>
 </section>
@@ -103,18 +103,18 @@ out = f'''<!doctype html>
 </section>
 
 <section class="sec" id="arbejde">
-<div class="wrap shead fade"><p class="kick">01 · Arbejde</p><h2>32 brancher.<br><em>32 personligheder.</em></h2><p class="mut">Ingen skabelon ligner den næste. Hver side har sin egen skrift, sine egne farver og en funktion, der passer til branchen: bestilling, booking eller webshop. Træk sidelæns, og klik for at prøve.</p></div>
+<div class="wrap shead fade"><p class="kick">Arbejde</p><h2>32 brancher.<br><em>32 personligheder.</em></h2><p class="mut">Ingen skabelon ligner den næste. Hver side har sin egen skrift, sine egne farver og en funktion, der passer til branchen: bestilling, booking eller webshop. Træk sidelæns, og klik for at prøve.</p></div>
 <div class="rail" tabindex="0" aria-label="Eksempler, rul sidelæns">{cards}<a class="tc more" href="skabeloner.html"><b>Se alle 32</b><span>→</span></a></div>
 <div class="wrap railnav"><button class="rb" data-d="-1" aria-label="Forrige">←</button><button class="rb" data-d="1" aria-label="Næste">→</button></div>
 </section>
 
 <section class="sec dark" id="cases">
-<div class="wrap shead fade"><p class="kick">02 · Cases</p><h2>Rigtige kunder<br><em>og egne projekter.</em></h2><p class="mut">SikkerTrafikant er en rigtig kunde. De andre er projekter og demoer, vi selv har bygget. Klik og prøv dem.</p></div>
+<div class="wrap shead fade"><p class="kick">Cases</p><h2>Rigtige kunder<br><em>og egne projekter.</em></h2><p class="mut">SikkerTrafikant er en rigtig kunde. De andre er projekter og demoer, vi selv har bygget. Klik og prøv dem.</p></div>
 <div class="wrap cgrid">{caserows}</div>
 </section>
 
 <section class="sec" id="ydelser">
-<div class="wrap shead fade"><p class="kick">03 · Ydelser</p><h2>Alt det, der får<br><em>kunderne ind ad døren.</em></h2><p class="mut">Priserne er ekskl. moms. Ingen binding på de månedlige ydelser.</p></div>
+<div class="wrap shead fade"><p class="kick">Ydelser</p><h2>Alt det, der får<br><em>kunderne ind ad døren.</em></h2><p class="mut">Priserne er ekskl. moms. Ingen binding på de månedlige ydelser.</p></div>
 <div class="wrap grid8">
 <div class="sv big fade"><span class="sn">Hjemmeside</span><b class="sp">fra 9.495 kr.</b><p>Op til 5 sider med booking, bestilling eller webshop. Klar på cirka 14 dage, og I ejer den selv.</p><a href="skabeloner.html">Se eksempler →</a></div>
 <div class="sv fade"><span class="sn">Google-profil</span><b class="sp">1.795 kr./md.</b><p>Profil, fotos og åbningstider. Vi svarer på anmeldelser og sender en rapport hver måned.</p></div>
@@ -128,7 +128,7 @@ out = f'''<!doctype html>
 </section>
 
 <section class="sec" id="proces">
-<div class="wrap shead fade"><p class="kick">04 · Sådan foregår det</p><h2>Fra første snak<br><em>til første kunde.</em></h2></div>
+<div class="wrap shead fade"><p class="kick">Sådan foregår det</p><h2>Fra første snak<br><em>til første kunde.</em></h2></div>
 <div class="wrap steps">
 <svg class="wire" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M10 20 C 250 -10, 350 50, 500 20 S 760 -10, 990 20" pathLength="1"/></svg>
 <div class="st fade"><b>1</b><h3>Vi tager en snak</h3><p>20 minutter i telefonen eller over kaffe. Gratis, og du taler med mig, Ali.</p></div>
@@ -138,7 +138,7 @@ out = f'''<!doctype html>
 </section>
 
 <section class="sec dark" id="priser">
-<div class="wrap shead fade"><p class="kick">04 · Priser</p><h2>Kendt pris.<br><em>Ingen overraskelser.</em></h2><p class="mut">Betal månedligt uden opstart, eller køb det hele én gang. Priserne er ekskl. moms.</p></div>
+<div class="wrap shead fade"><p class="kick">Priser</p><h2>Kendt pris.<br><em>Ingen overraskelser.</em></h2><p class="mut">Betal månedligt uden opstart, eller køb det hele én gang. Priserne er ekskl. moms.</p></div>
 <div class="wrap"><div class="ptabs" role="tablist"><button role="tab" aria-selected="true" data-t="md">Månedligt · 0 kr. i opstart</button><button role="tab" aria-selected="false" data-t="en">Engangspris</button></div></div>
 <div class="wrap plans pset on" data-t="md">
 <div class="plan fade"><h3>Synlig</h3><span class="mut">Bliv fundet på Google</span><div class="pr">1.795 kr.</div><span class="mut sm">pr. måned</span><ul><li>Google-profil sat op og passet</li><li>Svar på alle anmeldelser</li><li>NFC-skilt til anmeldelser</li></ul><a class="btn ghost" href="#kontakt">Vælg Synlig</a></div>
@@ -166,7 +166,7 @@ out = f'''<!doctype html>
 
 <section class="sec" id="om">
 <div class="wrap about">
-<div class="fade"><p class="kick">06 · Om Ali</p><blockquote>“Jeg har selv startet virksomhed i Danmark. Jeg ved, hvor svært det er at blive fundet, når man har travlt med <em>det, man er god til</em>.”</blockquote><p class="sig">Ali · grundlægger af Wasla og kørelærer hos SikkerTrafikant i Lyngby</p></div>
+<div class="fade"><p class="kick">Om Ali</p><blockquote>“Jeg har selv startet virksomhed i Danmark. Jeg ved, hvor svært det er at blive fundet, når man har travlt med <em>det, man er god til</em>.”</blockquote><p class="sig">Ali · grundlægger af Wasla og kørelærer hos SikkerTrafikant i Lyngby</p></div>
 <div class="nums fade">
 <div><b class="cnt">32</b><span>skabeloner i hver sin stil</span></div>
 <div><b class="cnt">103</b><span>anmeldelser på Google, 5,0 i snit</span></div>
@@ -178,7 +178,7 @@ out = f'''<!doctype html>
 
 <section class="sec dark" id="kontakt">
 <div class="wrap action">
-<div class="fade"><p class="kick">07 · Kontakt</p><h2 class="huge">Lad os tage<br><em>en snak.</em></h2><p class="mut">Skriv, hvad du gerne vil have hjælp til. Jeg svarer inden for én hverdag.</p>
+<div class="fade"><p class="kick">Kontakt</p><h2 class="huge">Lad os tage<br><em>en snak.</em></h2><p class="mut">Skriv, hvad du gerne vil have hjælp til. Jeg svarer inden for én hverdag.</p>
 <div class="clinks"><a href="tel:+4560484470">Ring 60 48 44 70</a><a href="https://wa.me/4560484470" target="_blank" rel="noopener">Skriv på WhatsApp</a><a href="#kontakt" data-wchat="book">Book et møde</a></div></div>
 <div class="card fade"><form id="cf"><label for="n">Navn</label><input id="n" required autocomplete="name"><label for="t">Telefon</label><input id="t" type="tel" required autocomplete="tel"><label for="b">Hvad vil du have hjælp til?</label><textarea id="b" rows="4"></textarea><button class="btn" type="submit">Send</button></form>
 <div class="done" id="ok" role="status"></div><p class="sm mut">Jeg bruger kun dine oplysninger til at kontakte dig. Læs <a href="privatliv.html">privatlivspolitikken</a>.</p></div>

@@ -217,15 +217,7 @@ html:not(.js) .pre{display:none}
  .phcap{display:none}.ssteps{padding:4vh 0 10vh}.ss{min-height:46vh}.ssteps .kick{margin-bottom:4vh}.ss h3{font-size:30px}.ss p{font-size:16px}}
 .dark .shead p.mut{color:#9aa39d}
 
-/* v5: filmisk hero, kondenseret type */
-.hero h1,h2,.sn,.ss h3,.cct b,.tc.more b,.plan .pr,.nums b,.pre b,.marq span{font-family:'Barlow Condensed','Schibsted Grotesk',sans-serif;text-transform:uppercase;letter-spacing:-.005em}
-.hero h1{font-size:clamp(58px,9vw,150px);line-height:.86;font-weight:800;display:flex;flex-direction:column}
-.hero h1 b{font-weight:800}
-.hero h1>span{font-weight:600;color:#c9d1cc;font-size:.52em;line-height:1.05;letter-spacing:.01em;margin:.12em 0}
-.hero h1 b:last-child{color:var(--mint)}
-h2{font-size:clamp(46px,6.4vw,96px);line-height:.9;font-weight:800}
-h2 em{font-family:'Barlow Condensed',sans-serif;font-style:normal;font-weight:600;color:var(--green);font-size:1em}
-.dark h2 em{color:var(--mint)}
+/* v6: Waslas egen stil – rund fed skrift + grøn kursiv */
 .hbg{position:absolute;inset:0;overflow:hidden}
 .hbg img{width:100%;height:100%;object-fit:cover;opacity:.55;transform:scale(1.08);animation:kb 24s ease-in-out infinite alternate}
 .hbg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 18%,rgba(14,19,17,.55) 60%,rgba(14,19,17,.35)),linear-gradient(0deg,var(--ink),transparent 40%)}
@@ -235,10 +227,6 @@ h2 em{font-family:'Barlow Condensed',sans-serif;font-style:normal;font-weight:60
 .htxt{padding-top:4vh}
 .trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:30px;font-size:14px;color:#aab3ae}
 .trust li:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--mint);margin-right:9px;vertical-align:middle}
-.avail{position:absolute;right:28px;bottom:150px;text-align:right;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#9aa39d;display:flex;flex-direction:column;gap:6px;z-index:2}
-.avail b{color:var(--cream);font-weight:600}.avail i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mint);margin-left:8px;animation:pulse 2.2s infinite}
-@media(max-width:900px){.avail{display:none}}
-.menu a{display:flex;gap:6px;font-size:13px;letter-spacing:.12em;text-transform:uppercase}.menu i{font-style:normal;color:var(--mint);opacity:.8}
 /* Søjler */
 .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .pc{position:relative;display:block;aspect-ratio:4/5;max-height:620px;width:100%;border-radius:var(--r);overflow:hidden;text-decoration:none;color:var(--cream);background:var(--ink)}
@@ -246,35 +234,35 @@ h2 em{font-family:'Barlow Condensed',sans-serif;font-style:normal;font-weight:60
 .pc:hover img{transform:scale(1.06)}
 .pc:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,19,17,.75),rgba(14,19,17,.15) 45%,rgba(14,19,17,.85))}
 .pc div{position:absolute;inset:0;z-index:1;padding:36px;display:flex;flex-direction:column}
-.pc h3{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;font-size:clamp(48px,5.4vw,84px);line-height:.9;font-weight:800}
+.pc h3{font-size:clamp(48px,5.4vw,84px);line-height:.9;font-weight:800}
 .pc p{margin-top:14px;max-width:24em;color:#d6dcd8}
 .pc span{margin-top:auto;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);font-weight:600}
 @media(max-width:760px){.pgrid{grid-template-columns:1fr}.pc{aspect-ratio:4/4.4}.pc div{padding:24px}}
-.menu{gap:20px}.menu a{letter-spacing:.08em;font-size:12.5px}
-@media(max-width:1180px){.menu i{display:none}.menu{gap:16px}}
-@media(max-width:1020px){.menu{display:none}.pill{margin-left:auto}}
-.hero h1 b{white-space:nowrap}
-.hero h1{font-size:clamp(52px,7.6vw,128px)}
 #net{right:-26%}
-@media(max-width:600px){.hero h1{font-size:clamp(44px,13vw,64px)}}
 /* Pris-faner, ejerskab, tjek, AI-telefon */
 .ptabs{display:inline-flex;gap:4px;padding:5px;border:1px solid #2a332f;border-radius:999px;margin-bottom:34px}
 .ptabs button{font:600 15px 'Schibsted Grotesk',sans-serif;border:0;background:transparent;color:#c5ccc8;padding:12px 20px;border-radius:999px;cursor:pointer}
 .ptabs button[aria-selected=true]{background:var(--mint);color:var(--ink)}
 .pset{display:none}.pset.on{display:grid}
 .own{margin-top:30px}.own div{border:1px solid #2a332f;border-radius:var(--r);padding:22px 26px;display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
-.own b{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;font-size:28px;color:var(--mint)}.own span{color:#c5ccc8;max-width:60em}
+.own b{font-size:28px;color:var(--mint)}.own span{color:#c5ccc8;max-width:60em}
 .tgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:start}
 .aform{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
 .aform input{flex:1;min-width:220px;font:inherit;font-size:18px;padding:16px 20px;border-radius:999px;border:1.5px solid var(--ink);background:#fffdf8;color:var(--ink)}
 .ares{margin-top:22px}
 .ares .sc{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .ares .g{background:#fffdf8;border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center}
-.ares .g b{display:block;font:800 52px/1 'Barlow Condensed',sans-serif}.ares .g span{font-size:13px;color:var(--mut)}
+.ares .g b{display:block;font:800 52px/1 'Schibsted Grotesk',sans-serif}.ares .g span{font-size:13px;color:var(--mut)}
 .ares .ok b{color:#1f8a4c}.ares .mid b{color:#c77d0a}.ares .bad b{color:#c2392b}
 .ares p{margin-top:14px;color:var(--mut)}
 .aicall{background:var(--ink);color:var(--cream);border-radius:var(--r);padding:34px;display:flex;flex-direction:column;gap:14px}
-.aicall .kick{color:var(--mint);margin:0}.aicall h3{font:800 clamp(40px,4vw,60px)/.9 'Barlow Condensed',sans-serif;text-transform:uppercase}
-.aicall p{color:#c5ccc8}.aip b{display:block;font:800 34px 'Barlow Condensed',sans-serif;color:var(--mint)}.aip span{font-size:14px;color:#9aa39d}
+.aicall .kick{color:var(--mint);margin:0}.aicall h3{font:800 clamp(36px,3.6vw,54px)/.95 'Schibsted Grotesk',sans-serif}
+.aicall p{color:#c5ccc8}.aip b{display:block;font:800 34px 'Schibsted Grotesk',sans-serif;color:var(--mint)}.aip span{font-size:14px;color:#9aa39d}
 .aicall .btn{align-self:flex-start}
 @media(max-width:900px){.tgrid{grid-template-columns:1fr}}
+
+.pc h3{letter-spacing:-.04em;line-height:.95}
+.own b{font-weight:800;letter-spacing:-.02em}
+.aicall h3{letter-spacing:-.04em}
+.ares .g b{letter-spacing:-.04em}
+.hero h1{font-size:clamp(48px,7.2vw,112px)}
