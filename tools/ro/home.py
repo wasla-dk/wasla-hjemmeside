@@ -46,7 +46,7 @@ out = f'''<!doctype html>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
 {fonts}
 <link rel="stylesheet" href="fx.css?v=4">
-<link rel="stylesheet" href="w.css?v=5">
+<link rel="stylesheet" href="w.css?v=6">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"ProfessionalService","name":"Wasla","url":"https://wasla.dk/","logo":"https://wasla.dk/some/profilbillede.png","image":"https://wasla.dk/og-wasla.jpg","telephone":"+45 60 48 44 70","founder":{{"@type":"Person","name":"Ali"}},"areaServed":"DK","knowsLanguage":["da","ar","en","ku","tr"],"description":"Wasla hjælper små virksomheder med hjemmeside, Google, sociale medier, bogføring og CVR.","priceRange":"$$"}}</script>
 </head>
 <body>
