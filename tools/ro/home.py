@@ -43,10 +43,10 @@ out = f'''<!doctype html>
 <meta property="og:description" content="Hjemmeside, Google, sociale medier, bogføring og CVR. Du taler med Ali hele vejen.">
 <meta property="og:url" content="https://wasla.dk/"><meta property="og:type" content="website"><meta property="og:image" content="https://wasla.dk/og-wasla.jpg"><meta property="og:locale" content="da_DK"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0e1311">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
 {fonts}
 <link rel="stylesheet" href="fx.css?v=4">
-<link rel="stylesheet" href="w.css?v=4">
+<link rel="stylesheet" href="w.css?v=5">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"ProfessionalService","name":"Wasla","url":"https://wasla.dk/","logo":"https://wasla.dk/some/profilbillede.png","image":"https://wasla.dk/og-wasla.jpg","telephone":"+45 60 48 44 70","founder":{{"@type":"Person","name":"Ali"}},"areaServed":"DK","knowsLanguage":["da","ar","en","ku","tr"],"description":"Wasla hjælper små virksomheder med hjemmeside, Google, sociale medier, bogføring og CVR.","priceRange":"$$"}}</script>
 </head>
 <body>
@@ -55,26 +55,35 @@ out = f'''<!doctype html>
 <div class="prog" aria-hidden="true"></div>
 <header class="top"><div class="wrap">
 <a class="logo" href="#" aria-label="Wasla forside"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M5 16 C 11 2, 23 2, 29 16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="5" cy="16" r="4.5" fill="currentColor"/><circle cx="29" cy="16" r="4.5" fill="var(--mint)"/></svg>Wasla</a>
-<nav class="menu" aria-label="Menu"><a href="#arbejde">Arbejde</a><a href="#ydelser">Ydelser</a><a href="#priser">Priser</a><a href="#om">Om Ali</a></nav>
+<nav class="menu" aria-label="Menu"><a href="#arbejde"><i>01.</i>Eksempler</a><a href="#cases"><i>02.</i>Cases</a><a href="#ydelser"><i>03.</i>Ydelser</a><a href="#priser"><i>04.</i>Priser</a><a href="#om"><i>05.</i>Om Ali</a></nav>
 <a class="pill" href="#kontakt">Book en snak</a>
 </div></header>
 <main>
 
 <section class="hero dark">
-<div class="glowl" aria-hidden="true"></div>
+<div class="hbg" aria-hidden="true"><img src="https://images.pexels.com/photos/17476619/pexels-photo-17476619.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="" width="1920" height="1280" fetchpriority="high"></div>
 <div class="wrap hgrid">
 <div class="htxt">
 <p class="eyebrow"><span class="dot"></span>Wasla er arabisk og betyder <em>forbindelse</em></p>
-<h1>Vi forbinder jeres virksomhed med <em>kunderne</em>.</h1>
+<h1><b>Vi forbinder</b> <span>jeres virksomhed</span> <b>med kunderne.</b></h1>
 <p class="lead">I passer det, I er bedst til. Vi klarer hjemmeside, Google og sociale medier, så kunderne finder jer og vælger jer.</p>
 <div class="act"><a class="btn" href="#kontakt">Book en gratis snak</a><a class="btn ghost" href="skabeloner.html">Se 32 eksempler</a><a class="btn ghost" href="#cases">Se cases</a></div>
-<div class="proof"><b>5,0 ★</b><span>103 anmeldelser på Google for vores egen køreskole</span></div>
+<ul class="trust"><li>Gratis første snak</li><li>Fast pris, før vi går i gang</li><li>Svar inden for én hverdag</li></ul>
 </div>
 <div class="netwrap" aria-hidden="true"><canvas id="net"></canvas></div>
+<div class="avail"><span>Lyngby · Hele Danmark</span><b>Tager nye kunder <i></i></b></div>
 </div>
 <div class="marq" aria-hidden="true"><div>{marq}{marq}</div></div>
 </section>
 
+
+<section class="sec pil" id="hvad">
+<div class="wrap shead fade"><p class="kick">Det hele hænger sammen</p><h2>Først skal de finde jer.<br><em>Så skal de vælge jer.</em></h2><p class="mut">Mange bureauer laver én af delene. Vi tager begge, så Google, Instagram og hjemmesiden arbejder sammen i stedet for hver for sig.</p></div>
+<div class="wrap pgrid">
+<a class="pc fade" href="#ydelser"><img src="https://images.pexels.com/photos/15636542/pexels-photo-15636542.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="" loading="lazy" width="1200" height="1500"><div><h3>Bliv fundet</h3><p>Google-profil, anmeldelser, Instagram, TikTok og Facebook. Så I er dem, folk ser først.</p><span>Google · SoMe · Anmeldelser →</span></div></a>
+<a class="pc fade" href="skabeloner.html"><img src="https://images.pexels.com/photos/5763195/pexels-photo-5763195.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="" loading="lazy" width="1200" height="1500"><div><h3>Bliv valgt</h3><p>En hjemmeside, der ligner jer, med booking, bestilling eller webshop. Så besøget bliver til en kunde.</p><span>Hjemmeside · Booking · Webshop →</span></div></a>
+</div>
+</section>
 
 <section class="scrolly" id="saadan">
 <div class="wrap sgrid">
@@ -171,7 +180,7 @@ try{{await fetch('https://docs.google.com/forms/d/e/1FAIpQLScw_bkQncbWB_L1-tOPuC
 var ok=document.getElementById('ok');ok.innerHTML='Tak! Jeg ringer dig op inden for én hverdag. Vil du have svar hurtigere, så <a href="https://wa.me/4560484470?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">send beskeden på WhatsApp</a>.';ok.classList.add('on');e.target.reset()}});
 </script>
 <script src="ro.js" defer></script>
-<script src="w.js?v=3" defer></script>
+<script src="w.js?v=4" defer></script>
 <script src="wchat.js" defer></script>
 <script src="fx.js?v=3" defer></script>
 </body>
