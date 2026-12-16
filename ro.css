@@ -27,7 +27,7 @@ p{margin:0 0 1em}
 .link{font-weight:500}
 /* hero */
 .hero{padding:56px 0 40px}
-.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}.hero .wrap+.wrap{display:block}
 .hero .kick{font-size:15px;color:var(--mut);margin-bottom:18px}
 .hero p.lead{font-size:19px;color:#3d3a35;max-width:30em;margin:22px 0 28px}
 .hero .act{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
