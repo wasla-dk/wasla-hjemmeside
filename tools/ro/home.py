@@ -197,7 +197,7 @@ try{{await fetch('https://docs.google.com/forms/d/e/1FAIpQLScw_bkQncbWB_L1-tOPuC
 var ok=document.getElementById('ok');ok.innerHTML='Tak! Jeg ringer dig op inden for én hverdag. Vil du have svar hurtigere, så <a href="https://wa.me/4560484470?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">send beskeden på WhatsApp</a>.';ok.classList.add('on');e.target.reset()}});
 </script>
 <script src="ro.js" defer></script>
-<script src="w.js?v=5" defer></script>
+<script src="w.js?v=6" defer></script>
 <script src="wchat.js" defer></script>
 <script src="fx.js?v=3" defer></script>
 </body>
