@@ -64,3 +64,17 @@ try{var w=fr.contentWindow,d=w.document,top=0;
  w.scrollTo({top:top,behavior:'smooth'})}catch(e){}}
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)go(+e.target.dataset.s)})},{rootMargin:'-45% 0px -45% 0px'});steps.forEach(function(s){io.observe(s)})}
 else go(0)})();
+
+/* Pris-faner */
+(function(){var tabs=document.querySelectorAll('.ptabs button');tabs.forEach(function(b){b.addEventListener('click',function(){tabs.forEach(function(x){x.setAttribute('aria-selected',x===b)});document.querySelectorAll('.pset').forEach(function(p){var on=p.dataset.t===b.dataset.t;p.classList.toggle('on',on);if(on)p.querySelectorAll('.fade').forEach(function(f){f.classList.add('in')})})})})})();
+
+/* Gratis tjek med Google PageSpeed */
+(function(){var f=document.getElementById('audit');if(!f)return;var r=document.getElementById('ares');
+f.addEventListener('submit',async function(e){e.preventDefault();var u=document.getElementById('aurl').value.trim();if(!/^https?:\/\//i.test(u))u='https://'+u;
+r.innerHTML='<p>Måler '+u.replace(/</g,'')+' … det tager 15–30 sekunder.</p>';
+try{var api='https://www.googleapis.com/pagespeedonline/v5/runPagespeed?strategy=mobile&category=performance&category=seo&category=accessibility&url='+encodeURIComponent(u);
+var j=await (await fetch(api)).json();if(!j.lighthouseResult)throw 0;var c=j.lighthouseResult.categories;
+function g(k,n){var v=Math.round((c[k]&&c[k].score||0)*100);return '<div class="g '+(v>=90?'ok':v>=50?'mid':'bad')+'"><b>'+v+'</b><span>'+n+'</span></div>'}
+var low=['performance','seo','accessibility'].some(function(k){return c[k]&&c[k].score<.9});
+r.innerHTML='<div class="sc">'+g('performance','Hastighed på mobil')+g('seo','Google-venlig')+g('accessibility','Tilgængelighed')+'</div><p>'+(low?'Der er plads til forbedring. <a href="#kontakt">Skriv til Ali</a>, så gennemgår vi resultatet gratis med jer.':'Flot! Siden er i god form. Vil I have flere kunder fra den, så <a href="#kontakt">skriv til Ali</a>.')+'</p>'}
+catch(x){r.innerHTML='<p>Vi kunne ikke måle siden lige nu. Tjek adressen, eller <a href="#kontakt">skriv til Ali</a>, så tjekker vi den for jer.</p>'}})})();
