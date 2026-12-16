@@ -37,16 +37,16 @@ out = f'''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wasla – hjemmesider, Google og sociale medier til små virksomheder</title>
-<meta name="description" content="Wasla er arabisk og betyder forbindelse. Vi forbinder jeres virksomhed med kunderne: hjemmeside, Google, sociale medier, bogføring og CVR. Du taler med Ali hele vejen.">
+<meta name="description" content="Wasla er arabisk og betyder forbindelse. Vi forbinder jeres virksomhed med kunderne: hjemmeside, Google, sociale medier, bogføring og CVR. Ali svarer selv, på dansk, engelsk, arabisk eller kurdisk.">
 <link rel="canonical" href="https://wasla.dk/">
 <meta property="og:title" content="Wasla – vi forbinder jeres virksomhed med kunderne">
-<meta property="og:description" content="Hjemmeside, Google, sociale medier, bogføring og CVR. Du taler med Ali hele vejen.">
+<meta property="og:description" content="Hjemmeside, Google, sociale medier, bogføring og CVR. Ali svarer selv, på dansk, engelsk, arabisk eller kurdisk.">
 <meta property="og:url" content="https://wasla.dk/"><meta property="og:type" content="website"><meta property="og:image" content="https://wasla.dk/og-wasla.jpg"><meta property="og:locale" content="da_DK"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0e1311">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 {fonts}
 <link rel="stylesheet" href="fx.css?v=4">
-<link rel="stylesheet" href="w.css?v=9">
+<link rel="stylesheet" href="w.css?v=10">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"ProfessionalService","name":"Wasla","url":"https://wasla.dk/","logo":"https://wasla.dk/some/profilbillede.png","image":"https://wasla.dk/og-wasla.jpg","telephone":"+45 60 48 44 70","founder":{{"@type":"Person","name":"Ali"}},"areaServed":"DK","knowsLanguage":["da","ar","en","ku","tr"],"description":"Wasla hjælper små virksomheder med hjemmeside, Google, sociale medier, bogføring og CVR.","priceRange":"$$"}}</script>
 </head>
 <body>
@@ -68,7 +68,7 @@ out = f'''<!doctype html>
 <h1>Vi forbinder jeres virksomhed med <em>kunderne</em>.</h1>
 <p class="lead">I passer det, I er bedst til. Vi klarer hjemmeside, Google og sociale medier, så kunderne finder jer og vælger jer.</p>
 <div class="act"><a class="btn" href="#kontakt">Book en gratis snak</a><a class="btn ghost" href="skabeloner.html">Se 32 eksempler</a><a class="btn ghost" href="#cases">Se cases</a></div>
-<ul class="trust"><li>Gratis første snak</li><li>Fast pris, før vi går i gang</li><li>Svar inden for én hverdag</li></ul>
+<div class="proof"><b>5,0 ★</b><span>103 anmeldelser på Google for vores egen køreskole · vi taler dansk, engelsk, arabisk og kurdisk</span></div>
 </div>
 <div class="netwrap" aria-hidden="true"><canvas id="net"></canvas></div>
 
@@ -77,13 +77,6 @@ out = f'''<!doctype html>
 </section>
 
 
-<section class="sec pil" id="hvad">
-<div class="wrap shead fade"><p class="kick">Det hele hænger sammen</p><h2>Først skal de finde jer.<br><em>Så skal de vælge jer.</em></h2><p class="mut">Mange bureauer laver én af delene. Vi tager begge, så Google, Instagram og hjemmesiden arbejder sammen i stedet for hver for sig.</p></div>
-<div class="wrap pgrid">
-<a class="pc fade" href="#ydelser"><img src="https://images.pexels.com/photos/15636542/pexels-photo-15636542.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="" loading="lazy" width="1200" height="1500"><div><h3>Bliv fundet</h3><p>Google-profil, anmeldelser, Instagram, TikTok og Facebook. Så I er dem, folk ser først.</p><span>Google · SoMe · Anmeldelser →</span></div></a>
-<a class="pc fade" href="skabeloner.html"><img src="https://images.pexels.com/photos/5763195/pexels-photo-5763195.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="" loading="lazy" width="1200" height="1500"><div><h3>Bliv valgt</h3><p>En hjemmeside, der ligner jer, med booking, bestilling eller webshop. Så besøget bliver til en kunde.</p><span>Hjemmeside · Booking · Webshop →</span></div></a>
-</div>
-</section>
 
 <section class="scrolly" id="saadan">
 <div class="wrap sgrid">
@@ -131,14 +124,14 @@ out = f'''<!doctype html>
 <div class="wrap shead fade"><p class="kick">Sådan foregår det</p><h2>Fra første snak<br><em>til første kunde.</em></h2></div>
 <div class="wrap steps">
 <svg class="wire" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M10 20 C 250 -10, 350 50, 500 20 S 760 -10, 990 20" pathLength="1"/></svg>
-<div class="st fade"><b>1</b><h3>Vi tager en snak</h3><p>20 minutter i telefonen eller over kaffe. Gratis, og du taler med mig, Ali.</p></div>
+<div class="st fade"><b>1</b><h3>Vi tager en snak</h3><p>Ring, skriv på WhatsApp, eller kom forbi i Lyngby. Vi kigger på jeres nuværende side og Google-profil sammen.</p></div>
 <div class="st fade"><b>2</b><h3>Vi bygger</h3><p>Du får et udkast på få dage. Vi retter, til du siger, at det er dig.</p></div>
 <div class="st fade"><b>3</b><h3>Kunderne kommer</h3><p>Siden går live, Google er sat op, og opslagene kører. Vi holder øje for dig.</p></div>
 </div>
 </section>
 
 <section class="sec dark" id="priser">
-<div class="wrap shead fade"><p class="kick">Priser</p><h2>Kendt pris.<br><em>Ingen overraskelser.</em></h2><p class="mut">Betal månedligt uden opstart, eller køb det hele én gang. Priserne er ekskl. moms.</p></div>
+<div class="wrap shead fade"><p class="kick">Priser</p><h2>Prisen står her.<br><em>Og den holder.</em></h2><p class="mut">Betal månedligt uden opstart, eller køb det hele én gang. Priserne er ekskl. moms.</p></div>
 <div class="wrap"><div class="ptabs" role="tablist"><button role="tab" aria-selected="true" data-t="md">Månedligt · 0 kr. i opstart</button><button role="tab" aria-selected="false" data-t="en">Engangspris</button></div></div>
 <div class="wrap plans pset on" data-t="md">
 <div class="plan fade"><h3>Synlig</h3><span class="mut">Bliv fundet på Google</span><div class="pr">1.795 kr.</div><span class="mut sm">pr. måned</span><ul><li>Google-profil sat op og passet</li><li>Svar på alle anmeldelser</li><li>NFC-skilt til anmeldelser</li></ul><a class="btn ghost" href="#kontakt">Vælg Synlig</a></div>
