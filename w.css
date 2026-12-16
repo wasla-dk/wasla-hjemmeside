@@ -253,3 +253,7 @@ h2 em{font-family:'Barlow Condensed',sans-serif;font-style:normal;font-weight:60
 .menu{gap:20px}.menu a{letter-spacing:.08em;font-size:12.5px}
 @media(max-width:1180px){.menu i{display:none}.menu{gap:16px}}
 @media(max-width:1020px){.menu{display:none}.pill{margin-left:auto}}
+.hero h1 b{white-space:nowrap}
+.hero h1{font-size:clamp(52px,7.6vw,128px)}
+#net{right:-26%}
+@media(max-width:600px){.hero h1{font-size:clamp(44px,13vw,64px)}}
