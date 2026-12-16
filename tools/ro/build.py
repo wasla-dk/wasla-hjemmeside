@@ -121,10 +121,10 @@ def page(d):
 
 <section class="sec bsec" style="padding-top:0;border:0"><div class="wrap"><div class="bento">
 <div class="bt bt-a photo zoom"><img src="{img(ph[1],1400)}" alt="" loading="lazy" width="1400" height="933"></div>
-<div class="bt bt-q"><span class="qm">“</span><p>{E(d['note'])}</p><b>– {E(d['owner'])}</b></div>
+<div class="bt bt-q"><span class="qm">“</span><p>{E(d['cap'])}</p><b>– {E(d['owner'])}</b></div>
 <div class="bt bt-s"><b class="cnt">{E(d['facts'][0][0])}</b><span>{E(d['facts'][0][1])}</span></div>
 <div class="bt bt-c photo zoom"><img src="{img(p2 or ph[0],900)}" alt="" loading="lazy" width="900" height="1125"></div>
-<div class="bt bt-t"><span>{E(d['cap'])}</span><a class="btn" href="#{act_id}">{E(d['cta'])} →</a></div>
+<div class="bt bt-t"><span>{E(d['facts'][-1][0])} · {E(d['facts'][-1][1])}</span><a class="btn" href="#{act_id}">{E(d['cta'])} →</a></div>
 </div></div></section>
 
 <section class="sec" id="om"><div class="wrap about fade">
