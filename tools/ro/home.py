@@ -21,13 +21,13 @@ fonts = fonts.replace('family=Instrument+Serif', 'family=Instrument+Serif:ital@0
 
 CASES = [
  ('https://sikkertrafikant.dk', 'SikkerTrafikant', 'Køreskole i Lyngby. 5,0 på Google med 103 anmeldelser.', 'Rigtig kunde', img(9518018, 800)),
- ('cases/bio.html', 'Biograf i 3D', 'Vælg sæde og se lærredet fra netop den plads, før du køber.', '3D', img(7991126, 800)),
- ('cases/stadion.html', 'Stadion', 'Drej arenaen og se banen fra jeres plads.', '3D', img(33920550, 800)),
- ('cases/bolig.html', 'Bolig i 3D', 'Gå rundt i boligen, før I booker fremvisning.', '3D', img(280222, 800)),
- ('cases/flykrav.html', 'FlyKrav', 'Tjek på et minut, om du har krav på erstatning for et forsinket fly.', 'Web-app', img(12940608, 800)),
- ('https://parkai.dk', 'ParkAI', 'Tag et billede af p-skiltet, og få at vide, om du må holde der.', 'App', img(31538377, 800)),
- ('cases/nour.html', 'Nour', 'Godnathistorier og duaer for børn med lyd.', 'Børn', img(7494466, 800)),
- ('cases/nordic-glow.html', 'Nordic Glow', 'Selvlysende vejmarkering til cykelstier og skovstier.', 'Produkt', img(30630599, 800)),
+ ('cases/bio.html', 'Biograf i 3D', 'Vælg sæde og se lærredet fra netop den plads, før du køber.', '3D-demo', img(7991126, 800)),
+ ('cases/stadion.html', 'Stadion', 'Drej arenaen og se banen fra jeres plads.', '3D-demo', img(33920550, 800)),
+ ('cases/bolig.html', 'Bolig i 3D', 'Gå rundt i boligen, før I booker fremvisning.', '3D-demo', img(280222, 800)),
+ ('cases/flykrav.html', 'FlyKrav', 'Tjek på et minut, om du har krav på erstatning for et forsinket fly.', 'Eget projekt', img(12940608, 800)),
+ ('https://parkai.dk', 'ParkAI', 'Tag et billede af p-skiltet, og få at vide, om du må holde der.', 'Eget projekt', img(31538377, 800)),
+ ('cases/nour.html', 'Nour', 'Godnathistorier og duaer for børn med lyd.', 'Eget projekt', img(7494466, 800)),
+ ('cases/nordic-glow.html', 'Nordic Glow', 'Selvlysende vejmarkering til cykelstier og skovstier.', 'Eget projekt', img(30630599, 800)),
 ]
 caserows = ''.join(f'<a class="cc{" wide" if i in (1,2) else ""} fade" href="{u}"{" target=\"_blank\" rel=\"noopener\"" if u.startswith("http") else ""}><div class="cci zoom"><img src="{im}" alt="" loading="lazy" width="800" height="600"></div><div class="cct"><span class="ctag">{E(t)}</span><b>{E(n)}</b><span>{E(d)}</span></div><span class="ca">↗</span></a>' for i, (u, n, d, t, im) in enumerate(CASES))
 
@@ -45,8 +45,8 @@ out = f'''<!doctype html>
 <meta name="theme-color" content="#0e1311">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 {fonts}
-<link rel="stylesheet" href="fx.css?v=3">
-<link rel="stylesheet" href="w.css?v=3">
+<link rel="stylesheet" href="fx.css?v=4">
+<link rel="stylesheet" href="w.css?v=4">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"ProfessionalService","name":"Wasla","url":"https://wasla.dk/","logo":"https://wasla.dk/some/profilbillede.png","image":"https://wasla.dk/og-wasla.jpg","telephone":"+45 60 48 44 70","founder":{{"@type":"Person","name":"Ali"}},"areaServed":"DK","knowsLanguage":["da","ar","en","ku","tr"],"description":"Wasla hjælper små virksomheder med hjemmeside, Google, sociale medier, bogføring og CVR.","priceRange":"$$"}}</script>
 </head>
 <body>
@@ -67,7 +67,7 @@ out = f'''<!doctype html>
 <p class="eyebrow"><span class="dot"></span>Wasla er arabisk og betyder <em>forbindelse</em></p>
 <h1>Vi forbinder jeres virksomhed med <em>kunderne</em>.</h1>
 <p class="lead">I passer det, I er bedst til. Vi klarer hjemmeside, Google og sociale medier, så kunderne finder jer og vælger jer.</p>
-<div class="act"><a class="btn" href="#kontakt">Book en gratis snak</a><a class="btn ghost" href="skabeloner.html">Se 32 eksempler</a></div>
+<div class="act"><a class="btn" href="#kontakt">Book en gratis snak</a><a class="btn ghost" href="skabeloner.html">Se 32 eksempler</a><a class="btn ghost" href="#cases">Se cases</a></div>
 <div class="proof"><b>5,0 ★</b><span>103 anmeldelser på Google for vores egen køreskole</span></div>
 </div>
 <div class="netwrap" aria-hidden="true"><canvas id="net"></canvas></div>
@@ -100,7 +100,7 @@ out = f'''<!doctype html>
 </section>
 
 <section class="sec dark" id="cases">
-<div class="wrap shead fade"><p class="kick">02 · Projekter</p><h2>Ting vi har bygget,<br><em>som andre ikke tør.</em></h2></div>
+<div class="wrap shead fade"><p class="kick">02 · Cases</p><h2>Rigtige kunder<br><em>og egne projekter.</em></h2><p class="mut">SikkerTrafikant er en rigtig kunde. De andre er projekter og demoer, vi selv har bygget. Klik og prøv dem.</p></div>
 <div class="wrap cgrid">{caserows}</div>
 </section>
 

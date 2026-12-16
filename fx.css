@@ -84,3 +84,5 @@ body:after{content:"";position:fixed;inset:-50%;z-index:55;pointer-events:none;o
 .t-poster .row:hover .p,.t-brutal .row:hover .d,.t-poster .row:hover .d{color:inherit}
 .sticker{will-change:transform}
 @media(prefers-reduced-motion:reduce){.js-r .hero .photo,.js-r .hero .photo img,.js-r .sec h2 .kw>span{clip-path:none!important;scale:1!important;transform:none!important}}
+/* Wasla-mærket ligger nu stille nederst på siden i stedet for at følge med */
+.wtag{position:static!important;display:flex!important;justify-content:center;width:max-content;max-width:calc(100% - 32px);margin:0 auto 28px!important;box-shadow:none!important;transform:none!important}

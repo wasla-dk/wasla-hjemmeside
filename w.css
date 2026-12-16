@@ -215,3 +215,4 @@ html:not(.js) .pre{display:none}
 @media(max-width:900px){.sgrid{grid-template-columns:1fr;gap:0}.sphone{order:-1;top:64px;height:auto;z-index:2;padding:10px 0;background:linear-gradient(var(--ink) 80%,transparent)}
  .ph.big{width:200px;height:412px;border-radius:30px;padding:7px}.ph.big iframe{transform:scale(.477);height:850px;border-radius:24px}.ov{inset:7px;border-radius:24px}.ov0{padding:12px 8px}.gbar{margin:10px 0 10px;font-size:12px;padding:7px 12px}.gres b{font-size:13px}.gres{padding:7px 2px}.gres em,.gres small{font-size:10px}
  .phcap{display:none}.ssteps{padding:4vh 0 10vh}.ss{min-height:46vh}.ssteps .kick{margin-bottom:4vh}.ss h3{font-size:30px}.ss p{font-size:16px}}
+.dark .shead p.mut{color:#9aa39d}

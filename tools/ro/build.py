@@ -105,7 +105,7 @@ def page(d):
 {fontlink([st[1],st[2]]+(['Caveat'] if 'script' in ex else []))}
 <link rel="stylesheet" href="../ro.css?v=3">
 <link rel="stylesheet" href="../th.css?v=4">
-<link rel="stylesheet" href="../fx.css?v=3">
+<link rel="stylesheet" href="../fx.css?v=4">
 <style>{vars_}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
