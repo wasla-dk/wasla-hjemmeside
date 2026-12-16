@@ -20,3 +20,47 @@ var nums=d.querySelectorAll('.nums .cnt');
 if('IntersectionObserver' in w&&nums.length){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var el=e.target,n=+el.textContent,t0=null;
   function st(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1300);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(st)}requestAnimationFrame(st)})},{threshold:.4});nums.forEach(function(n){io.observe(n)})}
 })();
+
+/* Preloader */
+(function(){var p=document.getElementById('pre'),c=document.getElementById('prec');if(!p)return;
+if(sessionStorage&&(function(){try{return sessionStorage.getItem('wpre')}catch(e){return 0}})()){p.classList.add('out');return}
+try{sessionStorage.setItem('wpre',1)}catch(e){}
+var t0=performance.now();function st(t){var k=Math.min(1,(t-t0)/1100);c.textContent=Math.round(100*(1-Math.pow(1-k,2)));if(k<1)requestAnimationFrame(st);else setTimeout(function(){p.classList.add('out')},150)}requestAnimationFrame(st)})();
+
+/* Netværk: virksomheder og kunder, der forbindes */
+(function(){var cv=document.getElementById('net');if(!cv||!cv.getContext)return;var x=cv.getContext('2d'),W,H,dpr=Math.min(2,window.devicePixelRatio||1);
+var N=window.innerWidth<700?140:230,P=[],E=[],L=['Pizzeria','Frisør','Sauna','Bageri','Kunde','Kunde','Google','Instagram','Booking','Kunde','Køreskole','Webshop'];
+var g=Math.PI*(3-Math.sqrt(5));for(var i=0;i<N;i++){var y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),t=g*i;P.push({x:Math.cos(t)*r,y:y,z:Math.sin(t)*r,h:-1})}
+for(var k=0;k<L.length;k++)P[Math.floor((k+.5)*N/L.length)].h=k;
+for(i=0;i<N;i++){var ds=[];for(var j=0;j<N;j++)if(j!==i){var a=P[i],b=P[j];ds.push([(a.x-b.x)*(a.x-b.x)+(a.y-b.y)*(a.y-b.y)+(a.z-b.z)*(a.z-b.z),j])}ds.sort(function(m,n){return m[0]-n[0]});for(k=0;k<3;k++)if(i<ds[k][1])E.push([i,ds[k][1]])}
+var pulses=[];function spawn(){var e=E[Math.random()*E.length|0];pulses.push({e:e,t:0,s:.006+Math.random()*.012})}
+function size(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}size();window.addEventListener('resize',size);
+var mx=0,my=0,tx=0,ty=0,rot=0,vis=true;window.addEventListener('mousemove',function(e){tx=(e.clientX/innerWidth-.5);ty=(e.clientY/innerHeight-.5)},{passive:true});
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(cv);
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches,Q=[];
+function proj(p,cy,sy,cx,sx){var X=p.x*cy-p.z*sy,Z=p.x*sy+p.z*cy,Y=p.y*cx-Z*sx;Z=p.y*sx+Z*cx;var f=2.6/(2.6+Z),R=Math.min(W,H)*.42;return{x:W/2+X*R*f,y:H/2+Y*R*f,z:Z,f:f}}
+function frame(){requestAnimationFrame(frame);if(!vis)return;if(!still)rot+=.0016;mx+=(tx-mx)*.04;my+=(ty-my)*.04;
+var ay=rot+mx*.9,ax=-.25+my*.6,cy=Math.cos(ay),sy=Math.sin(ay),cx=Math.cos(ax),sx=Math.sin(ax);x.clearRect(0,0,W,H);
+for(i=0;i<N;i++)Q[i]=proj(P[i],cy,sy,cx,sx);
+x.lineWidth=1;for(i=0;i<E.length;i++){var A=Q[E[i][0]],B=Q[E[i][1]],al=Math.max(0,.5-(A.z+B.z)*.35)*.55;x.strokeStyle='rgba(159,240,196,'+al.toFixed(3)+')';x.beginPath();x.moveTo(A.x,A.y);x.lineTo(B.x,B.y);x.stroke()}
+if(!still&&Math.random()<.35&&pulses.length<60)spawn();
+for(i=pulses.length-1;i>=0;i--){var pu=pulses[i];pu.t+=pu.s;if(pu.t>=1){pulses.splice(i,1);continue}A=Q[pu.e[0]];B=Q[pu.e[1]];var px=A.x+(B.x-A.x)*pu.t,py=A.y+(B.y-A.y)*pu.t,fr=(A.f+B.f)/2;x.fillStyle='rgba(220,255,236,'+(.9*Math.min(1,fr)).toFixed(2)+')';x.beginPath();x.arc(px,py,2.2*fr,0,7);x.fill()}
+for(i=0;i<N;i++){var q=Q[i],o=Math.max(.15,.85-q.z*.6);if(P[i].h>=0)continue;x.fillStyle='rgba(243,239,230,'+o.toFixed(2)+')';x.beginPath();x.arc(q.x,q.y,1.6*q.f,0,7);x.fill()}
+x.font='600 13px "Schibsted Grotesk",system-ui,sans-serif';x.textBaseline='middle';
+for(i=0;i<N;i++){if(P[i].h<0)continue;q=Q[i];if(q.z>.35)continue;var lab=L[P[i].h],tw=x.measureText(lab).width,a2=Math.min(1,(.35-q.z)*1.6);
+x.globalAlpha=a2;x.fillStyle=lab==='Kunde'?'#f3efe6':'#9ff0c4';x.beginPath();x.arc(q.x,q.y,4.5*q.f,0,7);x.fill();
+x.fillStyle='rgba(14,19,17,.85)';var bx=q.x+10,by=q.y-13;x.beginPath();x.roundRect?x.roundRect(bx,by,tw+20,26,13):x.rect(bx,by,tw+20,26);x.fill();x.strokeStyle=lab==='Kunde'?'#f3efe6':'#9ff0c4';x.stroke();
+x.fillStyle=lab==='Kunde'?'#f3efe6':'#9ff0c4';x.fillText(lab,bx+10,q.y);x.globalAlpha=1}}
+frame()})();
+
+/* Scrollytelling: telefonen følger historien */
+(function(){var steps=document.querySelectorAll('.ss'),fr=document.getElementById('sframe');if(!steps.length||!fr)return;
+var ov0=document.querySelector('.ov0'),ov4=document.querySelector('.ov4'),cur=-1;
+function go(n){if(n===cur)return;cur=n;steps.forEach(function(s){s.classList.toggle('on',+s.dataset.s===n)});
+ov0.classList.toggle('on',n===0);ov4.classList.toggle('on',n===4);
+try{var w=fr.contentWindow,d=w.document,top=0;
+ if(n===2){var e=d.getElementById('priser');top=e?e.offsetTop-60:0}
+ if(n>=3){e=d.getElementById('btimes');var r0=e?e.getBoundingClientRect().top+w.scrollY:0;top=Math.max(0,r0-260);var c=d.querySelectorAll('#btimes button:not([disabled])');if(c[1])c[1].click()}
+ w.scrollTo({top:top,behavior:'smooth'})}catch(e){}}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)go(+e.target.dataset.s)})},{rootMargin:'-45% 0px -45% 0px'});steps.forEach(function(s){io.observe(s)})}
+else go(0)})();

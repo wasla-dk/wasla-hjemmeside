@@ -46,10 +46,12 @@ out = f'''<!doctype html>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 {fonts}
 <link rel="stylesheet" href="fx.css?v=2">
-<link rel="stylesheet" href="w.css?v=1">
+<link rel="stylesheet" href="w.css?v=2">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"ProfessionalService","name":"Wasla","url":"https://wasla.dk/","logo":"https://wasla.dk/some/profilbillede.png","image":"https://wasla.dk/og-wasla.jpg","telephone":"+45 60 48 44 70","founder":{{"@type":"Person","name":"Ali"}},"areaServed":"DK","knowsLanguage":["da","ar","en","ku","tr"],"description":"Wasla hjælper små virksomheder med hjemmeside, Google, sociale medier, bogføring og CVR.","priceRange":"$$"}}</script>
 </head>
 <body>
+<div class="pre" id="pre" aria-hidden="true"><b id="prec">0</b><span>Wasla</span></div>
+<script>document.documentElement.classList.add("js");setTimeout(function(){{var p=document.getElementById("pre");if(p)p.classList.add("out")}},2600)</script>
 <div class="prog" aria-hidden="true"></div>
 <header class="top"><div class="wrap">
 <a class="logo" href="#" aria-label="Wasla forside"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M5 16 C 11 2, 23 2, 29 16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="5" cy="16" r="4.5" fill="currentColor"/><circle cx="29" cy="16" r="4.5" fill="var(--mint)"/></svg>Wasla</a>
@@ -68,13 +70,27 @@ out = f'''<!doctype html>
 <div class="act"><a class="btn" href="#kontakt">Book en gratis snak</a><a class="btn ghost" href="skabeloner.html">Se 32 eksempler</a></div>
 <div class="proof"><b>5,0 ★</b><span>103 anmeldelser på Google for vores egen køreskole</span></div>
 </div>
-<div class="phones" aria-label="Tre eksempler på hjemmesider">
-<a class="ph p1" href="skabeloner/julelatte.html" aria-label="Se kaffebar-eksemplet"><iframe src="skabeloner/julelatte.html" title="Eksempel: kaffebar" loading="eager" tabindex="-1"></iframe></a>
-<a class="ph p2" href="skabeloner/pizza.html" aria-label="Se pizzeria-eksemplet"><iframe src="skabeloner/pizza.html" title="Eksempel: pizzeria" loading="eager" tabindex="-1"></iframe></a>
-<a class="ph p3" href="skabeloner/sauna.html" aria-label="Se sauna-eksemplet"><iframe src="skabeloner/sauna.html" title="Eksempel: sauna" loading="lazy" tabindex="-1"></iframe></a>
-</div>
+<div class="netwrap" aria-hidden="true"><canvas id="net"></canvas></div>
 </div>
 <div class="marq" aria-hidden="true"><div>{marq}{marq}</div></div>
+</section>
+
+
+<section class="scrolly" id="saadan">
+<div class="wrap sgrid">
+<div class="ssteps">
+<p class="kick">Sådan bliver en søgning til en kunde</p>
+<div class="ss on" data-s="0"><span>01</span><h3>Kunden søger på Google</h3><p>“Frisør Valby”. Med en stærk Google-profil og en hurtig side ligger I øverst, når det tæller.</p></div>
+<div class="ss" data-s="1"><span>02</span><h3>Finder en side, der ligner jer</h3><p>Ikke en skabelon, man har set hundrede gange. Jeres farver, jeres billeder, jeres stemme.</p></div>
+<div class="ss" data-s="2"><span>03</span><h3>Ser priserne med det samme</h3><p>Ingen “ring for pris”. Kunden ved, hvad det koster, og stoler mere på jer.</p></div>
+<div class="ss" data-s="3"><span>04</span><h3>Booker på 30 sekunder</h3><p>Dag, tid, navn. Færdig. Også klokken 23, når I har lukket.</p></div>
+<div class="ss" data-s="4"><span>05</span><h3>Og I får beskeden</h3><p>SMS til kunden, besked til jer. Ingen telefon, der ringer midt i en klipning.</p></div>
+</div>
+<div class="sphone"><div class="ph big"><iframe id="sframe" src="skabeloner/frisor.html" title="Live eksempel: frisør" loading="lazy" tabindex="-1"></iframe>
+<div class="ov ov0 on"><div class="gbar">frisør valby</div><div class="gres"><small>wasla.dk › salon-klip</small><b>Salon Klip – frisør og barber i Valby</b><span>★★★★★ 4,9 · 212 anmeldelser · Åben nu</span><em>Book online på 30 sekunder.</em></div><div class="gres dim"><b>Anden frisør</b><span>★★★☆☆ 3,4</span></div><div class="gres dim"><b>Tredje frisør</b><span>Ingen hjemmeside</span></div></div>
+<div class="ov ov4"><div class="toast"><b>✓ Ny booking</b><span>Herreklip · i morgen kl. 14:00<br>Mads, 20 30 40 50</span></div></div>
+</div><p class="phcap">Live side. Prøv selv: <a href="skabeloner/frisor.html">åbn frisøren</a></p></div>
+</div>
 </section>
 
 <section class="sec" id="arbejde">
@@ -155,7 +171,7 @@ try{{await fetch('https://docs.google.com/forms/d/e/1FAIpQLScw_bkQncbWB_L1-tOPuC
 var ok=document.getElementById('ok');ok.innerHTML='Tak! Jeg ringer dig op inden for én hverdag. Vil du have svar hurtigere, så <a href="https://wa.me/4560484470?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">send beskeden på WhatsApp</a>.';ok.classList.add('on');e.target.reset()}});
 </script>
 <script src="ro.js" defer></script>
-<script src="w.js?v=1" defer></script>
+<script src="w.js?v=2" defer></script>
 <script src="wchat.js" defer></script>
 <script src="fx.js?v=2" defer></script>
 </body>
