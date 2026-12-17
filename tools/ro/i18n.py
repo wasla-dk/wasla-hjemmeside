@@ -234,9 +234,9 @@ A = {  # attributter
 }
 META = {
  'en': dict(title='Wasla – websites, Google and social media for small businesses in Denmark',
-   desc='Wasla is Arabic for connection. We connect your business with customers: website, Google, social media, bookkeeping and company registration in Denmark. Ali answers himself, in English, Danish, Arabic or Kurdish.',
+   desc='Wasla is Arabic for connection. We connect your business with customers: website, Google, social media, bookkeeping and company registration in Denmark. Ali answers himself, in English, Danish, Arabic, Kurdish or Turkish.',
    ogt='Wasla – we connect your business with customers', ogd='Website, Google, social media, bookkeeping and CVR in Denmark. Ali answers himself.', loc='en_GB'),
  'ar': dict(title='وصلة – مواقع إلكترونية وجوجل ووسائل التواصل للشركات الصغيرة في الدنمارك',
-   desc='وصلة تربط شركتك مع العملاء: موقع إلكتروني، جوجل، وسائل التواصل الاجتماعي، المحاسبة وتأسيس الشركات في الدنمارك. علي يرد بنفسه بالعربية والدنماركية والإنجليزية والكردية.',
+   desc='وصلة تربط شركتك مع العملاء: موقع إلكتروني، جوجل، وسائل التواصل الاجتماعي، المحاسبة وتأسيس الشركات في الدنمارك. علي يرد بنفسه بالعربية والدنماركية والإنجليزية والكردية والتركية.',
    ogt='وصلة – نربط شركتك مع العملاء', ogd='موقع إلكتروني وجوجل ووسائل التواصل والمحاسبة وتسجيل CVR في الدنمارك. علي يرد بنفسه.', loc='ar_AR'),
 }

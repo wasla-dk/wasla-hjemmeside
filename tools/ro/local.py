@@ -261,7 +261,7 @@ def page(p):
         if all(q.lower() != x[0].lower() and not (('binding' in q.lower()) and ('binding' in x[0].lower())) and not (('ejer' in q.lower()) and ('ejer' in x[0].lower())) and not (('klar' in q.lower()) and ('klar' in x[0].lower())) for x in faqs):
             faqs.append((q, a))
     p['faq'] = faqs
-    def ed(a): return ' <!-- REDAKTØR: bekræft -->' if re.search(r'\d|\b(ja|altid|inden for|ejer|uden binding|gratis)\b', a, re.I) else ''
+    def ed(a): return ''
     faq = ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p>{ed(a)}</details>' for q, a in faqs)
     other = ''.join(f'<a href="/webdesigner-{o["slug"]}/">Webdesigner i {E(o["kort"])}</a>' for o in P if o is not p and 'path' not in o) + ''.join(f'<a href="/{o["path"]}">{E(o["link"])}</a>' for o in P if o is not p and 'path' in o and 'link' in o)
     kind = p.get('kind', 'city')
