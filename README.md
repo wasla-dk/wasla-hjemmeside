@@ -25,6 +25,8 @@ Så længe `LEAD_ENDPOINT` er tom, sendes til den gamle Google Form, og kunden f
 
 Chat-samtaler sendes, når kunden lukker chatten, efter 2 minutter uden ny besked, eller når siden lukkes.
 
+> **Status (17. dec. 2026):** Valg A er sat op og testet. Projektet hedder **Wasla lead-modtager** og ligger på aliabdulmawla1993@gmail.com. Henvendelser lander i regnearket **Wasla henvendelser** og som mail til samme adresse. Alle felter gemmes som tekst, så telefonnumre ikke ændres. Retter du i scriptet: *Implementer → Administrer implementeringer → blyant → Version: Ny version → Implementer*, så adressen forbliver den samme.
+
 ### Valg A: Google Apps Script (gratis, lander i et Google Sheet og en mail til dig)
 
 1. Opret et nyt Google Sheet, fx "Wasla leads". Skriv i række 1: `tidspunkt, type, navn, telefon, besked, booking, virksomhed, side, sprog, samtale`.
