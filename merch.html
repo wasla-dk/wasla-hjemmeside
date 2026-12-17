@@ -274,8 +274,8 @@ $('of').addEventListener('submit',async e=>{e.preventDefault();const v=id=>$(id)
 const lines=S.cart.length?S.cart:[summary()];
 const msg='MERCH-FORESPØRGSEL\nnavn: '+v('n')+'\ntelefon: '+v('tl')+'\nvirksomhed: '+v('firma')+'\nbemærkninger: '+v('b')+'\nliste:\n- '+lines.join('\n- ')+'\nside: '+location.href;
 const fd=new URLSearchParams();fd.append('entry.1793443643',msg);
-try{await fetch('https://docs.google.com/forms/d/e/1FAIpQLScw_bkQncbWB_L1-tOPuCHmiWe8b0I_RMz8Nk7XDziTE82Jlw/formResponse',{method:'POST',mode:'no-cors',body:fd});ok.textContent='Tak! Vi har modtaget jeres liste og vender tilbage med en fast pris inden for én hverdag.'+(S.img?' Send gerne logo-filen til waslakundeservice@gmail.com.':'');e.target.reset();S.cart=[];render()}
-catch(x){ok.textContent='Beskeden kunne ikke sendes. Skriv til waslakundeservice@gmail.com.'}
+try{await fetch('https://docs.google.com/forms/d/e/1FAIpQLScw_bkQncbWB_L1-tOPuCHmiWe8b0I_RMz8Nk7XDziTE82Jlw/formResponse',{method:'POST',mode:'no-cors',body:fd});ok.textContent='Tak! Vi har modtaget jeres liste og vender tilbage med en fast pris inden for én hverdag.'+(S.img?' Send gerne logo-filen til aliabdulmawla1993@gmail.com.':'');e.target.reset();S.cart=[];render()}
+catch(x){ok.textContent='Beskeden kunne ikke sendes. Skriv til aliabdulmawla1993@gmail.com.'}
 ok.style.display='block'});
 render();
 }

@@ -49,7 +49,7 @@ $("c-err").textContent = err; if (err) return;
 const data = { navn: v("c-navn"), firma: v("c-firma"), telefon: v("c-tlf"), email: v("c-mail"), pakke: $("c-pakke").value, besked: v("c-besked"), sprog: L, samtykke: new Date().toLocaleString("da-DK") };
 lastMsg = `${t.k1}: ${data.navn}\n${t.k2}: ${data.firma}\n${t.k3}: ${data.telefon}\n${t.k4}: ${data.email}\n${t.k5}: ${data.pakke}\n\n${data.besked}`;
 let sent = false;
-if (FORM_ENDPOINT) { try { const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) }); sent = r.ok; } catch (x) { sent = false; } }
+try { if (window.WaslaLead) { const r = await WaslaLead.send({ type: "kontakt (flersproget side)", navn: data.navn, telefon: data.telefon, virksomhed: data.firma, besked: [data.pakke && ("Pakke: " + data.pakke), data.email && ("Mail: " + data.email), data.besked].filter(Boolean).join("\n") }); sent = !!(r && r.confirmed); } } catch (x) { sent = false; }
 $("cf").hidden = true; $("c-ok-box").hidden = false;
 $("o-txt").textContent = sent ? t.o_sent : t.o_local;
 $("o-msg").textContent = lastMsg;
