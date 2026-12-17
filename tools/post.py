@@ -35,3 +35,7 @@ for f in pages:
     else: s = s.rstrip('\n') + '\n' + tail
     if s != o: open(f, 'w').write(s); changed.append(f)
 print(len(changed), 'filer opdateret')
+
+# Egne billeder (media/px) i stedet for Pexels, hvis de er hentet
+import subprocess, sys as _s
+subprocess.run([_s.executable, os.path.join("tools", "px.py"), "rewrite"])
