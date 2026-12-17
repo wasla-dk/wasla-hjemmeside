@@ -105,8 +105,8 @@ P += [
    ('Hvor hurtigt er siden klar?', 'Cirka 14 dage.')]),
 ]
 
-def branch(path, link, kick, til, title, desc, h1, lead, why, tpl, faq, extra=''):
-    return dict(kind='branch', price=(None if 'maegler' in path else 9495), path=path, link=link, kick=kick, til=til, title=title, desc=desc, by='Danmark', kort=link, h1=h1, lead=lead, why=why, tpl=tpl, faq=faq, extra=extra, whyh='Bygget til<br><em>jeres hverdag.</em>')
+def branch(path, link, kick, til, title, desc, h1, lead, why, tpl, faq, extra='', pris0=''):
+    return dict(kind='branch', price=(1995 if 'maegler' in path else 9495), path=path, link=link, kick=kick, til=til, title=title, desc=desc, by='Danmark', kort=link, h1=h1, lead=lead, why=why, tpl=tpl, faq=faq, extra=extra, pris0=pris0, whyh='Bygget til<br><em>jeres hverdag.</em>')
 P += [
  branch('hjemmeside-til-frisoer/', 'Hjemmeside til frisør', 'Til frisører og saloner', 'til frisører og saloner',
   'Hjemmeside til frisør og salon med online booking | Wasla', 'Hjemmeside til frisører, barberer og skønhedsklinikker med online booking, Google-profil og Instagram. Fra 9.495 kr. Ring 60 48 44 70.',
@@ -131,7 +131,8 @@ P += [
   'Lad køberne gå rundt i boligen <em>før fremvisningen.</em>', 'Med en 3D-fremvisning på mobilen ser køberne boligen fra alle vinkler. De kommer bedre forberedt, og sælgerne ser deres bolig vist frem på en ny måde.',
   [('3D på mobilen', 'Køberen drejer, zoomer og går fra rum til rum direkte i browseren. Ingen app.'), ('Book fremvisning', 'Knappen "Book fremvisning" ligger lige under boligen.'), ('Lavet på jeres sager', 'Vi bygger 3D-modellen ud fra jeres plantegning og billeder.')],
   ['husmodel', 'nybyggeri', 'mobler', 'bil'],
-  [('Hvordan ser det ud?', 'Prøv demoen på wasla.dk/cases/bolig.html på din mobil.'), ('Hvad koster det?', 'Det afhænger af antal sager. Ring, så giver Ali en pris, før vi går i gang.'), ('Virker det på alle telefoner?', 'Ja. Det kører i browseren uden app.')],
+  [('Hvordan ser det ud?', 'Prøv demoen på wasla.dk/cases/bolig.html på din mobil.'), ('Hvad koster det?', '1.995 kr. ekskl. moms pr. bolig. Har I 10 sager eller flere om måneden, er prisen 1.495 kr. pr. bolig. Ingen binding.'), ('Virker det på alle telefoner?', 'Ja. Det kører i browseren uden app.')],
+  pris0='<div><span>3D-bolig</span><b>1.995 kr.</b><span>pr. bolig · 1.495 kr. ved 10+ sager/md.</span></div>',
   extra='<section class="sec dark"><div class="wrap shead"><p class="kick">Prøv demoen</p><h2>Gå rundt i en bolig<br><em>lige nu.</em></h2><p class="mut">Åbn den på mobilen, og tryk på et rum.</p><div class="lbtns"><a class="btn" href="/cases/bolig.html">Åbn 3D-boligen</a></div></div></section>'),
  branch('hjemmeside-til-koereskole/', 'Hjemmeside til køreskole', 'Til køreskoler og kursuscentre', 'til køreskoler og kurser',
   'Hjemmeside til køreskole og kursuscenter | Wasla', 'Hjemmeside til køreskoler og kursuscentre med holdstart, priser og booking. Lavet af en, der selv er kørelærer. Ring 60 48 44 70.',
@@ -317,10 +318,10 @@ def page(p):
 
 <section class="sec dark"><div class="wrap shead"><p class="kick">Priser</p><h2>Prisen står her.<br><em>Ekskl. moms.</em></h2></div>
 <div class="wrap lpris">
-<div><span>Hjemmeside</span><b>fra 9.495 kr.</b><span>engang · drift fra 245 kr./md.</span></div>
+{p.get('pris0', '')}<div><span>Hjemmeside</span><b>fra 9.495 kr.</b><span>engang · drift fra 245 kr./md.</span></div>
 <div><span>Synlig på Google</span><b>1.795 kr./md.</b><span>profil, anmeldelser og NFC-skilt</span></div>
 <div><span>Alt-i-én</span><b>3.495 kr./md.</b><span>ny side, fotodag og 1 opslag om ugen</span></div>
-<div><span>Sociale medier</span><b>fra 795 kr./md.</b><span>3 opslag og 3 stories om ugen</span></div>
+{'' if p.get('pris0') else '<div><span>Sociale medier</span><b>fra 795 kr./md.</b><span>3 opslag og 3 stories om ugen</span></div>'}
 </div>
 <div class="wrap"><p class="mut" style="margin-top:20px">Månedspakkerne har 12 måneders binding og derefter 1 måneds opsigelse. Se alle pakker på <a href="/#priser">forsiden</a>.</p></div></section>
 
