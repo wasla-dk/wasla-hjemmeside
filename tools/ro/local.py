@@ -51,7 +51,7 @@ P = [
   tpl=['sauna', 'kursus', 'husmodel', 'konditori'],
   faq=[('Hvad koster sociale medier?', 'Fra 795 kr. om måneden ekskl. moms for 3 opslag og 3 stories om ugen. Annoncer kan lægges oveni.'),
        ('Kan I lave 3D-fremvisning til vores boliger?', 'Ja. Se demoen på wasla.dk/cases/bolig.html. Vi bygger den på jeres egne sager.'),
-       ('Er der binding?', 'Månedspakkerne har 12 måneders binding og derefter 1 måneds opsigelse. Enkelte ydelser som hjemmeside og sociale medier kan købes uden binding.')]),
+       ('Er der binding?', 'Månedspakkerne har 12 måneders binding og derefter 1 måneds opsigelse. En hjemmeside som engangskøb har ingen binding. Løbende ydelser som drift og sociale medier kan opsiges med 1 måned.')]),
 ]
 
 
@@ -219,7 +219,7 @@ CSS = '''<style>
 EXTRA_FAQ = [
  ('Ejer vi selv hjemmesiden?', 'Ja. Hjemmeside, domæne, profiler og billeder står i jeres navn fra dag ét. Stopper I, tager I det hele med.'),
  ('Hvor hurtigt er siden klar?', 'Cirka 14 dage, når vi har jeres tekster og billeder.'),
- ('Er der binding?', 'Månedspakkerne har 12 måneders binding og derefter 1 måneds opsigelse. Kun hjemmeside og sociale medier kan købes uden binding.'),
+ ('Er der binding?', 'Månedspakkerne har 12 måneders binding og derefter 1 måneds opsigelse. En hjemmeside som engangskøb har ingen binding. Løbende ydelser som drift og sociale medier kan opsiges med 1 måned.'),
  ('Er priserne med moms?', 'Nej. Alle priser på wasla.dk er ekskl. moms.'),
  ('Hvad hvis vi allerede har en hjemmeside?', 'Så kigger vi på den sammen. Vi kan rette, flytte og passe den. Drift fra 245 kr. om måneden.'),
 ]
