@@ -207,7 +207,7 @@ html:not(.js) .pre{display:none}
 .gres{padding:12px 4px;border-bottom:1px solid #eee;display:flex;flex-direction:column;gap:3px;font-size:13px}
 .gres small{color:#4d5156;font-size:12px}.gres b{color:#1a0dab;font-size:17px;font-weight:400}.gres span{color:#9a4f00;font-size:12px}.gres em{font-family:Arial;font-style:normal;color:#4d5156;font-size:13px}
 .gres:not(.dim){background:#f3fbf6;border-radius:12px;padding:12px;outline:2px solid #34a853}
-.gres.dim{opacity:.75}
+.gres.dim b{color:#3c4a9e}.gres.dim span{color:#5f6368}
 .ov4{display:flex;align-items:flex-start;justify-content:center;padding-top:40px}
 .toast{background:rgba(30,30,30,.92);color:#fff;border-radius:18px;padding:14px 18px;width:88%;display:flex;flex-direction:column;gap:4px;font-size:14px;transform:translateY(-30px);transition:transform .6s cubic-bezier(.2,.75,.15,1);backdrop-filter:blur(10px)}
 .ov4.on .toast{transform:none}.toast b{color:var(--mint)}

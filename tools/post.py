@@ -4,7 +4,7 @@ import os, re, glob
 ROOT = os.path.join(os.path.dirname(__file__), '..')
 os.chdir(ROOT)
 SKIP = re.compile(r'^(skabeloner/|nour/|_includes/|node_modules/)')
-V = {"site": 4, 'leads': 2, 'config': 4, 'wchat': 3, 'w.js': 7, 'w.css': 12}
+V = {"site": 4, 'leads': 2, 'config': 4, 'wchat': 3, 'w.js': 7, 'w.css': 13}
 FAV = '<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">'
 CFG = f'<script src="/config.js?v={V["config"]}"></script>'
 pages = sorted(set(glob.glob('*.html') + glob.glob('*/*.html') + glob.glob('*/index.html')))
@@ -63,3 +63,23 @@ for f in pages:
         s = s.replace('</head>', '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>\n</head>', 1)
     if s != o: open(f, 'w').write(s); seo.append(f)
 print(len(seo), 'sider fik SEO-data:', ' '.join(seo))
+
+# Responsive billeder: srcset ud fra de størrelser, der findes i media/px.
+_px = {}
+for fn in os.listdir('media/px'):
+    m = re.match(r'(\d+)-(\d+)\.webp$', fn)
+    if m: _px.setdefault(m.group(1), []).append(int(m.group(2)))
+def _srcset(m):
+    tag, pid, w = m.group(0), m.group(1), int(m.group(2))
+    if 'srcset=' in tag: return tag
+    ws = sorted(x for x in _px.get(pid, []) if x <= w)
+    if len(ws) < 2: return tag
+    ss = ', '.join(f'/media/px/{pid}-{x}.webp {x}w' for x in ws)
+    return tag.replace('<img ', f'<img srcset="{ss}" sizes="(max-width: 700px) 100vw, 50vw" ', 1)
+n = 0
+for f in sorted(set(glob.glob('*.html') + glob.glob('*/*.html') + glob.glob('*/*/index.html'))):
+    if f.startswith(('preview/', '_includes/')): continue
+    s = o = open(f).read()
+    s = re.sub(r'<img [^>]*src="/media/px/(\d+)-(\d+)\.webp"[^>]*>', _srcset, s)
+    if s != o: open(f, 'w').write(s); n += 1
+print(n, 'sider fik responsive billeder')
