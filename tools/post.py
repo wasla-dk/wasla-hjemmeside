@@ -8,6 +8,7 @@ V = {"site": 4, 'leads': 2, 'config': 3, 'wchat': 3, 'w.js': 7, 'w.css': 11}
 FAV = '<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">'
 CFG = f'<script src="/config.js?v={V["config"]}"></script>'
 pages = sorted(set(glob.glob('*.html') + glob.glob('*/*.html') + glob.glob('*/index.html')))
+pages = [f for f in pages if not re.match(r'google[0-9a-f]+\.html$', os.path.basename(f))]
 changed = []
 for f in pages:
     if SKIP.match(f): continue
