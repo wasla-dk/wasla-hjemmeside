@@ -74,6 +74,8 @@ T = {
 'Vælg sæde og se lærredet fra netop den plads, før du køber.': ('Pick a seat and see the screen from that exact seat before you buy.', 'اختر مقعدك وشاهد الشاشة من مكانه قبل الشراء.'),
 'Stadion': ('Stadium', 'ملعب'),
 'Drej arenaen og se banen fra jeres plads.': ('Rotate the arena and see the pitch from your seat.', 'أدر الملعب وشاهد أرض الملعب من مقعدك.'),
+'Boliger på 3 måder': ('Homes shown 3 ways', 'العقارات بثلاث طرق'),
+'Boligfilm, 3D-dukkehus og mæglerens egen hjemmeside.': ('Property film, 3D dollhouse and the agent\'s own website.', 'فيلم العقار، بيت دمية ثلاثي الأبعاد وموقع الوسيط الخاص.'),
 'Villa Solhav': ('Villa Solhav', 'فيلا سولهاف'),
 'En boligside der føles som en film. Scroll fra poolen ind i suiten.': ('A property page that feels like a film. Scroll from the pool into the suite.', 'صفحة عقار تبدو كفيلم. مرّر من المسبح إلى الجناح.'),
 'Demo til mæglere': ('Demo for estate agents', 'نموذج للوسطاء العقاريين'),
