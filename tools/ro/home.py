@@ -181,7 +181,7 @@ out = f'''<!doctype html>
 </main>
 <footer class="foot dark"><div class="wrap">
 <div class="mega" aria-hidden="true">Wasla</div>
-<div class="fcols"><div><b>Wasla</b><span class="mut">Wasla er arabisk og betyder forbindelse.</span></div><div><b>Kontakt</b><a href="tel:+4560484470">60 48 44 70</a><a href="https://wa.me/4560484470" target="_blank" rel="noopener">WhatsApp</a></div><div><b>Mere</b><a href="alt.html">Priser og FAQ på flere sprog</a><a href="merch.html">Tryk og merch</a><a href="privatliv.html">Privatlivspolitik</a></div></div>
+<div class="fcols"><div><b>Wasla</b><span class="mut">Wasla er arabisk og betyder forbindelse.</span></div><div><b>Kontakt</b><a href="tel:+4560484470">60 48 44 70</a><a href="https://wa.me/4560484470" target="_blank" rel="noopener">WhatsApp</a></div><div><b>Mere</b><a href="alt.html">Priser og FAQ på flere sprog</a><a href="merch.html">Tryk og merch</a><a href="privatliv.html">Privatlivspolitik</a><a href="webdesigner-lyngby/">Webdesigner i Lyngby</a><a href="webdesigner-gentofte/">Webdesigner i Gentofte</a><a href="webdesigner-virum/">Webdesigner i Virum</a><a href="webdesigner-holte/">Webdesigner i Holte</a></div></div>
 <p class="fine">© <span class="yr">2026</span> Wasla · wasla.dk · Fotos i eksemplerne er fra Pexels.</p>
 </div></footer>
 <script>
