@@ -126,3 +126,8 @@ python3 tools/post.py
 ## Til redaktøren
 
 Svar i FAQ'erne med tal eller løfter er markeret med `<!-- REDAKTØR: bekræft -->` i HTML'en. Søg efter `REDAKTØR` og bekræft eller ret dem i `tools/ro/local.py` (og direkte i `some.html`).
+
+## Status (17. dec. 2026)
+- GA4: konto "Wasla", ejendom wasla.dk, måle-id G-5QNCRP7KCQ (aliabdulmawla1993@gmail.com). Testet live: kun efter "Ja tak".
+- Search Console: https://wasla.dk/ verificeret med google5b2a791a93759f8d.html (slet ikke filen). sitemap.xml indsendt, 62 sider.
+- PSI_KEY: Google Cloud-projekt "wasla-hjemmeside", nøgle kun til PageSpeed API og wasla.dk/*. "Tjek min side" testet live.
