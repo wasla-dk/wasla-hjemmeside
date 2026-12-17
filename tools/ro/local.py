@@ -175,7 +175,7 @@ CASE = """<section class="sec dark"><div class="wrap lpris">
 
 P += [
  branch('hvad-koster-en-hjemmeside/', 'Hvad koster en hjemmeside?', 'Guide · opdateret december 2026', 'til små virksomheder',
-  'Hvad koster en hjemmeside i 2027? Ærlig guide til små virksomheder | Wasla', 'Hvad koster en hjemmeside til en lille virksomhed? Prisspænd, skjulte udgifter og fem spørgsmål, du skal stille, før du skriver under.',
+  'Hvad koster en hjemmeside i 2027? Ærlig prisguide | Wasla', 'Hvad koster en hjemmeside til en lille virksomhed? Prisspænd, skjulte udgifter og fem spørgsmål, du skal stille, før du skriver under.',
   'Hvad koster <em>en hjemmeside?</em>', 'En ærlig guide til små virksomheder: hvad prisen afhænger af, hvad mange glemmer at regne med, og hvad du skal spørge om, før du skriver under.',
   [('Gør det selv', 'Billigst, men du bruger dine egne timer, og du står selv for design, tekst og Google.'), ('Freelancer', 'Ofte en god pris. Tjek, hvem der hjælper, når noget går i stykker om et år.'), ('Bureau', 'Dyrest, men alt samles ét sted. Tjek ejerskab, binding og hvad ændringer koster.')],
   ['frisor', 'restaurant', 'mode', 'husmodel'],

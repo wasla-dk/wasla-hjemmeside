@@ -236,10 +236,10 @@ A = {  # attributter
 'Wasla forside': ('Wasla home', 'الصفحة الرئيسية لوصلة'), 'jeresfirma.dk': ('yourcompany.dk', 'شركتك.dk'),
 }
 META = {
- 'en': dict(title='Wasla – websites, Google and social media for small businesses in Denmark',
-   desc='Wasla is Arabic for connection. We connect your business with customers: website, Google, social media, bookkeeping and company registration in Denmark. Ali answers himself, in English, Danish, Arabic, Kurdish or Turkish.',
+ 'en': dict(title='Wasla – websites, Google and social media in Denmark',
+   desc='Websites, Google profile, social media and bookkeeping for small businesses in Denmark. Fixed prices, you own everything, and Ali answers himself.',
    ogt='Wasla – we connect your business with customers', ogd='Website, Google, social media, bookkeeping and CVR in Denmark. Ali answers himself.', loc='en_GB'),
- 'ar': dict(title='وصلة – مواقع إلكترونية وجوجل ووسائل التواصل للشركات الصغيرة في الدنمارك',
-   desc='وصلة تربط شركتك مع العملاء: موقع إلكتروني، جوجل، وسائل التواصل الاجتماعي، المحاسبة وتأسيس الشركات في الدنمارك. علي يرد بنفسه بالعربية والدنماركية والإنجليزية والكردية والتركية.',
+ 'ar': dict(title='وصلة – مواقع وجوجل ووسائل التواصل للشركات في الدنمارك',
+   desc='موقع إلكتروني وملف جوجل ووسائل التواصل والمحاسبة للشركات الصغيرة في الدنمارك. أسعار ثابتة، كل شيء ملكك، وعلي يرد بنفسه.',
    ogt='وصلة – نربط شركتك مع العملاء', ogd='موقع إلكتروني وجوجل ووسائل التواصل والمحاسبة وتسجيل CVR في الدنمارك. علي يرد بنفسه.', loc='ar_AR'),
 }

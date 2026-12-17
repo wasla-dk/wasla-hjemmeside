@@ -40,3 +40,26 @@ print(len(changed), 'filer opdateret')
 # Egne billeder (media/px) i stedet for Pexels, hvis de er hentet
 import subprocess, sys as _s
 subprocess.run([_s.executable, os.path.join("tools", "px.py"), "rewrite"])
+
+# SEO: WebPage + BreadcrumbList på Waslas egne sider uden structured data, og og:image hvis den mangler.
+import json, html as _H
+OG = '<meta property="og:image" content="https://wasla.dk/og-wasla.jpg">'
+seo = []
+for f in pages:
+    if SKIP.match(f) or f in ('404.html', 'alt.html', 'portal.html') or f.startswith('preview/'): continue
+    s = o = open(f).read()
+    if 'noindex' in s.lower() or '</head>' not in s: continue
+    if 'og:image' not in s: s = s.replace('</head>', OG + '\n</head>', 1)
+    if 'application/ld+json' not in s:
+        t = re.search(r'<title>(.*?)</title>', s, re.S); t = _H.unescape(t.group(1).strip()) if t else 'Wasla'
+        d = re.search(r'<meta name="description" content="([^"]*)"', s); d = _H.unescape(d.group(1)) if d else ''
+        url = 'https://wasla.dk/' + (f[:-10] if f.endswith('index.html') else f)
+        crumbs = [{"@type": "ListItem", "position": 1, "name": "Wasla", "item": "https://wasla.dk/"}]
+        if f.startswith('cases/'): crumbs.append({"@type": "ListItem", "position": 2, "name": "Cases", "item": "https://wasla.dk/#cases"})
+        crumbs.append({"@type": "ListItem", "position": len(crumbs) + 1, "name": t.split(' – ')[0].split(' | ')[0], "item": url})
+        ld = [{"@context": "https://schema.org", "@type": "WebPage", "name": t, "description": d, "url": url, "inLanguage": re.search(r'<html[^>]*lang="([^"]+)"', s).group(1) if re.search(r'<html[^>]*lang="([^"]+)"', s) else 'da',
+               "publisher": {"@type": "Organization", "name": "Wasla", "url": "https://wasla.dk/", "telephone": "+45 60 48 44 70"}},
+              {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": crumbs}]
+        s = s.replace('</head>', '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>\n</head>', 1)
+    if s != o: open(f, 'w').write(s); seo.append(f)
+print(len(seo), 'sider fik SEO-data:', ' '.join(seo))
