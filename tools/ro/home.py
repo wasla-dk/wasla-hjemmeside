@@ -22,7 +22,7 @@ marq = ''.join(f'<span>{x}</span><em>✦</em>' for x in inds)
 _cardfonts = fontlink(sorted({S[i][1] for i in S} - {'Instrument Serif', 'Schibsted Grotesk'}))
 import re as _re
 CARDFONT_URL = _re.search(r'href="(https://fonts.googleapis.com/css2[^"]+)"', _cardfonts).group(1)
-fonts = '<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">'
+fonts = '<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'">'
 
 CASES = [
  ('https://sikkertrafikant.dk', 'SikkerTrafikant', 'Køreskole i Lyngby. 5,0 på Google med 106 anmeldelser.', 'Rigtig kunde', img(9518018, 800)),
@@ -49,7 +49,8 @@ out = f'''<!doctype html>
 <meta property="og:description" content="Hjemmeside, Google, sociale medier, bogføring og CVR. Ali svarer selv, på dansk, engelsk, arabisk, kurdisk eller tyrkisk.">
 <meta property="og:url" content="https://wasla.dk/"><meta property="og:type" content="website"><meta property="og:image" content="https://wasla.dk/og-wasla.jpg"><meta property="og:locale" content="da_DK"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0e1311">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet"></noscript>
 {fonts}
 <link rel="stylesheet" href="fx.css?v=4">
 <link rel="stylesheet" href="w.css?v=10">
@@ -87,7 +88,7 @@ out = f'''<!doctype html>
 <section class="scrolly" id="saadan">
 <div class="wrap sgrid">
 <div class="ssteps">
-<p class="kick">Sådan bliver en søgning til en kunde</p>
+<h2 class="kick">Sådan bliver en søgning til en kunde</h2>
 <div class="ss on" data-s="0"><span>01</span><h3>Kunden søger på Google</h3><p>“Frisør Valby”. Med en stærk Google-profil og en hurtig side ligger I øverst, når det tæller.</p></div>
 <div class="ss" data-s="1"><span>02</span><h3>Finder en side, der ligner jer</h3><p>Ikke en skabelon, man har set hundrede gange. Jeres farver, jeres billeder, jeres stemme.</p></div>
 <div class="ss" data-s="2"><span>03</span><h3>Ser priserne med det samme</h3><p>Ingen “ring for pris”. Kunden ved, hvad det koster, og stoler mere på jer.</p></div>
