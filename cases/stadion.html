@@ -27,6 +27,8 @@ h1,h2,p{margin:0}
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="da_DK">
 
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="/config.js?v=1"></script>
 </head>
 <body>
 
@@ -53,10 +55,11 @@ h1,h2,p{margin:0}
 <div id="stage"></div>
 <div id="load"><svg width="56" height="56" viewBox="0 0 34 34" aria-hidden="true"><circle cx="12" cy="17" r="8" fill="none" stroke="#ff5a3c" stroke-width="3"/><circle cx="22" cy="17" r="8" fill="none" stroke="#f4f5f7" stroke-width="3"/></svg><span>Indlæser stadion…</span></div>
 <div id="wm"></div>
-<div id="top" class="glass">
+<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">3D-billetvælger til stadion – demo fra Wasla</h1>
+<a id="top" class="glass" href="https://wasla.dk/" title="Tilbage til wasla.dk" style="color:inherit;text-decoration:none">
   <svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><circle cx="12" cy="17" r="8" fill="none" stroke="#ff5a3c" stroke-width="3.4"/><circle cx="22" cy="17" r="8" fill="none" stroke="#f4f5f7" stroke-width="3.4"/></svg>
-  <b>WASLA</b><i>3D billetsalg</i>
-</div>
+  <b>WASLA</b><i>3D billetsalg · ← wasla.dk</i>
+</a>
 <button id="mapbtn" class="glass" type="button">Oversigt</button>
 <div id="zoom" class="glass"><button id="zin" type="button" aria-label="Zoom ind">+</button><button id="zout" type="button" aria-label="Zoom ud">−</button></div>
 <div id="tip"></div>
@@ -736,5 +739,6 @@ const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-per
 if(window.THREE&&THREE.OrbitControls)start();else $('load').textContent='3D kunne ikke indlæses – prøv at genindlæse siden';
 }
 </script>
+<script src="/site.js?v=3" defer></script>
 </body>
 </html>

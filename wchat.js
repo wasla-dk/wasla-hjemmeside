@@ -4,21 +4,21 @@ if(window.__wchat)return;window.__wchat=1;
 var FORM='https://docs.google.com/forms/d/e/1FAIpQLScw_bkQncbWB_L1-tOPuCHmiWe8b0I_RMz8Nk7XDziTE82Jlw/formResponse',FIELD='entry.1793443643',WA='4560484470';
 function L(){var l=(document.documentElement.lang||'da').slice(0,2);return l==='ar'?'ar':(l==='en'||l==='ku'||l==='tr')?'en':'da'}
 var T={
-da:{title:'Wasla-assistent',sub:'Automatisk assistent · Ali læser med',hi:'Hej! Jeg er Waslas assistent. Hvad kan jeg hjælpe med?',ph:'Skriv dit spørgsmål …',send:'Send',
+da:{title:'Wasla-assistent',sub:'Automatisk assistent · Ali får samtalen',hi:'Hej! Jeg er Waslas assistent. Hvad kan jeg hjælpe med?',ph:'Skriv dit spørgsmål …',send:'Send',
 chips:['Priser','Hjemmeside','Bogføring','Start virksomhed','Book et møde','Tal med et menneske'],
 book:'Book et møde',bookq:'Vælg en dag til et gratis møde på 20 minutter (telefon eller video):',timeq:'Vælg et tidspunkt:',nameq:'Hvad hedder du, og hvilket nummer kan vi ringe på?',name:'Navn',tel:'Telefon',firm:'Virksomhed (valgfri)',confirm:'Book mødet',
 booked:function(d){return 'Tak! Dit møde er booket '+d+'. Ali ringer til dig på det aftalte tidspunkt. Du kan også skrive på WhatsApp, hvis noget ændrer sig.'},
 human:'Skriv til os på WhatsApp, så svarer Ali personligt. Du kan også ringe på +45 60 48 44 70.',wa:'Åbn WhatsApp',call:'Ring nu',
 fallback:'Det kan jeg ikke svare sikkert på. Book et kort møde, eller skriv direkte til Ali på WhatsApp, så får du et præcist svar.',
 err:'Beskeden kunne ikke sendes. Skriv i stedet på WhatsApp.',days:['søn','man','tir','ons','tor','fre','lør'],at:'kl.',open:'Chat med Wasla'},
-en:{title:'Wasla assistant',sub:'Automated assistant · Ali reads along',hi:'Hi! I am Wasla\'s assistant. How can I help?',ph:'Type your question …',send:'Send',
+en:{title:'Wasla assistant',sub:'Automated assistant · Ali gets the conversation',hi:'Hi! I am Wasla\'s assistant. How can I help?',ph:'Type your question …',send:'Send',
 chips:['Prices','Website','Bookkeeping','Start a company','Book a meeting','Talk to a person'],
 book:'Book a meeting',bookq:'Pick a day for a free 20-minute meeting (phone or video):',timeq:'Pick a time:',nameq:'What is your name, and which number can we call?',name:'Name',tel:'Phone',firm:'Company (optional)',confirm:'Book the meeting',
 booked:function(d){return 'Thank you! Your meeting is booked '+d+'. Ali will call you at that time. You can also message us on WhatsApp if anything changes.'},
 human:'Message us on WhatsApp and Ali will reply personally. You can also call +45 60 48 44 70.',wa:'Open WhatsApp',call:'Call now',
 fallback:'I cannot answer that for sure. Book a short meeting or message Ali on WhatsApp for an exact answer.',
 err:'The message could not be sent. Please use WhatsApp instead.',days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],at:'at',open:'Chat with Wasla'},
-ar:{title:'مساعد وصلة',sub:'مساعد آلي · علي يتابع المحادثة',hi:'أهلاً! أنا مساعد وصلة. كيف أستطيع مساعدتك؟',ph:'اكتب سؤالك …',send:'إرسال',
+ar:{title:'مساعد وصلة',sub:'مساعد آلي · تصل المحادثة إلى علي',hi:'أهلاً! أنا مساعد وصلة. كيف أستطيع مساعدتك؟',ph:'اكتب سؤالك …',send:'إرسال',
 chips:['الأسعار','موقع إلكتروني','مسك الدفاتر','تأسيس شركة','احجز اجتماعاً','تحدث مع شخص'],
 book:'احجز اجتماعاً',bookq:'اختر يوماً لاجتماع مجاني مدته 20 دقيقة (هاتف أو فيديو):',timeq:'اختر الوقت:',nameq:'ما اسمك، وما الرقم الذي نتصل به؟',name:'الاسم',tel:'الهاتف',firm:'الشركة (اختياري)',confirm:'احجز الاجتماع',
 booked:function(d){return 'شكراً! تم حجز اجتماعك '+d+'. سيتصل بك علي في الموعد. يمكنك أيضاً مراسلتنا على واتساب إذا تغير شيء.'},
@@ -92,7 +92,9 @@ function menu(){chips(t().chips,function(i,c){add('u',esc(c),c);route(i)})}
 function route(i){if(i===4)return book();if(i===5)return human();var k=[0,1,2,3][i];answer(KB[k])}
 function answer(k){var x=k[1][L()]||k[1].da;var h=esc(x);if(k[2])h+='<br><a href="'+k[2]+'">→ '+({da:'Læs mere',en:'Read more',ar:'اقرأ المزيد'})[L()]+'</a>';setTimeout(function(){add('a',h,x);menu()},350)}
 function human(){var x=t();var txt=encodeURIComponent('Hej Wasla!\n'+log.slice(-8).join('\n'));setTimeout(function(){var d=add('a',esc(x.human),x.human);d.insertAdjacentHTML('beforeend','<div class="ch" style="margin-top:8px"><a class="go" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+txt+'">'+x.wa+'</a><a class="go o" href="tel:+'+WA+'">'+x.call+'</a></div>')},300)}
-function book(){var x=t(),days=[],d=new Date();while(days.length<8){d.setDate(d.getDate()+1);if(d.getDay()>0&&d.getDay()<6)days.push(new Date(d))}
+function easter(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
+function holiday(d){var md=(d.getMonth()+1)+'-'+d.getDate();if(['12-24','12-25','12-26','12-31','1-1','6-5'].indexOf(md)>-1)return true;var e=easter(d.getFullYear()),diff=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-e)/864e5);return [-3,-2,0,1,39,49,50].indexOf(diff)>-1}
+function book(){var x=t(),days=[],d=new Date();while(days.length<8){d.setDate(d.getDate()+1);if(d.getDay()>0&&d.getDay()<6&&!holiday(d))days.push(new Date(d))}
  setTimeout(function(){add('a',esc(x.bookq),x.bookq);var cd=chips(days.map(function(dd){return x.days[dd.getDay()]+' '+dd.getDate()+'/'+(dd.getMonth()+1)}),function(i,lab,b){[].forEach.call(cd.children,function(c){c.classList.remove('on')});b.classList.add('on');pickTime(days[i],lab)})},300)}
 var tchips=null;
 function pickTime(day,lab){var x=t();if(tchips){tchips.previousSibling&&tchips.previousSibling.remove();tchips.remove()}add('a',esc(x.timeq),x.timeq);
@@ -101,14 +103,19 @@ var bfEl=null;
 function form(when){var x=t();if(bfEl)bfEl.remove();bfEl=add('a','<div>'+esc(x.nameq)+'</div><form class="bf"><input required name="n" placeholder="'+x.name+'" autocomplete="name"><input required name="p" type="tel" placeholder="'+x.tel+'" autocomplete="tel"><input name="f" placeholder="'+x.firm+'" autocomplete="organization"><button class="go" type="submit">'+x.confirm+' · '+esc(when)+'</button><small style="opacity:.7">'+({da:'Vi bruger kun oplysningerne til at kontakte dig.',en:'We only use this to contact you.',ar:'نستخدم بياناتك فقط للتواصل معك.'})[L()]+' <a href="privatliv.html">'+({da:'Privatlivspolitik',en:'Privacy',ar:'الخصوصية'})[L()]+'</a></small></form>',x.nameq);
  bfEl.querySelector('form').onsubmit=function(e){e.preventDefault();var f=e.target,b=f.querySelector('button');b.disabled=true;
   var msg='MØDEBOOKING via chat\nTid: '+when+'\nNavn: '+f.n.value+'\nTelefon: '+f.p.value+'\nVirksomhed: '+(f.f.value||'-')+'\nSprog: '+L()+'\nSide: '+location.pathname+'\n\nSamtale:\n'+log.join('\n');
-  send(msg).then(function(){f.remove();add('a',esc(x.booked(when)),x.booked(when))},function(){b.disabled=false;add('a',esc(x.err),x.err);human()})}}
+  sentLen=log.length;var lead={type:'booking',navn:f.n.value,telefon:f.p.value,virksomhed:f.f.value,booking:when,samtale:log.join('\n')};
+  (window.WaslaLead?WaslaLead.send(lead):send(msg).then(function(){return{confirmed:false}})).then(function(r){f.remove();add('a',esc(x.booked(when)),x.booked(when));if(window.wTrack)wTrack('booking_complete',{method:'chat',confirmed:!!r.confirmed});if(!r.confirmed)human()},function(){sentLen=0;b.disabled=false;add('a',esc(x.err),x.err);human()})}}
 function send(msg){var fd=new URLSearchParams();fd.append(FIELD,msg);return fetch(FORM,{method:'POST',mode:'no-cors',body:fd})}
 function reply(q){var hit=null;if(/møde|meeting|book|ring.*mig|call me|اجتماع|موعد/i.test(q))return book();if(/menneske|person|ali|whatsapp|human|شخص|واتساب/i.test(q))return human();
  for(var i=0;i<KB.length;i++){if(KB[i][0].test(q)){hit=KB[i];break}}
  if(hit)return answer(hit);var x=t();setTimeout(function(){add('a',esc(x.fallback),x.fallback);chips([x.chips[4],x.chips[5]],function(i){add('u',esc([x.chips[4],x.chips[5]][i]),'');i?human():book()})},350)}
-box.querySelector('form.in').onsubmit=function(e){e.preventDefault();var q=inp.value.trim();if(!q)return;inp.value='';add('u',esc(q),q);reply(q)};
-function open(mode){paint();box.classList.add('on');btn.style.display='none';if(!started||lang!==L()){started=true;lang=L();ms.innerHTML='';log=[];add('a',esc(t().hi),t().hi);if(mode==='book')book();else menu()}else if(mode==='book')book();setTimeout(function(){inp.focus({preventScroll:true})},50)}
-function close(){box.classList.remove('on');if(!fab)btn.style.display=''}
+box.querySelector('form.in').onsubmit=function(e){e.preventDefault();var q=inp.value.trim();if(!q)return;inp.value='';add('u',esc(q),q);reply(q);idle()};
+/* Samtalen sendes til Ali, når chatten lukkes, eller efter 2 minutter uden ny besked. */
+var sentLen=0,idleT=null;function idle(){clearTimeout(idleT);idleT=setTimeout(flush,120000)}
+function flush(){clearTimeout(idleT);if(log.length<=sentLen||!log.some(function(l){return l.indexOf('Kunde: ')===0}))return;var lead={type:'chat',samtale:log.join('\n')};sentLen=log.length;if(window.WaslaLead)WaslaLead.send(lead).catch(function(){sentLen=0});else send('CHAT\n'+lead.samtale)}
+window.addEventListener('pagehide',flush);
+function open(mode){if(window.wTrack&&!box.classList.contains('on'))wTrack('chat_open',{mode:mode||'menu'});paint();box.classList.add('on');btn.style.display='none';if(!started||lang!==L()){started=true;lang=L();ms.innerHTML='';log=[];add('a',esc(t().hi),t().hi);if(mode==='book')book();else menu()}else if(mode==='book')book();setTimeout(function(){inp.focus({preventScroll:true})},50)}
+function close(){flush();box.classList.remove('on');if(!fab)btn.style.display=''}
 btn.onclick=function(){open()};box.querySelector('header button').onclick=close;
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('on'))close()});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-wchat]');if(a){e.preventDefault();open(a.getAttribute('data-wchat'))}});

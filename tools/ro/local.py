@@ -3,6 +3,8 @@ import os, sys, html, json
 sys.path.insert(0, os.path.dirname(__file__))
 from data import T
 from style import S, fontlink
+import re
+from schema import ORG, ORG_ID, service
 E = html.escape
 ROOT = os.path.join(os.path.dirname(__file__), '..', '..')
 def img(i, w=700): return f'https://images.pexels.com/photos/{i}/pexels-photo-{i}.jpeg?auto=compress&cs=tinysrgb&w={w}'
@@ -104,7 +106,7 @@ P += [
 ]
 
 def branch(path, link, kick, til, title, desc, h1, lead, why, tpl, faq, extra=''):
-    return dict(path=path, link=link, kick=kick, til=til, title=title, desc=desc, by='Danmark', kort=link, h1=h1, lead=lead, why=why, tpl=tpl, faq=faq, extra=extra, whyh='Bygget til<br><em>jeres hverdag.</em>')
+    return dict(kind='branch', price=(None if 'maegler' in path else 9495), path=path, link=link, kick=kick, til=til, title=title, desc=desc, by='Danmark', kort=link, h1=h1, lead=lead, why=why, tpl=tpl, faq=faq, extra=extra, whyh='Bygget til<br><em>jeres hverdag.</em>')
 P += [
  branch('hjemmeside-til-frisoer/', 'Hjemmeside til frisør', 'Til frisører og saloner', 'til frisører og saloner',
   'Hjemmeside til frisør og salon med online booking | Wasla', 'Hjemmeside til frisører, barberer og skønhedsklinikker med online booking, Google-profil og Instagram. Fra 9.495 kr. Ring 60 48 44 70.',
@@ -187,6 +189,10 @@ P += [
   extra=CASE),
 ]
 
+for _o in P:
+    if _o.get('path') in ('hvad-koster-en-hjemmeside/', 'case-sikkertrafikant/'):
+        _o['kind'] = 'article'; _o.pop('price', None)
+
 fonts = fontlink(sorted({S[i][1] for p in P for i in p['tpl']}))
 CSS = '''<style>
 .top,.top .logo,.top .menu a{color:#0e1311}
@@ -209,18 +215,67 @@ CSS = '''<style>
 @media(max-width:900px){.why,.lpris{grid-template-columns:1fr}.ltpl{grid-template-columns:1fr 1fr}.lhero{padding-top:120px}}
 </style>'''
 
+EXTRA_FAQ = [
+ ('Ejer vi selv hjemmesiden?', 'Ja. Hjemmeside, domæne, profiler og billeder står i jeres navn fra dag ét. Stopper I, tager I det hele med.'),
+ ('Hvor hurtigt er siden klar?', 'Cirka 14 dage, når vi har jeres tekster og billeder.'),
+ ('Er der binding?', 'Månedspakkerne har 12 måneders binding og derefter 1 måneds opsigelse. Kun hjemmeside og sociale medier kan købes uden binding.'),
+ ('Er priserne med moms?', 'Nej. Alle priser på wasla.dk er ekskl. moms.'),
+ ('Hvad hvis vi allerede har en hjemmeside?', 'Så kigger vi på den sammen. Vi kan rette, flytte og passe den. Drift fra 245 kr. om måneden.'),
+]
+TPL_BRANCH = {}
+for _b, _ids in {'hjemmeside-til-frisoer/': 'frisor skonhed sauna smykker parfume',
+                 'hjemmeside-til-restaurant/': 'restaurant pizza burger taco konditori kaffe julelatte gourmet jul sodavand',
+                 'hjemmeside-til-butik/': 'mode sneaker hifi mobler ur cykel bil vaskeri skraedder',
+                 'hjemmeside-til-ejendomsmaegler/': 'husmodel nybyggeri',
+                 'hjemmeside-til-koereskole/': 'koreskole kursus dyk fodbold'}.items():
+    for _i in _ids.split(): TPL_BRANCH[_i] = _b
+def read_also(p):
+    links = []
+    kind = p.get('kind', 'city')
+    if kind == 'city':
+        for i in p['tpl']:
+            b = TPL_BRANCH.get(i)
+            if b and b not in [l[0] for l in links]:
+                links.append((b, next(o['link'] for o in P if o.get('path') == b)))
+        links += [('hvad-koster-en-hjemmeside/', 'Hvad koster en hjemmeside?'), ('case-sikkertrafikant/', 'Case: SikkerTrafikant')]
+    elif kind == 'branch':
+        links += [(f"webdesigner-{o['slug']}/", f"Webdesigner i {o['kort']}") for o in P if 'path' not in o]
+        if p['path'] == 'hjemmeside-til-ejendomsmaegler/': links.append(('cases/bolig.html', 'Case: 3D-bolig'))
+        links += [('case-sikkertrafikant/', 'Case: SikkerTrafikant'), ('hvad-koster-en-hjemmeside/', 'Hvad koster en hjemmeside?')]
+    else:
+        links += [(o['path'], o['link']) for o in P if o.get('kind') == 'branch'] + [('webdesigner-lyngby/', 'Webdesigner i Lyngby')]
+        links = [l for l in links if l[0] != p.get('path')]
+    if not links: return ''
+    a = ''.join(f'<a href="/{h}">{E(t)}</a>' for h, t in links)
+    return f'<section class="sec"><div class="wrap"><p class="kick">Læs også</p><div class="lother also">{a}</div></div></section>'
+
 def page(p):
     url = 'https://wasla.dk/' + (p['path'] if 'path' in p else f"webdesigner-{p['slug']}/")
     tpls = ''.join(
         f'<a class="tc" href="/skabeloner/{i}.html" style="color:inherit"><div class="tci"><img src="{img(by[i]["photos"][0],600)}" alt="{E(by[i]["kind"])}" loading="lazy" width="600" height="750"></div>'
         f'<i>{MODE[by[i]["mode"]]}</i><b style="font-family:\'{S[i][1]}\'">{E(by[i]["name"])}</b><span>{E(by[i]["kind"])}</span></a>' for i in p['tpl'])
     why = ''.join(f'<div><h3>{E(a)}</h3><p>{E(b)}</p></div>' for a, b in p['why'])
-    faq = ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in p['faq'])
+    faqs = list(p['faq'])
+    for q, a in EXTRA_FAQ:
+        if len(faqs) >= 5: break
+        if all(q.lower() != x[0].lower() and not (('binding' in q.lower()) and ('binding' in x[0].lower())) and not (('ejer' in q.lower()) and ('ejer' in x[0].lower())) and not (('klar' in q.lower()) and ('klar' in x[0].lower())) for x in faqs):
+            faqs.append((q, a))
+    p['faq'] = faqs
+    def ed(a): return ' <!-- REDAKTØR: bekræft -->' if re.search(r'\d|\b(ja|altid|inden for|ejer|uden binding|gratis)\b', a, re.I) else ''
+    faq = ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p>{ed(a)}</details>' for q, a in faqs)
     other = ''.join(f'<a href="/webdesigner-{o["slug"]}/">Webdesigner i {E(o["kort"])}</a>' for o in P if o is not p and 'path' not in o) + ''.join(f'<a href="/{o["path"]}">{E(o["link"])}</a>' for o in P if o is not p and 'path' in o and 'link' in o)
-    ld = [{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Wasla", "url": url, "telephone": "+45 60 48 44 70",
-           "areaServed": ({"@type": "City", "name": p['by']} if 'path' not in p else 'DK'), "description": p.get('desc', f"Hjemmesider, Google-profil og sociale medier til virksomheder i {p['by']}."),
-           "image": "https://wasla.dk/og-wasla.jpg", "priceRange": "fra 795 kr./md."},
-          {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p['faq']]}]
+    kind = p.get('kind', 'city')
+    if kind == 'city':
+        main = dict(ORG); main.update({"@id": url + "#wasla", "url": url, "areaServed": {"@type": "City", "name": p['by']},
+                     "description": f"Hjemmesider, Google-profil og sociale medier til virksomheder i {p['by']}.", "parentOrganization": {"@id": ORG_ID}})
+    elif kind == 'branch':
+        main = service(p['link'], p['desc'], p.get('price'), None, "DK", url)
+        if not p.get('price'): main["offers"] = {"@type": "Offer", "priceCurrency": "DKK", "description": "Pris efter aftale"}
+    else:
+        main = {"@context": "https://schema.org", "@type": "Article", "headline": re.sub('<[^>]+>', '', p['h1']), "description": p['desc'], "url": url,
+                "inLanguage": "da", "author": {"@type": "Person", "name": "Ali"}, "publisher": {"@id": ORG_ID}, "dateModified": "2026-12-17"}
+    ld = [main, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p['faq']]}]
+    also = read_also(p)
     title = p.get('title', f"Webdesigner i {p['kort']} – hjemmeside, Google og SoMe | Wasla")
     desc = p.get('desc', f"Hjemmeside, Google-profil og sociale medier til virksomheder i {p['by']}. Faste priser, I ejer det hele, og Ali svarer selv. Ring 60 48 44 70.")
     return f'''<!doctype html>
@@ -242,7 +297,7 @@ def page(p):
 <body>
 <header class="top"><div class="wrap">
 <a class="logo" href="/" aria-label="Wasla forside"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M5 16 C 11 2, 23 2, 29 16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="5" cy="16" r="4.5" fill="currentColor"/><circle cx="29" cy="16" r="4.5" fill="var(--mint)"/></svg>Wasla</a>
-<nav class="menu" aria-label="Menu"><a href="/skabeloner.html">Eksempler</a><a href="/#cases">Cases</a><a href="/#priser">Priser</a><a href="#kontakt">Kontakt</a></nav>
+<nav class="menu" aria-label="Menu"><a href="/#arbejde">Eksempler</a><a href="/#cases">Cases</a><a href="/#ydelser">Ydelser</a><a href="/#priser">Priser</a><a href="/#om">Om Ali</a></nav>
 <a class="pill" href="#kontakt">Book en snak</a>
 </div></header>
 <main>
@@ -272,6 +327,7 @@ def page(p):
 <section class="sec"><div class="wrap shead"><p class="kick">Spørgsmål</p><h2>Det bliver vi<br><em>tit spurgt om.</em></h2></div>
 <div class="wrap faq">{faq}</div></section>
 
+{also}
 <section class="sec dark" id="kontakt">
 <div class="wrap action">
 <div><p class="kick">Kontakt</p><h2 class="huge">Lad os tage<br><em>en snak.</em></h2><p class="mut">Skriv, hvad du gerne vil have hjælp til. Ali svarer inden for én hverdag.</p>
@@ -286,12 +342,7 @@ def page(p):
 <div class="lother">{other}</div>
 <p class="fine">© 2026 Wasla · wasla.dk · Fotos i eksemplerne er fra Pexels.</p>
 </div></footer>
-<script>
-document.getElementById('cf').addEventListener('submit',async function(e){{e.preventDefault();var v=function(i){{return document.getElementById(i).value.trim()}};
-var msg='Hej Ali, jeg hedder '+v('n')+' ('+v('t')+'). '+v('b');var fd=new URLSearchParams();fd.append('entry.1793443643','navn: '+v('n')+'\\ntelefon: '+v('t')+'\\nbesked: '+v('b')+'\\nside: '+location.href);
-try{{await fetch('https://docs.google.com/forms/d/e/1FAIpQLScw_bkQncbWB_L1-tOPuCHmiWe8b0I_RMz8Nk7XDziTE82Jlw/formResponse',{{method:'POST',mode:'no-cors',body:fd}})}}catch(x){{}}
-var ok=document.getElementById('ok');ok.innerHTML='Tak! Ali ringer dig op inden for én hverdag. Vil du have svar hurtigere, så <a href="https://wa.me/4560484470?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">send beskeden på WhatsApp</a>.';ok.classList.add('on');e.target.reset()}});
-</script>
+
 <script src="/wchat.js" defer></script>
 </body>
 </html>

@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>https://wasla.dk/cases/bio.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://wasla.dk/cases/bolig.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://wasla.dk/cases/flykrav.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://wasla.dk/cases/nordic-glow.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://wasla.dk/nour/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
   <url><loc>https://wasla.dk/cases/stadion.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
-  <url><loc>https://wasla.dk/</loc><lastmod>2026-12-14</lastmod><priority>1.0</priority></url>
   <url><loc>https://wasla.dk/merch.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://wasla.dk/privatliv.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://wasla.dk/skabeloner.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
@@ -60,4 +59,7 @@
   <url><loc>https://wasla.dk/hjemmeside-til-koereskole/</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
   <url><loc>https://wasla.dk/hvad-koster-en-hjemmeside/</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
   <url><loc>https://wasla.dk/case-sikkertrafikant/</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wasla.dk/</loc><lastmod>2026-12-17</lastmod><priority>1.0</priority><xhtml:link rel="alternate" hreflang="da" href="https://wasla.dk/"/><xhtml:link rel="alternate" hreflang="en" href="https://wasla.dk/en/"/><xhtml:link rel="alternate" hreflang="ar" href="https://wasla.dk/ar/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://wasla.dk/"/></url>
+  <url><loc>https://wasla.dk/en/</loc><lastmod>2026-12-17</lastmod><priority>0.9</priority><xhtml:link rel="alternate" hreflang="da" href="https://wasla.dk/"/><xhtml:link rel="alternate" hreflang="en" href="https://wasla.dk/en/"/><xhtml:link rel="alternate" hreflang="ar" href="https://wasla.dk/ar/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://wasla.dk/"/></url>
+  <url><loc>https://wasla.dk/ar/</loc><lastmod>2026-12-17</lastmod><priority>0.9</priority><xhtml:link rel="alternate" hreflang="da" href="https://wasla.dk/"/><xhtml:link rel="alternate" hreflang="en" href="https://wasla.dk/en/"/><xhtml:link rel="alternate" hreflang="ar" href="https://wasla.dk/ar/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://wasla.dk/"/></url>
 </urlset>

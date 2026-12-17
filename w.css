@@ -266,3 +266,8 @@ html:not(.js) .pre{display:none}
 .aicall h3{letter-spacing:-.04em}
 .ares .g b{letter-spacing:-.04em}
 .hero h1{font-size:clamp(48px,7.2vw,112px)}
+/* Mobil: kuglen ligger under teksten, ikke ovenpå den */
+@media(max-width:900px){.netwrap{position:relative!important;inset:auto!important;height:min(86vw,420px);margin:4px 0 -28px;pointer-events:none;overflow:visible}
+#net{position:absolute;left:50%;right:auto;top:0;bottom:auto;transform:translateX(-50%);width:min(86vw,420px);height:min(86vw,420px);opacity:.7}}
+.done.err{color:#ffb4a8}
+.action>*{min-width:0}@media(max-width:900px){.action{grid-template-columns:minmax(0,1fr)!important}}

@@ -1,3 +1,5 @@
+/* PageSpeed Insights API-nøgle. Se README.md. Tom = brug Googles fælles kvote (giver ofte fejl 429). */
+var PSI_KEY=(window.WASLA_CONFIG&&WASLA_CONFIG.PSI_KEY)||'';
 /* wasla.dk forside */
 (function(){
 var d=document,w=window;
@@ -46,7 +48,7 @@ x.lineWidth=1;for(i=0;i<E.length;i++){var A=Q[E[i][0]],B=Q[E[i][1]],al=Math.max(
 if(!still&&Math.random()<.35&&pulses.length<60)spawn();
 for(i=pulses.length-1;i>=0;i--){var pu=pulses[i];pu.t+=pu.s;if(pu.t>=1){pulses.splice(i,1);continue}A=Q[pu.e[0]];B=Q[pu.e[1]];var px=A.x+(B.x-A.x)*pu.t,py=A.y+(B.y-A.y)*pu.t,fr=(A.f+B.f)/2;x.fillStyle='rgba(220,255,236,'+(.9*Math.min(1,fr)).toFixed(2)+')';x.beginPath();x.arc(px,py,2.2*fr,0,7);x.fill()}
 for(i=0;i<N;i++){var q=Q[i],o=Math.max(.15,.85-q.z*.6);if(P[i].h>=0)continue;x.fillStyle='rgba(243,239,230,'+o.toFixed(2)+')';x.beginPath();x.arc(q.x,q.y,1.6*q.f,0,7);x.fill()}
-x.font='600 13px "Schibsted Grotesk",system-ui,sans-serif';x.textBaseline='middle';
+if(W<560||innerWidth<860)return;x.font='600 13px "Schibsted Grotesk",system-ui,sans-serif';x.textBaseline='middle';
 for(i=0;i<N;i++){if(P[i].h<0)continue;q=Q[i];if(q.z>.35)continue;var lab=L[P[i].h],tw=x.measureText(lab).width,a2=Math.min(1,(.35-q.z)*1.6);
 x.globalAlpha=a2;x.fillStyle=lab==='Kunde'?'#f3efe6':'#9ff0c4';x.beginPath();x.arc(q.x,q.y,4.5*q.f,0,7);x.fill();
 x.fillStyle='rgba(14,19,17,.85)';var bx=q.x+10,by=q.y-13;x.beginPath();x.roundRect?x.roundRect(bx,by,tw+20,26,13):x.rect(bx,by,tw+20,26);x.fill();x.strokeStyle=lab==='Kunde'?'#f3efe6':'#9ff0c4';x.stroke();
@@ -69,12 +71,12 @@ else go(0)})();
 (function(){var tabs=document.querySelectorAll('.ptabs button');tabs.forEach(function(b){b.addEventListener('click',function(){tabs.forEach(function(x){x.setAttribute('aria-selected',x===b)});document.querySelectorAll('.pset').forEach(function(p){var on=p.dataset.t===b.dataset.t;p.classList.toggle('on',on);if(on)p.querySelectorAll('.fade').forEach(function(f){f.classList.add('in')})})})})})();
 
 /* Gratis tjek med Google PageSpeed */
-(function(){var f=document.getElementById('audit');if(!f)return;var r=document.getElementById('ares');
+(function(){var AL=(document.documentElement.lang||'da').slice(0,2),AT={da:['Måler ',' … det tager 15–30 sekunder.','Hastighed på mobil','Google-venlig','Tilgængelighed','Der er plads til forbedring. <a href="#kontakt">Skriv til Ali</a>, så gennemgår vi resultatet gratis med jer.','Flot! Siden er i god form. Vil I have flere kunder fra den, så <a href="#kontakt">skriv til Ali</a>.','Vi kunne ikke måle siden automatisk lige nu. ','Se målingen hos Google',' i stedet, eller <a href="#kontakt">skriv til Ali</a>, så gennemgår vi den gratis med jer.'],en:['Measuring ',' … this takes 15–30 seconds.','Mobile speed','Google-friendly','Accessibility','There is room for improvement. <a href="#kontakt">Write to Ali</a>, and we will go through the result with you for free.','Great! The site is in good shape. Want more customers from it? <a href="#kontakt">Write to Ali</a>.','We could not measure the site automatically right now. ','See the result at Google',' instead, or <a href="#kontakt">write to Ali</a>, and we will go through it for free.'],ar:['جارٍ قياس ',' … يستغرق ذلك 15–30 ثانية.','السرعة على الجوال','ملاءمة جوجل','سهولة الوصول','هناك مجال للتحسين. <a href="#kontakt">اكتب إلى علي</a> وسنراجع النتيجة معك مجانًا.','رائع! الموقع في حالة جيدة. تريد عملاء أكثر منه؟ <a href="#kontakt">اكتب إلى علي</a>.','تعذر قياس الموقع تلقائيًا الآن. ','شاهد النتيجة لدى جوجل',' بدلًا من ذلك، أو <a href="#kontakt">اكتب إلى علي</a> وسنراجعها معك مجانًا.']}[AL]||[];var f=document.getElementById('audit');if(!f)return;var r=document.getElementById('ares');
 f.addEventListener('submit',async function(e){e.preventDefault();var u=document.getElementById('aurl').value.trim();if(!/^https?:\/\//i.test(u))u='https://'+u;
-r.innerHTML='<p>Måler '+u.replace(/</g,'')+' … det tager 15–30 sekunder.</p>';
+r.innerHTML='<p>'+AT[0]+u.replace(/</g,'')+AT[1]+'</p>';
 try{var api='https://www.googleapis.com/pagespeedonline/v5/runPagespeed?strategy=mobile&category=performance&category=seo&category=accessibility&url='+encodeURIComponent(u);
-var j=await (await fetch(api)).json();if(!j.lighthouseResult)throw 0;var c=j.lighthouseResult.categories;
+if(PSI_KEY)api+='&key='+PSI_KEY;var rs=await fetch(api);if(!rs.ok)throw 0;var j=await rs.json();if(!j.lighthouseResult)throw 0;var c=j.lighthouseResult.categories;
 function g(k,n){var v=Math.round((c[k]&&c[k].score||0)*100);return '<div class="g '+(v>=90?'ok':v>=50?'mid':'bad')+'"><b>'+v+'</b><span>'+n+'</span></div>'}
 var low=['performance','seo','accessibility'].some(function(k){return c[k]&&c[k].score<.9});
-r.innerHTML='<div class="sc">'+g('performance','Hastighed på mobil')+g('seo','Google-venlig')+g('accessibility','Tilgængelighed')+'</div><p>'+(low?'Der er plads til forbedring. <a href="#kontakt">Skriv til Ali</a>, så gennemgår vi resultatet gratis med jer.':'Flot! Siden er i god form. Vil I have flere kunder fra den, så <a href="#kontakt">skriv til Ali</a>.')+'</p>'}
-catch(x){var gl='https://pagespeed.web.dev/analysis?url='+encodeURIComponent(u);window.open(gl,'_blank','noopener');r.innerHTML='<p>Målingen er åbnet hos Google i en ny fane. Kom den ikke frem, så <a href="'+gl+'" target="_blank" rel="noopener">åbn den her</a>. Vil I have hjælp til at læse resultatet, så <a href="#kontakt">skriv til Ali</a>, så gennemgår vi det gratis.</p>'}})})();
+r.innerHTML='<div class="sc">'+g('performance',AT[2])+g('seo',AT[3])+g('accessibility',AT[4])+'</div><p>'+(low?AT[5]:AT[6])+'</p>'}
+catch(x){var gl='https://pagespeed.web.dev/analysis?url='+encodeURIComponent(u);r.innerHTML='<p>'+AT[7]+'<a href="'+gl+'" target="_blank" rel="noopener">'+AT[8]+'</a>'+AT[9]+'</p>'}})})();

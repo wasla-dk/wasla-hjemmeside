@@ -3,6 +3,9 @@ import os, sys, html
 sys.path.insert(0, os.path.dirname(__file__))
 from data import T
 from style import S, fontlink
+import json
+from schema import ORG, all_services
+LD = '<script type="application/ld+json">' + json.dumps([ORG] + all_services(), ensure_ascii=False) + '</script>'
 E = html.escape
 ROOT = os.path.join(os.path.dirname(__file__), '..', '..')
 def img(i, w=700): return f'https://images.pexels.com/photos/{i}/pexels-photo-{i}.jpeg?auto=compress&cs=tinysrgb&w={w}'
@@ -11,13 +14,15 @@ MODE = {'order': 'Bestilling', 'shop': 'Webshop', 'book': 'Booking', 'contact': 
 
 cards = ''.join(
     f'<a class="tc" href="skabeloner/{i}.html" style="--cb:{S[i][3]};--ct:{S[i][4]};--ca:{S[i][5]};--cat:{S[i][6]}">'
-    f'<div class="tci"><img src="{img(by[i]["photos"][0],600)}" alt="" loading="lazy" width="600" height="750"></div>'
+    f'<div class="tci"><img src="{img(by[i]["photos"][0],600)}" alt="{E(by[i]["kind"])}" loading="lazy" width="600" height="750"></div>'
     f'<i>{MODE[by[i]["mode"]]}</i><b style="font-family:\'{S[i][1]}\'">{E(by[i]["name"])}</b><span>{E(by[i]["kind"])}</span></a>'
-    for i in ['pizza','sauna','julelatte','restaurant','frisor','konditori','bil','skonhed','taco','sneaker','dyk','mode','koreskole','smykker','studie','burger','husmodel','vaskeri','hifi','gourmet'])
+    for i in ['pizza','sauna','julelatte','restaurant','frisor','konditori','bil','skonhed','taco','sneaker','dyk','mode','koreskole','smykker','studie','burger','husmodel','vaskeri','hifi','gourmet','bureau','cykel','fodbold','jul','kaffe','kursus','mobler','nybyggeri','parfume','skraedder','sodavand','ur'])
 inds = ['Pizzeria','Frisør','Sauna','Bageri','Bilforhandler','Skønhedsklinik','Køreskole','Restaurant','Urmager','Dykkerskole','Ejendomsmægler','Kafferisteri','Tøjbutik','Cykelværksted','Lydstudie','Guldsmed']
 marq = ''.join(f'<span>{x}</span><em>✦</em>' for x in inds)
-fonts = fontlink(sorted({S[i][1] for i in S} | {'Instrument Serif'}))
-fonts = fonts.replace('family=Instrument+Serif', 'family=Instrument+Serif:ital@0;1')
+_cardfonts = fontlink(sorted({S[i][1] for i in S} - {'Instrument Serif', 'Schibsted Grotesk'}))
+import re as _re
+CARDFONT_URL = _re.search(r'href="(https://fonts.googleapis.com/css2[^"]+)"', _cardfonts).group(1)
+fonts = '<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">'
 
 CASES = [
  ('https://sikkertrafikant.dk', 'SikkerTrafikant', 'Køreskole i Lyngby. 5,0 på Google med 106 anmeldelser.', 'Rigtig kunde', img(9518018, 800)),
@@ -39,6 +44,7 @@ out = f'''<!doctype html>
 <title>Wasla – hjemmesider, Google og sociale medier til små virksomheder</title>
 <meta name="description" content="Wasla er arabisk og betyder forbindelse. Vi forbinder jeres virksomhed med kunderne: hjemmeside, Google, sociale medier, bogføring og CVR. Ali svarer selv, på dansk, engelsk, arabisk eller kurdisk.">
 <link rel="canonical" href="https://wasla.dk/">
+<link rel="alternate" hreflang="da" href="https://wasla.dk/"><link rel="alternate" hreflang="en" href="https://wasla.dk/en/"><link rel="alternate" hreflang="ar" href="https://wasla.dk/ar/"><link rel="alternate" hreflang="x-default" href="https://wasla.dk/">
 <meta property="og:title" content="Wasla – vi forbinder jeres virksomhed med kunderne">
 <meta property="og:description" content="Hjemmeside, Google, sociale medier, bogføring og CVR. Ali svarer selv, på dansk, engelsk, arabisk eller kurdisk.">
 <meta property="og:url" content="https://wasla.dk/"><meta property="og:type" content="website"><meta property="og:image" content="https://wasla.dk/og-wasla.jpg"><meta property="og:locale" content="da_DK"><meta name="twitter:card" content="summary_large_image">
@@ -47,7 +53,7 @@ out = f'''<!doctype html>
 {fonts}
 <link rel="stylesheet" href="fx.css?v=4">
 <link rel="stylesheet" href="w.css?v=10">
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"ProfessionalService","name":"Wasla","url":"https://wasla.dk/","logo":"https://wasla.dk/some/profilbillede.png","image":"https://wasla.dk/og-wasla.jpg","telephone":"+45 60 48 44 70","founder":{{"@type":"Person","name":"Ali"}},"areaServed":"DK","knowsLanguage":["da","ar","en","ku","tr"],"description":"Wasla hjælper små virksomheder med hjemmeside, Google, sociale medier, bogføring og CVR.","priceRange":"$$"}}</script>
+{LD}
 </head>
 <body>
 <div class="pre" id="pre" aria-hidden="true"><b id="prec">0</b><span>Wasla</span></div>
@@ -182,14 +188,11 @@ out = f'''<!doctype html>
 <footer class="foot dark"><div class="wrap">
 <div class="mega" aria-hidden="true">Wasla</div>
 <div class="fcols"><div><b>Wasla</b><span class="mut">Wasla er arabisk og betyder forbindelse.</span></div><div><b>Kontakt</b><a href="tel:+4560484470">60 48 44 70</a><a href="https://wa.me/4560484470" target="_blank" rel="noopener">WhatsApp</a></div><div><b>Mere</b><a href="alt.html">Priser og FAQ på flere sprog</a><a href="merch.html">Tryk og merch</a><a href="privatliv.html">Privatlivspolitik</a><a href="webdesigner-lyngby/">Webdesigner i Lyngby</a><a href="webdesigner-gentofte/">Webdesigner i Gentofte</a><a href="webdesigner-virum/">Webdesigner i Virum</a><a href="webdesigner-holte/">Webdesigner i Holte</a><a href="hvad-koster-en-hjemmeside/">Hvad koster en hjemmeside?</a><a href="case-sikkertrafikant/">Case: SikkerTrafikant</a><a href="hjemmeside-til-frisoer/">Til frisører</a><a href="hjemmeside-til-restaurant/">Til restauranter</a><a href="hjemmeside-til-butik/">Til butikker</a><a href="hjemmeside-til-ejendomsmaegler/">Til ejendomsmæglere</a><a href="hjemmeside-til-koereskole/">Til køreskoler</a></div></div>
+<p class="fine langs"><a href="/" hreflang="da" lang="da">Dansk</a> · <a href="/en/" hreflang="en" lang="en">English</a> · <a href="/ar/" hreflang="ar" lang="ar">العربية</a></p>
 <p class="fine">© <span class="yr">2026</span> Wasla · wasla.dk · Fotos i eksemplerne er fra Pexels.</p>
 </div></footer>
-<script>
-document.getElementById('cf').addEventListener('submit',async function(e){{e.preventDefault();var v=function(i){{return document.getElementById(i).value.trim()}};
-var msg='Hej Ali, jeg hedder '+v('n')+' ('+v('t')+'). '+v('b');var fd=new URLSearchParams();fd.append('entry.1793443643','navn: '+v('n')+'\\ntelefon: '+v('t')+'\\nbesked: '+v('b')+'\\nside: '+location.href);
-try{{await fetch('https://docs.google.com/forms/d/e/1FAIpQLScw_bkQncbWB_L1-tOPuCHmiWe8b0I_RMz8Nk7XDziTE82Jlw/formResponse',{{method:'POST',mode:'no-cors',body:fd}})}}catch(x){{}}
-var ok=document.getElementById('ok');ok.innerHTML='Tak! Jeg ringer dig op inden for én hverdag. Vil du have svar hurtigere, så <a href="https://wa.me/4560484470?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">send beskeden på WhatsApp</a>.';ok.classList.add('on');e.target.reset()}});
-</script>
+<script>(function(){{var u="{CARDFONT_URL}".replace(/&amp;/g,"&"),done=0;function go(){{if(done)return;done=1;var l=document.createElement("link");l.rel="stylesheet";l.href=u;document.head.appendChild(l)}}var t=document.getElementById("arbejde");if(!t||!("IntersectionObserver" in window))return go();new IntersectionObserver(function(e,o){{if(e[0].isIntersecting){{go();o.disconnect()}}}},{{rootMargin:"800px 0px"}}).observe(t)}})();</script>
+
 <script src="ro.js" defer></script>
 <script src="w.js?v=6" defer></script>
 <script src="wchat.js" defer></script>
