@@ -53,6 +53,11 @@
     box.querySelector('.n').onclick = function () { store('no'); box.remove(); };
   }
 
+  /* ---------- Store trykflader i footeren (min. 44 px) ---------- */
+  var fcss = document.createElement('style');
+  fcss.textContent = '@media(max-width:900px){footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px}footer a+a{margin-inline-start:2px}}';
+  document.head.appendChild(fcss);
+
   /* ---------- Header: mobilmenu og ring-knap ---------- */
   var wrap = document.querySelector('header.top .wrap');
   var hasMenu = wrap && wrap.querySelector('.menu');
