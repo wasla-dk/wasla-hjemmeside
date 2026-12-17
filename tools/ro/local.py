@@ -52,6 +52,141 @@ P = [
        ('Er der binding?', 'Månedspakkerne har 12 måneders binding og derefter 1 måneds opsigelse. Enkelte ydelser som hjemmeside og sociale medier kan købes uden binding.')]),
 ]
 
+
+def city(slug, by, kort, h1, lead, why, tpl, faq):
+    return dict(slug=slug, by=by, kort=kort, h1=h1, lead=lead, why=why, tpl=tpl, faq=faq)
+P += [
+ city('hellerup', 'Hellerup', 'Hellerup', 'Hjemmeside til butikker og spisesteder i <em>Hellerup.</em>',
+  'Mange af kunderne i Hellerup taler engelsk, og de finder jer på mobilen, mens de går på Strandvejen. Siden skal virke med det samme, på begge sprog.',
+  [('Dansk og engelsk', 'Op til 2 sprog er med i hjemmesiden. Kunderne skifter sprog med ét tryk.'),
+   ('Webshop og booking', 'Sælg varer, tag imod bestillinger eller lad kunderne booke tid direkte på siden.'),
+   ('Google Maps', 'Vi sætter jeres Google-profil op med fotos og åbningstider og svarer på jeres anmeldelser.')],
+  ['parfume', 'ur', 'mobler', 'julelatte'],
+  [('Kan siden være på engelsk?', 'Ja. Dansk og engelsk er med i hjemmesiden fra 9.495 kr. Ali taler også arabisk, kurdisk og tyrkisk.'),
+   ('Kan vi sælge varer på siden?', 'Ja. Webshop er en af de løsninger, der er med i hjemmesiden.'),
+   ('Hvor hurtigt er siden klar?', 'Cirka 14 dage, når vi har jeres tekster og billeder.')]),
+ city('bagsvaerd', 'Bagsværd', 'Bagsværd', 'Flere kunder til virksomheder i <em>Bagsværd.</em>',
+  'De fleste kunder i Bagsværd bor tæt på. De søger "nær mig", ringer og kommer forbi. Det handler om at være den, de finder først.',
+  [('Ring-knappen øverst', 'På mobilen er den vigtigste knap "Ring" eller "Bestil". Vi lægger den, hvor tommelfingeren er.'),
+   ('Anmeldelser, der sælger', 'Et NFC- eller QR-skilt ved kassen sender kunden direkte til jeres Google-anmeldelse.'),
+   ('Bestilling uden mellemled', 'Pizzeria eller grill: kunderne bestiller direkte på jeres egen side.')],
+  ['pizza', 'frisor', 'burger', 'vaskeri'],
+  [('Kan kunderne bestille mad på siden?', 'Ja. Bestilling er en af de løsninger, der er med i hjemmesiden.'),
+   ('Hvad koster det at blive synlig på Google?', 'Pakken Synlig koster 1.795 kr. om måneden ekskl. moms.'),
+   ('Kan I komme forbi?', 'Ja. Wasla holder til i Lyngby, så Bagsværd er lige i nærheden.')]),
+ city('soeborg', 'Søborg', 'Søborg', 'Hjemmeside og Google til virksomheder i <em>Søborg.</em>',
+  'Søborg Hovedgade er fuld af specialbutikker og spisesteder. Konkurrencen om kunderne foregår på Google Maps og Instagram, før nogen går ind ad døren.',
+  [('Vis, hvad I laver', 'Billeder og korte videoer af jeres mad, varer eller arbejde gør mere end lange tekster.'),
+   ('Sociale medier, I ikke skal tænke på', 'Faste opslag og stories hver uge. I godkender, før noget går ud.'),
+   ('I ejer det hele', 'Siden, domænet og billederne står i jeres navn fra dag ét.')],
+  ['taco', 'konditori', 'sneaker', 'cykel'],
+  [('Hvad koster sociale medier?', 'Fra 795 kr. om måneden ekskl. moms for 3 opslag og 3 stories om ugen.'),
+   ('Hvad hvis vi allerede har en side?', 'Så kan vi rette, flytte og passe den. Drift fra 245 kr. om måneden.'),
+   ('Er der binding?', 'Månedspakkerne har 12 måneders binding og derefter 1 måneds opsigelse.')]),
+ city('naerum', 'Nærum', 'Nærum', 'Hjemmeside med booking til virksomheder i <em>Nærum.</em>',
+  'Klinikker, saloner og andre, der lever af tider i kalenderen, mister kunder, når telefonen ringer forgæves. En side med booking tager imod dem, også om aftenen.',
+  [('Booking døgnet rundt', 'Kunderne vælger selv en ledig tid. I får besked med det samme.'),
+   ('AI-assistent', 'Svarer jeres kunder på siden, Messenger og WhatsApp, også når I er optaget.'),
+   ('Én fast kontakt', 'Du ringer til Ali, ikke til en hotline.')],
+  ['skonhed', 'kaffe', 'sauna', 'smykker'],
+  [('Kan kunderne booke tid selv?', 'Ja. Booking er med i hjemmesiden fra 9.495 kr.'),
+   ('Hvad koster AI-assistenten?', 'Fra 1.195 kr. om måneden ekskl. moms.'),
+   ('Ejer vi siden?', 'Ja. Alt står i jeres navn, også hvis I stopper.')]),
+ city('birkeroed', 'Birkerød', 'Birkerød', 'Hjemmeside og webshop til virksomheder i <em>Birkerød.</em>',
+  'Butikker i Birkerød kan sælge til hele landet, ikke kun til dem, der går forbi på Hovedgaden. En enkel webshop gør det muligt.',
+  [('Webshop uden besvær', 'Vi sætter varer, priser og levering op. I passer butikken.'),
+   ('Billeder, der sælger', 'Vi kan tage en fotodag hos jer, så varerne ser ud, som de gør i virkeligheden.'),
+   ('Synlig lokalt', 'Google-profil og anmeldelser, så de lokale også finder jer.')],
+  ['gourmet', 'sodavand', 'hifi', 'mode'],
+  [('Kan vi få en webshop?', 'Ja. Webshop er en af de løsninger, der er med i hjemmesiden fra 9.495 kr.'),
+   ('Hvad koster foto og video?', 'Fra 2.395 kr. om måneden ekskl. moms.'),
+   ('Hvor hurtigt er siden klar?', 'Cirka 14 dage.')]),
+]
+
+def branch(path, link, kick, til, title, desc, h1, lead, why, tpl, faq, extra=''):
+    return dict(path=path, link=link, kick=kick, til=til, title=title, desc=desc, by='Danmark', kort=link, h1=h1, lead=lead, why=why, tpl=tpl, faq=faq, extra=extra, whyh='Bygget til<br><em>jeres hverdag.</em>')
+P += [
+ branch('hjemmeside-til-frisoer/', 'Hjemmeside til frisør', 'Til frisører og saloner', 'til frisører og saloner',
+  'Hjemmeside til frisør og salon med online booking | Wasla', 'Hjemmeside til frisører, barberer og skønhedsklinikker med online booking, Google-profil og Instagram. Fra 9.495 kr. Ring 60 48 44 70.',
+  'Hjemmeside til frisører, <em>der fylder kalenderen.</em>', 'Når I står med en kunde, kan I ikke tage telefonen. En side med booking lader de næste kunder bestille tid selv, også om aftenen.',
+  [('Booking døgnet rundt', 'Kunderne ser ledige tider og booker selv. I får besked med det samme.'), ('Vis jeres arbejde', 'Billeder af klip, farver og behandlinger sælger mere end tekst. Vi kan hente dem fra jeres Instagram.'), ('Anmeldelser', 'NFC-skilt ved spejlet, så kunderne anmelder jer, mens de er glade.')],
+  ['frisor', 'skonhed', 'sauna', 'smykker'],
+  [('Hvad koster en hjemmeside til en salon?', 'Fra 9.495 kr. ekskl. moms med booking og op til 5 sider. Drift fra 245 kr. om måneden.'), ('Kan vi beholde vores bookingsystem?', 'Ja. Har I allerede et system, kobler vi det på siden.'), ('Kan I lave opslag til Instagram?', 'Ja. Sociale medier fra 795 kr. om måneden.')]),
+ branch('hjemmeside-til-restaurant/', 'Hjemmeside til restaurant', 'Til restauranter og caféer', 'til restauranter og caféer',
+  'Hjemmeside til restaurant, café og pizzeria | Wasla', 'Hjemmeside til restauranter, caféer og pizzeriaer med menu, bordbooking og bestilling direkte på jeres egen side. Ring 60 48 44 70.',
+  'Hjemmeside til restauranter, <em>der får bordene fyldt.</em>', 'Gæsterne vil se menuen og billeder af maden på mobilen, før de vælger. Og de vil kunne booke bord eller bestille med det samme.',
+  [('Menu på mobilen', 'Ikke en PDF, men en menu, der er nem at læse og opdatere.'), ('Book bord eller bestil', 'Bordbooking eller bestilling direkte på jeres egen side.'), ('Google og Instagram', 'Profil, fotos og faste opslag, så sultne folk i nærheden finder jer.')],
+  ['restaurant', 'pizza', 'burger', 'julelatte'],
+  [('Hvad koster det?', 'Hjemmeside fra 9.495 kr. ekskl. moms. Pakken Alt-i-én med ny side, fotodag og 1 opslag om ugen koster 3.495 kr. om måneden.'), ('Kan menuen være på flere sprog?', 'Ja. Op til 2 sprog er med.'), ('Kan I tage billeder af maden?', 'Ja. Foto og video fra 2.395 kr. om måneden.')]),
+ branch('hjemmeside-til-butik/', 'Webshop til butik', 'Til butikker og webshops', 'til butikker',
+  'Webshop og hjemmeside til butikker | Wasla', 'Webshop til fysiske butikker: varer, priser, levering og betaling sat op for jer. Fra 9.495 kr. Ring 60 48 44 70.',
+  'Webshop til butikken, <em>der også sælger om natten.</em>', 'Jeres butik har åbent nogle timer om dagen. En webshop sælger hele døgnet og til hele landet.',
+  [('Vi sætter det hele op', 'Varer, priser, fragt og betaling. I får en kort vejledning i at tilføje nye varer selv.'), ('Billeder, der sælger', 'En fotodag hos jer giver billeder, der ligner virkeligheden.'), ('Kunder fra Google', 'Google-profil og annoncer som tilvalg, så folk finder vej til shoppen.')],
+  ['mode', 'sneaker', 'hifi', 'kaffe'],
+  [('Hvad koster en webshop?', 'Fra 9.495 kr. ekskl. moms. Prisen afhænger af antal varer og betalingsløsning, og I får prisen, før vi går i gang.'), ('Ejer vi webshoppen?', 'Ja. Alt står i jeres navn.'), ('Kan I også passe den bagefter?', 'Ja. Drift fra 245 kr. om måneden.')]),
+ branch('hjemmeside-til-ejendomsmaegler/', '3D til ejendomsmægler', 'Til ejendomsmæglere', 'til ejendomsmæglere',
+  'Hjemmeside og 3D-fremvisning til ejendomsmæglere | Wasla', 'Lad køberne gå rundt i boligen i 3D på mobilen, før de booker fremvisning. Se demoen. Ring 60 48 44 70.',
+  'Lad køberne gå rundt i boligen <em>før fremvisningen.</em>', 'Med en 3D-fremvisning på mobilen ser køberne boligen fra alle vinkler. De kommer bedre forberedt, og sælgerne ser deres bolig vist frem på en ny måde.',
+  [('3D på mobilen', 'Køberen drejer, zoomer og går fra rum til rum direkte i browseren. Ingen app.'), ('Book fremvisning', 'Knappen "Book fremvisning" ligger lige under boligen.'), ('Lavet på jeres sager', 'Vi bygger 3D-modellen ud fra jeres plantegning og billeder.')],
+  ['husmodel', 'nybyggeri', 'mobler', 'bil'],
+  [('Hvordan ser det ud?', 'Prøv demoen på wasla.dk/cases/bolig.html på din mobil.'), ('Hvad koster det?', 'Det afhænger af antal sager. Ring, så giver Ali en pris, før vi går i gang.'), ('Virker det på alle telefoner?', 'Ja. Det kører i browseren uden app.')],
+  extra='<section class="sec dark"><div class="wrap shead"><p class="kick">Prøv demoen</p><h2>Gå rundt i en bolig<br><em>lige nu.</em></h2><p class="mut">Åbn den på mobilen, og tryk på et rum.</p><div class="lbtns"><a class="btn" href="/cases/bolig.html">Åbn 3D-boligen</a></div></div></section>'),
+ branch('hjemmeside-til-koereskole/', 'Hjemmeside til køreskole', 'Til køreskoler og kursuscentre', 'til køreskoler og kurser',
+  'Hjemmeside til køreskole og kursuscenter | Wasla', 'Hjemmeside til køreskoler og kursuscentre med holdstart, priser og booking. Lavet af en, der selv er kørelærer. Ring 60 48 44 70.',
+  'Hjemmeside til køreskoler, <em>lavet af en kørelærer.</em>', 'Ali er selv kørelærer hos SikkerTrafikant i Lyngby. Han ved, hvad elever og forældre leder efter: pris, holdstart, og hvor hurtigt man kan få kørekort.',
+  [('Priserne står tydeligt', 'Lovpakker, ekstra timer og køreprøve. Ingen skal ringe for at få en pris.'), ('Holdstart og booking', 'Næste holdstart vises øverst, og eleven kan tilmelde sig med det samme.'), ('Flere sprog', 'Mange elever taler andre sprog. Siden kan være på dansk og et sprog mere.')],
+  ['koreskole', 'kursus', 'dyk', 'fodbold'],
+  [('Har I lavet hjemmesider til køreskoler før?', 'Ja. SikkerTrafikant i Lyngby har 106 anmeldelser og 5,0 på Google, og Ali står selv for skolens hjemmeside, Google-profil og sociale medier.'), ('Hvad koster det?', 'Hjemmeside fra 9.495 kr. ekskl. moms. Drift fra 245 kr. om måneden.'), ('Kan I lave videoer til TikTok og Instagram?', 'Ja. Foto og video fra 2.395 kr. om måneden.')]),
+]
+
+
+GUIDE = """<section class="sec"><div class="wrap" style="max-width:820px">
+<h2>Det korte svar</h2>
+<p style="font-size:19px;line-height:1.6">Prisen svinger meget. Shopify skriver i deres danske guide, at en hjemmeside til en lille virksomhed i gennemsnit koster mellem 800 og 67.000 kr. (<a href="https://www.shopify.com/dk/blog/hvor-meget-koster-en-hjemmeside" rel="noopener" target="_blank">kilde</a>). Forskellen ligger i, hvem der bygger den, hvad den skal kunne, og hvad der følger med bagefter.</p>
+<h2 style="margin-top:48px">Det, mange glemmer at regne med</h2>
+<ul style="font-size:18px;line-height:1.8">
+<li><b>Domæne og hosting.</b> Siden skal have en adresse og ligge på en server. Det koster hvert år.</li>
+<li><b>Drift og sikkerhed.</b> Opdateringer, backup og hjælp, når noget går i stykker.</li>
+<li><b>Ændringer.</b> Nye priser, nye billeder, nye åbningstider. Spørg, hvad det koster, før du skriver under.</li>
+<li><b>Hvem ejer siden?</b> Hos nogle bureauer ejer de siden, så længe du betaler. Stopper du, mister du den.</li>
+<li><b>Bliver den fundet?</b> En flot side uden Google-profil og anmeldelser får sjældent besøg.</li>
+</ul>
+<h2 style="margin-top:48px">Fem spørgsmål til dit næste tilbud</h2>
+<ol style="font-size:18px;line-height:1.8">
+<li>Hvad er prisen i alt det første år, med drift?</li>
+<li>Står domæne og side i mit navn?</li>
+<li>Hvad koster en lille ændring?</li>
+<li>Hvor lang er bindingen, og hvad sker der, når jeg stopper?</li>
+<li>Kan jeg se sider, I har lavet til rigtige kunder?</li>
+</ol>
+<h2 style="margin-top:48px">Waslas svar på de fem spørgsmål</h2>
+<p style="font-size:18px;line-height:1.7">Hjemmeside fra 9.495 kr. engang og drift fra 245 kr. om måneden, ekskl. moms. Domæne og side står i jeres navn fra dag ét. Månedspakkerne har 12 måneders binding og derefter 1 måneds opsigelse, og stopper I, tager I det hele med. Vores rigtige kunde er køreskolen SikkerTrafikant i Lyngby, og alle 32 skabeloner kan prøves på <a href="/skabeloner.html">wasla.dk/skabeloner</a>.</p>
+</div></section>"""
+
+CASE = """<section class="sec dark"><div class="wrap lpris">
+<div><span>Google</span><b>5,0 ★</b><span>i snit på Google</span></div>
+<div><span>Anmeldelser</span><b>106</b><span>på Google</span></div>
+<div><span>Sprog</span><b>3</b><span>undervisning på dansk, engelsk og arabisk</span></div>
+<div><span>Kanaler</span><b>4</b><span>TikTok, Instagram, Facebook og YouTube</span></div>
+</div><div class="wrap"><p class="mut" style="margin-top:20px">Tallene er fra december 2026. Besøg skolen på <a href="https://sikkertrafikant.dk" target="_blank" rel="noopener">sikkertrafikant.dk</a>.</p></div></section>"""
+
+P += [
+ branch('hvad-koster-en-hjemmeside/', 'Hvad koster en hjemmeside?', 'Guide · opdateret december 2026', 'til små virksomheder',
+  'Hvad koster en hjemmeside i 2027? Ærlig guide til små virksomheder | Wasla', 'Hvad koster en hjemmeside til en lille virksomhed? Prisspænd, skjulte udgifter og fem spørgsmål, du skal stille, før du skriver under.',
+  'Hvad koster <em>en hjemmeside?</em>', 'En ærlig guide til små virksomheder: hvad prisen afhænger af, hvad mange glemmer at regne med, og hvad du skal spørge om, før du skriver under.',
+  [('Gør det selv', 'Billigst, men du bruger dine egne timer, og du står selv for design, tekst og Google.'), ('Freelancer', 'Ofte en god pris. Tjek, hvem der hjælper, når noget går i stykker om et år.'), ('Bureau', 'Dyrest, men alt samles ét sted. Tjek ejerskab, binding og hvad ændringer koster.')],
+  ['frisor', 'restaurant', 'mode', 'husmodel'],
+  [('Hvad koster en simpel hjemmeside?', 'Fra få hundrede kroner om måneden, hvis du bygger den selv, til titusinder hos et bureau. Hos Wasla fra 9.495 kr. ekskl. moms.'), ('Hvad koster drift af en hjemmeside?', 'Typisk et fast beløb om måneden til hosting, opdateringer og backup. Hos Wasla fra 245 kr. om måneden.'), ('Skal jeg betale moms?', 'Priser til virksomheder står normalt ekskl. moms. Det gør Waslas også.')],
+  extra=GUIDE),
+ branch('case-sikkertrafikant/', 'Case: SikkerTrafikant', 'Case · rigtig kunde', 'til køreskoler',
+  'Case: SikkerTrafikant køreskole i Lyngby | Wasla', 'Sådan arbejder Wasla med køreskolen SikkerTrafikant i Lyngby: hjemmeside, Google-profil med 106 anmeldelser og 5,0, og sociale medier.',
+  'SikkerTrafikant: <em>106 anmeldelser og 5,0.</em>', 'SikkerTrafikant er en køreskole i Lyngby med kørelærerne Ali og Omar. Wasla står for skolens hjemmeside, Google-profil, anmeldelser og sociale medier.',
+  [('Google-profil og anmeldelser', 'Et NFC-skilt på bordet lader eleverne anmelde med et tap på telefonen. Hver anmeldelse får et svar.'), ('Hjemmeside med klare priser', 'Lovpakker, ekstra timer og holdstart står tydeligt. Budskabet er "ingen skjulte priser".'), ('Videoer og opslag', 'Undervisningsvideoer, prøveruter og korte klip på TikTok, Instagram, Facebook og YouTube.')],
+  ['koreskole', 'kursus', 'frisor', 'restaurant'],
+  [('Er SikkerTrafikant en rigtig kunde?', 'Ja. Skolen ligger på Sorgenfrigårdsvej 78 i Lyngby. Ali, der står bag Wasla, er også kørelærer i skolen.'), ('Kan I gøre det samme for os?', 'Ja. Pakken Synlig til 1.795 kr. om måneden dækker Google-profil, svar på anmeldelser og NFC-skilt.'), ('Hvor kan jeg se siden?', 'På sikkertrafikant.dk.')],
+  extra=CASE),
+]
+
 fonts = fontlink(sorted({S[i][1] for p in P for i in p['tpl']}))
 CSS = '''<style>
 .top,.top .logo,.top .menu a{color:#0e1311}
@@ -75,19 +210,19 @@ CSS = '''<style>
 </style>'''
 
 def page(p):
-    url = f"https://wasla.dk/webdesigner-{p['slug']}/"
+    url = 'https://wasla.dk/' + (p['path'] if 'path' in p else f"webdesigner-{p['slug']}/")
     tpls = ''.join(
         f'<a class="tc" href="/skabeloner/{i}.html" style="color:inherit"><div class="tci"><img src="{img(by[i]["photos"][0],600)}" alt="{E(by[i]["kind"])}" loading="lazy" width="600" height="750"></div>'
         f'<i>{MODE[by[i]["mode"]]}</i><b style="font-family:\'{S[i][1]}\'">{E(by[i]["name"])}</b><span>{E(by[i]["kind"])}</span></a>' for i in p['tpl'])
     why = ''.join(f'<div><h3>{E(a)}</h3><p>{E(b)}</p></div>' for a, b in p['why'])
     faq = ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in p['faq'])
-    other = ''.join(f'<a href="/webdesigner-{o["slug"]}/">Webdesigner i {E(o["kort"])}</a>' for o in P if o is not p)
+    other = ''.join(f'<a href="/webdesigner-{o["slug"]}/">Webdesigner i {E(o["kort"])}</a>' for o in P if o is not p and 'path' not in o) + ''.join(f'<a href="/{o["path"]}">{E(o["link"])}</a>' for o in P if o is not p and 'path' in o and 'link' in o)
     ld = [{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Wasla", "url": url, "telephone": "+45 60 48 44 70",
-           "areaServed": {"@type": "City", "name": p['by']}, "description": f"Hjemmesider, Google-profil og sociale medier til virksomheder i {p['by']}.",
+           "areaServed": ({"@type": "City", "name": p['by']} if 'path' not in p else 'DK'), "description": p.get('desc', f"Hjemmesider, Google-profil og sociale medier til virksomheder i {p['by']}."),
            "image": "https://wasla.dk/og-wasla.jpg", "priceRange": "fra 795 kr./md."},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p['faq']]}]
-    title = f"Webdesigner i {p['kort']} – hjemmeside, Google og SoMe | Wasla"
-    desc = f"Hjemmeside, Google-profil og sociale medier til virksomheder i {p['by']}. Faste priser, I ejer det hele, og Ali svarer selv. Ring 60 48 44 70."
+    title = p.get('title', f"Webdesigner i {p['kort']} – hjemmeside, Google og SoMe | Wasla")
+    desc = p.get('desc', f"Hjemmeside, Google-profil og sociale medier til virksomheder i {p['by']}. Faste priser, I ejer det hele, og Ali svarer selv. Ring 60 48 44 70.")
     return f'''<!doctype html>
 <html lang="da">
 <head>
@@ -112,16 +247,17 @@ def page(p):
 </div></header>
 <main>
 <section class="lhero"><div class="wrap">
-<p class="kick">Webdesigner i {E(p['by'])}</p>
+<p class="kick">{E(p.get('kick', 'Webdesigner i ' + p['by']))}</p>
 <h1>{p['h1']}</h1>
 <p class="lead">{E(p['lead'])}</p>
 <div class="lbtns"><a class="btn" href="tel:+4560484470">Ring 60 48 44 70</a><a class="btn ghost" href="#eksempler">Se eksempler</a></div>
 </div></section>
 
-<section class="sec"><div class="wrap shead"><p class="kick">Hvorfor Wasla</p><h2>Lokalt, personligt<br><em>og med faste priser.</em></h2></div>
+<section class="sec"><div class="wrap shead"><p class="kick">Hvorfor Wasla</p><h2>{p.get('whyh', 'Lokalt, personligt<br><em>og med faste priser.</em>')}</h2></div>
 <div class="wrap why">{why}</div></section>
+{p.get('extra', '')}
 
-<section class="sec" id="eksempler"><div class="wrap shead"><p class="kick">Eksempler</p><h2>Skabeloner, der passer<br><em>til {E(p['kort'])}.</em></h2><p class="mut">Klik og prøv dem på mobilen. Alle 32 skabeloner ligger på <a href="/skabeloner.html">wasla.dk/skabeloner</a>.</p></div>
+<section class="sec" id="eksempler"><div class="wrap shead"><p class="kick">Eksempler</p><h2>Skabeloner, der passer<br><em>{E(p.get('til', 'til ' + p['kort']))}.</em></h2><p class="mut">Klik og prøv dem på mobilen. Alle 32 skabeloner ligger på <a href="/skabeloner.html">wasla.dk/skabeloner</a>.</p></div>
 <div class="wrap ltpl">{tpls}</div></section>
 
 <section class="sec dark"><div class="wrap shead"><p class="kick">Priser</p><h2>Prisen står her.<br><em>Ekskl. moms.</em></h2></div>
@@ -162,7 +298,7 @@ var ok=document.getElementById('ok');ok.innerHTML='Tak! Ali ringer dig op inden 
 '''
 
 for p in P:
-    d = os.path.join(ROOT, f"webdesigner-{p['slug']}")
+    d = os.path.join(ROOT, (p['path'] if 'path' in p else f"webdesigner-{p['slug']}/").rstrip('/'))
     os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w').write(page(p))
 print('ok', len(P))
