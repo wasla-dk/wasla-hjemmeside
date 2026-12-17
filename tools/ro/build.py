@@ -103,7 +103,7 @@ def page(d):
 <meta property="og:title" content="{E(d['name'])} – {E(d['h1'])}"><meta property="og:description" content="{E(desc)}"><meta property="og:image" content="{img(ph[0],1200)}"><meta property="og:url" content="{url}">
 <meta name="theme-color" content="{st[3]}">
 {fontlink([st[1],st[2]]+(['Caveat'] if 'script' in ex else []))}
-<link rel="stylesheet" href="../ro.css?v=3">
+<link rel="stylesheet" href="../ro.css?v=4">
 <link rel="stylesheet" href="../th.css?v=4">
 <link rel="stylesheet" href="../fx.css?v=4">
 <style>{vars_}</style>
