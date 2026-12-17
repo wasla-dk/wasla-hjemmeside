@@ -110,6 +110,7 @@ out = f'''<!doctype html>
 <div class="wrap shead fade"><p class="kick">Ydelser</p><h2>Alt det, der får<br><em>kunderne ind ad døren.</em></h2><p class="mut">Priserne er ekskl. moms. Ingen binding på de månedlige ydelser.</p></div>
 <div class="wrap grid8">
 <div class="sv big fade"><span class="sn">Hjemmeside</span><b class="sp">fra 9.495 kr.</b><p>Op til 5 sider med booking, bestilling eller webshop. Klar på cirka 14 dage, og I ejer den selv.</p><a href="skabeloner.html">Se eksempler →</a></div>
+<div class="sv fade"><span class="sn">Har I allerede en side?</span><b class="sp">drift fra 245 kr./md.</b><p>Langsom side, spam i formularen, ingen backup eller nyt domæne? Vi flytter, retter og passer jeres side. Også WordPress, Shopify og WooCommerce.</p><a href="#kontakt">Få den tjekket →</a></div>
 <div class="sv fade"><span class="sn">Google-profil</span><b class="sp">1.795 kr./md.</b><p>Profil, fotos og åbningstider. Vi svarer på anmeldelser og sender en rapport hver måned.</p></div>
 <div class="sv fade"><span class="sn">Sociale medier</span><b class="sp">fra 795 kr./md.</b><p>Faste opslag på Facebook, Instagram og TikTok. I godkender, før noget går ud.</p><a href="some.html">Læs mere →</a></div>
 <div class="sv fade"><span class="sn">Foto og video</span><b class="sp">fra 2.395 kr./md.</b><p>Fotodag hos jer, reels og korte film, der viser jer, som I er.</p></div>
