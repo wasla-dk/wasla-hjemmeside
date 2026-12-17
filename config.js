@@ -7,5 +7,5 @@ window.WASLA_CONFIG = {
   // Google Analytics 4 måle-id, fx 'G-ABC123XYZ'. Tomt = ingen statistik og ingen samtykke-boks.
   GA_ID: 'G-5QNCRP7KCQ',
   // Google PageSpeed Insights API-nøgle til "Tjek min side".
-  PSI_KEY: ''
+  PSI_KEY: 'AIzaSyDWjSxBvWd9KdfpMuaeRSJSJIDBPtXLNFE'
 };
